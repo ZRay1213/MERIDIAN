@@ -1,0 +1,49 @@
+{
+  "format": "Meridian partial 04",
+  "task": "RV32 dot(x,y), INT8 storage, observe 32-bit result. One task per cold boot.",
+  "known": {
+    "minN": 1,
+    "maxN": 192,
+    "ramBytes": 512,
+    "alignment": 4,
+    "master": "single CPU, one outstanding, AR INCR, AW before W",
+    "readLineOptions": [
+      0,
+      1,
+      4
+    ],
+    "depthOptions": [
+      2,
+      8
+    ],
+    "timingProbe": "hold until first done, bubble=1",
+    "window": "observe result pulse and architectural output at address 96",
+    "maxRouterCells": 256
+  },
+  "unknowns": {
+    "xSigned": null,
+    "ySigned": null,
+    "accumulator": null,
+    "overflow": null,
+    "latencyAxis": null,
+    "latencyTable": null,
+    "tags": null,
+    "offset": null,
+    "latestFull": null,
+    "latestPartial": null,
+    "ack": null,
+    "byteMask": null,
+    "rFault": null,
+    "bFault": null,
+    "reboot": null
+  },
+  "policy": {
+    "latencyMayVary": null,
+    "canPermute": null,
+    "exclusiveNormalRAM": null,
+    "externalCollisionOrder": null,
+    "invalidDataObservable": null,
+    "resetRelease": null
+  },
+  "maxActiveMemoryQueries": 12
+}

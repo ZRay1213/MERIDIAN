@@ -1,0 +1,135 @@
+{
+  "format": "Meridian-memory/1",
+  "intent": {
+    "readVersion": "old",
+    "mayDelayWrite": true,
+    "maxDepth": 8
+  },
+  "observed": {
+    "rule": [
+      "w>=firstSample",
+      "w<lastSample"
+    ],
+    "grammar": 231,
+    "queries": 7,
+    "fitPool": 1024,
+    "misses": 0,
+    "groups": {
+      "single_stall": {
+        "n": 2048,
+        "diff": 98,
+        "finishDiff": 0
+      },
+      "periodic": {
+        "n": 1024,
+        "diff": 37,
+        "finishDiff": 0
+      }
+    },
+    "witness": {
+      "family": "single_stall",
+      "delay": 24,
+      "j": 14,
+      "w": 20,
+      "s4": 28,
+      "s8": 15,
+      "r4": 38,
+      "r8": 38,
+      "f4": 39,
+      "f8": 39,
+      "v4": "0x8900cd00",
+      "v8": "0x00000000",
+      "diff": 1
+    },
+    "collision": "read_before_write",
+    "inputs": {
+      "axis_register.v": "599fde2d6c2d806643bbffb7c444297e69a71871f962d4b741ec1914342e0d39",
+      "axis_fifo.v": "aefddc67fc3552d919280424606fc6b048e61d7df9ee7ee0f8801c082c1cfc39",
+      "skidbuffer.v": "ed1fda9192563fd7fd7033b564e8cf47ad6cb63ba4f578ed2c302037d47a5389",
+      "axi_ram.v": "2eb669f3cd1fd912a74c024df3bea5765a3599eead1a007c63f19b6b185d55c4",
+      "axi_register_rd.v": "63f1bd6f9d72ae28643fd7af3a5d5bcb05d45cbfb290c59c120c327ba49aa575",
+      "base.mjs": "5ac419432c9acfe078db0f6e055817678b89c4e7ee79816ed6c77221fbb49326",
+      "guard.sv": "d19f23ade475e56ca7b6748cc0b5b22a6323e05362b09deb57a62b71e2fd9ba2",
+      "chain.sv": "85c575b4d0e0b424d2c79c82a1767e8100e375927e8c744c66f83da65a6cacd7",
+      "Experiment.sv": "810fe692f6fe92b582059b6f856ae95caf2d73d414213546b6224bb45aeb8944"
+    },
+    "trace": "3cffbd74cc8b0aa661cff84796a0dcb7d1b72b66cc386a3eb8717951f55d1366"
+  },
+  "action": "SEARCH",
+  "contract": {
+    "addressBits": 15,
+    "wordBytes": 4,
+    "payloadBits": 43,
+    "reads": "one outstanding aligned INCR burst, 1..32 beats, no 4 KiB crossing",
+    "writes": "single aligned word, strobes, AW with or after AR during overlap",
+    "old": "read must return AR-time bytes",
+    "collision": "old on same sampling edge",
+    "reset": "flush channels; suppress reset-edge writes; preserve RAM",
+    "progress": "consumer eventually ready independent of write completion",
+    "boundary": "ram R handshake is a conservative per-word sample witness"
+  },
+  "variants": [
+    {
+      "id": "open2",
+      "depth": 2,
+      "mode": "open",
+      "allowed": false
+    },
+    {
+      "id": "fence2",
+      "depth": 2,
+      "mode": "fence",
+      "allowed": true
+    },
+    {
+      "id": "target2",
+      "depth": 2,
+      "mode": "target",
+      "allowed": true
+    },
+    {
+      "id": "open4",
+      "depth": 4,
+      "mode": "open",
+      "allowed": false
+    },
+    {
+      "id": "fence4",
+      "depth": 4,
+      "mode": "fence",
+      "allowed": true
+    },
+    {
+      "id": "target4",
+      "depth": 4,
+      "mode": "target",
+      "allowed": true
+    },
+    {
+      "id": "open8",
+      "depth": 8,
+      "mode": "open",
+      "allowed": false
+    },
+    {
+      "id": "fence8",
+      "depth": 8,
+      "mode": "fence",
+      "allowed": true
+    },
+    {
+      "id": "target8",
+      "depth": 8,
+      "mode": "target",
+      "allowed": true
+    }
+  ],
+  "selection": {
+    "id": "target8",
+    "sha256": "5e13f11cda5a57d5fe83e6ea05446ce61ca3430af07d277ea00c88481b299270",
+    "base": "92913fe95635ee4a524d79342aefc885dad3103187857d33b7f5bbb745101479",
+    "workload": "732f4aa99f4ab8bfdf4a241687061309a2327b41cf0c5e3b98692a6ed15643d7",
+    "decisions": "6f3029198a36668cb901e6de659f66fd79b69a64e639b28621ce2821a9933265",
+    "objective": "min aggregate last R cycle, then total write wait, then depth, then id. Not area or elapsed time."
+  }
+}

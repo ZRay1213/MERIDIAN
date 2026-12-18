@@ -54,3 +54,18 @@ def main():
     check(len(load(root/'library.json'))==127 and all(x['pass']for x in load(root/'library.json').values()),'library')
     print('Recorded evidence and negative controls consistent.')
 if __name__=='__main__':main()
+def archive_integrity():
+    from hashlib import sha256
+    from zipfile import ZipFile
+    home=root.parent
+    inv=load(home/'artifacts/inventory.json')
+    for name,meta in inv.items():
+        f=home/meta['path']
+        check(f.name==name and f.stat().st_size==meta['bytes'],name+' bytes')
+        check(sha256(f.read_bytes()).hexdigest()==meta['sha256'],name+' SHA-256')
+        if f.suffix=='.zip':
+            with ZipFile(f)as z:check(z.testzip() is None,name+' CRC')
+    for k,s in load(root/'stop.json')['runs'].items():
+        check(sha256((root/k/'console.log').read_bytes()).hexdigest()==s['log_sha256'],k+' console')
+    print(len(inv),'deliverables verified, interrupted routes recorded separately')
+if __name__=='__main__':archive_integrity()

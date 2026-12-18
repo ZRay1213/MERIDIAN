@@ -1,0 +1,76 @@
+{
+  "version": "Meridian joint 0.3",
+  "intent": {
+    "isa": "RV32I + MUL low32 via PCPI",
+    "operands": "signed int8, variable latency, commutative multiply, no recode",
+    "memory": "single master, program and operands immutable until result, no MMIO or DMA, aligned CPU word transactions, one outstanding, INCR only",
+    "completion": "store32 @96 acknowledged by OKAY B",
+    "boot": "128 synchronous programming writes while rstn=0, one dot per reset",
+    "objective": "min total training cycles, ties prefer smaller depth then line then keep. PPA measured after freeze."
+  },
+  "inputs": {
+    "compute": "75ee162d72db5e3863a3420a4c539f58903f4d8844853e49cc1a14f22c0d763e",
+    "memory": "134d667965fc3ec3c32070ff5242e3c29e2122705f2772c3c2ab27289b2378b2",
+    "train": "fcd635e38b72466819649ff66ad7b2c0fe322b018032b5ab6b0ec8cb00ae16ae",
+    "trace": "b47dc574586c61fc2ac3c9c4a6998be7750bda85ac977dee4898e6b6e49e9113",
+    "images": "8f702f2578153b633164d5d7c1ce522a103eca53c3581b643966af49b528ffa5",
+    "link": "8092df537bded91590af8f981010f8e6d7a387c993762bdbdf91b9ebcf1fa2c5",
+    "top": "8a147851828ac9dea9e7b59c322d94ff9fe4e5876039e79832f81809b486ed88"
+  },
+  "observed": {
+    "tasks": 64,
+    "muls": 5176,
+    "xWithMultipleLatency": 211,
+    "yWithMultipleLatency": 0,
+    "distinctX": 239,
+    "distinctY": 247,
+    "faster": 2119,
+    "saved": 39100,
+    "predictions": {
+      "0": {
+        "fetches": 46968,
+        "loads": 10352,
+        "misses": 57320,
+        "beats": 57320
+      },
+      "1": {
+        "fetches": 46968,
+        "loads": 10352,
+        "misses": 3548,
+        "beats": 3548
+      },
+      "4": {
+        "fetches": 46968,
+        "loads": 10352,
+        "misses": 908,
+        "beats": 3632
+      }
+    }
+  },
+  "binding": {
+    "compute": "Reuse probed signed-byte LUT and router generator. Replace previous zero memory wait with CPU handshake.",
+    "memory": "Reuse validated target guard and FIFO generators only. Memory template reduced to 128 words. Depth controlled by joint runs, not synthetic trace.",
+    "layout": {
+      "program": 0,
+      "result": 96,
+      "act": 128,
+      "coeff": 320,
+      "bytes": 512
+    }
+  },
+  "candidates": [
+    "k0d2",
+    "k1d2",
+    "k4d2",
+    "e0d2",
+    "e1d2",
+    "e4d2",
+    "e4d8"
+  ],
+  "selection": {
+    "key": "e4d2",
+    "cycles": 228612,
+    "rtl": "7443879b7696b7d526892ca7fcb770d46f0dab6ebfdb1a2621ffe763383a8786",
+    "table": "dec3f91b2066b0919baf717f4f2f8276f2c9f7603522c6d395bf7233ba2fec0a"
+  }
+}

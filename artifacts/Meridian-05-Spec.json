@@ -1,0 +1,216 @@
+{
+  "spec": {
+    "format": "Meridian 05",
+    "softwareOnly": true,
+    "seed": "7ee0b475b1c7d3e4e65a0bd821e781594fa44d852f4f711261946a65fafe2924",
+    "profile": "f6ce6876bedcaa13bb6cbe003c043cf9b88b20ac701b112d9ff5560302b8041a",
+    "software": "713ff1b7a762e3c07a3fbfcc9dbd5439da6335183e627112cb22e0ffb52dfa00",
+    "raw": "b6949e7180d7fae3f6c002833a3bbf9252e7bc8110d0f9cf1ab6bb9cc37bc0c6",
+    "train": "54f9e9f2baaaa4e7a1d8d7b84c3fed899e9de1be74fd9f58956922157ca37ced",
+    "compute": {
+      "actSigned": true,
+      "coeffSigned": true,
+      "equivalence": [
+        {
+          "sx": true,
+          "sy": true,
+          "bits": 24,
+          "mode": "wrap"
+        },
+        {
+          "sx": true,
+          "sy": true,
+          "bits": 24,
+          "mode": "saturate"
+        },
+        {
+          "sx": true,
+          "sy": true,
+          "bits": 32,
+          "mode": "wrap"
+        },
+        {
+          "sx": true,
+          "sy": true,
+          "bits": 32,
+          "mode": "saturate"
+        }
+      ],
+      "bound": 3145728,
+      "chosenBits": 32,
+      "cuts": [
+        {
+          "j": 0,
+          "before": 24,
+          "after": 6,
+          "answer": -9752
+        },
+        {
+          "j": 4,
+          "before": 6,
+          "after": 4,
+          "answer": 37612
+        }
+      ]
+    },
+    "memory": {
+      "bits": 7,
+      "endian": "LE",
+      "mask": "forward",
+      "full": "new",
+      "partial": "new",
+      "reload": "new"
+    },
+    "experiments": {
+      "nWords": 2588,
+      "pool": 279,
+      "original": 192,
+      "afterReads": 32,
+      "trace": [
+        {
+          "q": {
+            "row": 0,
+            "k": 32,
+            "warm": false,
+            "mask": 1,
+            "reboot": false,
+            "data": 2596632126
+          },
+          "answer": "f5f3d23e",
+          "sizes": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "before": 32,
+          "after": 8
+        },
+        {
+          "q": {
+            "row": 0,
+            "k": 32,
+            "warm": true,
+            "mask": 1,
+            "reboot": false,
+            "data": 2596632126
+          },
+          "answer": "f5f3d23e",
+          "sizes": [
+            4,
+            4
+          ],
+          "before": 8,
+          "after": 4
+        },
+        {
+          "q": {
+            "row": 0,
+            "k": 32,
+            "warm": true,
+            "mask": 15,
+            "reboot": false,
+            "data": 2596632126
+          },
+          "answer": "9ac5763e",
+          "sizes": [
+            2,
+            2
+          ],
+          "before": 4,
+          "after": 2
+        },
+        {
+          "q": {
+            "row": 0,
+            "k": 32,
+            "warm": true,
+            "mask": 0,
+            "reboot": true,
+            "data": 0
+          },
+          "answer": "0a0c2d11",
+          "sizes": [
+            1,
+            1
+          ],
+          "before": 2,
+          "after": 1
+        }
+      ],
+      "controls": [
+        {
+          "n": 4,
+          "unique": 9,
+          "median": 4,
+          "mean": 3.751
+        },
+        {
+          "n": 8,
+          "unique": 48,
+          "median": 4,
+          "mean": 3.104
+        },
+        {
+          "n": 16,
+          "unique": 179,
+          "median": 2,
+          "mean": 2.503
+        }
+      ]
+    },
+    "unresolved": [
+      "physical accumulator bits",
+      "out-of-range overflow",
+      "latencyBound",
+      "concurrentCollision",
+      "idleData",
+      "asyncResetRelease"
+    ],
+    "requireProfile": [
+      "commit",
+      "errors",
+      "region",
+      "policy"
+    ]
+  },
+  "scope": {
+    "name": "Lab profile, inherited assumptions separate from learned semantics",
+    "policy": {
+      "allowVariableLatency": true,
+      "allowOperandSwap": true,
+      "fixedWeights": false,
+      "allowRecode": false,
+      "maxRouterCells": 256
+    },
+    "region": "exclusive RAM, safe to read full cache lines",
+    "commit": "OKAY write response, no early acknowledgement",
+    "errors": "non-OKAY R or B causes fault on following cycle",
+    "alignment": "32-bit aligned",
+    "clockNs": 5,
+    "releaseAssumption": "mid-cycle +/-0.1 ns for STA only",
+    "limit": "single in-flight CPU transaction, no external writer, reset at task boundary"
+  },
+  "characterization": "1afab53440304467ef572299b51b7e958fcc39fb05e9213ab86f6a8846f034e1",
+  "checks": "05d44e7a99ffd9c6f497e7cd202fd6b75abf0f19e8f1d030b09e74a4ff4628f1",
+  "table": "735d409c4794e9c2fb5a7b35f5925a70eb3fff41c7b769fdd3df0bc5e7e435ec",
+  "keys": [
+    "k0d2",
+    "e0d2",
+    "k4d2",
+    "e1d2",
+    "e4d8",
+    "e4d2"
+  ],
+  "proof": {
+    "formal": "PASS",
+    "badData": "caught",
+    "badLatency": "caught",
+    "routerCells": 172
+  },
+  "selection": {
+    "key": "e4d2",
+    "cycles": 228612,
+    "rtl": "c1d0893001d4752828a7ef40174cdbcb40de83993ed6a8525a4f4471cb80ffb5"
+  }
+}
