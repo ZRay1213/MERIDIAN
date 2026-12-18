@@ -8,7 +8,9 @@ Meridian studies whether a workload, an executable memory model and a partial ha
 
 ## 实验边界
 
-两版整机已进入详细布线。原版和面积版在全局布线后的估计 setup / hold 余量分别为 +2.195 / +0.078 ns 和 +2.233 / +0.082 ns。整机 SPEF、布线后时序和版图检查仍待验证。以下完成的闭环覆盖独立乘法器及整机前端。
+**2026-12-18 17:37（UTC+8）按要求停止实验。** 两版整机均完成时钟树、全局布线、引脚接入和轨道分配。原版在首轮详细布线 20% 时记录 0 个临时标记，面积版在 30% 时记录 4,959 个临时标记。两者都不是最终 DRC。关闭隔离虚拟机时未导出中途 ODB，重跑需从输入网表开始。见[截止状态](results/stop.json)、[原版日志](results/full/console.log)、[面积版日志](results/cost/console.log)及[全部实验档案](artifacts/README.md)。
+
+原版和面积版在全局布线后的估计 setup / hold 余量分别为 +2.195 / +0.078 ns 和 +2.233 / +0.082 ns。整机 SPEF、布线后时序和版图检查均未生成。以下完成的闭环覆盖独立乘法器及整机前端。
 
 | 整机架构 | 映射面积 µm² | 执行周期 | RTL 和映射门级匹配 |
 |---|---:|---:|---:|
@@ -33,7 +35,7 @@ Meridian studies whether a workload, an executable memory model and a partial ha
 python3 verify.py
 ~~~
 
-上面的命令只检查入库证据的一致性。重新运行需 Linux、Python 3.11、KLayout Python 0.30.14、Node 22、Yosys、ABC、Icarus、Bitwuzla、Lean 4.8 和 OpenROAD e1af4a192d。先恢复有 SHA-256 约束的外部工艺与库文件。前端映射阶段使用 WebAssembly 版 STA，物理阶段运行原生 OpenROAD。
+上面的命令只检查入库证据的一致性。旧实验包中的重复库和 STA 二进制按校验清单另行恢复。重新运行需 Linux、Python 3.11、KLayout Python 0.30.14、Node 22、Yosys、ABC、Icarus、Bitwuzla、Lean 4.8 和 OpenROAD e1af4a192d。先恢复有 SHA-256 约束的外部工艺与库文件。前端映射阶段使用 WebAssembly 版 STA，物理阶段运行原生 OpenROAD。
 
 ~~~bash
 python3 assets.py
