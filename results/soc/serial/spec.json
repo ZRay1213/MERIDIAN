@@ -1,0 +1,107 @@
+{
+  "memory": {
+    "R": [
+      0
+    ],
+    "P": [
+      0
+    ],
+    "F": [
+      0
+    ],
+    "L": [
+      0
+    ],
+    "X": [
+      0
+    ],
+    "out": [
+      0
+    ]
+  },
+  "encoding": "bin",
+  "backend": "mul8",
+  "queries": 59,
+  "history_checks": 4418,
+  "supplied": {
+    "lhs": "signed int8",
+    "rhs": "signed int8",
+    "out": "signed int32",
+    "tiles": "1..192 MACs per reset",
+    "bus": "private 512B RAM, no concurrency",
+    "clock": "one domain, synchronous inputs",
+    "firmware": "LB LB MUL ADD, store at 96"
+  },
+  "shapes": [
+    {
+      "task": 0,
+      "op": "dot",
+      "shape": [
+        1,
+        1
+      ],
+      "first": 0,
+      "count": 1
+    },
+    {
+      "task": 1,
+      "op": "dot",
+      "shape": [
+        1,
+        1
+      ],
+      "first": 1,
+      "count": 1
+    },
+    {
+      "task": 2,
+      "op": "dot",
+      "shape": [
+        1,
+        1
+      ],
+      "first": 2,
+      "count": 1
+    },
+    {
+      "task": 3,
+      "op": "dot",
+      "shape": [
+        1,
+        1
+      ],
+      "first": 3,
+      "count": 1
+    },
+    {
+      "task": 4,
+      "op": "matmul",
+      "shape": [
+        3,
+        4
+      ],
+      "first": 4,
+      "count": 12
+    },
+    {
+      "task": 5,
+      "op": "conv2d",
+      "shape": [
+        3,
+        3
+      ],
+      "first": 16,
+      "count": 9
+    },
+    {
+      "task": 6,
+      "op": "fir",
+      "shape": [
+        1,
+        7
+      ],
+      "first": 25,
+      "count": 7
+    }
+  ]
+}

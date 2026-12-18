@@ -1,0 +1,197 @@
+Startpoint: g27 (rising edge-triggered flip-flop clocked by core)
+Endpoint: permit_ar (output port clocked by core)
+Path Group: core
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.05194    0.05194   clock network delay (propagated)
+                     0.00604    0.00000    0.05194 ^ g27/CK (DFF_X1)
+     1    1.63057    0.01154    0.06532    0.11727 v g27/QN (DFF_X1)
+                                                     n32 (net)
+                     0.01154    0.00002    0.11729 v g16/A1 (NAND2_X1)
+     1    1.87137    0.00909    0.01615    0.13344 ^ g16/ZN (NAND2_X1)
+                                                     n34 (net)
+                     0.00909    0.00005    0.13349 ^ g17/A (INV_X1)
+     1    5.66807    0.00751    0.01298    0.14646 v g17/ZN (INV_X1)
+                                                     permit_ar (net)
+                     0.00751    0.00020    0.14666 v permit_ar (out)
+                                           0.14666   data arrival time
+
+                                0.00000    0.00000   clock core (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                0.00000    0.00000   clock reconvergence pessimism
+                                0.05000    0.05000   output external delay
+                                           0.05000   data required time
+-----------------------------------------------------------------------------------------
+                                           0.05000   data required time
+                                          -0.14666   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.09666   slack (MET)
+
+
+Startpoint: g28 (rising edge-triggered flip-flop clocked by core)
+Endpoint: g28 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.05187    0.05187   clock network delay (propagated)
+                     0.00601    0.00000    0.05187 ^ g28/CK (DFF_X1)
+     1    1.70035    0.00642    0.08143    0.13330 v g28/Q (DFF_X1)
+                                                     n12 (net)
+                     0.00642    0.00003    0.13332 v g0/A (INV_X1)
+     1    1.68082    0.00650    0.01130    0.14462 ^ g0/ZN (INV_X1)
+                                                     n13 (net)
+                     0.00650    0.00002    0.14465 ^ g10/A1 (NAND2_X1)
+     1    1.70282    0.00626    0.01149    0.15614 v g10/ZN (NAND2_X1)
+                                                     n26 (net)
+                     0.00626    0.00004    0.15618 v g14/A1 (NAND2_X1)
+     1    1.85809    0.00828    0.01347    0.16966 ^ g14/ZN (NAND2_X1)
+                                                     n30 (net)
+                     0.00828    0.00003    0.16969 ^ g15/A (INV_X1)
+     1    1.16944    0.00340    0.00631    0.17600 v g15/ZN (INV_X1)
+                                                     n31 (net)
+                     0.00340    0.00002    0.17602 v g28/D (DFF_X1)
+                                           0.17602   data arrival time
+
+                                0.00000    0.00000   clock core (rise edge)
+                                0.05187    0.05187   clock network delay (propagated)
+                                0.00000    0.05187   clock reconvergence pessimism
+                                           0.05187 ^ g28/CK (DFF_X1)
+                                0.00279    0.05466   library hold time
+                                           0.05466   data required time
+-----------------------------------------------------------------------------------------
+                                           0.05466   data required time
+                                          -0.17602   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.12136   slack (MET)
+
+
+Startpoint: g27 (rising edge-triggered flip-flop clocked by core)
+Endpoint: ram_valid (output port clocked by core)
+Path Group: core
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.05194    0.05194   clock network delay (propagated)
+                     0.00604    0.00000    0.05194 ^ g27/CK (DFF_X1)
+     2    3.32868    0.00787    0.08429    0.13624 v g27/Q (DFF_X1)
+                                                     n36 (net)
+                     0.00787    0.00004    0.13627 v g25/A1 (NAND2_X1)
+     1    1.79453    0.00839    0.01411    0.15038 ^ g25/ZN (NAND2_X1)
+                                                     n39 (net)
+                     0.00839    0.00004    0.15042 ^ g26/A (INV_X1)
+     2    3.80006    0.00573    0.01032    0.16074 v g26/ZN (INV_X1)
+                                                     n15 (net)
+                     0.00573    0.00010    0.16084 v g18/A2 (NAND2_X1)
+     1    2.03483    0.00844    0.01583    0.17667 ^ g18/ZN (NAND2_X1)
+                                                     n35 (net)
+                     0.00844    0.00005    0.17672 ^ g19/A (INV_X1)
+     1    5.66200    0.00739    0.01268    0.18939 v g19/ZN (INV_X1)
+                                                     ram_valid (net)
+                     0.00739    0.00026    0.18965 v ram_valid (out)
+                                           0.18965   data arrival time
+
+                                0.00000    0.00000   clock core (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                0.00000    0.00000   clock reconvergence pessimism
+                                0.05000    0.05000   output external delay
+                                           0.05000   data required time
+-----------------------------------------------------------------------------------------
+                                           0.05000   data required time
+                                          -0.18965   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.13965   slack (MET)
+
+
+Startpoint: g27 (rising edge-triggered flip-flop clocked by core)
+Endpoint: wready (output port clocked by core)
+Path Group: core
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.05194    0.05194   clock network delay (propagated)
+                     0.00604    0.00000    0.05194 ^ g27/CK (DFF_X1)
+     2    3.32868    0.00787    0.08429    0.13624 v g27/Q (DFF_X1)
+                                                     n36 (net)
+                     0.00787    0.00004    0.13627 v g25/A1 (NAND2_X1)
+     1    1.79453    0.00839    0.01411    0.15038 ^ g25/ZN (NAND2_X1)
+                                                     n39 (net)
+                     0.00839    0.00004    0.15042 ^ g26/A (INV_X1)
+     2    3.80006    0.00573    0.01032    0.16074 v g26/ZN (INV_X1)
+                                                     n15 (net)
+                     0.00573    0.00012    0.16086 v g2/A2 (NAND2_X1)
+     1    1.87860    0.00810    0.01544    0.17630 ^ g2/ZN (NAND2_X1)
+                                                     n16 (net)
+                     0.00810    0.00005    0.17635 ^ g3/A (INV_X1)
+     2    7.02048    0.00860    0.01438    0.19073 v g3/ZN (INV_X1)
+                                                     wready (net)
+                     0.00860    0.00016    0.19089 v wready (out)
+                                           0.19089   data arrival time
+
+                                0.00000    0.00000   clock core (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                0.00000    0.00000   clock reconvergence pessimism
+                                0.05000    0.05000   output external delay
+                                           0.05000   data required time
+-----------------------------------------------------------------------------------------
+                                           0.05000   data required time
+                                          -0.19089   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.14089   slack (MET)
+
+
+Startpoint: g27 (rising edge-triggered flip-flop clocked by core)
+Endpoint: g27 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.05194    0.05194   clock network delay (propagated)
+                     0.00604    0.00000    0.05194 ^ g27/CK (DFF_X1)
+     2    3.32868    0.00787    0.08429    0.13624 v g27/Q (DFF_X1)
+                                                     n36 (net)
+                     0.00787    0.00005    0.13629 v g20/A (INV_X1)
+     1    1.67268    0.00678    0.01196    0.14825 ^ g20/ZN (INV_X1)
+                                                     n18 (net)
+                     0.00678    0.00002    0.14827 ^ g5/A1 (NAND2_X1)
+     1    1.75557    0.00633    0.01171    0.15998 v g5/ZN (NAND2_X1)
+                                                     n20 (net)
+                     0.00633    0.00005    0.16003 v g6/A2 (NAND2_X1)
+     1    1.81781    0.00822    0.01561    0.17564 ^ g6/ZN (NAND2_X1)
+                                                     n21 (net)
+                     0.00822    0.00003    0.17567 ^ g7/A (INV_X1)
+     1    1.71285    0.00382    0.00724    0.18291 v g7/ZN (INV_X1)
+                                                     n22 (net)
+                     0.00382    0.00005    0.18295 v g8/A2 (NAND2_X1)
+     1    2.11569    0.00881    0.01510    0.19805 ^ g8/ZN (NAND2_X1)
+                                                     n23 (net)
+                     0.00881    0.00007    0.19812 ^ g9/A (INV_X1)
+     1    1.25704    0.00359    0.00655    0.20468 v g9/ZN (INV_X1)
+                                                     n24 (net)
+                     0.00359    0.00002    0.20470 v g27/D (DFF_X1)
+                                           0.20470   data arrival time
+
+                                0.00000    0.00000   clock core (rise edge)
+                                0.05194    0.05194   clock network delay (propagated)
+                                0.00000    0.05194   clock reconvergence pessimism
+                                           0.05194 ^ g27/CK (DFF_X1)
+                                0.00281    0.05475   library hold time
+                                           0.05475   data required time
+-----------------------------------------------------------------------------------------
+                                           0.05475   data required time
+                                          -0.20470   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.14995   slack (MET)
+
+

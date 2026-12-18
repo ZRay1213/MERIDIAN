@@ -1,0 +1,20 @@
+--- orig
++++ candidate
+@@ -3450,7 +3450,7 @@
+ wire pcpi_valid,done;
+ wire [31:0] insn,rs1,rs2,result;
+ wire mul=pcpi_valid && insn[31:25]==7'b0000001 && insn[14:12]==0 && insn[6:0]==7'h33;
+-picorv32 #(.ENABLE_COUNTERS(0),.ENABLE_COUNTERS64(0),.ENABLE_PCPI(1),.ENABLE_MUL(0),.REGS_INIT_ZERO(1)) cpu(
++picorv32 #(.ENABLE_COUNTERS(0),.ENABLE_COUNTERS64(0),.ENABLE_PCPI(1),.ENABLE_MUL(0),.REGS_INIT_ZERO(1),.ENABLE_REGS_DUALPORT(0)) cpu(
+  .clk(clk),.resetn(rstn),.trap(trap),.mem_valid(mem_valid),.mem_instr(mem_instr),.mem_ready(ready),
+  .mem_addr(addr),.mem_wdata(wd),.mem_wstrb(wm),.mem_rdata(data),
+  .pcpi_valid(pcpi_valid),.pcpi_insn(insn),.pcpi_rs1(rs1),.pcpi_rs2(rs2),.pcpi_wr(mul&&done),
+@@ -5397,7 +5397,7 @@
+  wire [3:0] wstrb;
+  wire [1:0] rresp,bresp;
+  wire arvalid,arready,rvalid,rlast,rready,awvalid,awready,wvalid,wready,bvalid,bready;
+- joint_link #(.LINE(4)) link(.*);
++ joint_link #(.LINE(0)) link(.*);
+  meridian_memory mem(.clk(clk),.rst(!rstn),.load(load),.index(index),.word(word),
+   .arid(8'd1),.arsize(3'd2),.arburst(2'b01),.awid(8'd2),.awlen(8'b0),.awsize(3'd2),.awburst(2'b01),.wlast(1'b1),.*);
+  assign trap=cpu_trap || fault;
