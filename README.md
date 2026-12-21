@@ -6,7 +6,22 @@ Meridian studies whether a workload, an executable memory model and a partial ha
 
 [实验报告](docs/Meridian-ASIC.pdf) · [测量表](docs/Meridian-ASIC-Results.csv) · [复现说明](docs/reproduction.md) · [实验记录](results/)
 
-## 实验边界
+## OpenLayout 布线对照 · 2026-12-21
+
+[图文报告](docs/Meridian-OpenLayout.pdf) · [复现与边界](docs/openlayout.md) · [逐配置测量](results/openlayout/metrics.csv) · [证据压缩包](artifacts/openlayout/)
+
+两版整机均在原生 OpenROAD 上测试了 OpenLayout 的布线配置。固定各自的网表、布局和时钟树，观察重布后的最大电容限制。定点分支每轮只提高超限驱动单元的驱动强度，在同一版设计内保持逻辑功能和连接不变。
+
+| 整机 | Meridian | OpenLayout 默认 | 定点修复后的超限序列 | 默认 → 定点修复面积 µm² | 独立门级程序 |
+|---|---:|---:|---|---:|---:|
+| 原版 | 34 | 12 | 11 → 11 → 4 → 3 → 4 → 1 → 0 | 66,174 → 66,190 | 32/32 |
+| 面积版 | 45 | 24 | 7 → 7 → 5 → 4 → 0 | 55,692 → 55,709 | 32/32 |
+
+首次探索给定 6 轮。原版第 6 轮尚有一处超限，追加的第 7 轮消除了这处超限。另一条分支使用 20% 的电容裕量。原版直接降至 0 个超限，面积版需要再调整两个驱动单元。定点分支在相同检验阈值下分别节省 628 和 522 µm²。以上都是全局布线估计。整机详细布线跟踪默认配置，不能将多条分支的结果拼成一次完整通过。
+
+控制器完成了两份布线后网表相对 RTL 的状态转移证明和错误接线反例。INT8 乘法器的 7 个配置均通过提取后时序、独立 DRC、分层 LVS 和 65,536 对有符号输入穷举。执行 python3 verify_openlayout.py 可以离线核对压缩包、原始报告和测量表。
+
+## 2026-12-18 历史记录
 
 **2026-12-18 17:37（UTC+8）按要求停止实验。** 两版整机均完成时钟树、全局布线、引脚接入和轨道分配。原版在首轮详细布线 20% 时记录 0 个临时标记，面积版在 30% 时记录 4,959 个临时标记。两者都不是最终 DRC。关闭隔离虚拟机时未导出中途 ODB，重跑需从输入网表开始。见[截止状态](results/stop.json)、[原版日志](results/full/console.log)、[面积版日志](results/cost/console.log)及[全部实验档案](artifacts/README.md)。
 

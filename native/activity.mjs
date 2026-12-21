@@ -11,9 +11,12 @@ function trace(top,cycles,periodPs,vars){
 }
 const arg=process.argv[2], d=arg+'/result/'
 const get=f=>fs.readFileSync(f,'utf8')
-const batch=JSON.parse(get((arg.startsWith('full')?'../unified-mixed':'rebuild')+'/flow/results/Abin/batch.json'))
+const programRoot=process.argv[3]||(arg.split('/').includes('full')?'../unified-mixed':'rebuild')
+const filename=process.argv[4]||'final.v'
+assert(['grt.v','final.v'].includes(filename))
+const batch=JSON.parse(get(programRoot+'/flow/results/Abin/batch.json'))
 assert.equal(batch.length,32)
-const lib=get('../phys/flow/lab/Nangate45.lib'), netlist=get(d+'final.v').replaceAll('\\','')
+const lib=get('../phys/flow/lab/Nangate45.lib'), netlist=get(d+filename).replaceAll('\\','')
 const libs={},drivers=new Map(),names=['',''],index=new Map(),regs=[],nodes=[],clock=new Set()
 const num=n=>{if(!index.has(n)){index.set(n,names.length);names.push(n)}return index.get(n)}
 const pins=(k,length=1)=>Array.from({length},(_,i)=>num(length===1?k:k+'['+i+']'))
@@ -34,7 +37,7 @@ for(const [,id,inst,body] of netlist.matchAll(/^\s*(\w+)\s+(\S+)\s*\(([^;]*)\)\s
  const lib=libs[id],cell={lib,nets:{},inputs:[],outputs:[],inst}
  assert(lib,id)
  for(const [,name,expr] of body.matchAll(/\.(\w+)\s*\(([^)]*)\)/g)){
-    const nameRef=expr.trim()
+    const nameRef=expr.trim().replace(/\s+\[/g,'[')
     if(!nameRef)continue
     const n=num(nameRef)
     cell.nets[name]=n
@@ -50,6 +53,15 @@ for(const [,id,inst,body] of netlist.matchAll(/^\s*(\w+)\s+(\S+)\s*\(([^;]*)\)\s
     assert(!drivers.has(n));drivers.set(n,cell)
  } else assert.equal(cell.outputs.length,0)
 }
+// OpenROAD emits direct output aliases for ports such as result[0].
+let aliases=0
+for(const [,lhs,rhs] of netlist.matchAll(/^\s*assign\s+([\w$]+(?:\s*\[\d+\])?)\s*=\s*([\w$]+(?:\s*\[\d+\])?)\s*;/gm)){
+ const a=num(lhs.replaceAll(' ','')),b=num(rhs.replaceAll(' ',''))
+ assert(!drivers.has(a)&&!roots.has(a))
+ drivers.set(a,{lib:{id:'BUF_ALIAS',pins:{Z:{fn:'A'}}},nets:{A:b,Z:a},inputs:['A'],outputs:['Z']})
+ aliases++
+}
+assert.equal(aliases,(netlist.match(/^\s*assign\b/gm)||[]).length)
 const stack=new Set()
 function visit(n){
  if(roots.has(n))return
@@ -70,6 +82,7 @@ const size=names.length,sim=compileGateSim({nodes,regs,size})
 const s=new Int32Array(size),prev=new Int32Array(size),q=new Int32Array(regs.length)
 const high=new Float64Array(size),toggle=new Float64Array(size)
 let mask=-1,total=0,seen=0
+const commits=[]
 for(const r of regs)if(r.nets.QN)s[r.nets.QN]=-1
 for(let t=-127;t<50000 && mask;t++){
  s[rst]=t>0?-1:0;s[load]=t>0?0:-1
@@ -92,7 +105,7 @@ for(let t=-127;t<50000 && mask;t++){
    for(let j=0;j<32;j++)if(retired>>>j&1){
       const z=result.reduce((x,n,i)=>x|((s[n]>>>j&1)<<i),0)
       assert.deepEqual([t,z],[batch[j].cycles,batch[j].gold])
-      seen++
+      commits.push({index:j,cycle:t,value:z});seen++
    }
    mask&=~retired
  }
@@ -101,7 +114,8 @@ for(let t=-127;t<50000 && mask;t++){
 assert.equal(seen,32)
 const vars=[]
 for(let n=2;n<size;n++)vars.push([names[n].replace(/[[\]]/g,m=>'\\'+m),clock.has(n)?total/2:high[n],clock.has(n)?2*total:toggle[n]])
-fs.writeFileSync(d+'post.saif',trace('meridian_soc',total,5000,vars))
-const rec={cycles:total,outputs:seen,nets:size-2,clocks:clock.size,regs:regs.length,logic:nodes.length}
+if(filename==='final.v')fs.writeFileSync(d+'post.saif',trace('meridian_soc',total,5000,vars))
+const rec={netlist:filename,aliases,cycles:total,outputs:seen,nets:size-2,clocks:clock.size,regs:regs.length,logic:nodes.length}
 fs.writeFileSync(d+'activity.json',JSON.stringify(rec))
+fs.writeFileSync(d+'commits.json',JSON.stringify(commits.sort((a,b)=>a.index-b.index),null,2))
 console.log(rec)
