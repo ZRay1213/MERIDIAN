@@ -10,6 +10,17 @@ Meridian studies whether a workload, an executable memory model and a partial ha
 
 [图文报告](docs/Meridian-OpenLayout.pdf) · [复现与边界](docs/openlayout.md) · [逐配置测量](results/openlayout/metrics.csv) · [证据压缩包](artifacts/openlayout/)
 
+### 默认配置的布线后实测
+
+| 架构 | 单元面积 µm² | 线长 µm | 建立 / 保持 ps | 独立 DRC | LVS | 电容 / 转换时间超限 | 功耗 mW | 批次能量 µJ |
+|---|---:|---:|---:|---:|---|---:|---:|---:|
+| 原版 | 66,174 | 1,026,707 | 2199.434 / 79.146 | 7 | 通过 | 190 / 1 | 17.666 | 1.641 |
+| 面积版 | 55,692 | 891,773 | 2230.998 / 71.312 | 4 | 通过 | 181 / 0 | 14.984 | 4.020 |
+
+两版末轮详细布线违规均为 0，门级程序各 32/32 通过。独立 KLayout 在原版和面积版分别找到 7 个和 4 个天线标记。改线分支重新生成 GDS、提取寄生参数、复查 DRC 和分层 LVS，两版规则标记都降到 0，仍分别有 191 和 181 条电气违规。另一个分支在固定原 SPEF 下评估驱动替换。**目前没有同一份整机版图通过全部物理约束。** 见[分支记录](results/openlayout/feedback.csv)和[对照方法](docs/openlayout.md)。功耗由 5 ns 时钟下的有效执行周期和引脚活动估计。
+
+### 全局布线阶段的参数比较
+
 两版整机均在原生 OpenROAD 上测试了 OpenLayout 的布线配置。固定各自的网表、布局和时钟树，观察重布后的最大电容限制。定点分支每轮只提高超限驱动单元的驱动强度，在同一版设计内保持逻辑功能和连接不变。
 
 | 整机 | Meridian | OpenLayout 默认 | 定点修复后的超限序列 | 默认 → 定点修复面积 µm² | 独立门级程序 |

@@ -43,10 +43,11 @@ def post_fields(d,m):
     a=J(result/'activity.json')
     text=(result/'run.log').read_text()
     cycles=a['cycles']
-    pins=tags((result/'post.limits.rpt').read_text(),r'^(\S+)\s+([\d.]+)\s+([\d.]+)\s+([-\d.]+)\s+\(VIOLATED\)')
+    limits=(result/'post.limits.rpt').read_text()
+    pins=tags(limits.partition('max capacitance')[2],r'^(\S+)\s+([\d.]+)\s+([\d.]+)\s+([-\d.]+)\s+\(VIOLATED\)')
     power=d.parent/'pin_power/result/pin_power.json'
     pin=J(power) if power.is_file()else {}
-    return dict(pin_mW=pin.get('pin_mW'),pin_nJ=pin.get('pin_nJ'),direct_pins=pin.get('mapped'),
+    return dict(max_cap=len(pins),max_slew=m['limits']-len(pins),pin_mW=pin.get('pin_mW'),pin_nJ=pin.get('pin_nJ'),direct_pins=pin.get('mapped'),
         unannotated_pins=pin.get('unannotated'),cycles=cycles,commits_sha256=sha(result/'commits.json'),
         worst_excess_fF=max([-float(row[3])for row in pins]or[0]),worst_pin=pins[0][0]if pins else '',
         tns_setup_ns=float(one(text,r'^tns max (\S+)')),tns_hold_ns=float(one(text,r'^tns min (\S+)')),

@@ -46,7 +46,10 @@ def pin_trace(k):
     (work/'post.saif').write_bytes(('\n'.join(trace)+'\n').encode())
     for n in ('final.spef','final.odb'):shutil.copyfile(src/n,work/n)
     for n in ('cells.lib','clock.sdc'):shutil.copyfile(src.parent/'input'/n,work/n)
-    shutil.copyfile('audit.tcl',work/'run.tcl')
+    t=P('audit.tcl').read_text()
+    if k=='full':
+        t=t.replace('puts "REPLAY_OK"','report_check_types -max_slew -max_capacitance -max_fanout -violators -digits 6 > pinpoint.rpt\nputs "REPLAY_OK"')
+    (work/'run.tcl').write_bytes(t.encode())
     def digest(f):return hashlib.sha256(f.read_bytes()).hexdigest()
     (lane/'input.json').write_bytes(json.dumps({**{f.name:digest(f)for f in work.iterdir()},'net_saif':digest(src/'post.saif'),'netlist':digest(src/'final.v')},indent=2).encode())
     data=dict(ports=len(ports),cell_pins=count,cells=len(inst),nets=len(used))

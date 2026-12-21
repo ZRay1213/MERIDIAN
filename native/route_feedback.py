@@ -25,11 +25,12 @@ def main(k,inspect_only=False):
     assert all(not t['post_route_qualified'] for t in trial)
     out=dict(key=k,default_qualified=m['pass'],cases=len(gate),pin_mW=pin['pin_mW'],
              electrical=m['limits'],markers=m['drc']['total'],frozen_proxy=[t['frozen_limits']for t in trial])
-    if m['drc']['errors'].get('METAL4_ANTENNA'):
+    markers={n for n,v in m['drc']['errors'].items()if v}
+    if markers and (markers=={'METAL4_ANTENNA'}or markers<={'METAL3_ANTENNA','METAL5_ANTENNA'}):
         lane=base/'antenna'
         d=lane/'result'
         if not inspect_only:
-            invoke('antenna_eco.py',k)
+            invoke('antenna_eco.py'if 'METAL4_ANTENNA' in markers else'horizontal_eco.py',k)
             invoke('../phys/stream.py',str(d),'final.def','--drc')
             invoke('lvs.py',str(d))
             invoke('ant_rcx.py',k)

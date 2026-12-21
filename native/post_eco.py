@@ -1,12 +1,15 @@
 """Drive-strength ECO from post-route violations. Regenerate GRT; replay old SPEF strictly as a proxy."""
 from cap_feedback import cells,library,run,sha,P,re,json,shutil,sys,sp
 from collections import Counter
-def limits(file):
-    s=file.read_text()
+def limits(file,kind='capacitance'):
+    report=file.read_text()
+    blocks=re.split(r'(?m)^max (\w+)\s*$',report)
+    assert not blocks[0].strip() and len(blocks)%2==1
+    assert set(blocks[1::2])<={'slew','capacitance'}
+    s='\n'.join(chunk for name,chunk in zip(blocks[1::2],blocks[2::2])if name==kind)
     rows=re.findall(r'(?m)^(\w+)/(\w+)\s+(\S+)\s+(\S+)\s+(-\S+)\s+\(VIOLATED\)',s)
     assert len(rows)==s.count('VIOLATED')
-    if rows:assert 'max capacitance' in s and 'max slew' not in s and 'max fanout' not in s
-    return {inst+'/'+pin:dict(limit=float(lim),cap=float(v),slack=float(slack))for inst,pin,lim,v,slack in rows}
+    return {inst+'/'+pin:{'limit':float(lim),'cap'if kind=='capacitance'else'slew':float(v),'slack':float(slack)}for inst,pin,lim,v,slack in rows}
 def analyze(base):
     before=base/'olgrt/result';after=base/'olresume/result'
     original,io=cells(before/'grt.v')
@@ -15,12 +18,13 @@ def analyze(base):
     assert all(routed[n][0].startswith('FILLCELL_')for n in set(routed)-set(original))
     pred=limits(before/'olgrt.limits.rpt')
     gold=limits(after/'post.limits.rpt')
+    slew=limits(after/'post.limits.rpt','slew')
     old=set(pred);new=set(gold);hit=len(old&new)
     swaps=set()
     for folder in base.glob('capfix*'):
         file=folder/'result/repair.json'
         if file.is_file():swaps.update(json.loads(file.read_bytes())['changes'])
-    return dict(key=base.name,signal_instances=len(original),added_fillers=len(routed)-len(original),
+    return dict(**(dict(slew_ns=slew)if slew else {}),key=base.name,signal_instances=len(original),added_fillers=len(routed)-len(original),
       pre=len(old),post=len(new),tp=hit,missed=len(new-old),disappeared=len(old-new),pre_feedback_overlap=sum(n.split('/')[0] in swaps for n in new),
       classes=dict(Counter(original[n.split('/')[0]][0]for n in sorted(new))),
       by_pin={n:dict(estimated=pred.get(n),extracted=gold.get(n)) for n in sorted(new|old)})
@@ -29,7 +33,12 @@ def prepare(base,step):
     src=base/('olgrt' if step==1 else lane(step-1))
     p=src/'result';d=base/lane(step);i=d/'input'
     original,ports=cells(p/'grt.v');after=base/'olresume/result'
-    failed=limits(after/'post.limits.rpt' if step==1 else p/'proxy.limits.rpt')
+    path=after/'post.limits.rpt' if step==1 else p/'proxy.limits.rpt'
+    failed=limits(path)|limits(path,'slew')
+    if not failed and step>1:
+        # Exploratory continuation when only the rerouted GRT estimate fails.
+        grt=p/'olgrt.limits.rpt'
+        failed=limits(grt)|limits(grt,'slew')
     if not failed:raise ValueError('No eligible violation')
     lib=library(src/'input/cells.lib')
     change={}
@@ -108,7 +117,7 @@ def verify(base,step):
     def times(s):
         return [float(re.findall('worst slack '+m+r' (\S+)',s)[-1])for m in ('max','min')]
     q=dict(key=base.name,stage=lane(step),resized=len(change),area_um2=float(re.findall(r'Design area ([\d.]+) um',log)[-1]),
-        grt_limits=len(limits(r/'olgrt.limits.rpt')),grt_slack_ns=times(split[0]),frozen_limits=len(limits(r/'proxy.limits.rpt')),
+        grt_limits=(r/'olgrt.limits.rpt').read_text().count('VIOLATED'),grt_slack_ns=times(split[0]),frozen_limits=(r/'proxy.limits.rpt').read_text().count('VIOLATED'),
         frozen_slack_ns=times(split[1]),same_annotation=replay_ok,cases=32,compared=len(a),post_route_qualified=False)
     (r/'eco.json').write_bytes(json.dumps(q,indent=2).encode())
     (d/'outputs.json').write_text(json.dumps({f.name:sha(f)for f in r.iterdir()if f.is_file()},indent=2))
@@ -121,10 +130,10 @@ def main(key):
     (base/'correlation.json').write_bytes(json.dumps(data,indent=2).encode())
     print({k:v for k,v in data.items() if k!='by_pin'},flush=True)
     if not data['post']:return
-    for step in range(1,4):
+    for step in range(1,6):
         d=base/lane(step)
         if not d.exists():prepare(base,step)
         f=d/'result/eco.json'
         q=json.loads(f.read_bytes()) if f.exists()else verify(base,step)
-        if not q['same_annotation'] or not q['frozen_limits'] or min(q['frozen_slack_ns'])<0:break
+        if not q['same_annotation'] or not (q['frozen_limits']or q['grt_limits']) or min(q['frozen_slack_ns']+q['grt_slack_ns'])<0:break
 if __name__=='__main__':main(sys.argv[1])

@@ -7,11 +7,14 @@ def read(f):return json.loads(f.read_bytes())
 def check(value,message):
     if not value:raise ValueError(message)
 
-def cap_pins(file):
-    s=file.read_text()
+def cap_pins(file,kind='capacitance'):
+    report=file.read_text()
+    blocks=re.split(r'(?m)^max (\w+)\s*$',report)
+    check(not blocks[0].strip() and set(blocks[1::2])<={'slew','capacitance'},str(file))
+    s='\n'.join(chunk for key,chunk in zip(blocks[1::2],blocks[2::2])if kind==key)
     a=re.findall(r'(?m)^(\w+/\w+)\s+([\d.]+)\s+([\d.]+)\s+(-[\d.]+)\s+\(VIOLATED\)',s)
-    check(len(a)==s.count('VIOLATED') and (not a or 'max capacitance' in s),str(file))
-    return {p:dict(limit=float(l),cap=float(c),slack=float(t))for p,l,c,t in a}
+    check(len(a)==s.count('VIOLATED'),str(file))
+    return {p:{'limit':float(l),'cap'if kind=='capacitance'else'slew':float(c),'slack':float(t)}for p,l,c,t in a}
 
 def audit_soc(src,files,row):
     k=row['key']
@@ -21,7 +24,9 @@ def audit_soc(src,files,row):
     c=read(src/k/'correlation.json')
     check(c['by_pin']=={p:dict(estimated=before.get(p),extracted=after.get(p))for p in before.keys()|after.keys()},k+' pins')
     check((c['pre'],c['post'],c['tp'],c['missed'],c['disappeared'])==(len(before),len(after),len(before.keys()&after.keys()),len(after.keys()-before.keys()),len(before.keys()-after.keys())),k+' correlation')
-    check(len(after)==row['limits'] and sum(c['classes'].values())==len(after),k+' measured limits')
+    slew=cap_pins(ref/'post.limits.rpt','slew')
+    check(slew==c.get('slew_ns',{}) and len(slew)==row['max_slew'] and len(after)==row['max_cap'],k+' typed limits')
+    check(len(after)+len(slew)==row['limits'] and sum(c['classes'].values())==len(after),k+' measured limits')
     m=read(ref/'metrics.json')
     check(m==read(ref.parent/'measured.json') and m['annotation']==read(ref/'annotation.json'),k+' annotation')
     check(m['annotation']['raw']==m['annotation']['no_receiver']+m['annotation']['absent_output'] and m['annotation']['unresolved']==m['annotation']['partial']==0,k+' unexpected SPEF gaps')
@@ -47,8 +52,13 @@ def audit_soc(src,files,row):
     check(pin['mapped']==int(re.search(r'Annotated (\d+) pin activities.',(power/'result/run.log').read_text())[1]),prefix+'log')
     check(row['spef_nets']+row['no_receiver']==row['extracted_nets'] and row['cycles']==sum(t for i,t,v in gate),k+' extraction')
     prev='olgrt'
-    failures=after
+    failures=after|slew
     for d in sorted((src/k).glob('post_eco*')):
+        # A stopped exploratory round can retain its input and console log
+        # without a completed ECO result. It is evidence of an unfinished
+        # branch and is excluded from the measured audit.
+        if not (d/'result/eco.json').is_file():
+            continue
         r=d/'result'
         stage=k+'/'+d.name+'/'
         inp=read(d/'sha256.json')
@@ -63,16 +73,24 @@ def audit_soc(src,files,row):
         check(q['cases']==32 and q['same_annotation'] and not q['post_route_qualified'] and q['resized']==len(change),stage+' status')
         check(files[stage+'result/commits.json']==files[k+'/olresume/result/commits.json'],stage+' workload')
         failures=cap_pins(r/'proxy.limits.rpt')
-        check(len(failures)==q['frozen_limits'] and len(cap_pins(r/'olgrt.limits.rpt'))==q['grt_limits'],stage+' proxy')
+        edge=cap_pins(r/'proxy.limits.rpt','slew')
+        check(len(failures)+len(edge)==q['frozen_limits'] and (r/'olgrt.limits.rpt').read_text().count('VIOLATED')==q['grt_limits'],stage+' proxy')
+        failures.update(edge)
+        if not failures and q['grt_limits']:
+            failures=cap_pins(r/'olgrt.limits.rpt') | cap_pins(r/'olgrt.limits.rpt','slew')
         prev=d.name
     check(not after or prev!='olgrt',k+' missing post-route feedback')
-    if not m['drc']['errors'].get('METAL4_ANTENNA'):return
+    if not m['drc']['total']:return
     bridge=src/k/'antenna'
     edits=read(bridge/'result/edits.json')
     prefix=k+'/antenna/'
     check(edits['source']==files[k+'/olresume/result/final.def'] and edits['written']==files[prefix+'result/final.def']==read(bridge/'reextract/input.json')['final.def'],k+' DEF chain')
     for name in ('final.v','final.cdl'):check(files[prefix+'result/'+name]==files[k+'/olresume/result/'+name],k+' unchanged '+name)
-    check(edits['undo_equals_source'] and sum(e['markers']for e in edits['edits'])==m['drc']['errors']['METAL4_ANTENNA'],k+' marker mapping')
+    check(edits['undo_equals_source'] and sum(e['markers']for e in edits['edits'])==m['drc']['total'],k+' marker mapping')
+    for e in edits['edits']:
+        source=e.get('source_layer',4)
+        target=e.get('target_layer',6)
+        check(f'metal{source} 'in e['original'] and f'metal{target} 'in e['replacement'] and e['replacement'].count(' via')==e.get('new_vias',4),k+' layers and vias')
     check(read(bridge/'result/lvs.json')==lv,k+' bridge connectivity')
     check(read(bridge/'result/final.drc.json')['total']==0,k+' independent DRC')
     r=bridge/'reextract/result'
@@ -85,7 +103,7 @@ def audit_soc(src,files,row):
     check(a['private_nodes']==row['absent_output'] and a['negative_control'] and a['annotation_same'],k+' CDL disconnect probe')
     trace=(r/'run.log').read_text()
     check(a['cdl_differences']==0 and a['supply'] and a['spef_nets']==row['spef_nets'] and 'MERIDIAN DONE'in trace,k+' extracted result')
-    check(len(cap_pins(r/'post.limits.rpt'))==a['electrical'],k+' new RC limits')
+    check((r/'post.limits.rpt').read_text().count('VIOLATED')==a['electrical'],k+' new RC limits')
     for mode,field in [('max','setup_ns'),('min','hold_ns')]:
         check(a[field]==float(re.findall('worst slack '+mode+r' (\S+)',trace)[-1]),k+' bridge delay')
 
