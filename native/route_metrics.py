@@ -38,6 +38,20 @@ def grt(key,lane):
         v=one(log,p)
         return int(v)if v else None
     return dict(key=key,lane=lane,stage='GRT',cell_um2=area,setup_ps=round(1000*float(one(log,r'worst slack max (\S+)')),3),hold_ps=round(1000*float(one(log,r'worst slack min (\S+)')),3),limits=len(viol),worst_excess_fF=max([-float(x[3]) for x in viol] or [0]),worst_pin=viol[0][0]if viol else '',grt_um=n(r'Total wirelength: (\d+) um'),grt_nets=n(r'Routed nets: (\d+)'),overflow=int(c[-1])if c else None,resized=J(r/'repair.json')['resized'] if (r/'repair.json').exists() else None,detected=n(r'Found (\d+) capacitance violations'),buffers=n(r'Inserted (\d+) buffers in \d+ nets'),cases=m['outputs'],cycles=m['cycles'],net_sha256=sha(r/'grt.v'),commits_sha256=sha(r/'commits.json'))
+def post_fields(d,m):
+    result=d/'result'
+    a=J(result/'activity.json')
+    text=(result/'run.log').read_text()
+    cycles=a['cycles']
+    pins=tags((result/'post.limits.rpt').read_text(),r'^(\S+)\s+([\d.]+)\s+([\d.]+)\s+([-\d.]+)\s+\(VIOLATED\)')
+    power=d.parent/'pin_power/result/pin_power.json'
+    pin=J(power) if power.is_file()else {}
+    return dict(pin_mW=pin.get('pin_mW'),pin_nJ=pin.get('pin_nJ'),direct_pins=pin.get('mapped'),
+        unannotated_pins=pin.get('unannotated'),cycles=cycles,commits_sha256=sha(result/'commits.json'),
+        worst_excess_fF=max([-float(row[3])for row in pins]or[0]),worst_pin=pins[0][0]if pins else '',
+        tns_setup_ns=float(one(text,r'^tns max (\S+)')),tns_hold_ns=float(one(text,r'^tns min (\S+)')),
+        extracted_nets=int(one(text,r'Extract (\d+) nets')),no_receiver=m['annotation']['no_receiver'],
+        absent_output=m['annotation']['absent_output'],partial=m['annotation']['partial'])
 def final(key,lane):
     d=validate_base(key,lane,root/key/'place/result')
     r=d/'result';log=(r/'run.log').read_text()
@@ -57,7 +71,7 @@ def final(key,lane):
     else:
         assert m['gate_matches']==32 and J(r/'activity.json')['outputs']==32
         assert J(r/'commits.json')==J(root/key/'olgrt/result/commits.json')
-    return dict(key=key,lane=lane,stage='SPEF',margin_ps=margin,hold_buffers=int(one(log,r'Inserted (\d+) hold buffers',0)),cell_um2=m['cell_um2'],length_um=m['length_um'],vias=m['vias'],setup_ps=round(1000*m['setup_ns'],3),hold_ps=round(1000*m['hold_ns'],3),delta_ps=delta,limits=m['limits'],drt_series=' > '.join(map(str,m['drt_steps'])),drt=m['drt'],drc=m['drc']['total'],lvs=m['lvs'],cdl=m['cdl_equal'],mos=m['mos'],antenna=m['antenna'],supply=m['supply'],spef_nets=m['spef'],not_annotated=m['annotation']['raw'],unexplained=m['annotation']['unresolved'],cases=cases,workload_mW=f.get('workload_mW'),workload_nJ=f.get('workload_nJ'),verified=bool(m['pass']and delta<=.5),net_sha256=sha(r/'final.v'))
+    return dict(key=key,lane=lane,stage='SPEF',margin_ps=margin,hold_buffers=int(one(log,r'Inserted (\d+) hold buffers',0)),cell_um2=m['cell_um2'],length_um=m['length_um'],vias=m['vias'],setup_ps=round(1000*m['setup_ns'],3),hold_ps=round(1000*m['hold_ns'],3),delta_ps=delta,limits=m['limits'],drt_series=' > '.join(map(str,m['drt_steps'])),drt=m['drt'],drc=m['drc']['total'],lvs=m['lvs'],cdl=m['cdl_equal'],mos=m['mos'],antenna=m['antenna'],supply=m['supply'],spef_nets=m['spef'],not_annotated=m['annotation']['raw'],unexplained=m['annotation']['unresolved'],cases=cases,workload_mW=f.get('workload_mW'),workload_nJ=f.get('workload_nJ'),verified=bool(m['pass']and delta<=.5),net_sha256=sha(r/'final.v'),**(post_fields(d,m) if lane=='olresume' else {}))
 def collect():
     data=[]
     for k in ['full','cost']:

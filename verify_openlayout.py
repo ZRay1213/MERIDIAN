@@ -6,6 +6,90 @@ def sha(data):return hashlib.sha256(data).hexdigest()
 def read(f):return json.loads(f.read_bytes())
 def check(value,message):
     if not value:raise ValueError(message)
+
+def cap_pins(file):
+    s=file.read_text()
+    a=re.findall(r'(?m)^(\w+/\w+)\s+([\d.]+)\s+([\d.]+)\s+(-[\d.]+)\s+\(VIOLATED\)',s)
+    check(len(a)==s.count('VIOLATED') and (not a or 'max capacitance' in s),str(file))
+    return {p:dict(limit=float(l),cap=float(c),slack=float(t))for p,l,c,t in a}
+
+def audit_soc(src,files,row):
+    k=row['key']
+    ref=src/k/'olresume/result'
+    before=cap_pins(src/k/'olgrt/result/olgrt.limits.rpt')
+    after=cap_pins(ref/'post.limits.rpt')
+    c=read(src/k/'correlation.json')
+    check(c['by_pin']=={p:dict(estimated=before.get(p),extracted=after.get(p))for p in before.keys()|after.keys()},k+' pins')
+    check((c['pre'],c['post'],c['tp'],c['missed'],c['disappeared'])==(len(before),len(after),len(before.keys()&after.keys()),len(after.keys()-before.keys()),len(before.keys()-after.keys())),k+' correlation')
+    check(len(after)==row['limits'] and sum(c['classes'].values())==len(after),k+' measured limits')
+    m=read(ref/'metrics.json')
+    check(m==read(ref.parent/'measured.json') and m['annotation']==read(ref/'annotation.json'),k+' annotation')
+    check(m['annotation']['raw']==m['annotation']['no_receiver']+m['annotation']['absent_output'] and m['annotation']['unresolved']==m['annotation']['partial']==0,k+' unexpected SPEF gaps')
+    log=(ref/'run.log').read_text()
+    check([int(a)for a in re.findall(r'Number of violations = (\d+)',log)]==m['drt_steps'] and m['drt_steps'][-1]==row['drt'],k+' iterations')
+    check(row['verified']==bool(row['drt']==row['drc']==row['limits']==row['antenna']==0 and row['lvs'] and row['cdl'] and row['supply'] and row['spef_nets']>0 and min(row['hold_ps'],row['setup_ps'])>=0 and row['delta_ps']<=.5),k+' qualification')
+    gate=[(int(i),int(t),int(v,16))for i,t,v in re.findall(r'COMMIT (\d+) (\d+) (\w+)',(ref/'gate.log').read_text())]
+    check(len(gate)==32 and gate==[(a['index'],a['cycle'],a['value']&0xffffffff)for a in read(ref/'commits.json')],k+' Icarus outputs and cycles')
+    alias=read(ref/'alias_control.json')
+    lv=read(ref/'lvs.json')
+    check(lv['passed']==row['lvs'] and lv['missing']==lv['opens']==lv['shorts']==0 and lv['signal_instances']==alias['compared']==c['signal_instances'],k+' LVS')
+    check(alias['after']==0 and alias['detected']>0 and alias['aliases']==len(read(ref/'cdl_v.json')['alias_map']),k+' swapped outputs')
+    power=src/k/'pin_power'
+    pin=read(power/'result/pin_power.json')
+    ph=read(power/'input.json')
+    prefix=k+'/pin_power/'
+    for n in ['final.odb','final.spef']:
+        check(ph[n]==files[k+'/olresume/result/'+n],prefix+n)
+    check(ph['post.saif']==files[prefix+'input/post.saif'] and ph['net_saif']==files[k+'/olresume/result/post.saif'] and ph['netlist']==row['net_sha256'],prefix+'activity inputs')
+    watts=float(re.search(r'(?m)^Total\s+\S+\s+\S+\s+\S+\s+(\S+)',(power/'result/workload.rpt').read_text())[1])
+    check(watts*1000==pin['pin_mW']==row['pin_mW'] and row['pin_nJ']==row['pin_mW']*5*row['cycles']/1000,prefix+'power')
+    check(pin['mapped']==row['direct_pins']==pin['cell_pins']+pin['ports'] and pin['unannotated']==row['unannotated_pins']==row['absent_output'],prefix+'coverage')
+    check(pin['mapped']==int(re.search(r'Annotated (\d+) pin activities.',(power/'result/run.log').read_text())[1]),prefix+'log')
+    check(row['spef_nets']+row['no_receiver']==row['extracted_nets'] and row['cycles']==sum(t for i,t,v in gate),k+' extraction')
+    prev='olgrt'
+    failures=after
+    for d in sorted((src/k).glob('post_eco*')):
+        r=d/'result'
+        stage=k+'/'+d.name+'/'
+        inp=read(d/'sha256.json')
+        for n,h in read(d/'outputs.json').items():check(h==files[stage+'result/'+n],stage+n)
+        check(inp['original.spef']==files[k+'/olresume/result/final.spef'] and inp['grt.odb']==files[k+'/'+prev+'/result/grt.odb'] and inp['run.tcl']==files[stage+'input/run.tcl'],stage+'inputs')
+        change=read(d/'change.json')
+        check(change.keys()=={n.split('/')[0]for n in failures},stage+' selection')
+        s=(r/'run.log').read_text()
+        for n,(a,b)in change.items():
+            check(a.endswith(('_X1','_X2')) and b==a[:-1]+str(2*int(a[-1])) and f'SWAP {n} {a} {b}'in s,stage+n)
+        q=read(r/'eco.json')
+        check(q['cases']==32 and q['same_annotation'] and not q['post_route_qualified'] and q['resized']==len(change),stage+' status')
+        check(files[stage+'result/commits.json']==files[k+'/olresume/result/commits.json'],stage+' workload')
+        failures=cap_pins(r/'proxy.limits.rpt')
+        check(len(failures)==q['frozen_limits'] and len(cap_pins(r/'olgrt.limits.rpt'))==q['grt_limits'],stage+' proxy')
+        prev=d.name
+    check(not after or prev!='olgrt',k+' missing post-route feedback')
+    if not m['drc']['errors'].get('METAL4_ANTENNA'):return
+    bridge=src/k/'antenna'
+    edits=read(bridge/'result/edits.json')
+    prefix=k+'/antenna/'
+    check(edits['source']==files[k+'/olresume/result/final.def'] and edits['written']==files[prefix+'result/final.def']==read(bridge/'reextract/input.json')['final.def'],k+' DEF chain')
+    for name in ('final.v','final.cdl'):check(files[prefix+'result/'+name]==files[k+'/olresume/result/'+name],k+' unchanged '+name)
+    check(edits['undo_equals_source'] and sum(e['markers']for e in edits['edits'])==m['drc']['errors']['METAL4_ANTENNA'],k+' marker mapping')
+    check(read(bridge/'result/lvs.json')==lv,k+' bridge connectivity')
+    check(read(bridge/'result/final.drc.json')['total']==0,k+' independent DRC')
+    r=bridge/'reextract/result'
+    a=read(r/'assessment.json')
+    stats=read(r/'bridge_metrics.json')
+    ctl=read(bridge/'control/result/control.json')
+    check(files[k+'/olresume/result/final.def']==read(bridge/'control/input.json')['final.def'],k+' control DEF')
+    check(ctl['nets']==ctl['matched_pin_groups']==stats['nets']==row['spef_nets'] and stats['pin_differences']==0,k+' SPEF connectivity')
+    check(ctl['baseline_to_import']==0 and ctl['import_to_repair']==stats['changed_total_cap'],k+' unedited control')
+    check(a['private_nodes']==row['absent_output'] and a['negative_control'] and a['annotation_same'],k+' CDL disconnect probe')
+    trace=(r/'run.log').read_text()
+    check(a['cdl_differences']==0 and a['supply'] and a['spef_nets']==row['spef_nets'] and 'MERIDIAN DONE'in trace,k+' extracted result')
+    check(len(cap_pins(r/'post.limits.rpt'))==a['electrical'],k+' new RC limits')
+    for mode,field in [('max','setup_ns'),('min','hold_ns')]:
+        check(a[field]==float(re.findall('worst slack '+mode+r' (\S+)',trace)[-1]),k+' bridge delay')
+
+
 def main():
     home=Path(__file__).resolve().parent
     src=home/'results/openlayout';root=home/'artifacts/openlayout'
@@ -70,6 +154,7 @@ def main():
             check(m['pass']==row['verified'] or (row['delta_ps']>.5 and not row['verified']),base+'status')
             check(row['length_um']==int(re.findall(r'Total wire length = (\d+) um',log)[-1])and row['vias']==int(re.findall(r'Total number of vias = (\d+)',log)[-1]),base+'routing')
             check(row['drc']==read(result/'final.drc.json')['total'] and row['cdl']==read(result/'cdl_v.json')['passed'],base+'checks')
+            if k in ('full','cost'):audit_soc(src,files,row)
             if k=='ctrl':
                 p=read(r/'proof/proof.json');w=read(r/'proof/miswire/witness.json')[-1]
                 check(p['reset']==p['induction']=='proved' and p['miswire']=='counterexample' and p['source_sha256']==row['net_sha256'] and w['rv_spec']==0 and w['rv_gate']==1,base+'proof')

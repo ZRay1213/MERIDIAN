@@ -1,0 +1,385 @@
+Startpoint: rstn (input port clocked by core)
+Endpoint: done (output port clocked by core)
+Path Group: core
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   1.25    1.25 ^ input external delay
+   0.00    1.25 ^ rstn (in)
+   0.07    1.32 ^ g10001/Z (BUF_X1)
+   0.07    1.39 ^ g12404/ZN (AND2_X1)
+   0.02    1.41 v g12515/ZN (NAND2_X1)
+   0.02    1.43 ^ g12626/ZN (NAND2_X1)
+   0.05    1.49 v g12737/ZN (NAND2_X1)
+   0.07    1.56 v g12848/Z (BUF_X1)
+   0.07    1.63 v g12959/Z (BUF_X1)
+   0.08    1.71 ^ g13626/ZN (NOR4_X2)
+   0.05    1.76 ^ wire152/Z (CLKBUF_X3)
+   0.01    1.77 ^ done (out)
+           1.77   data arrival time
+
+   5.00    5.00   clock core (rise edge)
+   0.00    5.00   clock network delay (propagated)
+   0.00    5.00   clock reconvergence pessimism
+  -1.00    4.00   output external delay
+           4.00   data required time
+---------------------------------------------------------
+           4.00   data required time
+          -1.77   data arrival time
+---------------------------------------------------------
+           2.23   slack (MET)
+
+
+Startpoint: rstn (input port clocked by core)
+Endpoint: trap (output port clocked by core)
+Path Group: core
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   1.25    1.25 v input external delay
+   0.00    1.25 v rstn (in)
+   0.05    1.30 v g10001/Z (BUF_X1)
+   0.06    1.36 ^ g11113/ZN (INV_X1)
+   0.10    1.46 ^ g11293/Z (BUF_X1)
+   0.08    1.53 ^ g11404/Z (BUF_X1)
+   0.12    1.65 ^ g11515/Z (BUF_X1)
+   0.08    1.73 v g11626/ZN (OAI21_X1)
+   0.01    1.74 v trap (out)
+           1.74   data arrival time
+
+   5.00    5.00   clock core (rise edge)
+   0.00    5.00   clock network delay (propagated)
+   0.00    5.00   clock reconvergence pessimism
+  -1.00    4.00   output external delay
+           4.00   data required time
+---------------------------------------------------------
+           4.00   data required time
+          -1.74   data arrival time
+---------------------------------------------------------
+           2.26   slack (MET)
+
+
+Startpoint: rstn (input port clocked by core)
+Endpoint: g22926 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   1.25    1.25 ^ input external delay
+   0.00    1.25 ^ rstn (in)
+   0.07    1.32 ^ g10001/Z (BUF_X1)
+   0.03    1.35 v g17326/ZN (NAND2_X1)
+   0.07    1.42 v g7125/ZN (OR2_X1)
+   0.13    1.55 ^ g7136/ZN (NOR2_X1)
+   0.03    1.59 v g7180/ZN (NAND2_X1)
+   0.05    1.64 ^ g7191/ZN (NAND4_X1)
+   0.08    1.73 ^ g7202/Z (BUF_X1)
+   0.09    1.81 v g7369/Z (MUX2_X1)
+   0.09    1.90 ^ g12086/ZN (NOR2_X1)
+   0.07    1.97 v g12229/ZN (NAND3_X1)
+   0.17    2.14 ^ g12241/ZN (NOR2_X1)
+   0.12    2.26 v g13897/ZN (NAND2_X1)
+   0.09    2.35 v g7432/Z (MUX2_X1)
+   0.00    2.35 v g22926/D (DFF_X1)
+           2.35   data arrival time
+
+   5.00    5.00   clock core (rise edge)
+   0.30    5.30   clock network delay (propagated)
+   0.00    5.30   clock reconvergence pessimism
+           5.30 ^ g22926/CK (DFF_X1)
+  -0.04    5.27   library setup time
+           5.27   data required time
+---------------------------------------------------------
+           5.27   data required time
+          -2.35   data arrival time
+---------------------------------------------------------
+           2.91   slack (MET)
+
+
+Startpoint: rstn (input port clocked by core)
+Endpoint: g25141 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   1.25    1.25 ^ input external delay
+   0.00    1.25 ^ rstn (in)
+   0.07    1.32 ^ g10001/Z (BUF_X1)
+   0.03    1.35 v g17326/ZN (NAND2_X1)
+   0.07    1.42 v g7125/ZN (OR2_X1)
+   0.13    1.55 ^ g7136/ZN (NOR2_X1)
+   0.03    1.59 v g7180/ZN (NAND2_X1)
+   0.05    1.64 ^ g7191/ZN (NAND4_X1)
+   0.08    1.73 ^ g7202/Z (BUF_X1)
+   0.09    1.81 ^ g6111/Z (BUF_X1)
+   0.09    1.91 v g6133/Z (MUX2_X1)
+   0.14    2.05 v g6412/Z (CLKBUF_X1)
+   0.20    2.24 v g7082/Z (CLKBUF_X1)
+   0.11    2.35 v g9741/Z (MUX2_X1)
+   0.00    2.35 v g25141/D (DFF_X1)
+           2.35   data arrival time
+
+   5.00    5.00   clock core (rise edge)
+   0.31    5.31   clock network delay (propagated)
+   0.00    5.31   clock reconvergence pessimism
+           5.31 ^ g25141/CK (DFF_X1)
+  -0.04    5.27   library setup time
+           5.27   data required time
+---------------------------------------------------------
+           5.27   data required time
+          -2.35   data arrival time
+---------------------------------------------------------
+           2.91   slack (MET)
+
+
+Startpoint: rstn (input port clocked by core)
+Endpoint: g25173 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   1.25    1.25 ^ input external delay
+   0.00    1.25 ^ rstn (in)
+   0.07    1.32 ^ g10001/Z (BUF_X1)
+   0.03    1.35 v g17326/ZN (NAND2_X1)
+   0.07    1.42 v g7125/ZN (OR2_X1)
+   0.13    1.55 ^ g7136/ZN (NOR2_X1)
+   0.03    1.59 v g7180/ZN (NAND2_X1)
+   0.05    1.64 ^ g7191/ZN (NAND4_X1)
+   0.08    1.73 ^ g7202/Z (BUF_X1)
+   0.09    1.81 ^ g6111/Z (BUF_X1)
+   0.09    1.91 v g6133/Z (MUX2_X1)
+   0.14    2.05 v g6412/Z (CLKBUF_X1)
+   0.20    2.24 v g7082/Z (CLKBUF_X1)
+   0.11    2.35 v g9772/Z (MUX2_X1)
+   0.00    2.36 v g25173/D (DFF_X1)
+           2.36   data arrival time
+
+   5.00    5.00   clock core (rise edge)
+   0.31    5.31   clock network delay (propagated)
+   0.00    5.31   clock reconvergence pessimism
+           5.31 ^ g25173/CK (DFF_X1)
+  -0.04    5.27   library setup time
+           5.27   data required time
+---------------------------------------------------------
+           5.27   data required time
+          -2.36   data arrival time
+---------------------------------------------------------
+           2.92   slack (MET)
+
+
+Startpoint: rstn (input port clocked by core)
+Endpoint: g25205 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   1.25    1.25 ^ input external delay
+   0.00    1.25 ^ rstn (in)
+   0.07    1.32 ^ g10001/Z (BUF_X1)
+   0.03    1.35 v g17326/ZN (NAND2_X1)
+   0.07    1.42 v g7125/ZN (OR2_X1)
+   0.13    1.55 ^ g7136/ZN (NOR2_X1)
+   0.03    1.59 v g7180/ZN (NAND2_X1)
+   0.05    1.64 ^ g7191/ZN (NAND4_X1)
+   0.08    1.73 ^ g7202/Z (BUF_X1)
+   0.09    1.81 ^ g6111/Z (BUF_X1)
+   0.09    1.91 v g6133/Z (MUX2_X1)
+   0.14    2.05 v g6412/Z (CLKBUF_X1)
+   0.20    2.24 v g7082/Z (CLKBUF_X1)
+   0.11    2.36 v g9804/Z (MUX2_X1)
+   0.00    2.36 v g25205/D (DFF_X1)
+           2.36   data arrival time
+
+   5.00    5.00   clock core (rise edge)
+   0.31    5.31   clock network delay (propagated)
+   0.00    5.31   clock reconvergence pessimism
+           5.31 ^ g25205/CK (DFF_X1)
+  -0.04    5.27   library setup time
+           5.27   data required time
+---------------------------------------------------------
+           5.27   data required time
+          -2.36   data arrival time
+---------------------------------------------------------
+           2.92   slack (MET)
+
+
+Startpoint: rstn (input port clocked by core)
+Endpoint: g22930 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   1.25    1.25 ^ input external delay
+   0.00    1.25 ^ rstn (in)
+   0.07    1.32 ^ g10001/Z (BUF_X1)
+   0.03    1.35 v g17326/ZN (NAND2_X1)
+   0.07    1.42 v g7125/ZN (OR2_X1)
+   0.13    1.55 ^ g7136/ZN (NOR2_X1)
+   0.03    1.59 v g7180/ZN (NAND2_X1)
+   0.05    1.64 ^ g7191/ZN (NAND4_X1)
+   0.08    1.73 ^ g7202/Z (BUF_X1)
+   0.09    1.81 v g7369/Z (MUX2_X1)
+   0.09    1.90 ^ g12086/ZN (NOR2_X1)
+   0.07    1.97 v g12229/ZN (NAND3_X1)
+   0.17    2.14 ^ g12241/ZN (NOR2_X1)
+   0.12    2.26 v g13897/ZN (NAND2_X1)
+   0.09    2.35 v g7437/Z (MUX2_X1)
+   0.00    2.35 v g22930/D (DFF_X1)
+           2.35   data arrival time
+
+   5.00    5.00   clock core (rise edge)
+   0.30    5.30   clock network delay (propagated)
+   0.00    5.30   clock reconvergence pessimism
+           5.30 ^ g22930/CK (DFF_X1)
+  -0.04    5.27   library setup time
+           5.27   data required time
+---------------------------------------------------------
+           5.27   data required time
+          -2.35   data arrival time
+---------------------------------------------------------
+           2.92   slack (MET)
+
+
+Startpoint: rstn (input port clocked by core)
+Endpoint: g23053 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   1.25    1.25 ^ input external delay
+   0.00    1.25 ^ rstn (in)
+   0.07    1.32 ^ g10001/Z (BUF_X1)
+   0.03    1.35 v g17326/ZN (NAND2_X1)
+   0.07    1.42 v g7125/ZN (OR2_X1)
+   0.13    1.55 ^ g7136/ZN (NOR2_X1)
+   0.03    1.59 v g7180/ZN (NAND2_X1)
+   0.05    1.64 ^ g7191/ZN (NAND4_X1)
+   0.08    1.73 ^ g7202/Z (BUF_X1)
+   0.09    1.81 v g7369/Z (MUX2_X1)
+   0.09    1.90 ^ g12086/ZN (NOR2_X1)
+   0.07    1.97 v g12229/ZN (NAND3_X1)
+   0.16    2.13 ^ g12255/ZN (NOR2_X1)
+   0.12    2.26 v g13867/ZN (NAND2_X1)
+   0.08    2.34 v g7555/Z (MUX2_X1)
+   0.00    2.34 v g23053/D (DFF_X1)
+           2.34   data arrival time
+
+   5.00    5.00   clock core (rise edge)
+   0.30    5.30   clock network delay (propagated)
+   0.00    5.30   clock reconvergence pessimism
+           5.30 ^ g23053/CK (DFF_X1)
+  -0.04    5.26   library setup time
+           5.26   data required time
+---------------------------------------------------------
+           5.26   data required time
+          -2.34   data arrival time
+---------------------------------------------------------
+           2.92   slack (MET)
+
+
+Startpoint: rstn (input port clocked by core)
+Endpoint: g25522 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   1.25    1.25 ^ input external delay
+   0.00    1.25 ^ rstn (in)
+   0.07    1.32 ^ g10001/Z (BUF_X1)
+   0.03    1.35 v g17326/ZN (NAND2_X1)
+   0.07    1.42 v g7125/ZN (OR2_X1)
+   0.13    1.55 ^ g7136/ZN (NOR2_X1)
+   0.03    1.59 v g7180/ZN (NAND2_X1)
+   0.05    1.64 ^ g7191/ZN (NAND4_X1)
+   0.08    1.73 ^ g7202/Z (BUF_X1)
+   0.09    1.81 v g7369/Z (MUX2_X1)
+   0.03    1.84 ^ g7380/ZN (INV_X1)
+   0.04    1.89 v g7402/ZN (NAND2_X1)
+   0.14    2.03 ^ g7447/ZN (NOR2_X1)
+   0.07    2.10 v g12543/ZN (NAND2_X1)
+   0.17    2.27 ^ g13286/ZN (NOR2_X1)
+   0.07    2.34 v g10144/Z (MUX2_X1)
+   0.00    2.34 v g25522/D (DFF_X1)
+           2.34   data arrival time
+
+   5.00    5.00   clock core (rise edge)
+   0.30    5.30   clock network delay (propagated)
+   0.00    5.30   clock reconvergence pessimism
+           5.30 ^ g25522/CK (DFF_X1)
+  -0.04    5.26   library setup time
+           5.26   data required time
+---------------------------------------------------------
+           5.26   data required time
+          -2.34   data arrival time
+---------------------------------------------------------
+           2.92   slack (MET)
+
+
+Startpoint: rstn (input port clocked by core)
+Endpoint: g23054 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   1.25    1.25 ^ input external delay
+   0.00    1.25 ^ rstn (in)
+   0.07    1.32 ^ g10001/Z (BUF_X1)
+   0.03    1.35 v g17326/ZN (NAND2_X1)
+   0.07    1.42 v g7125/ZN (OR2_X1)
+   0.13    1.55 ^ g7136/ZN (NOR2_X1)
+   0.03    1.59 v g7180/ZN (NAND2_X1)
+   0.05    1.64 ^ g7191/ZN (NAND4_X1)
+   0.08    1.73 ^ g7202/Z (BUF_X1)
+   0.09    1.81 v g7369/Z (MUX2_X1)
+   0.09    1.90 ^ g12086/ZN (NOR2_X1)
+   0.07    1.97 v g12229/ZN (NAND3_X1)
+   0.16    2.13 ^ g12255/ZN (NOR2_X1)
+   0.12    2.26 v g13867/ZN (NAND2_X1)
+   0.09    2.34 v g7556/Z (MUX2_X1)
+   0.00    2.34 v g23054/D (DFF_X1)
+           2.34   data arrival time
+
+   5.00    5.00   clock core (rise edge)
+   0.30    5.30   clock network delay (propagated)
+   0.00    5.30   clock reconvergence pessimism
+           5.30 ^ g23054/CK (DFF_X1)
+  -0.04    5.27   library setup time
+           5.27   data required time
+---------------------------------------------------------
+           5.27   data required time
+          -2.34   data arrival time
+---------------------------------------------------------
+           2.92   slack (MET)
+
+

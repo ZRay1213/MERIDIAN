@@ -11,6 +11,29 @@ def digest(p):
 def logical(d):
     cd=(d/'final.cdl').read_text().replace('\n+',' ').replace('\\','')
     ver=(d/'final.v').read_text().replace('\\','')
+    # CDL names an output net by the port, Verilog may name its driving wire.
+    # Accept only a one-to-one internal wire -> declared output bit assignment.
+    ids=r'[a-zA-Z_]\w*(?:\[\d+\])?'
+    def nets(kind):
+        result=set()
+        for hi,lo,name in re.findall(r'(?m)^\s*'+kind+r'\s+(?:\[(\d+):(\d+)\]\s+)?(\w+)\s*;',ver):
+            if hi:
+                result.update(f'{name}[{i}]' for i in range(min(int(lo),int(hi)),max(int(lo),int(hi))+1))
+            else:result.add(name)
+        return result
+    assigns=re.findall(r'(?m)^\s*assign\s+([^;]+);',ver)
+    aliases={};invalid=[];raw=set()
+    if assigns:
+        internal=nets('wire')
+        outputs=nets('output')
+        for expr in assigns:
+            m=re.fullmatch(r'('+ids+r')\s*=\s*('+ids+r')',expr.strip().replace(' [','['))
+            if not m:invalid.append(expr);continue
+            port,wire=m.groups()
+            if (port not in outputs or wire not in internal or wire in outputs or
+                    wire in aliases or port in aliases.values()):
+                invalid.append(expr);continue
+            aliases[wire]=port
     library=lib()
     refs={}
     for row in cd.splitlines():
@@ -24,11 +47,15 @@ def logical(d):
         pins={p:v.strip().replace(' [','[')for p,v in re.findall(r'\.(\w+)\s*\(([^)]*)\)',body)}
         got[k]=n,pins
         cn,cnets=refs[k]
-        if n!=cn or any(v and cnets.get(pin)!=v for pin,v in pins.items()):mismatch.append([k,n,pins,cn,cnets])
+        if n!=cn or any(v and cnets.get(pin)!=v for pin,v in pins.items()):raw.add(k)
+        if n!=cn or any(v and cnets.get(pin)!=aliases.get(v,v) for pin,v in pins.items()):mismatch.append([k,n,pins,cn,cnets])
         if any(pin not in pins and v not in ('VDD','VSS') and not v.startswith('_unconnected') and 'no_connect' not in v and 'NC' not in v for pin,v in cnets.items()):
             mismatch.append([k,n,pins,cn,cnets])
     absent+=sorted(set(refs)-set(got))
     out=dict(compared=len(got),cdl=len(refs),missing=len(absent),mismatches=len(mismatch),examples=[absent[:3],mismatch[:3]],passed=not absent and not mismatch and len(refs)>0)
+    if assigns:
+        out.update(raw_name_differences=len(raw),alias_map=aliases,invalid_assignments=invalid)
+        out['passed']=out['passed'] and not invalid
     (d/'cdl_v.json').write_text(json.dumps(out,indent=2));print(str(out)[:420],flush=True)
     return out['passed']
 def report(k):

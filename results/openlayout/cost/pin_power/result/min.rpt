@@ -1,0 +1,322 @@
+Startpoint: g20162 (rising edge-triggered flip-flop clocked by core)
+Endpoint: g20195 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.29528    0.29528   clock network delay (propagated)
+                     0.01288    0.00000    0.29528 ^ g20162/CK (DFF_X1)
+     3    4.80400    0.01609    0.07635    0.37162 ^ g20162/QN (DFF_X1)
+                                                     n[19150] (net)
+                     0.01609    0.00012    0.37174 ^ g14393/B2 (AOI21_X1)
+     1    2.28937    0.00790    0.01791    0.38965 v g14393/ZN (AOI21_X1)
+                                                     n[21010] (net)
+                     0.00790    0.00010    0.38975 v g14396/A1 (NOR2_X1)
+     1    1.43374    0.01413    0.02135    0.41110 ^ g14396/ZN (NOR2_X1)
+                                                     n[21013] (net)
+                     0.01413    0.00004    0.41114 ^ g20195/D (DFF_X1)
+                                           0.41114   data arrival time
+
+                                0.00000    0.00000   clock core (rise edge)
+                                0.32884    0.32884   clock network delay (propagated)
+                                0.00000    0.32884   clock reconvergence pessimism
+                                           0.32884 ^ g20195/CK (DFF_X1)
+                                0.01099    0.33983   library hold time
+                                           0.33983   data required time
+-----------------------------------------------------------------------------------------
+                                           0.33983   data required time
+                                          -0.41114   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.07131   slack (MET)
+
+
+Startpoint: g20295 (rising edge-triggered flip-flop clocked by core)
+Endpoint: g26030 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.29600    0.29600   clock network delay (propagated)
+                     0.01224    0.00000    0.29600 ^ g20295/CK (DFF_X1)
+     2    3.79499    0.01405    0.07340    0.36940 ^ g20295/QN (DFF_X1)
+                                                     n[13436] (net)
+                     0.01405    0.00010    0.36951 ^ g8447/A1 (NOR4_X1)
+     1    1.57918    0.00611    0.01090    0.38040 v g8447/ZN (NOR4_X1)
+                                                     n[14551] (net)
+                     0.00611    0.00007    0.38047 v g26030/D (DFF_X1)
+                                           0.38047   data arrival time
+
+                                0.00000    0.00000   clock core (rise edge)
+                                0.29603    0.29603   clock network delay (propagated)
+                                0.00000    0.29603   clock reconvergence pessimism
+                                           0.29603 ^ g26030/CK (DFF_X1)
+                                0.00421    0.30024   library hold time
+                                           0.30024   data required time
+-----------------------------------------------------------------------------------------
+                                           0.30024   data required time
+                                          -0.38047   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.08024   slack (MET)
+
+
+Startpoint: g20210 (rising edge-triggered flip-flop clocked by core)
+Endpoint: g20135 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.28851    0.28851   clock network delay (propagated)
+                     0.01204    0.00000    0.28851 ^ g20210/CK (DFF_X1)
+     1    2.39442    0.01124    0.06920    0.35771 ^ g20210/QN (DFF_X1)
+                                                     n[19057] (net)
+                     0.01124    0.00010    0.35781 ^ g11666/B2 (OAI21_X1)
+     1    1.31023    0.00755    0.01561    0.37342 v g11666/ZN (OAI21_X1)
+                                                     n[19058] (net)
+                     0.00755    0.00002    0.37344 v g20135/D (DFF_X1)
+                                           0.37344   data arrival time
+
+                                0.00000    0.00000   clock core (rise edge)
+                                0.28804    0.28804   clock network delay (propagated)
+                                0.00000    0.28804   clock reconvergence pessimism
+                                           0.28804 ^ g20135/CK (DFF_X1)
+                                0.00420    0.29223   library hold time
+                                           0.29223   data required time
+-----------------------------------------------------------------------------------------
+                                           0.29223   data required time
+                                          -0.37344   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.08121   slack (MET)
+
+
+Startpoint: g20213 (rising edge-triggered flip-flop clocked by core)
+Endpoint: g20137 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.28892    0.28892   clock network delay (propagated)
+                     0.01217    0.00000    0.28892 ^ g20213/CK (DFF_X1)
+     1    2.94710    0.01233    0.07087    0.35980 ^ g20213/QN (DFF_X1)
+                                                     n[17089] (net)
+                     0.01233    0.00014    0.35993 ^ g10191/C1 (OAI211_X1)
+     1    1.48219    0.00979    0.01887    0.37881 v g10191/ZN (OAI211_X1)
+                                                     n[17091] (net)
+                     0.00979    0.00005    0.37885 v g20137/D (DFF_X1)
+                                           0.37885   data arrival time
+
+                                0.00000    0.00000   clock core (rise edge)
+                                0.28803    0.28803   clock network delay (propagated)
+                                0.00000    0.28803   clock reconvergence pessimism
+                                           0.28803 ^ g20137/CK (DFF_X1)
+                                0.00429    0.29232   library hold time
+                                           0.29232   data required time
+-----------------------------------------------------------------------------------------
+                                           0.29232   data required time
+                                          -0.37885   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.08653   slack (MET)
+
+
+Startpoint: g20208 (rising edge-triggered flip-flop clocked by core)
+Endpoint: g20133 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.28920    0.28920   clock network delay (propagated)
+                     0.01209    0.00000    0.28920 ^ g20208/CK (DFF_X1)
+     1    3.93139    0.01431    0.07363    0.36283 ^ g20208/QN (DFF_X1)
+                                                     n[24236] (net)
+                     0.01431    0.00031    0.36314 ^ g17537/B2 (OAI21_X1)
+     1    1.37593    0.00579    0.01697    0.38011 v g17537/ZN (OAI21_X1)
+                                                     n[24237] (net)
+                     0.00579    0.00003    0.38014 v g20133/D (DFF_X1)
+                                           0.38014   data arrival time
+
+                                0.00000    0.00000   clock core (rise edge)
+                                0.28877    0.28877   clock network delay (propagated)
+                                0.00000    0.28877   clock reconvergence pessimism
+                                           0.28877 ^ g20133/CK (DFF_X1)
+                                0.00418    0.29295   library hold time
+                                           0.29295   data required time
+-----------------------------------------------------------------------------------------
+                                           0.29295   data required time
+                                          -0.38014   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.08719   slack (MET)
+
+
+Startpoint: g20290 (rising edge-triggered flip-flop clocked by core)
+Endpoint: g20136 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.28850    0.28850   clock network delay (propagated)
+                     0.01204    0.00000    0.28850 ^ g20290/CK (DFF_X1)
+     1    2.40110    0.01125    0.06922    0.35772 ^ g20290/QN (DFF_X1)
+                                                     n[23693] (net)
+                     0.01125    0.00011    0.35783 ^ g16971/C2 (OAI211_X1)
+     1    1.55541    0.00992    0.02197    0.37980 v g16971/ZN (OAI211_X1)
+                                                     n[23694] (net)
+                     0.00992    0.00004    0.37984 v g20136/D (DFF_X1)
+                                           0.37984   data arrival time
+
+                                0.00000    0.00000   clock core (rise edge)
+                                0.28801    0.28801   clock network delay (propagated)
+                                0.00000    0.28801   clock reconvergence pessimism
+                                           0.28801 ^ g20136/CK (DFF_X1)
+                                0.00430    0.29230   library hold time
+                                           0.29230   data required time
+-----------------------------------------------------------------------------------------
+                                           0.29230   data required time
+                                          -0.37984   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.08754   slack (MET)
+
+
+Startpoint: g25994 (rising edge-triggered flip-flop clocked by core)
+Endpoint: g20129 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.29032    0.29032   clock network delay (propagated)
+                     0.01228    0.00000    0.29032 ^ g25994/CK (DFF_X1)
+     3    6.18555    0.01887    0.07970    0.37002 ^ g25994/QN (DFF_X1)
+                                                     n[17200] (net)
+                     0.01887    0.00025    0.37027 ^ g10968/A2 (NOR4_X1)
+     1    1.30918    0.00763    0.01343    0.38371 v g10968/ZN (NOR4_X1)
+                                                     n[18253] (net)
+                     0.00763    0.00003    0.38373 v g20129/D (DFF_X1)
+                                           0.38373   data arrival time
+
+                                0.00000    0.00000   clock core (rise edge)
+                                0.28906    0.28906   clock network delay (propagated)
+                                0.00000    0.28906   clock reconvergence pessimism
+                                           0.28906 ^ g20129/CK (DFF_X1)
+                                0.00424    0.29330   library hold time
+                                           0.29330   data required time
+-----------------------------------------------------------------------------------------
+                                           0.29330   data required time
+                                          -0.38373   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.09043   slack (MET)
+
+
+Startpoint: g20364 (rising edge-triggered flip-flop clocked by core)
+Endpoint: g20364 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.28747    0.28747   clock network delay (propagated)
+                     0.01153    0.00000    0.28747 ^ g20364/CK (DFF_X1)
+     1    2.10470    0.01212    0.06903    0.35650 v g20364/QN (DFF_X1)
+                                                     n[21497] (net)
+                     0.01212    0.00008    0.35658 v g14800/A (INV_X1)
+     1    1.87674    0.00803    0.01460    0.37119 ^ g14800/ZN (INV_X1)
+                                                     n[21498] (net)
+                     0.00803    0.00006    0.37125 ^ g14801/B2 (OAI21_X1)
+     1    1.47344    0.00868    0.01473    0.38598 v g14801/ZN (OAI21_X1)
+                                                     n[21499] (net)
+                     0.00868    0.00005    0.38603 v g20364/D (DFF_X1)
+                                           0.38603   data arrival time
+
+                                0.00000    0.00000   clock core (rise edge)
+                                0.28747    0.28747   clock network delay (propagated)
+                                0.00000    0.28747   clock reconvergence pessimism
+                                           0.28747 ^ g20364/CK (DFF_X1)
+                                0.00417    0.29164   library hold time
+                                           0.29164   data required time
+-----------------------------------------------------------------------------------------
+                                           0.29164   data required time
+                                          -0.38603   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.09438   slack (MET)
+
+
+Startpoint: g20214 (rising edge-triggered flip-flop clocked by core)
+Endpoint: g20218 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.29427    0.29427   clock network delay (propagated)
+                     0.01221    0.00000    0.29427 ^ g20214/CK (DFF_X1)
+     1    1.84157    0.01014    0.06764    0.36192 ^ g20214/QN (DFF_X1)
+                                                     n[23201] (net)
+                     0.01014    0.00005    0.36197 ^ g16459/B1 (OAI21_X1)
+     1    2.04599    0.00820    0.01456    0.37653 v g16459/ZN (OAI21_X1)
+                                                     n[23202] (net)
+                     0.00820    0.00007    0.37660 v g16481/A (AOI21_X1)
+     1    1.27123    0.01394    0.02741    0.40401 ^ g16481/ZN (AOI21_X1)
+                                                     n[23224] (net)
+                     0.01394    0.00002    0.40403 ^ g20218/D (DFF_X1)
+                                           0.40403   data arrival time
+
+                                0.00000    0.00000   clock core (rise edge)
+                                0.29487    0.29487   clock network delay (propagated)
+                                0.00000    0.29487   clock reconvergence pessimism
+                                           0.29487 ^ g20218/CK (DFF_X1)
+                                0.01079    0.30566   library hold time
+                                           0.30566   data required time
+-----------------------------------------------------------------------------------------
+                                           0.30566   data required time
+                                          -0.40403   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.09837   slack (MET)
+
+
+Startpoint: g20475 (rising edge-triggered flip-flop clocked by core)
+Endpoint: g20162 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.29643    0.29643   clock network delay (propagated)
+                     0.01359    0.00000    0.29643 ^ g20475/CK (DFF_X1)
+     3    5.30973    0.01711    0.07796    0.37438 ^ g20475/QN (DFF_X1)
+                                                     n[14910] (net)
+                     0.01711    0.00019    0.37457 ^ g10946/B1 (AOI21_X1)
+     1    1.85915    0.00761    0.01683    0.39141 v g10946/ZN (AOI21_X1)
+                                                     n[18219] (net)
+                     0.00761    0.00005    0.39146 v g10957/A (INV_X1)
+     1    1.47809    0.00633    0.01131    0.40276 ^ g10957/ZN (INV_X1)
+                                                     n[18235] (net)
+                     0.00633    0.00004    0.40281 ^ g20162/D (DFF_X1)
+                                           0.40281   data arrival time
+
+                                0.00000    0.00000   clock core (rise edge)
+                                0.29528    0.29528   clock network delay (propagated)
+                                0.00000    0.29528   clock reconvergence pessimism
+                                           0.29528 ^ g20162/CK (DFF_X1)
+                                0.00862    0.30390   library hold time
+                                           0.30390   data required time
+-----------------------------------------------------------------------------------------
+                                           0.30390   data required time
+                                          -0.40281   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.09891   slack (MET)
+
+
