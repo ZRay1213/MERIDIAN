@@ -1,4 +1,4 @@
-# Meridian
+﻿# Meridian
 
 Meridian studies whether a workload, an executable memory model and a partial hardware contract are enough to generate and check stateful RTL without a complete reference implementation.
 
@@ -8,7 +8,7 @@ Meridian studies whether a workload, an executable memory model and a partial ha
 
 ## OpenLayout 布线对照 · 2026-12-21
 
-[图文报告](docs/Meridian-OpenLayout.pdf) · [复现与边界](docs/openlayout.md) · [逐配置测量](results/openlayout/metrics.csv) · [证据压缩包](artifacts/openlayout/)
+[整体框架图](docs/Meridian-framework-overview.svg) · [图文报告](docs/Meridian-OpenLayout.pdf) · [复现与边界](docs/openlayout.md) · [逐配置测量](results/openlayout/metrics.csv) · [证据压缩包](artifacts/openlayout/)
 
 ### 默认配置的布线后实测
 
@@ -75,3 +75,4 @@ python3 pinpower.py parallel-eco serial-eco balanced
 [工作负载](phys/examples/mixed.json) → [规格学习](phys/discover.py) → [程序与 RTL](phys/frontend.py) → [控制器](native/pipeline.py) → [布局布线与提取](native/flow.tcl) → [单元提取](native/devices.py) → [整机连通性](native/lvs.py) → [分项判定](native/qualify.py)。
 
 原始测量在 Windows 主机的离线 QEMU Linux 虚拟机内运行。仓库提供原生 Linux 入口。第三方 RTL 原有版权和许可信息保留在 [system.sv.in](phys/ip/system.sv.in)，工艺与工具的外部输入见 [校验清单](assets.lock.json)。
+
