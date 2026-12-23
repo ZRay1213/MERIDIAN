@@ -48,6 +48,13 @@ def tie_netlist(r):
         v=v.replace(".D(1'b0)",'.D(tie_lo)').replace('assign n[2] = clk;',
             'wire tie_lo;\nLOGIC0_X1 tie0 (.Z(tie_lo));\nassign n[2] = clk;')
     require("'" not in v,'unhandled literal on physical net')
+    if (r/'feedback.json').exists() and js(r/'feedback.json')['isolate_inputs']:
+        def isolate(m):
+            idx,p=m.groups()
+            cell='CLKBUF_X3' if p=='clk' else 'BUF_X4'
+            return f'{cell} portbuf{idx} (.A({p}), .Z(n[{idx}]));'
+        v,num=re.subn(r'^assign n\[(\d+)\] = (\S+);',isolate,v,flags=re.M)
+        require(num==42,'missing primary input buffer')
     return v
 
 def manifest(r):
@@ -59,6 +66,7 @@ def manifest(r):
     require(tie_netlist(r)==read(d/'input/top.v'),'router received a different netlist')
     files=[r/'input.json',r/'spec.json',rel/'batch.json',rel/'images.hex',rel/'soc.sv',
            f/'out/Abin.json',f/'out/meridian_soc-Abin.sized.v',*sorted((d/'input').glob('*'))]
+    if (r/'feedback.json').exists(): files.append(r/'feedback.json')
     hashes={p.relative_to(r).as_posix():sha(p) for p in files}
     lock=d/'manifest.json'
     if lock.exists(): require(hashes==js(lock),'inputs changed since route preparation')
@@ -72,6 +80,10 @@ def active_route(d):
     require(m['parent_manifest']==sha(d/'manifest.json') and m['parent_log']==sha(d/'result/run.log'),
             'resume provenance mismatch')
     require(m['inputs']['grt.odb']==sha(d/'result/grt.odb'),'wrong GRT database')
+    if 'guard_sha256' in m:
+        require(m['guard_sha256']==sha(retry/'guard.json'),'changed ECO evidence')
+        for name,digest in js(retry/'guard.json')['inputs'].items():
+            require(sha(d/'result'/name)==digest,'changed global-route evidence '+name)
     for key,value in m['inputs'].items():
         require(sha(retry/'input'/key)==value,'resume input changed')
         if key not in ('grt.odb','run.tcl'):
@@ -166,7 +178,14 @@ def collect(r):
         physical=progress(parent.split('MERIDIAN DRT')[0]+new)
         physical['log']=source
         physical.update(previous_attempt=old,resume_sha256=sha(current/'resume.json'))
-    physical['grt_limits']=read(grt_limits).count('VIOLATED') if grt_limits.is_file() else None
+        if 'MERIDIAN HANDOFF' in parent:
+            physical.pop('previous_attempt')
+            physical['grt_handoff']=True
+            if 'MERIDIAN GRT' in new:
+                limits=list(current.glob('result*/grt.limits.rpt'))
+                require(len(limits)<=1,'ambiguous updated GRT report')
+                grt_limits=limits[0] if limits else None
+    physical['grt_limits']=read(grt_limits).count('VIOLATED') if grt_limits and grt_limits.is_file() else None
     physical['directory']=current.relative_to(r).as_posix()
     physical.update(top_sha256=p.pop('top.v'),preflight=replay(verify,batch),post_route=None)
     if check.exists():
@@ -307,7 +326,9 @@ def markdown(base,data):
             if 'spef_coverage' in e:
                 lines.extend([f'[寄生参数覆盖]({n}/native45/spef-coverage.json)',''])
             if (base/n/'native45/archive.json').is_file():
-                lines.extend([f'[版图、SPEF 和网表归档](../../artifacts/Meridian-{n}-Nangate45.zip) · '
+                archive=ROOT/js(base/n/'native45/archive.json')['path']
+                archive_url=Path(os.path.relpath(archive,base)).as_posix()
+                lines.extend([f'[版图、SPEF 和网表归档]({archive_url}) · '
                               f'[逐文件校验值]({n}/native45/archive.json)',''])
         elif p['error']:
             lines.extend(['工具报错 '+p['error'][-1],''])

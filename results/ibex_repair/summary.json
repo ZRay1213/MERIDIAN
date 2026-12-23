@@ -1,0 +1,286 @@
+{
+  "schema": 2,
+  "workload_sha256": "c392e18f9dca6704548972ccafaaf8725bc5f299d4e55cf0c62435f9fa94f6f5",
+  "memory": {
+    "R": [
+      0
+    ],
+    "P": [
+      0
+    ],
+    "F": [
+      0
+    ],
+    "L": [
+      0
+    ],
+    "X": [
+      0
+    ],
+    "out": [
+      0
+    ]
+  },
+  "shared_route_inputs": {
+    "cells.lib": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "clock.sdc": "1547a43285bb2439b5520150cec25f5aa7eeb0997eadb6926196c158922062e5",
+    "macro.mod.lef": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+    "nangate.cdl": "457f0e3836b369f56d2cb04aab2a16d0e40b56d32bf2c62f19475b0abca2f6b3",
+    "pdn.tcl": "7a4db980e37d5cd4329f14b734ad612825d14a0365a3d2ada8d8b8fe62e4f3cf",
+    "rc.tcl": "521df813bf4da9d7400df33e3f680c9a328cc720830dbfca1188083741503fa5",
+    "rcx_patterns.rules": "2f65fafbe2c704b378563c53a680b93cef080c2799997019d43df7d1e5a563e9",
+    "run.tcl": "25a1cefe852e81e9bb1915a6adbb8b43e008f3d9ef5e16cb890de2f0c9b8e1e4",
+    "tech.lef": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+    "tracks.tcl": "8f8fbff8d8e0dfd232307058f6766973742e36f8f27bd1c717ea001e142cba99"
+  },
+  "withdrawn": [
+    "Ibex compatibility rewrite tied done and result to zero. Ignore its old PPA and placement.",
+    "The old 4-cycle SoC BMC has no live cycles. It provides no CPU safety proof."
+  ],
+  "runs": {
+    "picorv32": {
+      "core": "picorv32",
+      "architecture": {
+        "backend": "mul8",
+        "adapter_line": 4
+      },
+      "tasks": 8,
+      "outputs": 55,
+      "rtl_matches": 55,
+      "cycles": 13617,
+      "by_operation": {
+        "matmul": {
+          "outputs": 41,
+          "cycles": 8015,
+          "muls": 139,
+          "reads": 1775
+        },
+        "conv2d": {
+          "outputs": 9,
+          "cycles": 3375,
+          "muls": 81,
+          "reads": 945
+        },
+        "dot": {
+          "outputs": 5,
+          "cycles": 2227,
+          "muls": 56,
+          "reads": 646
+        }
+      },
+      "pre_layout": {
+        "key": "Abin",
+        "name": "batch",
+        "period": 5,
+        "edgemax": 3.62441,
+        "edgemin": 0.0706,
+        "edgetnsMax": 0,
+        "edgetnsMin": 0,
+        "midmax": 1.59753,
+        "midmin": 0.0706,
+        "midtnsMax": 0,
+        "midtnsMin": 0,
+        "delayNs": 1.37559,
+        "count": 117869,
+        "miss": 0,
+        "pct": 100,
+        "internalMw": 9.5583843,
+        "netMw": 0.479077,
+        "leakMw": 1.160046,
+        "mw": 11.197507,
+        "regs": 6962,
+        "comb": 24646,
+        "resized": 3,
+        "overCap": 0,
+        "area": 62516.65,
+        "gateMatches": 55,
+        "cycles": 13617,
+        "us": 68.085,
+        "nJ": 762.382
+      },
+      "physical": {
+        "openroad": "e1af4a192d",
+        "stage": "DRT",
+        "die_um": [
+          392.05,
+          392.05
+        ],
+        "cts": {
+          "setup_ns": 2.082857,
+          "hold_ns": 0.07121,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": 0.0,
+          "area_um2": 80703.0
+        },
+        "grt": {
+          "setup_ns": 2.067866,
+          "hold_ns": 0.052043,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": 0.0,
+          "area_um2": 80711.0
+        },
+        "hold_endpoints_before_repair": null,
+        "hold_buffers": null,
+        "drt_violations": [],
+        "drt_complete": false,
+        "drt_last_line": "    elapsed time = 00:50:43, memory = 2003.19 (MB).",
+        "error": [],
+        "log": "console.log",
+        "resume_sha256": "45bed9799f9c555abc88f3953585a90288834cab95150fafcd55da1e8b00ad4e",
+        "grt_handoff": true,
+        "grt_limits": null,
+        "directory": "native45/retry10",
+        "top_sha256": "f90b9549f47de331c582d6ce363abbcf569b000290d1ca9188f3bbb1b1ede469",
+        "preflight": {
+          "commits": 55,
+          "passed": true,
+          "cycles": 13617
+        },
+        "post_route": null
+      },
+      "policy_proof": {
+        "key": "Abin",
+        "states": 1,
+        "mask_count": 16,
+        "cases": 16,
+        "result": "UNSAT",
+        "spec": "a5e35561c8a7618cf240b1426dd3e154c9653586d805652c7ba6997a67c0b85f",
+        "link": "2274da41c64e625ea2acf958b8a74462b6554b750642294c09293c16e4d08503",
+        "observer": "0b07fad0462856398f2fb477f637d862dd1abd698d346ec018f45e743c9f6b83"
+      },
+      "fabric_bmc": {
+        "source_sha256": "7a91ea9424590491246dd21419e91b86e4e32d5d09d0c0d91ffb8ebf9956e845",
+        "line": 4,
+        "depth": 42,
+        "scope": "joint_link and meridian_memory including guard, FIFO, RAM and channel registers",
+        "property": "two reset loads at any one word, read, masked write, reread by age 39",
+        "passed": true,
+        "cover_step": 31,
+        "bmc": "PASS",
+        "flipped_write_bit_detected": true
+      }
+    },
+    "ibex": {
+      "core": "ibex",
+      "architecture": {
+        "backend": "ibex",
+        "adapter_line": 0
+      },
+      "tasks": 8,
+      "outputs": 55,
+      "rtl_matches": 55,
+      "cycles": 27608,
+      "by_operation": {
+        "matmul": {
+          "outputs": 41,
+          "cycles": 14684,
+          "muls": 139,
+          "reads": 1384
+        },
+        "conv2d": {
+          "outputs": 9,
+          "cycles": 7524,
+          "muls": 81,
+          "reads": 774
+        },
+        "dot": {
+          "outputs": 5,
+          "cycles": 5400,
+          "muls": 56,
+          "reads": 501
+        }
+      },
+      "pre_layout": {
+        "key": "Abin",
+        "name": "batch",
+        "period": 5,
+        "edgemax": 2.4386,
+        "edgemin": -0.21064,
+        "edgetnsMax": 0,
+        "edgetnsMin": -416.57571,
+        "midmax": 0.99827,
+        "midmin": 0.0706,
+        "midtnsMax": 0,
+        "midtnsMin": 0,
+        "delayNs": 2.5614,
+        "count": 119438,
+        "miss": 1,
+        "pct": 99.99916,
+        "internalMw": 8.9544132,
+        "netMw": 0.3498757,
+        "leakMw": 1.1448435,
+        "mw": 10.449132,
+        "regs": 6477,
+        "comb": 24555,
+        "resized": 17,
+        "overCap": 3,
+        "area": 62016.57,
+        "gateMatches": 55,
+        "cycles": 27608,
+        "us": 138.04,
+        "nJ": 1442.398
+      },
+      "physical": {
+        "openroad": "e1af4a192d",
+        "stage": "DRT",
+        "die_um": [
+          390.505,
+          390.505
+        ],
+        "cts": {
+          "setup_ns": 0.662534,
+          "hold_ns": -0.054151,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": -1.584251,
+          "area_um2": 79339.0
+        },
+        "grt": {
+          "setup_ns": 0.582099,
+          "hold_ns": 0.058044,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": 0.0,
+          "area_um2": 79349.0
+        },
+        "hold_endpoints_before_repair": 397,
+        "hold_buffers": 5,
+        "drt_violations": [],
+        "drt_complete": false,
+        "drt_last_line": "    elapsed time = 00:50:54, memory = 1986.44 (MB).",
+        "error": [],
+        "log": "console.log",
+        "resume_sha256": "d2ef98f2d7cbbd95ee5a70a62366d4f301d2afdcc1366026000d656bd617246b",
+        "grt_handoff": true,
+        "grt_limits": null,
+        "directory": "native45/retry10",
+        "top_sha256": "a0e683187128d7519e976f86094d00099516b98cddd9597065ec0a0a51514d3a",
+        "preflight": {
+          "commits": 55,
+          "passed": true,
+          "cycles": 27608
+        },
+        "post_route": null
+      },
+      "policy_proof": {
+        "key": "Abin",
+        "states": 1,
+        "mask_count": 16,
+        "cases": 16,
+        "result": "UNSAT",
+        "spec": "a5e35561c8a7618cf240b1426dd3e154c9653586d805652c7ba6997a67c0b85f",
+        "link": "2274da41c64e625ea2acf958b8a74462b6554b750642294c09293c16e4d08503",
+        "observer": "0b07fad0462856398f2fb477f637d862dd1abd698d346ec018f45e743c9f6b83"
+      },
+      "fabric_bmc": {
+        "source_sha256": "4d229a63095d96066ebec842836ebcdbce7100d1543fc8e70152eabd5b406395",
+        "line": 0,
+        "depth": 42,
+        "scope": "joint_link and meridian_memory including guard, FIFO, RAM and channel registers",
+        "property": "two reset loads at any one word, read, masked write, reread by age 39",
+        "passed": true,
+        "cover_step": 23,
+        "bmc": "PASS",
+        "flipped_write_bit_detected": true
+      }
+    }
+  }
+}

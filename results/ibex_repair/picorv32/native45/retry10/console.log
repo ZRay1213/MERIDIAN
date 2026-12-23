@@ -1,0 +1,273 @@
+/dev/vda
+e1af4a192d 
+OpenROAD e1af4a192d 
+Features included (+) or not (-): -GPU -GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+[INFO ORD-0030] Using 4 thread(s).
+MERIDIAN RESTORE 1798005406
+MERIDIAN STRENGTH 1798005415
+SWAP g13691 OAI21_X1 OAI21_X2
+SWAP g17814 CLKBUF_X1 CLKBUF_X2
+SWAP g17819 NOR3_X1 NOR3_X2
+SWAP g17821 NOR3_X1 NOR3_X2
+SWAP g17823 NOR3_X1 NOR3_X2
+SWAP g17824 NOR4_X1 NOR4_X2
+SWAP g19060 NOR4_X1 NOR4_X2
+SWAP g20819 NOR3_X1 NOR3_X2
+SWAP g21117 NOR3_X1 NOR3_X2
+SWAP g22053 NOR3_X1 NOR3_X2
+[INFO DPL-0006] Core area: 148027.40 um^2
+[INFO DPL-0007] Movable instances area: 80633.11 um^2
+[INFO DPL-0008] Fixed instances area within core: 77.67 um^2
+[INFO DPL-0009] Utilization: 54.5%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 44539 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |         66 |        18 |        48
+        1 |         63 |        17 |        46
+        2 |         97 |        17 |        80
+        3 |        105 |        21 |        84
+        4 |        114 |        22 |        92
+        5 |         94 |        16 |        78
+        6 |        105 |        19 |        86
+        7 |        125 |        21 |       104
+        8 |        104 |        17 |        87
+        9 |        106 |        17 |        89
+       10 |        107 |        17 |        90
+       20 |         29 |         5 |        24
+       30 |         35 |         3 |        32
+       40 |         38 |         5 |        33
+       50 |         14 |         3 |        11
+       60 |          9 |         2 |         7
+       70 |         18 |         5 |        13
+       80 |         18 |         4 |        14
+       90 |          9 |         2 |         7
+       97 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 97.
+[INFO DPL-0500] Runtime: 24.87s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                1157
+total displacement        232.0 u
+average displacement        0.0 u
+max displacement            7.5 u
+original HPWL          969706.3 u
+legalized HPWL         969850.1 u
+delta HPWL                    0 %
+
+MERIDIAN GRT 1798005443
+worst slack max 2.067866
+tns max 0.000000
+worst slack min 0.052043
+tns min 0.000000
+Design area 80711 um^2 55% utilization.
+MERIDIAN DRT 1798005597
+[INFO DRT-0149] Reading tech and libs.
+
+Units:                2000
+Number of layers:     21
+Number of macros:     135
+Number of vias:       33
+Number of viarulegen: 19
+
+[INFO DRT-0150] Reading design.
+
+Design:                   meridian_soc
+Die area:                 ( 0 0 ) ( 784100 784100 )
+Number of track patterns: 20
+Number of DEF vias:       0
+Number of components:     44539
+Number of terminals:      78
+Number of snets:          2
+Number of nets:           50815
+
+[INFO DRT-0167] List of default vias:
+  Layer via2
+    default via: via2_5
+  Layer via3
+    default via: via3_2
+  Layer via4
+    default via: via4_0
+  Layer via5
+    default via: via5_0
+  Layer via6
+    default via: via6_0
+  Layer via7
+    default via: via7_0
+  Layer via8
+    default via: via8_0
+  Layer via9
+    default via: via9_0
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+[INFO DRT-0164] Number of unique instances = 113.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0024]   Complete active.
+[INFO DRT-0024]   Complete Fr_VIA.
+[INFO DRT-0024]   Complete metal1.
+[INFO DRT-0024]   Complete via1.
+[INFO DRT-0024]   Complete metal2.
+[INFO DRT-0024]   Complete via2.
+[INFO DRT-0024]   Complete metal3.
+[INFO DRT-0024]   Complete via3.
+[INFO DRT-0024]   Complete metal4.
+[INFO DRT-0024]   Complete via4.
+[INFO DRT-0024]   Complete metal5.
+[INFO DRT-0024]   Complete via5.
+[INFO DRT-0024]   Complete metal6.
+[INFO DRT-0024]   Complete via6.
+[INFO DRT-0024]   Complete metal7.
+[INFO DRT-0024]   Complete via7.
+[INFO DRT-0024]   Complete metal8.
+[INFO DRT-0024]   Complete via8.
+[INFO DRT-0024]   Complete metal9.
+[INFO DRT-0024]   Complete via9.
+[INFO DRT-0024]   Complete metal10.
+[INFO DRT-0033] active shape region query size = 0.
+[INFO DRT-0033] FR_VIA shape region query size = 0.
+[INFO DRT-0033] metal1 shape region query size = 884282.
+[INFO DRT-0033] via1 shape region query size = 5775.
+[INFO DRT-0033] metal2 shape region query size = 3850.
+[INFO DRT-0033] via2 shape region query size = 5775.
+[INFO DRT-0033] metal3 shape region query size = 3926.
+[INFO DRT-0033] via3 shape region query size = 5775.
+[INFO DRT-0033] metal4 shape region query size = 2121.
+[INFO DRT-0033] via4 shape region query size = 1820.
+[INFO DRT-0033] metal5 shape region query size = 364.
+[INFO DRT-0033] via5 shape region query size = 1820.
+[INFO DRT-0033] metal6 shape region query size = 364.
+[INFO DRT-0033] via6 shape region query size = 728.
+[INFO DRT-0033] metal7 shape region query size = 234.
+[INFO DRT-0033] via7 shape region query size = 0.
+[INFO DRT-0033] metal8 shape region query size = 0.
+[INFO DRT-0033] via8 shape region query size = 0.
+[INFO DRT-0033] metal9 shape region query size = 0.
+[INFO DRT-0033] via9 shape region query size = 0.
+[INFO DRT-0033] metal10 shape region query size = 0.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0078]   Complete 689 pins.
+[INFO DRT-0079]   Complete 100 unique inst patterns.
+[INFO DRT-0081]   Complete 113 unique inst patterns.
+[INFO DRT-0082]   Complete 10000 groups.
+[INFO DRT-0084]   Complete 19208 groups.
+#scanned instances     = 44539
+#unique  instances     = 113
+#stdCellGenAp          = 4099
+#stdCellValidPlanarAp  = 0
+#stdCellValidViaAp     = 2866
+#stdCellPinNoAp        = 0
+#stdCellPinCnt         = 142927
+#instTermValidViaApCnt = 0
+#macroGenAp            = 0
+#macroValidPlanarAp    = 0
+#macroValidViaAp       = 0
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 03:02:37, elapsed time = 00:45:45, memory = 758.91 (MB), peak = 776.91 (MB)
+[INFO DRT-0156] guideIn read 100000 guides.
+[INFO DRT-0156] guideIn read 200000 guides.
+[INFO DRT-0156] guideIn read 300000 guides.
+
+[INFO DRT-0157] Number of guides:     395888
+
+[INFO DRT-0169] Post process guides.
+[INFO DRT-0176] GCELLGRID X 0 DO 137 STEP 5700 ;
+[INFO DRT-0177] GCELLGRID Y 0 DO 137 STEP 5700 ;
+[INFO DRT-0026]   Complete 100000 origin guides.
+[INFO DRT-0026]   Complete 200000 origin guides.
+[INFO DRT-0026]   Complete 300000 origin guides.
+[INFO DRT-0028]   Complete active.
+[INFO DRT-0028]   Complete Fr_VIA.
+[INFO DRT-0028]   Complete metal1.
+[INFO DRT-0028]   Complete via1.
+[INFO DRT-0028]   Complete metal2.
+[INFO DRT-0028]   Complete via2.
+[INFO DRT-0028]   Complete metal3.
+[INFO DRT-0028]   Complete via3.
+[INFO DRT-0028]   Complete metal4.
+[INFO DRT-0028]   Complete via4.
+[INFO DRT-0028]   Complete metal5.
+[INFO DRT-0028]   Complete via5.
+[INFO DRT-0028]   Complete metal6.
+[INFO DRT-0028]   Complete via6.
+[INFO DRT-0028]   Complete metal7.
+[INFO DRT-0028]   Complete via7.
+[INFO DRT-0028]   Complete metal8.
+[INFO DRT-0028]   Complete via8.
+[INFO DRT-0028]   Complete metal9.
+[INFO DRT-0028]   Complete via9.
+[INFO DRT-0028]   Complete metal10.
+[INFO DRT-0178] Init guide query.
+[INFO DRT-0035]   Complete active (guide).
+[INFO DRT-0035]   Complete Fr_VIA (guide).
+[INFO DRT-0035]   Complete metal1 (guide).
+[INFO DRT-0035]   Complete via1 (guide).
+[INFO DRT-0035]   Complete metal2 (guide).
+[INFO DRT-0035]   Complete via2 (guide).
+[INFO DRT-0035]   Complete metal3 (guide).
+[INFO DRT-0035]   Complete via3 (guide).
+[INFO DRT-0035]   Complete metal4 (guide).
+[INFO DRT-0035]   Complete via4 (guide).
+[INFO DRT-0035]   Complete metal5 (guide).
+[INFO DRT-0035]   Complete via5 (guide).
+[INFO DRT-0035]   Complete metal6 (guide).
+[INFO DRT-0035]   Complete via6 (guide).
+[INFO DRT-0035]   Complete metal7 (guide).
+[INFO DRT-0035]   Complete via7 (guide).
+[INFO DRT-0035]   Complete metal8 (guide).
+[INFO DRT-0035]   Complete via8 (guide).
+[INFO DRT-0035]   Complete metal9 (guide).
+[INFO DRT-0035]   Complete via9 (guide).
+[INFO DRT-0035]   Complete metal10 (guide).
+[INFO DRT-0036] active guide region query size = 0.
+[INFO DRT-0036] FR_VIA guide region query size = 0.
+[INFO DRT-0036] metal1 guide region query size = 120636.
+[INFO DRT-0036] via1 guide region query size = 0.
+[INFO DRT-0036] metal2 guide region query size = 110351.
+[INFO DRT-0036] via2 guide region query size = 0.
+[INFO DRT-0036] metal3 guide region query size = 66400.
+[INFO DRT-0036] via3 guide region query size = 0.
+[INFO DRT-0036] metal4 guide region query size = 19132.
+[INFO DRT-0036] via4 guide region query size = 0.
+[INFO DRT-0036] metal5 guide region query size = 10728.
+[INFO DRT-0036] via5 guide region query size = 0.
+[INFO DRT-0036] metal6 guide region query size = 4527.
+[INFO DRT-0036] via6 guide region query size = 0.
+[INFO DRT-0036] metal7 guide region query size = 1217.
+[INFO DRT-0036] via7 guide region query size = 0.
+[INFO DRT-0036] metal8 guide region query size = 515.
+[INFO DRT-0036] via8 guide region query size = 0.
+[INFO DRT-0036] metal9 guide region query size = 210.
+[INFO DRT-0036] via9 guide region query size = 0.
+[INFO DRT-0036] metal10 guide region query size = 48.
+[INFO DRT-0179] Init gr pin query.
+[INFO DRT-0267] cpu time = 00:00:22, elapsed time = 00:00:09, memory = 905.70 (MB), peak = 905.70 (MB)
+[INFO DRT-0245] skipped writing guide updates to database.
+[INFO DRT-0181] Start track assignment.
+[INFO DRT-0184] Done with 134573 vertical wires in 3 frboxes and 199191 horizontal wires in 3 frboxes.
+[INFO DRT-0186] Done with 63519 vertical wires in 3 frboxes and 49145 horizontal wires in 3 frboxes.
+[INFO DRT-0182] Complete track assignment.
+[INFO DRT-0267] cpu time = 00:12:37, elapsed time = 00:05:59, memory = 1114.25 (MB), peak = 1528.25 (MB)
+[INFO DRT-0187] Start routing data preparation.
+[INFO DRT-0267] cpu time = 00:00:02, elapsed time = 00:00:02, memory = 1114.25 (MB), peak = 1528.25 (MB)
+[INFO DRT-0194] Start detail routing.
+[INFO DRT-0195] Start 0th optimization iteration.
+    Completing 10% with 0 violations.
+    elapsed time = 00:08:27, memory = 1399.03 (MB).
+    Completing 20% with 0 violations.
+    elapsed time = 00:22:42, memory = 1763.68 (MB).
+    Completing 30% with 9306 violations.
+    elapsed time = 00:35:32, memory = 1976.28 (MB).
+    Completing 40% with 9306 violations.
+    elapsed time = 00:50:43, memory = 2003.19 (MB).

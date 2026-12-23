@@ -24,6 +24,25 @@ class Checks(unittest.TestCase):
         self.assertEqual(p['drt_violations'],[10,0])
         self.assertFalse(p['drt_complete'])
 
+    def test_feedback_selection(self):
+        from feedback45 import choose
+        clean=dict(max_load_ratio=0,cap=0,slew=0,input_antenna=0)
+        p=choose({'a':clean})
+        self.assertEqual((p['banks'],p['wire_um'],p['isolate_inputs']),(1,None,False))
+        p=choose({'a':clean,'b':dict(clean,max_load_ratio=1.64,cap=1,input_antenna=1)})
+        self.assertEqual((p['banks'],p['depth'],p['isolate_inputs']),(4,32,True))
+
+    def test_bank_equivalence_inputs(self):
+        from feedback45 import banked
+        text=(ROOT/'results/ibex_compare/picorv32/flow/results/Abin/soc.sv').read_text()
+        self.assertEqual(banked(text,1),text)
+        for n in (2,4,8):
+            rtl=banked(text,n)
+            self.assertEqual(rtl.count('reg [DATA_WIDTH-1:0] mem_bank'),n)
+            self.assertEqual(rtl.count('s_axi_rdata_reg <= mem_bank'),n)
+        with self.assertRaises(ValueError): banked(text,3)
+        with self.assertRaises(ValueError): banked('module unrelated; endmodule',4)
+
     def test_routing_coverage(self):
         def check(route):
             (self.d/'final.def').write_text('VERSION 5.8 ;\nNETS 2 ;\n- a ( g Z ) ( h A ) + USE SIGNAL '

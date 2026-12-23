@@ -1,0 +1,370 @@
+Startpoint: word[25] (input port clocked by core)
+Endpoint: g26152 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                0.35000    0.35000 ^ input external delay
+     1    5.04340    0.00000    0.00000    0.35000 ^ word[25] (in)
+                                                     word[25] (net)
+                     0.00023    0.00019    0.35019 ^ portbuf37/A (BUF_X4)
+     2    8.96850    0.00800    0.01849    0.36868 ^ portbuf37/Z (BUF_X4)
+                                                     n[37] (net)
+                     0.00801    0.00078    0.36946 ^ g20327/B (MUX2_X1)
+     5    6.29278    0.01799    0.04755    0.41701 ^ g20327/Z (MUX2_X1)
+                                                     n[27237] (net)
+                     0.01799    0.00012    0.41714 ^ g21125/A (MUX2_X1)
+     1    1.35870    0.00814    0.03751    0.45465 ^ g21125/Z (MUX2_X1)
+                                                     n[28035] (net)
+                     0.00814    0.00002    0.45467 ^ g26152/D (DFF_X1)
+                                           0.45467   data arrival time
+
+                                0.00000    0.00000   clock core (rise edge)
+                                0.39400    0.39400   clock network delay (propagated)
+                                0.00000    0.39400   clock reconvergence pessimism
+                                           0.39400 ^ g26152/CK (DFF_X1)
+                                0.00914    0.40315   library hold time
+                                           0.40315   data required time
+-----------------------------------------------------------------------------------------
+                                           0.40315   data required time
+                                          -0.45467   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.05153   slack (MET)
+
+
+Startpoint: word[25] (input port clocked by core)
+Endpoint: g25800 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                0.35000    0.35000 ^ input external delay
+     1    5.04340    0.00000    0.00000    0.35000 ^ word[25] (in)
+                                                     word[25] (net)
+                     0.00023    0.00019    0.35019 ^ portbuf37/A (BUF_X4)
+     2    8.96850    0.00800    0.01849    0.36868 ^ portbuf37/Z (BUF_X4)
+                                                     n[37] (net)
+                     0.00801    0.00078    0.36946 ^ g20327/B (MUX2_X1)
+     5    6.29278    0.01799    0.04755    0.41701 ^ g20327/Z (MUX2_X1)
+                                                     n[27237] (net)
+                     0.01799    0.00016    0.41717 ^ g21491/A (MUX2_X1)
+     1    1.59711    0.00863    0.03831    0.45549 ^ g21491/Z (MUX2_X1)
+                                                     n[28401] (net)
+                     0.00863    0.00004    0.45553 ^ g25800/D (DFF_X1)
+                                           0.45553   data arrival time
+
+                                0.00000    0.00000   clock core (rise edge)
+                                0.39417    0.39417   clock network delay (propagated)
+                                0.00000    0.39417   clock reconvergence pessimism
+                                           0.39417 ^ g25800/CK (DFF_X1)
+                                0.00929    0.40346   library hold time
+                                           0.40346   data required time
+-----------------------------------------------------------------------------------------
+                                           0.40346   data required time
+                                          -0.45553   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.05207   slack (MET)
+
+
+Startpoint: word[28] (input port clocked by core)
+Endpoint: g26155 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                0.35000    0.35000 ^ input external delay
+     1    4.63235    0.00000    0.00000    0.35000 ^ word[28] (in)
+                                                     word[28] (net)
+                     0.00017    0.00014    0.35014 ^ portbuf40/A (BUF_X4)
+     2   10.39460    0.00878    0.01944    0.36959 ^ portbuf40/Z (BUF_X4)
+                                                     n[40] (net)
+                     0.00878    0.00059    0.37018 ^ g20317/B (MUX2_X1)
+     5    6.28903    0.01799    0.04779    0.41797 ^ g20317/Z (MUX2_X1)
+                                                     n[27227] (net)
+                     0.01799    0.00007    0.41804 ^ g21122/A (MUX2_X1)
+     1    1.46040    0.00835    0.03785    0.45590 ^ g21122/Z (MUX2_X1)
+                                                     n[28032] (net)
+                     0.00835    0.00003    0.45593 ^ g26155/D (DFF_X1)
+                                           0.45593   data arrival time
+
+                                0.00000    0.00000   clock core (rise edge)
+                                0.39442    0.39442   clock network delay (propagated)
+                                0.00000    0.39442   clock reconvergence pessimism
+                                           0.39442 ^ g26155/CK (DFF_X1)
+                                0.00926    0.40368   library hold time
+                                           0.40368   data required time
+-----------------------------------------------------------------------------------------
+                                           0.40368   data required time
+                                          -0.45593   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.05225   slack (MET)
+
+
+Startpoint: word[28] (input port clocked by core)
+Endpoint: g25803 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                0.35000    0.35000 ^ input external delay
+     1    4.63235    0.00000    0.00000    0.35000 ^ word[28] (in)
+                                                     word[28] (net)
+                     0.00017    0.00014    0.35014 ^ portbuf40/A (BUF_X4)
+     2   10.39460    0.00878    0.01944    0.36959 ^ portbuf40/Z (BUF_X4)
+                                                     n[40] (net)
+                     0.00878    0.00059    0.37018 ^ g20317/B (MUX2_X1)
+     5    6.28903    0.01799    0.04779    0.41797 ^ g20317/Z (MUX2_X1)
+                                                     n[27227] (net)
+                     0.01799    0.00019    0.41816 ^ g21488/A (MUX2_X1)
+     1    1.81343    0.00907    0.03904    0.45720 ^ g21488/Z (MUX2_X1)
+                                                     n[28398] (net)
+                     0.00907    0.00007    0.45727 ^ g25803/D (DFF_X1)
+                                           0.45727   data arrival time
+
+                                0.00000    0.00000   clock core (rise edge)
+                                0.39414    0.39414   clock network delay (propagated)
+                                0.00000    0.39414   clock reconvergence pessimism
+                                           0.39414 ^ g25803/CK (DFF_X1)
+                                0.00942    0.40356   library hold time
+                                           0.40356   data required time
+-----------------------------------------------------------------------------------------
+                                           0.40356   data required time
+                                          -0.45727   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.05371   slack (MET)
+
+
+Startpoint: word[18] (input port clocked by core)
+Endpoint: g27169 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                0.35000    0.35000 ^ input external delay
+     1    4.40768    0.00000    0.00000    0.35000 ^ word[18] (in)
+                                                     word[18] (net)
+                     0.00015    0.00012    0.35012 ^ portbuf30/A (BUF_X4)
+     2    8.27704    0.00766    0.01806    0.36818 ^ portbuf30/Z (BUF_X4)
+                                                     n[30] (net)
+                     0.00766    0.00032    0.36851 ^ g19117/B (MUX2_X1)
+     5    6.93007    0.01926    0.04900    0.41750 ^ g19117/Z (MUX2_X1)
+                                                     n[26026] (net)
+                     0.01926    0.00038    0.41789 ^ g19901/A (MUX2_X1)
+     1    1.37203    0.00817    0.03788    0.45577 ^ g19901/Z (MUX2_X1)
+                                                     n[26810] (net)
+                     0.00817    0.00003    0.45579 ^ g27169/D (DFF_X1)
+                                           0.45579   data arrival time
+
+                                0.00000    0.00000   clock core (rise edge)
+                                0.38849    0.38849   clock network delay (propagated)
+                                0.00000    0.38849   clock reconvergence pessimism
+                                           0.38849 ^ g27169/CK (DFF_X1)
+                                0.00900    0.39750   library hold time
+                                           0.39750   data required time
+-----------------------------------------------------------------------------------------
+                                           0.39750   data required time
+                                          -0.45579   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.05830   slack (MET)
+
+
+Startpoint: word[18] (input port clocked by core)
+Endpoint: g26817 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                0.35000    0.35000 ^ input external delay
+     1    4.40768    0.00000    0.00000    0.35000 ^ word[18] (in)
+                                                     word[18] (net)
+                     0.00015    0.00012    0.35012 ^ portbuf30/A (BUF_X4)
+     2    8.27704    0.00766    0.01806    0.36818 ^ portbuf30/Z (BUF_X4)
+                                                     n[30] (net)
+                     0.00766    0.00032    0.36851 ^ g19117/B (MUX2_X1)
+     5    6.93007    0.01926    0.04900    0.41750 ^ g19117/Z (MUX2_X1)
+                                                     n[26026] (net)
+                     0.01926    0.00040    0.41791 ^ g20267/A (MUX2_X1)
+     1    1.60252    0.00865    0.03866    0.45656 ^ g20267/Z (MUX2_X1)
+                                                     n[27176] (net)
+                     0.00865    0.00005    0.45661 ^ g26817/D (DFF_X1)
+                                           0.45661   data arrival time
+
+                                0.00000    0.00000   clock core (rise edge)
+                                0.38844    0.38844   clock network delay (propagated)
+                                0.00000    0.38844   clock reconvergence pessimism
+                                           0.38844 ^ g26817/CK (DFF_X1)
+                                0.00914    0.39759   library hold time
+                                           0.39759   data required time
+-----------------------------------------------------------------------------------------
+                                           0.39759   data required time
+                                          -0.45661   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.05903   slack (MET)
+
+
+Startpoint: word[12] (input port clocked by core)
+Endpoint: g26139 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                0.35000    0.35000 ^ input external delay
+     1    4.46075    0.00000    0.00000    0.35000 ^ word[12] (in)
+                                                     word[12] (net)
+                     0.00015    0.00013    0.35013 ^ portbuf24/A (BUF_X4)
+     2    5.51615    0.00631    0.01637    0.36650 ^ portbuf24/Z (BUF_X4)
+                                                     n[24] (net)
+                     0.00631    0.00041    0.36691 ^ g20367/B (MUX2_X1)
+     5    9.54118    0.02457    0.05456    0.42147 ^ g20367/Z (MUX2_X1)
+                                                     n[27277] (net)
+                     0.02458    0.00140    0.42287 ^ g21138/A (MUX2_X1)
+     1    1.42205    0.00828    0.03942    0.46229 ^ g21138/Z (MUX2_X1)
+                                                     n[28048] (net)
+                     0.00828    0.00003    0.46231 ^ g26139/D (DFF_X1)
+                                           0.46231   data arrival time
+
+                                0.00000    0.00000   clock core (rise edge)
+                                0.38875    0.38875   clock network delay (propagated)
+                                0.00000    0.38875   clock reconvergence pessimism
+                                           0.38875 ^ g26139/CK (DFF_X1)
+                                0.00938    0.39813   library hold time
+                                           0.39813   data required time
+-----------------------------------------------------------------------------------------
+                                           0.39813   data required time
+                                          -0.46231   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.06418   slack (MET)
+
+
+Startpoint: word[19] (input port clocked by core)
+Endpoint: g27170 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                0.35000    0.35000 ^ input external delay
+     1    4.50641    0.00000    0.00000    0.35000 ^ word[19] (in)
+                                                     word[19] (net)
+                     0.00016    0.00013    0.35013 ^ portbuf31/A (BUF_X4)
+     2    7.37299    0.00723    0.01758    0.36771 ^ portbuf31/Z (BUF_X4)
+                                                     n[31] (net)
+                     0.00723    0.00026    0.36798 ^ g19114/B (MUX2_X1)
+     5    9.04869    0.02355    0.05370    0.42168 ^ g19114/Z (MUX2_X1)
+                                                     n[26023] (net)
+                     0.02355    0.00113    0.42280 ^ g19900/A (MUX2_X1)
+     1    1.36120    0.00815    0.03895    0.46175 ^ g19900/Z (MUX2_X1)
+                                                     n[26809] (net)
+                     0.00815    0.00002    0.46178 ^ g27170/D (DFF_X1)
+                                           0.46178   data arrival time
+
+                                0.00000    0.00000   clock core (rise edge)
+                                0.38854    0.38854   clock network delay (propagated)
+                                0.00000    0.38854   clock reconvergence pessimism
+                                           0.38854 ^ g27170/CK (DFF_X1)
+                                0.00903    0.39757   library hold time
+                                           0.39757   data required time
+-----------------------------------------------------------------------------------------
+                                           0.39757   data required time
+                                          -0.46178   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.06420   slack (MET)
+
+
+Startpoint: word[19] (input port clocked by core)
+Endpoint: g26818 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                0.35000    0.35000 ^ input external delay
+     1    4.50641    0.00000    0.00000    0.35000 ^ word[19] (in)
+                                                     word[19] (net)
+                     0.00016    0.00013    0.35013 ^ portbuf31/A (BUF_X4)
+     2    7.37299    0.00723    0.01758    0.36771 ^ portbuf31/Z (BUF_X4)
+                                                     n[31] (net)
+                     0.00723    0.00026    0.36798 ^ g19114/B (MUX2_X1)
+     5    9.04869    0.02355    0.05370    0.42168 ^ g19114/Z (MUX2_X1)
+                                                     n[26023] (net)
+                     0.02355    0.00122    0.42289 ^ g20266/A (MUX2_X1)
+     1    1.37787    0.00819    0.03901    0.46190 ^ g20266/Z (MUX2_X1)
+                                                     n[27175] (net)
+                     0.00819    0.00003    0.46193 ^ g26818/D (DFF_X1)
+                                           0.46193   data arrival time
+
+                                0.00000    0.00000   clock core (rise edge)
+                                0.38859    0.38859   clock network delay (propagated)
+                                0.00000    0.38859   clock reconvergence pessimism
+                                           0.38859 ^ g26818/CK (DFF_X1)
+                                0.00904    0.39763   library hold time
+                                           0.39763   data required time
+-----------------------------------------------------------------------------------------
+                                           0.39763   data required time
+                                          -0.46193   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.06429   slack (MET)
+
+
+Startpoint: word[12] (input port clocked by core)
+Endpoint: g25787 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                0.35000    0.35000 ^ input external delay
+     1    4.46075    0.00000    0.00000    0.35000 ^ word[12] (in)
+                                                     word[12] (net)
+                     0.00015    0.00013    0.35013 ^ portbuf24/A (BUF_X4)
+     2    5.51615    0.00631    0.01637    0.36650 ^ portbuf24/Z (BUF_X4)
+                                                     n[24] (net)
+                     0.00631    0.00041    0.36691 ^ g20367/B (MUX2_X1)
+     5    9.54118    0.02457    0.05456    0.42147 ^ g20367/Z (MUX2_X1)
+                                                     n[27277] (net)
+                     0.02458    0.00130    0.42277 ^ g21504/A (MUX2_X1)
+     1    1.56210    0.00856    0.03989    0.46266 ^ g21504/Z (MUX2_X1)
+                                                     n[28414] (net)
+                     0.00856    0.00004    0.46270 ^ g25787/D (DFF_X1)
+                                           0.46270   data arrival time
+
+                                0.00000    0.00000   clock core (rise edge)
+                                0.38876    0.38876   clock network delay (propagated)
+                                0.00000    0.38876   clock reconvergence pessimism
+                                           0.38876 ^ g25787/CK (DFF_X1)
+                                0.00947    0.39823   library hold time
+                                           0.39823   data required time
+-----------------------------------------------------------------------------------------
+                                           0.39823   data required time
+                                          -0.46270   data arrival time
+-----------------------------------------------------------------------------------------
+                                           0.06448   slack (MET)
+
+

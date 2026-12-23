@@ -1,0 +1,64 @@
+{
+  "adapter": "Meridian compatible-kernel projection",
+  "contract": [
+    "dot",
+    "matmul",
+    "conv2d",
+    "fir"
+  ],
+  "sources": [
+    {
+      "name": "PolyBench/C",
+      "upstream": "https://github.com/ferrandi/PolyBenchC",
+      "snapshot": "PolyBenchC-master.zip",
+      "license": "PolyBenchC-main/LICENSE.txt",
+      "archive_sha256": "B7E5F69A649C8DB99B8663AD1432F6F5AE4F73EA49E97BF3D49762050D01F913",
+      "license_sha256": "051CD26BCE2F040209767780E375FB048EFB14EB97001B24259F532F54917A4F",
+      "suite": {
+        "name": "polybench_compatible",
+        "tasks": 19,
+        "lowered_scalars": 218,
+        "source_kernels": 19,
+        "unsupported": [
+          "linear-algebra/blas/symm",
+          "linear-algebra/blas/gesummv",
+          "linear-algebra/kernels/doitgen",
+          "linear-algebra/solvers/*",
+          "medley/*",
+          "stencils/adi",
+          "stencils/fdtd-2d",
+          "stencils/heat-3d",
+          "stencils/jacobi-1d",
+          "stencils/floyd-warshall",
+          "stencils/nussinov"
+        ],
+        "input_sha256": "be5596fb3a159828bc524768a5180328377a4fa03cbdcf4f1106e40a3f690c57"
+      }
+    },
+    {
+      "name": "MachSuite",
+      "upstream": "https://github.com/breagen/MachSuite",
+      "snapshot": "MachSuite-master.zip",
+      "license": "MachSuite-master/LICENSE",
+      "archive_sha256": "5DD3975BF8DD139DB5F863930AD0475F0D9BB4D6C2BA604E73CB8C786F685628",
+      "license_sha256": "A5B9C23F9E7AA051FA7AA6287D0236BEC9595AFD7363BD08AE2E53BDCF4A2E80",
+      "suite": {
+        "name": "machsuite_compatible",
+        "tasks": 8,
+        "lowered_scalars": 55,
+        "source_kernels": 8,
+        "unsupported": [
+          "aes/aes",
+          "bfs/*",
+          "fft/*",
+          "kmp/kmp",
+          "nw/nw",
+          "sort/*",
+          "viterbi/viterbi"
+        ],
+        "input_sha256": "db605a7a81ff10fcbffe913df59c48cb562cf030928cd386e57ed133141b9ac5"
+      }
+    }
+  ],
+  "note": "Compatible projections preserve the source kernel's inner arithmetic shape where possible. They are not claims of full source-program equivalence for unsupported control flow or sparse layouts."
+}

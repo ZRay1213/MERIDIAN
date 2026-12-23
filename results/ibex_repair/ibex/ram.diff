@@ -1,0 +1,55 @@
+--- baseline
++++ candidate
+@@ -14620,7 +14620,10 @@
+ reg s_axi_rvalid_pipe_reg = 1'b0;
+ 
+ // (* RAM_STYLE="BLOCK" *)
+-reg [DATA_WIDTH-1:0] mem[0:127];
++reg [DATA_WIDTH-1:0] mem_bank0[0:31];
++reg [DATA_WIDTH-1:0] mem_bank1[0:31];
++reg [DATA_WIDTH-1:0] mem_bank2[0:31];
++reg [DATA_WIDTH-1:0] mem_bank3[0:31];
+ 
+ wire [VALID_ADDR_WIDTH-1:0] s_axi_awaddr_valid = s_axi_awaddr >> (ADDR_WIDTH - VALID_ADDR_WIDTH);
+ wire [VALID_ADDR_WIDTH-1:0] s_axi_araddr_valid = s_axi_araddr >> (ADDR_WIDTH - VALID_ADDR_WIDTH);
+@@ -14729,10 +14732,22 @@
+     s_axi_bvalid_reg <= s_axi_bvalid_next;
+ 
+     for (i = 0; i < WORD_WIDTH; i = i + 1) begin
+-        if (rst && load) mem[index][WORD_SIZE*i +: WORD_SIZE] <= word[WORD_SIZE*i +: WORD_SIZE];
+-        else if (!rst && mem_wr_en && s_axi_wstrb[i]) begin
+-            mem[write_addr_valid[6:0]][WORD_SIZE*i +: WORD_SIZE] <= s_axi_wdata[WORD_SIZE*i +: WORD_SIZE];
+-        end
++        if (rst && load && index[6:5]==2'd0)
++            mem_bank0[index[4:0]][WORD_SIZE*i +: WORD_SIZE] <= word[WORD_SIZE*i +: WORD_SIZE];
++        else if (!rst && mem_wr_en && s_axi_wstrb[i] && write_addr_valid[6:5]==2'd0)
++            mem_bank0[write_addr_valid[4:0]][WORD_SIZE*i +: WORD_SIZE] <= s_axi_wdata[WORD_SIZE*i +: WORD_SIZE];
++        if (rst && load && index[6:5]==2'd1)
++            mem_bank1[index[4:0]][WORD_SIZE*i +: WORD_SIZE] <= word[WORD_SIZE*i +: WORD_SIZE];
++        else if (!rst && mem_wr_en && s_axi_wstrb[i] && write_addr_valid[6:5]==2'd1)
++            mem_bank1[write_addr_valid[4:0]][WORD_SIZE*i +: WORD_SIZE] <= s_axi_wdata[WORD_SIZE*i +: WORD_SIZE];
++        if (rst && load && index[6:5]==2'd2)
++            mem_bank2[index[4:0]][WORD_SIZE*i +: WORD_SIZE] <= word[WORD_SIZE*i +: WORD_SIZE];
++        else if (!rst && mem_wr_en && s_axi_wstrb[i] && write_addr_valid[6:5]==2'd2)
++            mem_bank2[write_addr_valid[4:0]][WORD_SIZE*i +: WORD_SIZE] <= s_axi_wdata[WORD_SIZE*i +: WORD_SIZE];
++        if (rst && load && index[6:5]==2'd3)
++            mem_bank3[index[4:0]][WORD_SIZE*i +: WORD_SIZE] <= word[WORD_SIZE*i +: WORD_SIZE];
++        else if (!rst && mem_wr_en && s_axi_wstrb[i] && write_addr_valid[6:5]==2'd3)
++            mem_bank3[write_addr_valid[4:0]][WORD_SIZE*i +: WORD_SIZE] <= s_axi_wdata[WORD_SIZE*i +: WORD_SIZE];
+     end
+ 
+     if (rst) begin
+@@ -14816,7 +14831,12 @@
+     s_axi_rvalid_reg <= s_axi_rvalid_next;
+ 
+     if (mem_rd_en) begin
+-        s_axi_rdata_reg <= mem[read_addr_valid[6:0]];
++        case (read_addr_valid[6:5])
++            2'd0: s_axi_rdata_reg <= mem_bank0[read_addr_valid[4:0]];
++            2'd1: s_axi_rdata_reg <= mem_bank1[read_addr_valid[4:0]];
++            2'd2: s_axi_rdata_reg <= mem_bank2[read_addr_valid[4:0]];
++            2'd3: s_axi_rdata_reg <= mem_bank3[read_addr_valid[4:0]];
++        endcase
+     end
+ 
+     if (!s_axi_rvalid_pipe_reg || s_axi_rready) begin

@@ -37,7 +37,7 @@ def mapping45(r):
     tie_netlist(r)
     return data
 
-def prepare(r):
+def prepare(r,preflight_only=False):
     d=r/'native45'
     src=d/'input'
     src.mkdir(parents=True,exist_ok=False)
@@ -47,14 +47,24 @@ def prepare(r):
     for a,b in [('NangateOpenCellLibrary.tech.lef','tech.lef'),('make_tracks.tcl','tracks.tcl'),('setRC.tcl','rc.tcl')]:
         shutil.copyfile(pd/a,src/b)
     shutil.copyfile(r/'flow/lab/Nangate45.lib',src/'cells.lib')
-    for name,content in [('clock.sdc',SDC),('top.v',tie_netlist(r)),('run.tcl',script())]:
+    for name,content in [('clock.sdc',SDC),('top.v',tie_netlist(r))]:
         (src/name).write_bytes(content.encode())
-    manifest(r)
     pre=d/'preflight'
     pre.mkdir()
     shutil.copyfile(src/'top.v',pre/'final.v')
     status=native('preflight',pre,['-c','import gate,sys,pathlib; gate.soc(*map(pathlib.Path,sys.argv[1:]))',pre,r])
     require(status==0,'gate replay failed, inspect preflight/preflight.log')
+    if not preflight_only: finish_deck(r)
+
+def finish_deck(r):
+    tcl=script()
+    if (r/'feedback.json').exists():
+        from physical_feedback import recipe
+        tcl=recipe(tcl,js(r/'feedback.json'))
+    dest=r/'native45/input/run.tcl'
+    require(not dest.exists(),'will not overwrite a physical deck')
+    dest.write_bytes(tcl.encode())
+    manifest(r)
 
 def route(r,vm):
     d=r/'native45'
@@ -73,6 +83,13 @@ def route(r,vm):
         sys.path.insert(0,str(ROOT/'native'))
         from vm import local_run
         local_run(d)
+    if (r/'feedback.json').exists():
+        from resume45 import restore
+        d=restore(r)
+        if vm:
+            subprocess.run([sys.executable,'-u','-c','import vmcheckpoint,sys; vmcheckpoint.route(sys.argv[1],4)',d],
+                           cwd=vm,check=True)
+        else: local_run(d)
     result=post(r,d/'result')
     if not result['physical_pass']: raise SystemExit('Physical checks failed')
 

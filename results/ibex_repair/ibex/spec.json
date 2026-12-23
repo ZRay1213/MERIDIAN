@@ -1,0 +1,117 @@
+{
+  "memory": {
+    "R": [
+      0
+    ],
+    "P": [
+      0
+    ],
+    "F": [
+      0
+    ],
+    "L": [
+      0
+    ],
+    "X": [
+      0
+    ],
+    "out": [
+      0
+    ]
+  },
+  "encoding": "bin",
+  "backend": "ibex",
+  "queries": 59,
+  "history_checks": 4418,
+  "supplied": {
+    "lhs": "signed int8",
+    "rhs": "signed int8",
+    "out": "signed int32",
+    "tiles": "1..128 MACs per reset",
+    "bus": "private 512B RAM, no concurrency",
+    "clock": "one domain, synchronous inputs",
+    "firmware": "LB LB MUL ADD, store at 96"
+  },
+  "shapes": [
+    {
+      "task": 0,
+      "op": "matmul",
+      "shape": [
+        4,
+        4
+      ],
+      "first": 0,
+      "count": 16
+    },
+    {
+      "task": 1,
+      "op": "matmul",
+      "shape": [
+        5,
+        5
+      ],
+      "first": 16,
+      "count": 25
+    },
+    {
+      "task": 2,
+      "op": "conv2d",
+      "shape": [
+        3,
+        3
+      ],
+      "first": 41,
+      "count": 9
+    },
+    {
+      "task": 3,
+      "op": "dot",
+      "shape": [
+        1,
+        1
+      ],
+      "first": 50,
+      "count": 1
+    },
+    {
+      "task": 4,
+      "op": "dot",
+      "shape": [
+        1,
+        1
+      ],
+      "first": 51,
+      "count": 1
+    },
+    {
+      "task": 5,
+      "op": "dot",
+      "shape": [
+        1,
+        1
+      ],
+      "first": 52,
+      "count": 1
+    },
+    {
+      "task": 6,
+      "op": "dot",
+      "shape": [
+        1,
+        1
+      ],
+      "first": 53,
+      "count": 1
+    },
+    {
+      "task": 7,
+      "op": "dot",
+      "shape": [
+        1,
+        1
+      ],
+      "first": 54,
+      "count": 1
+    }
+  ]
+}

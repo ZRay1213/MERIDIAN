@@ -1,11 +1,12 @@
 """Verify the archived comparison without installing the place-and-route toolchain."""
 import hashlib
+import argparse
 from zipfile import ZipFile
 from compare45 import DEFAULT, ROOT, CORES, js, read, replay, require, sha, timing
 from pathlib import Path
 
-def verify(name,summary):
-    r=DEFAULT/name
+def verify(name,summary,out=DEFAULT):
+    r=out/name
     n=r/'native45'
     ck=js(n/'checks.json')
     packed=js(n/'archive.json')
@@ -34,6 +35,10 @@ def verify(name,summary):
         state=d.parent/'resume.json'
         require(sha(state)==ck['resume_sha256'],'resume identity')
         resume=js(state)
+        if 'guard_sha256' in resume:
+            require(resume['guard_sha256']==sha(state.parent/'guard.json'),'ECO provenance')
+            for k,expected in js(state.parent/'guard.json')['inputs'].items():
+                require(digest(n/'result'/k)==expected,k)
         require(resume['parent_manifest']==ck['manifest_sha256'] and
                 resume['parent_log']==sha(n/'result/run.log') and
                 resume['inputs']['grt.odb']==digest(n/'result/grt.odb') and
@@ -56,5 +61,8 @@ def verify(name,summary):
     print(name,'evidence consistent, failing checks:',[k for k,v in ck['checks'].items() if not v],flush=True)
 
 if __name__=='__main__':
-    summary=js(DEFAULT/'summary.json')
-    for core in CORES: verify(core,summary)
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--out',type=Path,default=DEFAULT)
+    out=p.parse_args().out.resolve()
+    summary=js(out/'summary.json')
+    for core in CORES: verify(core,summary,out)

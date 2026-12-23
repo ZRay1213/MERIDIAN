@@ -22,8 +22,8 @@ def electrical(path):
     return table
 
 def changes(r,d,precise):
-    first=r/'native45/result/grt.limits.rpt'
-    if not first.exists(): first=d/'grt.limits.rpt'
+    first=d/'grt.limits.rpt'
+    if not first.exists(): first=r/'native45/result/grt.limits.rpt'
     require(first.exists() and precise.exists(),'missing comparison reports')
     pre=electrical(first)
     post=electrical(precise)

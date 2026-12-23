@@ -1,0 +1,9 @@
+index,suite,kernel,source,op,projection
+0,MachSuite,gemm-ncubed,gemm/ncubed,matmul,exact GEMM core
+1,MachSuite,gemm-blocked,gemm/blocked,matmul,exact GEMM core
+2,MachSuite,stencil2d,stencil/stencil2d,conv2d,one valid stencil point set
+3,MachSuite,spmv-crs-row,spmv/crs,dot,one CRS row reduction
+4,MachSuite,spmv-ellpack-row,spmv/ellpack,dot,one ELLPACK row reduction
+5,MachSuite,md-grid-force,md/grid,dot,one force accumulation
+6,MachSuite,md-knn-distance,md/knn,dot,one distance accumulation
+7,MachSuite,backprop-gradient,backprop/backprop,dot,one gradient reduction

@@ -21,12 +21,12 @@ from route45 import mapping45
 from prove_fabric45 import prove
 
 
-def run_one(label: str, arch: str, until: str, dest: Path) -> dict:
+def run_one(label: str, arch: str, until: str, dest: Path, transform=None) -> dict:
     out = dest / label
     out.mkdir(parents=True, exist_ok=False)
     source = ROOT / "benchmarks" / "generated" / "machsuite_compatible.json"
     started = time.time()
-    key = prepare(out, source, "A", arch)
+    key = prepare(out, source, "A", arch, transform)
     record = {
         "label": label,
         "arch": arch,

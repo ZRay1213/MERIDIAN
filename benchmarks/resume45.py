@@ -10,7 +10,9 @@ from compare45 import CORES, DEFAULT, manifest, read, require, save, sha
 def restore(r):
     manifest(r)
     d=r/'native45'
-    require('[ERROR DRT-0155]' in read(d/'result/run.log'),'unexpected failure mode')
+    log=read(d/'result/run.log')
+    handoff='MERIDIAN HANDOFF' in log and (r/'feedback.json').exists()
+    require('[ERROR DRT-0155]' in log or handoff,'unexpected failure mode')
     tcl=read(d/'input/run.tcl')
     layers=re.search(r'(?m)^set_routing_layers .*$',tcl)[0]
     require(layers=='set_routing_layers -signal metal2-metal10 -clock metal4-metal10','unexpected global layers')
@@ -23,14 +25,22 @@ set_propagated_clock [all_clocks]
 check_placement
 """ + layers + '\nstart DRT\n' + tcl.split('start DRT\n')[1]
     resume=resume.replace('detailed_route -output_drc route.drc','detailed_route -verbose 1 -output_drc route.drc')
+    if handoff:
+        from guard45 import select,reroute
+        plan=select(d)
+        resume=resume.replace('start DRT\n',reroute(plan)+'start DRT\n')
     dest=d/'retry10/input'
     dest.mkdir(parents=True,exist_ok=False)
     for name in ['clock.sdc','cells.lib','rc.tcl','nangate.cdl','rcx_patterns.rules']:
         shutil.copyfile(d/'input'/name,dest/name)
     shutil.copyfile(d/'result/grt.odb',dest/'grt.odb')
     (dest/'run.tcl').write_bytes(resume.encode())
-    save(dest.parent/'resume.json',dict(parent_manifest=sha(d/'manifest.json'),parent_log=sha(d/'result/run.log'),
-        inputs={p.name:sha(p) for p in sorted(dest.iterdir())}))
+    meta=dict(parent_manifest=sha(d/'manifest.json'),parent_log=sha(d/'result/run.log'),
+        inputs={p.name:sha(p) for p in sorted(dest.iterdir())})
+    if handoff:
+        save(dest.parent/'guard.json',plan)
+        meta['guard_sha256']=sha(dest.parent/'guard.json')
+    save(dest.parent/'resume.json',meta)
     return dest.parent
 
 if __name__=='__main__':

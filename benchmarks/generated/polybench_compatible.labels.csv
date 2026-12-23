@@ -1,0 +1,20 @@
+index,suite,kernel,source,op,projection
+0,PolyBench/C,gemm,linear-algebra/blas/gemm,matmul,exact GEMM core
+1,PolyBench/C,gemver,linear-algebra/blas/gemver,matmul,matrix update core
+2,PolyBench/C,2mm-stage1,linear-algebra/kernels/2mm,matmul,first matrix product
+3,PolyBench/C,2mm-stage2,linear-algebra/kernels/2mm,matmul,second matrix product
+4,PolyBench/C,3mm-stage1,linear-algebra/kernels/3mm,matmul,first matrix product
+5,PolyBench/C,3mm-stage2,linear-algebra/kernels/3mm,matmul,second matrix product
+6,PolyBench/C,3mm-stage3,linear-algebra/kernels/3mm,matmul,third matrix product
+7,PolyBench/C,atax-y,linear-algebra/kernels/atax,matmul,A times x
+8,PolyBench/C,atax-z,linear-algebra/kernels/atax,matmul,A transpose times y
+9,PolyBench/C,bicg-q,linear-algebra/kernels/bicg,matmul,A times p
+10,PolyBench/C,bicg-s,linear-algebra/kernels/bicg,matmul,A transpose times r
+11,PolyBench/C,mvt-y1,linear-algebra/kernels/mvt,matmul,A times x
+12,PolyBench/C,mvt-y2,linear-algebra/kernels/mvt,matmul,A transpose times y
+13,PolyBench/C,syrk,linear-algebra/blas/syrk,matmul,A times A transpose
+14,PolyBench/C,syr2k-ab,linear-algebra/blas/syr2k,matmul,A times B transpose
+15,PolyBench/C,syr2k-ba,linear-algebra/blas/syr2k,matmul,B times A transpose
+16,PolyBench/C,trmm,linear-algebra/blas/trmm,matmul,triangular matrix product
+17,PolyBench/C,jacobi-2d,stencils/jacobi-2d,conv2d,one valid stencil iteration
+18,PolyBench/C,seidel-2d,stencils/seidel-2d,conv2d,one valid stencil iteration

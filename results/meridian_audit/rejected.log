@@ -1,0 +1,12 @@
+'all_A' depends on axioms: [propext]
+'all_B' depends on axioms: [propext]
+'all_C' depends on axioms: [propext]
+'separating_trace' does not depend on any axioms
+'rtl_only' depends on axioms: [propext]
+'monitor_only' depends on axioms: [propext]
+'shared_error' does not depend on any axioms
+Control.lean:163:69: error: The rfl tactic failed. Possible reasons:
+- The goal is not a reflexive relation (neither `=` nor a relation with a @[refl] lemma).
+- The arguments of the relation are not equal.
+Try using the reflexivitiy lemma for your relation explicitly, e.g. `exact Eq.rfl`.
+⊢ trace moveC useC QC.s0 [R, P, R, R] = [false, true, true]
