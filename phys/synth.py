@@ -24,7 +24,7 @@ function automatic pick(input {Q} s);
  begin pick={sel};end
 endfunction
 """,Q,lit(0),codes
-def synth(h,enc):
+def synth(h,enc,arch='mul8'):
     assert enc in ['bin','hot']
     n=len(h['out'])
     assert h['L']==[0]*n and h['X']==list(range(n))
@@ -47,7 +47,8 @@ def synth(h,enc):
   end
  end"""
     link=(BASE/'ip/fabric.sv.in').read_text().replace('@DATAPATH@',core)
-    return link,(BASE/'ip/system.sv.in').read_text().replace('@LINK@',link)
+    template = BASE/'ip/ibex_system.sv.in' if arch=='ibex' else BASE/'ip/system.sv.in'
+    return link,template.read_text().replace('@LINK@',link)
 def batch(d,model,training):
     samples=[];requests=[]
     for j in range(32):

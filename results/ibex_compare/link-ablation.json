@@ -1,0 +1,82 @@
+[
+  {
+    "core": "picorv32",
+    "line": 0,
+    "baseline": false,
+    "source": "cef7a1ac73976dfca02c1babdb6040fdcad2e3f40f8fcb8f336ed97415819cd6",
+    "variant": "027752f5b289fb34149c681d063633ba9df530e81d148614e79434a50afb210f",
+    "images": "51c001869a9e564cb6e19015b959d2640a5fc866c6c3d8d9a24e7a9af25a388d",
+    "passed": true,
+    "products_checked": 276,
+    "product_trace": "PCPI",
+    "commits": 55,
+    "cycles": 33107,
+    "reads": 3366,
+    "muls": 276,
+    "by_op": {
+      "conv2d": 9252,
+      "dot": 6317,
+      "matmul": 17538
+    }
+  },
+  {
+    "core": "ibex",
+    "line": 4,
+    "baseline": false,
+    "source": "d99ebaced75f2889c5736339fd687ea2afa223e05d25b76a98091a060e048f9d",
+    "variant": "5c6c07b6225554e2c239ab523206f3177b40694eceea9b9a564d69cddf2f82f9",
+    "images": "10db0049be943043f26e43e3f0199a4a1fc175f610b70efa9ab7bbc686332923",
+    "passed": true,
+    "products_checked": 276,
+    "product_trace": "decode operands and RF writeback",
+    "commits": 55,
+    "cycles": 26586,
+    "reads": 4386,
+    "muls": 276,
+    "by_op": {
+      "conv2d": 7002,
+      "dot": 5350,
+      "matmul": 14234
+    }
+  },
+  {
+    "core": "picorv32",
+    "line": 4,
+    "baseline": true,
+    "source": "cef7a1ac73976dfca02c1babdb6040fdcad2e3f40f8fcb8f336ed97415819cd6",
+    "variant": "cef7a1ac73976dfca02c1babdb6040fdcad2e3f40f8fcb8f336ed97415819cd6",
+    "images": "51c001869a9e564cb6e19015b959d2640a5fc866c6c3d8d9a24e7a9af25a388d",
+    "passed": true,
+    "products_checked": 276,
+    "product_trace": "PCPI",
+    "commits": 55,
+    "cycles": 13617,
+    "reads": 3366,
+    "muls": 276,
+    "by_op": {
+      "conv2d": 3375,
+      "dot": 2227,
+      "matmul": 8015
+    }
+  },
+  {
+    "core": "ibex",
+    "line": 0,
+    "baseline": true,
+    "source": "d99ebaced75f2889c5736339fd687ea2afa223e05d25b76a98091a060e048f9d",
+    "variant": "d99ebaced75f2889c5736339fd687ea2afa223e05d25b76a98091a060e048f9d",
+    "images": "10db0049be943043f26e43e3f0199a4a1fc175f610b70efa9ab7bbc686332923",
+    "passed": true,
+    "products_checked": 276,
+    "product_trace": "decode operands and RF writeback",
+    "commits": 55,
+    "cycles": 27608,
+    "reads": 2659,
+    "muls": 276,
+    "by_op": {
+      "conv2d": 7524,
+      "dot": 5400,
+      "matmul": 14684
+    }
+  }
+]

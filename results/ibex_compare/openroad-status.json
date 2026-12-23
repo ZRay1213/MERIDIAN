@@ -1,0 +1,585 @@
+{
+  "picorv32": {
+    "openroad": "e1af4a192d",
+    "stage": "DONE",
+    "die_um": [
+      392.04,
+      392.04
+    ],
+    "cts": {
+      "setup_ns": 1.964856,
+      "hold_ns": 0.082717,
+      "setup_tns_ns": 0.0,
+      "hold_tns_ns": 0.0,
+      "area_um2": 66048.0
+    },
+    "grt": {
+      "setup_ns": 1.948583,
+      "hold_ns": 0.085719,
+      "setup_tns_ns": 0.0,
+      "hold_tns_ns": 0.0,
+      "area_um2": 66048.0
+    },
+    "hold_endpoints_before_repair": null,
+    "hold_buffers": null,
+    "drt_violations": [
+      26527,
+      16915,
+      16115,
+      2320,
+      303,
+      71,
+      9,
+      9,
+      0
+    ],
+    "drt_complete": true,
+    "drt_last_line": "ROUTED 1",
+    "error": [],
+    "log": "result-pos8/run.log",
+    "previous_attempt": [
+      "[ERROR DRT-0155] Guide in net net337 uses layer metal10 (20) that is outside the allowed routing range [metal2 (4), metal9 (18)] with via access on [metal1 (2)]."
+    ],
+    "resume_sha256": "8106f38695c0ff9e543361324d36c45da9f42e6c7b884c64264c73e0dbfa8adc",
+    "grt_limits": 56,
+    "directory": "native45/retry10",
+    "top_sha256": "bc946826a65b1e360319c95c262994a5e9ebcc4d92ffea31858d3f3fd820545d",
+    "preflight": {
+      "commits": 55,
+      "passed": true,
+      "cycles": 13617
+    },
+    "post_route": {
+      "sta": {
+        "setup_ns": 1.963295,
+        "hold_ns": 0.085193,
+        "setup_tns_ns": 0.0,
+        "hold_tns_ns": 0.0,
+        "area_um2": 66048.0
+      },
+      "drt_violations": [
+        26527,
+        16915,
+        16115,
+        2320,
+        303,
+        71,
+        9,
+        9,
+        0
+      ],
+      "drt_complete": true,
+      "def_routes": {
+        "nets": 40536,
+        "multi_pin": 33722,
+        "missing": 0,
+        "examples": [],
+        "passed": true
+      },
+      "design_is_routed": "1",
+      "drt_report_bytes": 0,
+      "gds_drc": {
+        "total": 6,
+        "errors": {
+          "METAL4_ANTENNA": 4,
+          "METAL5_ANTENNA": 2
+        }
+      },
+      "antenna_nets": 0,
+      "antenna_pins": 0,
+      "connected_supplies": true,
+      "rcx": {
+        "nets": 40536,
+        "rsegs": 205407,
+        "caps": 205407,
+        "coupling_caps": 566324
+      },
+      "spef_nets": 33722,
+      "annotation": {
+        "absent_output": 706,
+        "no_receiver": 6814,
+        "raw": 7520,
+        "partial": 0,
+        "unresolved": 0,
+        "passed": true,
+        "sample": []
+      },
+      "limit_violations": 279,
+      "metal_um": 1047709,
+      "vias": 306963,
+      "vectorless_mW": 22.1,
+      "lvs": {
+        "passed": true,
+        "def_gds_instances": 84847,
+        "signal_instances": 34238,
+        "ports": 78,
+        "terminals": 292467,
+        "probed_nets": 41244,
+        "physical_groups": 41244,
+        "mos": 400240,
+        "bad_masters": [],
+        "missing": 0,
+        "opens": 0,
+        "shorts": 0
+      },
+      "cdl_vs_verilog": {
+        "passed": true,
+        "compared": 34238,
+        "missing": 0,
+        "mismatches": 0
+      },
+      "tool_errors": [],
+      "checks": {
+        "detailed_route": true,
+        "parasitics": true,
+        "timing": true,
+        "electrical": false,
+        "antenna": false,
+        "power_grid": true,
+        "gds_drc": false,
+        "lvs": true,
+        "cdl_vs_verilog": true,
+        "tool_execution": true,
+        "top_ports": true,
+        "gate": true,
+        "programs": true,
+        "spef_names": true
+      },
+      "resume_sha256": "8106f38695c0ff9e543361324d36c45da9f42e6c7b884c64264c73e0dbfa8adc",
+      "directory": "retry10/result-pos8",
+      "manifest_sha256": "80b2e92f288dd63df6c2f275d112f367d1166fbddc3ded306444af83e1706ae0",
+      "exported_sha256": {
+        "run.log": "478b5a3d4c9a5632da6e47d7beb024d572f999c19853f537b9f0f8650eeaab99",
+        "final.def": "3f522474fc7211fe062ea11bbf8eba4ddbf9e54ff401abe4138532d21ed33007",
+        "final.v": "8e6be344266bf3484cf91cdc2dd0e7d25aa99a52b189c1a871f6c744d39f3f3e",
+        "final.cdl": "c41402c99a64bc73708c3fdb3add5ab480bb88e4d3ff4aee6227435d7e6187ac",
+        "final.spef": "413b90cdf80d0ef4f9aa48cac488f34a97c82ecc3392c9fe81ba6dad171be71b",
+        "route.drc": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "power.rpt": "297a4387eb86238160856081d207ccaeb3b3137c471526f54f79092d01f1d0e5",
+        "post.setup.rpt": "ba4601456136939d2e8b6c8692db9d05852e13643b3fb46b95a8b10691150114",
+        "post.hold.rpt": "bb9b722a80d6c3ca7ed1d3d8d8fc99fce3957efb532ba7e0447fce1693963bbe",
+        "annotation.rpt": "33564da9ddaf7a6447cc3a1e10f785d8f1c70905ac641ccaa7880cfc45995157",
+        "post.limits.rpt": "e77a0515b0e01c15aae366cdd686cced5807e2df88842ac9a0bd61a3369dd249"
+      },
+      "stage_codes": {
+        "gds": 0,
+        "lvs": 0,
+        "crosscheck": 0,
+        "gate": 0
+      },
+      "gate": {
+        "commits": 55,
+        "passed": true,
+        "cycles": 13617
+      },
+      "physical_pass": false,
+      "antenna_scope": {
+        "tech_lef_antenna_keywords": 0,
+        "macro_lef_gate_area_entries": 0,
+        "independent_gds_antenna_markers": 6,
+        "other_drc_markers": 0
+      },
+      "workload": {
+        "core": "picorv32",
+        "internal_mW": 12.53163,
+        "switching_mW": 4.47651,
+        "leakage_mW": 1.271981,
+        "total_mW": 18.28012,
+        "cycles": 13617,
+        "commits": 55,
+        "energy_nJ": 1244.6019701999999,
+        "period_ns": 5,
+        "mapped": 122041,
+        "unused_outputs": 706,
+        "ports": 76,
+        "cell_pins": 121965,
+        "cells": 34238,
+        "nets": 40570,
+        "sta": {
+          "setup_ns": 1.963295,
+          "hold_ns": 0.085193,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": 0.0,
+          "area_um2": 66048.0
+        },
+        "netlist_sha256": "8e6be344266bf3484cf91cdc2dd0e7d25aa99a52b189c1a871f6c744d39f3f3e",
+        "spef_sha256": "413b90cdf80d0ef4f9aa48cac488f34a97c82ecc3392c9fe81ba6dad171be71b",
+        "pin_saif_sha256": "44501b74c95c3b9878f66a4d30c75bb6a28456511274765c6a7d31cbb41a8b36",
+        "electrical": {
+          "max slew": {
+            "grt": 0,
+            "post": 2,
+            "retained": 0,
+            "new": 2,
+            "cleared": 0,
+            "worst": {
+              "pin": "g8976/ZN",
+              "limit": 0.198535,
+              "actual": 0.237557,
+              "slack": -0.039022
+            },
+            "cell_types": {
+              "BUF_X1": 1,
+              "AOI211_X1": 1
+            }
+          },
+          "max capacitance": {
+            "grt": 56,
+            "post": 277,
+            "retained": 54,
+            "new": 223,
+            "cleared": 2,
+            "worst": {
+              "pin": "g3165/Z",
+              "limit": 60.653706,
+              "actual": 99.692574,
+              "slack": -39.038868
+            },
+            "cell_types": {
+              "BUF_X1": 173,
+              "OAI21_X1": 3,
+              "AOI21_X1": 3,
+              "CLKBUF_X1": 16,
+              "NOR2_X1": 71,
+              "NOR3_X2": 2,
+              "INV_X1": 2,
+              "BUF_X2": 1,
+              "OAI211_X1": 1,
+              "AOI211_X1": 2,
+              "NOR3_X1": 2,
+              "OAI22_X1": 1
+            }
+          },
+          "max fanout": {
+            "grt": 0,
+            "post": 0,
+            "retained": 0,
+            "new": 0,
+            "cleared": 0,
+            "worst": null,
+            "cell_types": {}
+          },
+          "distinct_pins": 277
+        }
+      },
+      "marker_nets": {
+        "clk": 5,
+        "rstn": 1
+      },
+      "spef_coverage": {
+        "def_sha256": "3f522474fc7211fe062ea11bbf8eba4ddbf9e54ff401abe4138532d21ed33007",
+        "spef_sha256": "413b90cdf80d0ef4f9aa48cac488f34a97c82ecc3392c9fe81ba6dad171be71b",
+        "def_total": 40536,
+        "multi_pin": 33722,
+        "one_pin": 6814,
+        "zero_pin": 0,
+        "spef_nets": 33722,
+        "matched": 33722,
+        "missing": 0,
+        "unexpected": 0,
+        "sample": [
+          [],
+          []
+        ],
+        "passed": true
+      }
+    }
+  },
+  "ibex": {
+    "openroad": "e1af4a192d",
+    "stage": "DONE",
+    "die_um": [
+      389.485,
+      389.485
+    ],
+    "cts": {
+      "setup_ns": 0.621201,
+      "hold_ns": -0.190654,
+      "setup_tns_ns": 0.0,
+      "hold_tns_ns": -15.87165,
+      "area_um2": 65393.0
+    },
+    "grt": {
+      "setup_ns": 0.564012,
+      "hold_ns": 0.047721,
+      "setup_tns_ns": 0.0,
+      "hold_tns_ns": 0.0,
+      "area_um2": 65396.0
+    },
+    "hold_endpoints_before_repair": 385,
+    "hold_buffers": 4,
+    "drt_violations": [
+      27546,
+      17502,
+      15528,
+      2667,
+      538,
+      158,
+      33,
+      17,
+      14,
+      2,
+      2,
+      0
+    ],
+    "drt_complete": true,
+    "drt_last_line": "ROUTED 1",
+    "error": [],
+    "log": "result-pos8/run.log",
+    "previous_attempt": [
+      "[ERROR DRT-0155] Guide in net n[1623] uses layer metal10 (20) that is outside the allowed routing range [metal2 (4), metal9 (18)] with via access on [metal1 (2)]."
+    ],
+    "resume_sha256": "2c5329de63929c6cd8fc4b2810e6381a01cb96d89358347f7264a44369fec08a",
+    "grt_limits": 123,
+    "directory": "native45/retry10",
+    "top_sha256": "1f36af5a5c90735544829de52e69dbe4018e1884c0082c117a0518469f7b4976",
+    "preflight": {
+      "commits": 55,
+      "passed": true,
+      "cycles": 27608
+    },
+    "post_route": {
+      "sta": {
+        "setup_ns": 0.506819,
+        "hold_ns": 0.081019,
+        "setup_tns_ns": 0.0,
+        "hold_tns_ns": 0.0,
+        "area_um2": 65396.0
+      },
+      "drt_violations": [
+        27546,
+        17502,
+        15528,
+        2667,
+        538,
+        158,
+        33,
+        17,
+        14,
+        2,
+        2,
+        0
+      ],
+      "drt_complete": true,
+      "def_routes": {
+        "nets": 39281,
+        "multi_pin": 32974,
+        "missing": 0,
+        "examples": [],
+        "passed": true
+      },
+      "design_is_routed": "1",
+      "drt_report_bytes": 0,
+      "gds_drc": {
+        "total": 10,
+        "errors": {
+          "METAL5_ANTENNA": 5,
+          "METAL6_ANTENNA": 2,
+          "METAL7_ANTENNA": 3
+        }
+      },
+      "antenna_nets": 0,
+      "antenna_pins": 0,
+      "connected_supplies": true,
+      "rcx": {
+        "nets": 39281,
+        "rsegs": 205655,
+        "caps": 205655,
+        "coupling_caps": 567691
+      },
+      "spef_nets": 32974,
+      "annotation": {
+        "absent_output": 695,
+        "no_receiver": 6307,
+        "raw": 7002,
+        "partial": 0,
+        "unresolved": 0,
+        "passed": true,
+        "sample": []
+      },
+      "limit_violations": 317,
+      "metal_um": 994996,
+      "vias": 309158,
+      "vectorless_mW": 36.2,
+      "lvs": {
+        "passed": true,
+        "def_gds_instances": 83092,
+        "signal_instances": 33457,
+        "ports": 78,
+        "terminals": 289884,
+        "probed_nets": 39978,
+        "physical_groups": 39978,
+        "mos": 394650,
+        "bad_masters": [],
+        "missing": 0,
+        "opens": 0,
+        "shorts": 0
+      },
+      "cdl_vs_verilog": {
+        "passed": true,
+        "compared": 33457,
+        "missing": 0,
+        "mismatches": 0
+      },
+      "tool_errors": [],
+      "checks": {
+        "detailed_route": true,
+        "parasitics": true,
+        "timing": true,
+        "electrical": false,
+        "antenna": false,
+        "power_grid": true,
+        "gds_drc": false,
+        "lvs": true,
+        "cdl_vs_verilog": true,
+        "tool_execution": true,
+        "top_ports": true,
+        "gate": true,
+        "programs": true,
+        "spef_names": true
+      },
+      "resume_sha256": "2c5329de63929c6cd8fc4b2810e6381a01cb96d89358347f7264a44369fec08a",
+      "directory": "retry10/result-pos8",
+      "manifest_sha256": "a3c2807b73e382d19c888d0cff95d20c49913f65cd4a854276c1e24e77968bc6",
+      "exported_sha256": {
+        "run.log": "383d7db33f1b0976d0b533209ca64a73a3c70b6849569fb381515dfbffec1e81",
+        "final.def": "b563f630a28645e2dfb591f2516da64200247e78ff6b1ab1ef40f11aefe9873a",
+        "final.v": "687e588aec8e1339607d8120c036f0b7aa24799725449f11670136e410f1ff38",
+        "final.cdl": "6ff15537df9ddf8a5ca641d45dad13a8e16b3593fe5c198ee0e890fe6c6cc1cb",
+        "final.spef": "d48d705939ae73b1877ad0e4fbc678a80ee3d943dca4be2bd585bd85f61499ad",
+        "route.drc": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "power.rpt": "7a587bfb465a1f79a204aab5a64a04efb7b0093adedf6e0fcab1872c799d08b8",
+        "post.setup.rpt": "022124aa0c6c27303a2a7cdc4ee5f359829b7243a6be6900e178963d28bece37",
+        "post.hold.rpt": "7f4ffd361e1e8e74284cf121fcbfd42cc36a9cc043c9cebd2e04b0d2882881e2",
+        "annotation.rpt": "fded217e19d9bbbd76a69543c5e8b63b390e107820afe1db952e318fa9a361f1",
+        "post.limits.rpt": "7e2d666bff7e4f17b22b30147b663d6a026e737cccfd63e7d28072a35ee2f7f0"
+      },
+      "stage_codes": {
+        "gds": 0,
+        "lvs": 0,
+        "crosscheck": 0,
+        "gate": 0
+      },
+      "gate": {
+        "commits": 55,
+        "passed": true,
+        "cycles": 27608
+      },
+      "physical_pass": false,
+      "antenna_scope": {
+        "tech_lef_antenna_keywords": 0,
+        "macro_lef_gate_area_entries": 0,
+        "independent_gds_antenna_markers": 10,
+        "other_drc_markers": 0
+      },
+      "workload": {
+        "core": "ibex",
+        "internal_mW": 11.78875,
+        "switching_mW": 4.1968250000000005,
+        "leakage_mW": 1.264983,
+        "total_mW": 17.25056,
+        "cycles": 27608,
+        "commits": 55,
+        "energy_nJ": 2381.2673024000005,
+        "period_ns": 5,
+        "mapped": 122979,
+        "unused_outputs": 695,
+        "ports": 76,
+        "cell_pins": 122903,
+        "cells": 33457,
+        "nets": 39282,
+        "sta": {
+          "setup_ns": 0.506819,
+          "hold_ns": 0.081019,
+          "setup_tns_ns": 0.0,
+          "hold_tns_ns": 0.0,
+          "area_um2": 65396.0
+        },
+        "netlist_sha256": "687e588aec8e1339607d8120c036f0b7aa24799725449f11670136e410f1ff38",
+        "spef_sha256": "d48d705939ae73b1877ad0e4fbc678a80ee3d943dca4be2bd585bd85f61499ad",
+        "pin_saif_sha256": "eec1d9e82a1ab2202900a9136ef3fe159363166f6978e19ba191fdcb739596b8",
+        "electrical": {
+          "max slew": {
+            "grt": 6,
+            "post": 1,
+            "retained": 0,
+            "new": 1,
+            "cleared": 6,
+            "worst": {
+              "pin": "g942/Z",
+              "limit": 0.198535,
+              "actual": 0.207287,
+              "slack": -0.008752
+            },
+            "cell_types": {
+              "BUF_X1": 1
+            }
+          },
+          "max capacitance": {
+            "grt": 117,
+            "post": 316,
+            "retained": 106,
+            "new": 210,
+            "cleared": 11,
+            "worst": {
+              "pin": "g942/Z",
+              "limit": 60.653706,
+              "actual": 95.212761,
+              "slack": -34.559059
+            },
+            "cell_types": {
+              "BUF_X1": 228,
+              "AOI21_X1": 6,
+              "CLKBUF_X1": 28,
+              "NOR2_X1": 27,
+              "OAI21_X1": 2,
+              "NOR4_X1": 1,
+              "NOR3_X1": 1,
+              "NOR4_X2": 1,
+              "AOI211_X1": 2,
+              "NOR3_X2": 15,
+              "AOI221_X1": 2,
+              "OAI33_X1": 1,
+              "OAI22_X2": 2
+            }
+          },
+          "max fanout": {
+            "grt": 0,
+            "post": 0,
+            "retained": 0,
+            "new": 0,
+            "cleared": 0,
+            "worst": null,
+            "cell_types": {}
+          },
+          "distinct_pins": 316
+        }
+      },
+      "marker_nets": {
+        "index[1]": 3,
+        "index[6]": 1,
+        "clk": 1,
+        "index[3]": 3,
+        "load": 1,
+        "index[5]": 1
+      },
+      "spef_coverage": {
+        "def_sha256": "b563f630a28645e2dfb591f2516da64200247e78ff6b1ab1ef40f11aefe9873a",
+        "spef_sha256": "d48d705939ae73b1877ad0e4fbc678a80ee3d943dca4be2bd585bd85f61499ad",
+        "def_total": 39281,
+        "multi_pin": 32974,
+        "one_pin": 6307,
+        "zero_pin": 0,
+        "spef_nets": 32974,
+        "matched": 32974,
+        "missing": 0,
+        "unexpected": 0,
+        "sample": [
+          [],
+          []
+        ],
+        "passed": true
+      }
+    }
+  }
+}

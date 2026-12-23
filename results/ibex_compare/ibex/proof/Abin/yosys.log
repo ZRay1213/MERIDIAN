@@ -1,0 +1,242 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.63 (git sha1 70a11c6bf, ccache clang++ 18.1.3 -O3 -flto -flto) [yowasp/yosys at release-0.63]
+
+-- Running command `read_verilog -sv certify.sv; prep -top certify -flatten; memory_map; opt; sat -verify -prove wrong 0 -show-inputs' --
+
+1. Executing Verilog-2005 frontend: certify.sv
+Parsing SystemVerilog input from `certify.sv' to AST representation.
+Generating RTLIL representation for module `\certify'.
+Successfully finished Verilog frontend.
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \certify
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \certify
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$certify.sv:22$6 in module certify.
+Marked 1 switch rules as full_case in process $proc$certify.sv:12$1 in module certify.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 7 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~2 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\certify.$proc$certify.sv:22$6'.
+     1/5: $1\exp_full[1:0]
+     2/5: $1\exp_part[1:0]
+     3/5: $1\exp_read[1:0]
+     4/5: $1\sel[0:0]
+     5/5: $1\enc[0:0]
+Creating decoders for process `\certify.$proc$certify.sv:12$1'.
+     1/2: $1\future[1:0]
+     2/2: $1\take[0:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\certify.\enc' from process `\certify.$proc$certify.sv:22$6'.
+No latch inferred for signal `\certify.\exp_read' from process `\certify.$proc$certify.sv:22$6'.
+No latch inferred for signal `\certify.\exp_part' from process `\certify.$proc$certify.sv:22$6'.
+No latch inferred for signal `\certify.\exp_full' from process `\certify.$proc$certify.sv:22$6'.
+No latch inferred for signal `\certify.\sel' from process `\certify.$proc$certify.sv:22$6'.
+No latch inferred for signal `\certify.\take' from process `\certify.$proc$certify.sv:12$1'.
+No latch inferred for signal `\certify.\future' from process `\certify.$proc$certify.sv:12$1'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\certify.$proc$certify.sv:22$6'.
+Removing empty process `certify.$proc$certify.sv:22$6'.
+Found and cleaned up 1 empty switch in `\certify.$proc$certify.sv:12$1'.
+Removing empty process `certify.$proc$certify.sv:12$1'.
+Cleaned up 2 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module certify.
+<suppressed ~17 debug messages>
+
+2.3. Executing FLATTEN pass (flatten design).
+
+2.4. Executing FUTURE pass.
+
+2.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module certify.
+
+2.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \certify..
+Removed 7 unused cells and 34 unused wires.
+<suppressed ~8 debug messages>
+
+2.7. Executing CHECK pass (checking for obvious problems).
+Checking module certify...
+Found and reported 0 problems.
+
+2.8. Executing OPT pass (performing simple optimizations).
+
+2.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module certify.
+
+2.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\certify'.
+Computing hashes of 0 cells of `\certify'.
+Finding duplicate cells in `\certify'.
+Removed a total of 0 cells.
+
+2.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \certify..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+2.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \certify.
+Performed a total of 0 changes.
+
+2.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\certify'.
+Computing hashes of 0 cells of `\certify'.
+Finding duplicate cells in `\certify'.
+Removed a total of 0 cells.
+
+2.8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \certify..
+
+2.8.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module certify.
+
+2.8.8. Finished fast OPT passes. (There is nothing left to do.)
+
+2.9. Executing WREDUCE pass (reducing word size of cells).
+
+2.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \certify..
+
+2.11. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.12. Executing OPT pass (performing simple optimizations).
+
+2.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module certify.
+
+2.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\certify'.
+Computing hashes of 0 cells of `\certify'.
+Finding duplicate cells in `\certify'.
+Removed a total of 0 cells.
+
+2.12.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \certify..
+
+2.12.4. Finished fast OPT passes.
+
+2.13. Executing SORT pass.
+
+2.14. Printing statistics.
+
+=== certify ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       13 wires
+       22 wire bits
+       13 public wires
+       22 public wire bits
+        3 ports
+        7 port bits
+
+2.15. Executing CHECK pass (checking for obvious problems).
+Checking module certify...
+Found and reported 0 problems.
+
+3. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module certify.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\certify'.
+Computing hashes of 0 cells of `\certify'.
+Finding duplicate cells in `\certify'.
+Removed a total of 0 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \certify..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \certify.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\certify'.
+Computing hashes of 0 cells of `\certify'.
+Finding duplicate cells in `\certify'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \certify..
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module certify.
+
+4.9. Finished fast OPT passes. (There is nothing left to do.)
+
+5. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 0 cells to SAT database.
+Import proof-constraint: \wrong = 1'0
+Final proof equation: \wrong = 1'0
+Import show expression: \q
+Import show expression: \wm
+
+Solving problem with 8 variables and 4 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: 47e45363ba, CPU: user 0.03s system 0.00s
+Yosys 0.63 (git sha1 70a11c6bf, ccache clang++ 18.1.3 -O3 -flto -flto) [yowasp/yosys at release-0.63]
+Time spent: 32% 7x opt_expr (0 sec), 17% 5x opt_clean (0 sec), ...

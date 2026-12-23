@@ -1,0 +1,1613 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71+245 (git sha1 db1aa28dd, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+
+-- Running command `read_verilog -formal -sv design.sv; prep -top check -flatten; async2sync; dffunmap; write_smt2 -wires design.smt2' --
+
+1. Executing Verilog-2005 frontend: design.sv
+Parsing formal SystemVerilog input from `design.sv' to AST representation.
+Generating RTLIL representation for module `\meridian_fifo'.
+Generating RTLIL representation for module `\meridian_guard'.
+Generating RTLIL representation for module `\meridian_memory'.
+Generating RTLIL representation for module `\axi_ram'.
+Generating RTLIL representation for module `\axi_register_rd'.
+Generating RTLIL representation for module `\axis_register'.
+Generating RTLIL representation for module `\skidbuffer'.
+Generating RTLIL representation for module `\joint_link'.
+Generating RTLIL representation for module `\check'.
+Successfully finished Verilog frontend.
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \check
+Used module:     \meridian_memory
+Used module:         \axi_register_rd
+Used module:         \axi_ram
+Used module:         \skidbuffer
+Used module:         \meridian_fifo
+Used module:         \axis_register
+Used module:         \meridian_guard
+Used module:     \joint_link
+Parameter \ADDR_WIDTH = 15
+Parameter \AR_REG_TYPE = 0
+Parameter \R_REG_TYPE = 2
+
+2.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\axi_register_rd'.
+Parameter \ADDR_WIDTH = 15
+Parameter \AR_REG_TYPE = 0
+Parameter \R_REG_TYPE = 2
+Generating RTLIL representation for module `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd'.
+Parameter \ADDR_WIDTH = 15
+Parameter \PIPELINE_OUTPUT = 1
+
+2.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\axi_ram'.
+Parameter \ADDR_WIDTH = 15
+Parameter \PIPELINE_OUTPUT = 1
+Generating RTLIL representation for module `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram'.
+Parameter \OPT_OUTREG = 1
+Parameter \DW = 43
+
+2.1.4. Executing AST frontend in derive mode using pre-parsed AST for module `\skidbuffer'.
+Parameter \OPT_OUTREG = 1
+Parameter \DW = 43
+Generating RTLIL representation for module `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer'.
+Parameter \DATA_WIDTH = 43
+Parameter \KEEP_ENABLE = 0
+Parameter \LAST_ENABLE = 0
+Parameter \USER_ENABLE = 0
+Parameter \REG_TYPE = 2
+
+2.1.5. Executing AST frontend in derive mode using pre-parsed AST for module `\axis_register'.
+Parameter \DATA_WIDTH = 43
+Parameter \KEEP_ENABLE = 0
+Parameter \LAST_ENABLE = 0
+Parameter \USER_ENABLE = 0
+Parameter \REG_TYPE = 2
+Generating RTLIL representation for module `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register'.
+Parameter \LINE = 4
+
+2.1.6. Executing AST frontend in derive mode using pre-parsed AST for module `\joint_link'.
+Parameter \LINE = 4
+Generating RTLIL representation for module `$paramod\joint_link\LINE=s32'00000000000000000000000000000100'.
+
+2.1.7. Analyzing design hierarchy..
+Top module:  \check
+Used module:     \meridian_memory
+Used module:         $paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd
+Used module:         $paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram
+Used module:         $paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer
+Used module:         \meridian_fifo
+Used module:         $paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register
+Used module:         \meridian_guard
+Used module:     $paramod\joint_link\LINE=s32'00000000000000000000000000000100
+
+2.1.8. Analyzing design hierarchy..
+Top module:  \check
+Used module:     \meridian_memory
+Used module:         $paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd
+Used module:         $paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram
+Used module:         $paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer
+Used module:         \meridian_fifo
+Used module:         $paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register
+Used module:         \meridian_guard
+Used module:     $paramod\joint_link\LINE=s32'00000000000000000000000000000100
+Removing unused module `\joint_link'.
+Removing unused module `\skidbuffer'.
+Removing unused module `\axis_register'.
+Removing unused module `\axi_register_rd'.
+Removing unused module `\axi_ram'.
+Removed 5 unused modules.
+Module check directly or indirectly contains formal properties -> setting "keep" attribute.
+Module $paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer directly or indirectly contains formal properties -> setting "keep" attribute.
+Module meridian_memory directly or indirectly contains formal properties -> setting "keep" attribute.
+Mapping positional arguments of cell meridian_memory.bufF (meridian_fifo).
+Mapping positional arguments of cell meridian_memory.protect (meridian_guard).
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$design.sv:1919$proc$1013'.
+Found and cleaned up 1 empty switch in `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1577$proc$931'.
+Found and cleaned up 1 empty switch in `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1565$proc$930'.
+Found and cleaned up 1 empty switch in `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1518$proc$929'.
+Found and cleaned up 1 empty switch in `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1505$proc$928'.
+Found and cleaned up 2 empty switches in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:278$proc$784'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:278$proc$784'.
+Cleaned up 7 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 7 switch rules as full_case in process $design.sv:1919$proc$1013 in module $paramod\joint_link\LINE=s32'00000000000000000000000000000100.
+Marked 1 switch rules as full_case in process $design.sv:1248$proc$941 in module $paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.
+Marked 3 switch rules as full_case in process $design.sv:1220$proc$938 in module $paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.
+Marked 1 switch rules as full_case in process $design.sv:1675$proc$871 in module $paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.
+Marked 3 switch rules as full_case in process $design.sv:1578$proc$866 in module $paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.
+Marked 1 switch rules as full_case in process $design.sv:1566$proc$862 in module $paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.
+Marked 2 switch rules as full_case in process $design.sv:1519$proc$854 in module $paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.
+Marked 2 switch rules as full_case in process $design.sv:1506$proc$849 in module $paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.
+Marked 1 switch rules as full_case in process $design.sv:1639$proc$827 in module $paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.
+Removed 1 dead cases from process $design.sv:456$proc$759 in module $paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.
+Marked 5 switch rules as full_case in process $design.sv:456$proc$759 in module $paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.
+Marked 8 switch rules as full_case in process $design.sv:426$proc$682 in module $paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.
+Marked 7 switch rules as full_case in process $design.sv:353$proc$665 in module $paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.
+Marked 2 switch rules as full_case in process $design.sv:971$proc$639 in module $paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.
+Marked 3 switch rules as full_case in process $design.sv:943$proc$636 in module $paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.
+Marked 1 switch rules as full_case in process $design.sv:35$proc$38 in module meridian_guard.
+Marked 3 switch rules as full_case in process $design.sv:12$proc$13 in module meridian_fifo.
+Removed a total of 1 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 4 redundant assignments.
+Promoted 170 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\check.$design.sv:1948$proc$629'.
+  Set init value: \phase = 2'00
+Found init rule in `\check.$design.sv:1947$proc$628'.
+  Set init value: \age = 6'000000
+Found init rule in `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1200$proc$956'.
+  Set init value: \genblk1.temp_m_axis_tuser_reg = 1'0
+Found init rule in `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1199$proc$955'.
+  Set init value: \genblk1.temp_m_axis_tdest_reg = 8'00000000
+Found init rule in `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1198$proc$954'.
+  Set init value: \genblk1.temp_m_axis_tid_reg = 8'00000000
+Found init rule in `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1197$proc$953'.
+  Set init value: \genblk1.temp_m_axis_tlast_reg = 1'0
+Found init rule in `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1196$proc$952'.
+  Set init value: \genblk1.temp_m_axis_tvalid_reg = 1'0
+Found init rule in `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1195$proc$951'.
+  Set init value: \genblk1.temp_m_axis_tkeep_reg = 6'000000
+Found init rule in `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1194$proc$950'.
+  Set init value: \genblk1.temp_m_axis_tdata_reg = 43'0000000000000000000000000000000000000000000
+Found init rule in `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1192$proc$949'.
+  Set init value: \genblk1.m_axis_tuser_reg = 1'0
+Found init rule in `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1191$proc$948'.
+  Set init value: \genblk1.m_axis_tdest_reg = 8'00000000
+Found init rule in `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1190$proc$947'.
+  Set init value: \genblk1.m_axis_tid_reg = 8'00000000
+Found init rule in `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1189$proc$946'.
+  Set init value: \genblk1.m_axis_tlast_reg = 1'0
+Found init rule in `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1188$proc$945'.
+  Set init value: \genblk1.m_axis_tvalid_reg = 1'0
+Found init rule in `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1187$proc$944'.
+  Set init value: \genblk1.m_axis_tkeep_reg = 6'000000
+Found init rule in `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1186$proc$943'.
+  Set init value: \genblk1.m_axis_tdata_reg = 43'0000000000000000000000000000000000000000000
+Found init rule in `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1184$proc$942'.
+  Set init value: \genblk1.s_axis_tready_reg = 1'0
+Found init rule in `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1577$proc$931'.
+  Set init value: \o_data = 43'0000000000000000000000000000000000000000000
+Found init rule in `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1565$proc$930'.
+  Set init value: \LOGIC.REG_OUTPUT.ro_valid = 1'0
+Found init rule in `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1518$proc$929'.
+  Set init value: \LOGIC.r_data = 43'0000000000000000000000000000000000000000000
+Found init rule in `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1505$proc$928'.
+  Set init value: \LOGIC.r_valid = 1'0
+Found init rule in `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1625$proc$927'.
+  Set init value: \f_past_valid = 1'0
+Found init rule in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:328$proc$808'.
+  Set init value: \s_axi_rlast_pipe_reg = 1'0
+Found init rule in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:327$proc$807'.
+  Set init value: \s_axi_rdata_pipe_reg = 0
+Found init rule in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:326$proc$806'.
+  Set init value: \s_axi_rid_pipe_reg = 8'00000000
+Found init rule in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:325$proc$805'.
+  Set init value: \s_axi_rvalid_reg = 1'0
+Found init rule in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:324$proc$804'.
+  Set init value: \s_axi_rlast_reg = 1'0
+Found init rule in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:323$proc$803'.
+  Set init value: \s_axi_rdata_reg = 0
+Found init rule in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:322$proc$802'.
+  Set init value: \s_axi_rid_reg = 8'00000000
+Found init rule in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:321$proc$801'.
+  Set init value: \s_axi_arready_reg = 1'0
+Found init rule in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:320$proc$800'.
+  Set init value: \s_axi_bvalid_reg = 1'0
+Found init rule in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:319$proc$799'.
+  Set init value: \s_axi_bid_reg = 8'00000000
+Found init rule in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:318$proc$798'.
+  Set init value: \s_axi_wready_reg = 1'0
+Found init rule in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:317$proc$797'.
+  Set init value: \s_axi_awready_reg = 1'0
+Found init rule in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:315$proc$796'.
+  Set init value: \write_burst_reg = 2'00
+Found init rule in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:314$proc$795'.
+  Set init value: \write_size_reg = 3'000
+Found init rule in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:313$proc$794'.
+  Set init value: \write_count_reg = 8'00000000
+Found init rule in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:312$proc$793'.
+  Set init value: \write_addr_reg = 15'000000000000000
+Found init rule in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:311$proc$792'.
+  Set init value: \write_id_reg = 8'00000000
+Found init rule in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:310$proc$791'.
+  Set init value: \read_burst_reg = 2'00
+Found init rule in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:309$proc$790'.
+  Set init value: \read_size_reg = 3'000
+Found init rule in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:308$proc$789'.
+  Set init value: \read_count_reg = 8'00000000
+Found init rule in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:307$proc$788'.
+  Set init value: \read_addr_reg = 15'000000000000000
+Found init rule in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:306$proc$787'.
+  Set init value: \read_id_reg = 8'00000000
+Found init rule in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:301$proc$786'.
+  Set init value: \write_state_reg = 2'00
+Found init rule in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:294$proc$785'.
+  Set init value: \read_state_reg = 1'0
+Found init rule in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:329$proc$809'.
+  Set init value: \s_axi_rvalid_pipe_reg = 1'0
+Found init rule in `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:924$proc$652'.
+  Set init value: \genblk2.temp_s_axi_rvalid_reg = 1'0
+Found init rule in `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:923$proc$651'.
+  Set init value: \genblk2.temp_s_axi_ruser_reg = 1'0
+Found init rule in `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:922$proc$650'.
+  Set init value: \genblk2.temp_s_axi_rlast_reg = 1'0
+Found init rule in `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:921$proc$649'.
+  Set init value: \genblk2.temp_s_axi_rresp_reg = 2'00
+Found init rule in `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:920$proc$648'.
+  Set init value: \genblk2.temp_s_axi_rdata_reg = 0
+Found init rule in `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:919$proc$647'.
+  Set init value: \genblk2.temp_s_axi_rid_reg = 8'00000000
+Found init rule in `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:917$proc$646'.
+  Set init value: \genblk2.s_axi_rvalid_reg = 1'0
+Found init rule in `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:916$proc$645'.
+  Set init value: \genblk2.s_axi_ruser_reg = 1'0
+Found init rule in `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:915$proc$644'.
+  Set init value: \genblk2.s_axi_rlast_reg = 1'0
+Found init rule in `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:914$proc$643'.
+  Set init value: \genblk2.s_axi_rresp_reg = 2'00
+Found init rule in `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:913$proc$642'.
+  Set init value: \genblk2.s_axi_rdata_reg = 0
+Found init rule in `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:912$proc$641'.
+  Set init value: \genblk2.s_axi_rid_reg = 8'00000000
+Found init rule in `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:910$proc$640'.
+  Set init value: \genblk2.m_axi_rready_reg = 1'0
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~86 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\check.$design.sv:1948$proc$629'.
+Creating decoders for process `\check.$design.sv:1947$proc$628'.
+Creating decoders for process `\check.$design.sv:1968$proc$603'.
+     1/6: $design.sv:1976$cover$622_EN
+     2/6: $design.sv:1975$assert$620_EN
+     3/6: $design.sv:1974$assert$617_EN
+     4/6: $design.sv:1973$assert$612_EN
+     5/6: $design.sv:1972$assert$607_EN
+     6/6: $0\phase[1:0]
+Creating decoders for process `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$design.sv:1901$proc$1141'.
+Creating decoders for process `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$design.sv:1919$proc$1013'.
+     1/80: $8$lookahead\present$1012[23:0]$1119
+     2/80: $5$bitselwrite$pos$design.sv:1928$962[4:0]$1112
+     3/80: $5\slot$func$design.sv:1928$961.$result[4:0]$1110
+     4/80: $5\slot$func$design.sv:1928$961.k[6:0]$1111
+     5/80: $5$memwr$\tags$design.sv:1928$965_EN[6:0]$1118
+     6/80: $5$memwr$\tags$design.sv:1928$965_DATA[6:0]$1117
+     7/80: $5$memwr$\tags$design.sv:1928$965_ADDR[4:0]$1116
+     8/80: $5\slot$func$design.sv:1928$960.$result[4:0]$1108
+     9/80: $5\slot$func$design.sv:1928$960.k[6:0]$1109
+    10/80: $5$memwr$\cache$design.sv:1928$964_EN[31:0]$1115
+    11/80: $5$memwr$\cache$design.sv:1928$964_DATA[31:0]$1114
+    12/80: $5$memwr$\cache$design.sv:1928$964_ADDR[4:0]$1113
+    13/80: $5\slot$func$design.sv:1928$959.$result[4:0]$1106
+    14/80: $5\slot$func$design.sv:1928$959.k[6:0]$1107
+    15/80: $7$lookahead\present$1012[23:0]$1105
+    16/80: $4$memwr$\tags$design.sv:1928$965_EN[6:0]$1104
+    17/80: $4$memwr$\tags$design.sv:1928$965_DATA[6:0]$1103
+    18/80: $4$memwr$\tags$design.sv:1928$965_ADDR[4:0]$1102
+    19/80: $4$memwr$\cache$design.sv:1928$964_EN[31:0]$1101
+    20/80: $4$memwr$\cache$design.sv:1928$964_DATA[31:0]$1100
+    21/80: $4$memwr$\cache$design.sv:1928$964_ADDR[4:0]$1099
+    22/80: $4$bitselwrite$pos$design.sv:1928$962[4:0]$1098
+    23/80: $4\slot$func$design.sv:1928$961.k[6:0]$1097
+    24/80: $4\slot$func$design.sv:1928$961.$result[4:0]$1096
+    25/80: $4\slot$func$design.sv:1928$960.k[6:0]$1095
+    26/80: $4\slot$func$design.sv:1928$960.$result[4:0]$1094
+    27/80: $4\slot$func$design.sv:1928$959.k[6:0]$1093
+    28/80: $4\slot$func$design.sv:1928$959.$result[4:0]$1092
+    29/80: $6$lookahead\present$1012[23:0]$1090
+    30/80: $3$memwr$\tags$design.sv:1928$965_EN[6:0]$1089
+    31/80: $3$memwr$\tags$design.sv:1928$965_DATA[6:0]$1088
+    32/80: $3$memwr$\tags$design.sv:1928$965_ADDR[4:0]$1087
+    33/80: $3$memwr$\cache$design.sv:1928$964_EN[31:0]$1086
+    34/80: $3$memwr$\cache$design.sv:1928$964_DATA[31:0]$1085
+    35/80: $3$memwr$\cache$design.sv:1928$964_ADDR[4:0]$1084
+    36/80: $3$bitselwrite$pos$design.sv:1928$962[4:0]$1083
+    37/80: $3\slot$func$design.sv:1928$961.k[6:0]$1082
+    38/80: $3\slot$func$design.sv:1928$961.$result[4:0]$1081
+    39/80: $3\slot$func$design.sv:1928$960.k[6:0]$1080
+    40/80: $3\slot$func$design.sv:1928$960.$result[4:0]$1079
+    41/80: $3\slot$func$design.sv:1928$959.k[6:0]$1078
+    42/80: $3\slot$func$design.sv:1928$959.$result[4:0]$1077
+    43/80: $5$lookahead\present$1012[23:0]$1069
+    44/80: $5$bitselwrite$pos$design.sv:1924$958[4:0]$1068
+    45/80: $4$lookahead\present$1012[23:0]$1066
+    46/80: $4$bitselwrite$pos$design.sv:1924$958[4:0]$1065
+    47/80: $3$lookahead\present$1012[23:0]$1063
+    48/80: $3$bitselwrite$pos$design.sv:1924$958[4:0]$1062
+    49/80: $2$lookahead\present$1012[23:0]$1059
+    50/80: $2$bitselwrite$pos$design.sv:1924$958[4:0]$1045
+    51/80: $2$memwr$\tags$design.sv:1928$965_EN[6:0]$1058
+    52/80: $2$memwr$\tags$design.sv:1928$965_DATA[6:0]$1057
+    53/80: $2$memwr$\tags$design.sv:1928$965_ADDR[4:0]$1056
+    54/80: $2$memwr$\cache$design.sv:1928$964_EN[31:0]$1055
+    55/80: $2$memwr$\cache$design.sv:1928$964_DATA[31:0]$1054
+    56/80: $2$memwr$\cache$design.sv:1928$964_ADDR[4:0]$1053
+    57/80: $2$bitselwrite$pos$design.sv:1928$962[4:0]$1052
+    58/80: $2\slot$func$design.sv:1928$961.k[6:0]$1051
+    59/80: $2\slot$func$design.sv:1928$961.$result[4:0]$1050
+    60/80: $2\slot$func$design.sv:1928$960.k[6:0]$1049
+    61/80: $2\slot$func$design.sv:1928$960.$result[4:0]$1048
+    62/80: $2\slot$func$design.sv:1928$959.k[6:0]$1047
+    63/80: $2\slot$func$design.sv:1928$959.$result[4:0]$1046
+    64/80: $1$lookahead\present$1012[23:0]$1044
+    65/80: $1$memwr$\tags$design.sv:1928$965_EN[6:0]$1043
+    66/80: $1$memwr$\tags$design.sv:1928$965_DATA[6:0]$1042
+    67/80: $1$memwr$\tags$design.sv:1928$965_ADDR[4:0]$1041
+    68/80: $1$memwr$\cache$design.sv:1928$964_EN[31:0]$1040
+    69/80: $1$memwr$\cache$design.sv:1928$964_DATA[31:0]$1039
+    70/80: $1$memwr$\cache$design.sv:1928$964_ADDR[4:0]$1038
+    71/80: $1$bitselwrite$pos$design.sv:1928$962[4:0]$1037
+    72/80: $1\slot$func$design.sv:1928$961.k[6:0]$1036
+    73/80: $1\slot$func$design.sv:1928$961.$result[4:0]$1035
+    74/80: $1\slot$func$design.sv:1928$960.k[6:0]$1034
+    75/80: $1\slot$func$design.sv:1928$960.$result[4:0]$1033
+    76/80: $1\slot$func$design.sv:1928$959.k[6:0]$1032
+    77/80: $1\slot$func$design.sv:1928$959.$result[4:0]$1031
+    78/80: $1$bitselwrite$pos$design.sv:1924$958[4:0]$1030
+    79/80: $0\beat[1:0]
+    80/80: $0\phase[2:0]
+Creating decoders for process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1200$proc$956'.
+Creating decoders for process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1199$proc$955'.
+Creating decoders for process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1198$proc$954'.
+Creating decoders for process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1197$proc$953'.
+Creating decoders for process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1196$proc$952'.
+Creating decoders for process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1195$proc$951'.
+Creating decoders for process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1194$proc$950'.
+Creating decoders for process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1192$proc$949'.
+Creating decoders for process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1191$proc$948'.
+Creating decoders for process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1190$proc$947'.
+Creating decoders for process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1189$proc$946'.
+Creating decoders for process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1188$proc$945'.
+Creating decoders for process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1187$proc$944'.
+Creating decoders for process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1186$proc$943'.
+Creating decoders for process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1184$proc$942'.
+Creating decoders for process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1248$proc$941'.
+     1/15: $0\genblk1.temp_m_axis_tvalid_reg[0:0]
+     2/15: $0\genblk1.m_axis_tvalid_reg[0:0]
+     3/15: $0\genblk1.s_axis_tready_reg[0:0]
+     4/15: $0\genblk1.temp_m_axis_tuser_reg[0:0]
+     5/15: $0\genblk1.temp_m_axis_tdest_reg[7:0]
+     6/15: $0\genblk1.temp_m_axis_tid_reg[7:0]
+     7/15: $0\genblk1.temp_m_axis_tlast_reg[0:0]
+     8/15: $0\genblk1.temp_m_axis_tkeep_reg[5:0]
+     9/15: $0\genblk1.temp_m_axis_tdata_reg[42:0]
+    10/15: $0\genblk1.m_axis_tuser_reg[0:0]
+    11/15: $0\genblk1.m_axis_tdest_reg[7:0]
+    12/15: $0\genblk1.m_axis_tid_reg[7:0]
+    13/15: $0\genblk1.m_axis_tlast_reg[0:0]
+    14/15: $0\genblk1.m_axis_tkeep_reg[5:0]
+    15/15: $0\genblk1.m_axis_tdata_reg[42:0]
+Creating decoders for process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1220$proc$938'.
+     1/12: $2\genblk1.store_axis_temp_to_output[0:0]
+     2/12: $3\genblk1.temp_m_axis_tvalid_next[0:0]
+     3/12: $3\genblk1.m_axis_tvalid_next[0:0]
+     4/12: $2\genblk1.store_axis_input_to_output[0:0]
+     5/12: $2\genblk1.m_axis_tvalid_next[0:0]
+     6/12: $2\genblk1.store_axis_input_to_temp[0:0]
+     7/12: $2\genblk1.temp_m_axis_tvalid_next[0:0]
+     8/12: $1\genblk1.store_axis_input_to_temp[0:0]
+     9/12: $1\genblk1.store_axis_input_to_output[0:0]
+    10/12: $1\genblk1.temp_m_axis_tvalid_next[0:0]
+    11/12: $1\genblk1.m_axis_tvalid_next[0:0]
+    12/12: $1\genblk1.store_axis_temp_to_output[0:0]
+Creating decoders for process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1577$proc$931'.
+Creating decoders for process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1565$proc$930'.
+Creating decoders for process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1518$proc$929'.
+Creating decoders for process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1505$proc$928'.
+Creating decoders for process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1625$proc$927'.
+Creating decoders for process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1755$proc$921'.
+     1/1: $design.sv:1757$assert$924_EN
+Creating decoders for process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1739$proc$908'.
+     1/2: $design.sv:1746$assert$915_EN
+     2/2: $design.sv:1743$assert$914_EN
+Creating decoders for process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1710$proc$892'.
+     1/1: $design.sv:1713$assert$899_EN
+Creating decoders for process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1700$proc$887'.
+     1/1: $design.sv:1702$assert$890_EN
+Creating decoders for process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1675$proc$871'.
+     1/2: $design.sv:1683$assert$880_EN
+     2/2: $design.sv:1679$assert$875_EN
+Creating decoders for process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1578$proc$866'.
+     1/1: $0\o_data[42:0]
+Creating decoders for process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1566$proc$862'.
+     1/1: $0\LOGIC.REG_OUTPUT.ro_valid[0:0]
+Creating decoders for process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1519$proc$854'.
+     1/1: $0\LOGIC.r_data[42:0]
+Creating decoders for process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1506$proc$849'.
+     1/1: $0\LOGIC.r_valid[0:0]
+Creating decoders for process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1778$proc$843'.
+     1/1: $design.sv:1780$assert$848_EN
+Creating decoders for process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1639$proc$827'.
+     1/2: $design.sv:1644$assert$836_EN
+     2/2: $design.sv:1642$assert$831_EN
+Creating decoders for process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1629$proc$824'.
+     1/1: $design.sv:1631$assume$826_EN
+Creating decoders for process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1626$proc$823'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:328$proc$808'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:327$proc$807'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:326$proc$806'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:325$proc$805'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:324$proc$804'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:323$proc$803'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:322$proc$802'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:321$proc$801'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:320$proc$800'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:319$proc$799'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:318$proc$798'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:317$proc$797'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:315$proc$796'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:314$proc$795'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:313$proc$794'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:312$proc$793'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:311$proc$792'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:310$proc$791'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:309$proc$790'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:308$proc$789'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:307$proc$788'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:306$proc$787'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:301$proc$786'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:294$proc$785'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:329$proc$809'.
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:513$proc$780'.
+     1/8: $0\s_axi_rvalid_reg[0:0]
+     2/8: $0\s_axi_arready_reg[0:0]
+     3/8: $0\read_state_reg[0:0]
+     4/8: $0\s_axi_rvalid_pipe_reg[0:0]
+     5/8: $0\s_axi_rlast_pipe_reg[0:0]
+     6/8: $0\s_axi_rdata_pipe_reg[31:0]
+     7/8: $0\s_axi_rid_pipe_reg[7:0]
+     8/8: $0\s_axi_rdata_reg[31:0]
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:456$proc$759'.
+     1/29: $4\read_state_next[0:0]
+     2/29: $4\s_axi_arready_next[0:0]
+     3/29: $4\read_addr_next[14:0]
+     4/29: $3\s_axi_arready_next[0:0]
+     5/29: $3\read_state_next[0:0]
+     6/29: $3\read_count_next[7:0]
+     7/29: $3\read_addr_next[14:0]
+     8/29: $2\s_axi_rlast_next[0:0]
+     9/29: $2\s_axi_rid_next[7:0]
+    10/29: $2\s_axi_rvalid_next[0:0]
+    11/29: $2\mem_rd_en[0:0]
+    12/29: $2\read_state_next[0:0]
+    13/29: $2\s_axi_arready_next[0:0]
+    14/29: $2\read_burst_next[1:0]
+    15/29: $2\read_size_next[2:0]
+    16/29: $2\read_count_next[7:0]
+    17/29: $2\read_addr_next[14:0]
+    18/29: $2\read_id_next[7:0]
+    19/29: $1\s_axi_arready_next[0:0]
+    20/29: $1\read_burst_next[1:0]
+    21/29: $1\read_size_next[2:0]
+    22/29: $1\read_count_next[7:0]
+    23/29: $1\read_addr_next[14:0]
+    24/29: $1\read_id_next[7:0]
+    25/29: $1\read_state_next[0:0]
+    26/29: $1\s_axi_rvalid_next[0:0]
+    27/29: $1\s_axi_rlast_next[0:0]
+    28/29: $1\s_axi_rid_next[7:0]
+    29/29: $1\mem_rd_en[0:0]
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+     1/40: $2$memwr$\mem$design.sv:443$660_EN[31:0]$758
+     2/40: $2$memwr$\mem$design.sv:443$660_DATA[31:0]$757
+     3/40: $2$memwr$\mem$design.sv:443$660_ADDR[6:0]$756
+     4/40: $1$memwr$\mem$design.sv:441$659_EN[31:0]$749
+     5/40: $1$memwr$\mem$design.sv:441$659_DATA[31:0]$748
+     6/40: $1$memwr$\mem$design.sv:441$659_ADDR[6:0]$747
+     7/40: $1$memwr$\mem$design.sv:443$660_EN[31:0]$752
+     8/40: $1$memwr$\mem$design.sv:443$660_DATA[31:0]$751
+     9/40: $1$memwr$\mem$design.sv:443$660_ADDR[6:0]$750
+    10/40: $2$memwr$\mem$design.sv:443$658_EN[31:0]$745
+    11/40: $2$memwr$\mem$design.sv:443$658_DATA[31:0]$744
+    12/40: $2$memwr$\mem$design.sv:443$658_ADDR[6:0]$743
+    13/40: $1$memwr$\mem$design.sv:441$657_EN[31:0]$736
+    14/40: $1$memwr$\mem$design.sv:441$657_DATA[31:0]$735
+    15/40: $1$memwr$\mem$design.sv:441$657_ADDR[6:0]$734
+    16/40: $1$memwr$\mem$design.sv:443$658_EN[31:0]$739
+    17/40: $1$memwr$\mem$design.sv:443$658_DATA[31:0]$738
+    18/40: $1$memwr$\mem$design.sv:443$658_ADDR[6:0]$737
+    19/40: $2$memwr$\mem$design.sv:443$656_EN[31:0]$732
+    20/40: $2$memwr$\mem$design.sv:443$656_DATA[31:0]$731
+    21/40: $2$memwr$\mem$design.sv:443$656_ADDR[6:0]$730
+    22/40: $1$memwr$\mem$design.sv:441$655_EN[31:0]$723
+    23/40: $1$memwr$\mem$design.sv:441$655_DATA[31:0]$722
+    24/40: $1$memwr$\mem$design.sv:441$655_ADDR[6:0]$721
+    25/40: $1$memwr$\mem$design.sv:443$656_EN[31:0]$726
+    26/40: $1$memwr$\mem$design.sv:443$656_DATA[31:0]$725
+    27/40: $1$memwr$\mem$design.sv:443$656_ADDR[6:0]$724
+    28/40: $2$memwr$\mem$design.sv:443$654_EN[31:0]$719
+    29/40: $2$memwr$\mem$design.sv:443$654_DATA[31:0]$718
+    30/40: $2$memwr$\mem$design.sv:443$654_ADDR[6:0]$717
+    31/40: $1$memwr$\mem$design.sv:441$653_EN[31:0]$710
+    32/40: $1$memwr$\mem$design.sv:441$653_DATA[31:0]$709
+    33/40: $1$memwr$\mem$design.sv:441$653_ADDR[6:0]$708
+    34/40: $1$memwr$\mem$design.sv:443$654_EN[31:0]$713
+    35/40: $1$memwr$\mem$design.sv:443$654_DATA[31:0]$712
+    36/40: $1$memwr$\mem$design.sv:443$654_ADDR[6:0]$711
+    37/40: $0\s_axi_bvalid_reg[0:0]
+    38/40: $0\s_axi_wready_reg[0:0]
+    39/40: $0\s_axi_awready_reg[0:0]
+    40/40: $0\write_state_reg[1:0]
+Creating decoders for process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:353$proc$665'.
+     1/41: $6\write_state_next[1:0]
+     2/41: $6\s_axi_awready_next[0:0]
+     3/41: $5\s_axi_bvalid_next[0:0]
+     4/41: $5\s_axi_bid_next[7:0]
+     5/41: $5\write_state_next[1:0]
+     6/41: $5\s_axi_awready_next[0:0]
+     7/41: $4\s_axi_bvalid_next[0:0]
+     8/41: $4\s_axi_bid_next[7:0]
+     9/41: $4\write_state_next[1:0]
+    10/41: $3\s_axi_bvalid_next[0:0]
+    11/41: $3\s_axi_bid_next[7:0]
+    12/41: $4\s_axi_wready_next[0:0]
+    13/41: $4\s_axi_awready_next[0:0]
+    14/41: $4\write_addr_next[14:0]
+    15/41: $2\s_axi_bvalid_next[0:0]
+    16/41: $2\s_axi_bid_next[7:0]
+    17/41: $3\s_axi_wready_next[0:0]
+    18/41: $3\s_axi_awready_next[0:0]
+    19/41: $3\write_state_next[1:0]
+    20/41: $3\write_count_next[7:0]
+    21/41: $3\write_addr_next[14:0]
+    22/41: $2\mem_wr_en[0:0]
+    23/41: $2\write_state_next[1:0]
+    24/41: $2\s_axi_wready_next[0:0]
+    25/41: $2\s_axi_awready_next[0:0]
+    26/41: $2\write_burst_next[1:0]
+    27/41: $2\write_size_next[2:0]
+    28/41: $2\write_count_next[7:0]
+    29/41: $2\write_addr_next[14:0]
+    30/41: $2\write_id_next[7:0]
+    31/41: $1\s_axi_wready_next[0:0]
+    32/41: $1\s_axi_awready_next[0:0]
+    33/41: $1\write_burst_next[1:0]
+    34/41: $1\write_size_next[2:0]
+    35/41: $1\write_count_next[7:0]
+    36/41: $1\write_addr_next[14:0]
+    37/41: $1\write_id_next[7:0]
+    38/41: $1\write_state_next[1:0]
+    39/41: $1\s_axi_bvalid_next[0:0]
+    40/41: $1\s_axi_bid_next[7:0]
+    41/41: $1\mem_wr_en[0:0]
+Creating decoders for process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:924$proc$652'.
+Creating decoders for process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:923$proc$651'.
+Creating decoders for process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:922$proc$650'.
+Creating decoders for process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:921$proc$649'.
+Creating decoders for process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:920$proc$648'.
+Creating decoders for process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:919$proc$647'.
+Creating decoders for process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:917$proc$646'.
+Creating decoders for process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:916$proc$645'.
+Creating decoders for process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:915$proc$644'.
+Creating decoders for process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:914$proc$643'.
+Creating decoders for process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:913$proc$642'.
+Creating decoders for process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:912$proc$641'.
+Creating decoders for process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:910$proc$640'.
+Creating decoders for process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:971$proc$639'.
+     1/13: $0\genblk2.temp_s_axi_rvalid_reg[0:0]
+     2/13: $0\genblk2.s_axi_rvalid_reg[0:0]
+     3/13: $0\genblk2.m_axi_rready_reg[0:0]
+     4/13: $0\genblk2.temp_s_axi_ruser_reg[0:0]
+     5/13: $0\genblk2.temp_s_axi_rlast_reg[0:0]
+     6/13: $0\genblk2.temp_s_axi_rresp_reg[1:0]
+     7/13: $0\genblk2.temp_s_axi_rdata_reg[31:0]
+     8/13: $0\genblk2.temp_s_axi_rid_reg[7:0]
+     9/13: $0\genblk2.s_axi_ruser_reg[0:0]
+    10/13: $0\genblk2.s_axi_rlast_reg[0:0]
+    11/13: $0\genblk2.s_axi_rresp_reg[1:0]
+    12/13: $0\genblk2.s_axi_rdata_reg[31:0]
+    13/13: $0\genblk2.s_axi_rid_reg[7:0]
+Creating decoders for process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:943$proc$636'.
+     1/12: $2\genblk2.store_axi_r_temp_to_output[0:0]
+     2/12: $3\genblk2.temp_s_axi_rvalid_next[0:0]
+     3/12: $3\genblk2.s_axi_rvalid_next[0:0]
+     4/12: $2\genblk2.store_axi_r_input_to_output[0:0]
+     5/12: $2\genblk2.s_axi_rvalid_next[0:0]
+     6/12: $2\genblk2.store_axi_r_input_to_temp[0:0]
+     7/12: $2\genblk2.temp_s_axi_rvalid_next[0:0]
+     8/12: $1\genblk2.store_axi_r_input_to_temp[0:0]
+     9/12: $1\genblk2.store_axi_r_input_to_output[0:0]
+    10/12: $1\genblk2.temp_s_axi_rvalid_next[0:0]
+    11/12: $1\genblk2.s_axi_rvalid_next[0:0]
+    12/12: $1\genblk2.store_axi_r_temp_to_output[0:0]
+Creating decoders for process `\meridian_guard.$design.sv:35$proc$38'.
+     1/2: $0\pending[0:0]
+     2/2: $0\active[0:0]
+Creating decoders for process `\meridian_fifo.$design.sv:12$proc$13'.
+     1/9: $2$memwr$\words$design.sv:15$2_EN[42:0]$22
+     2/9: $2$memwr$\words$design.sv:15$2_DATA[42:0]$21
+     3/9: $2$memwr$\words$design.sv:15$2_ADDR[0:0]$20
+     4/9: $0\count[1:0]
+     5/9: $1$memwr$\words$design.sv:15$2_EN[42:0]$19
+     6/9: $1$memwr$\words$design.sv:15$2_DATA[42:0]$18
+     7/9: $1$memwr$\words$design.sv:15$2_ADDR[0:0]$17
+     8/9: $0\wr[0:0]
+     9/9: $0\rd[0:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.\slot$func$design.sv:1901$957.$result' from process `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$design.sv:1901$proc$1141'.
+No latch inferred for signal `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.\genblk1.m_axis_tvalid_next' from process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1220$proc$938'.
+No latch inferred for signal `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.\genblk1.temp_m_axis_tvalid_next' from process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1220$proc$938'.
+No latch inferred for signal `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.\genblk1.store_axis_input_to_output' from process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1220$proc$938'.
+No latch inferred for signal `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.\genblk1.store_axis_input_to_temp' from process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1220$proc$938'.
+No latch inferred for signal `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.\genblk1.store_axis_temp_to_output' from process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1220$proc$938'.
+No latch inferred for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\read_state_next' from process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:456$proc$759'.
+No latch inferred for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\mem_rd_en' from process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:456$proc$759'.
+No latch inferred for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\read_id_next' from process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:456$proc$759'.
+No latch inferred for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\read_addr_next' from process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:456$proc$759'.
+No latch inferred for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\read_count_next' from process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:456$proc$759'.
+No latch inferred for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\read_size_next' from process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:456$proc$759'.
+No latch inferred for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\read_burst_next' from process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:456$proc$759'.
+No latch inferred for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\s_axi_arready_next' from process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:456$proc$759'.
+No latch inferred for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\s_axi_rid_next' from process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:456$proc$759'.
+No latch inferred for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\s_axi_rlast_next' from process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:456$proc$759'.
+No latch inferred for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\s_axi_rvalid_next' from process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:456$proc$759'.
+No latch inferred for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\write_state_next' from process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:353$proc$665'.
+No latch inferred for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\mem_wr_en' from process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:353$proc$665'.
+No latch inferred for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\write_id_next' from process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:353$proc$665'.
+No latch inferred for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\write_addr_next' from process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:353$proc$665'.
+No latch inferred for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\write_count_next' from process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:353$proc$665'.
+No latch inferred for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\write_size_next' from process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:353$proc$665'.
+No latch inferred for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\write_burst_next' from process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:353$proc$665'.
+No latch inferred for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\s_axi_awready_next' from process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:353$proc$665'.
+No latch inferred for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\s_axi_wready_next' from process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:353$proc$665'.
+No latch inferred for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\s_axi_bid_next' from process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:353$proc$665'.
+No latch inferred for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\s_axi_bvalid_next' from process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:353$proc$665'.
+No latch inferred for signal `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.\genblk2.s_axi_rvalid_next' from process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:943$proc$636'.
+No latch inferred for signal `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.\genblk2.temp_s_axi_rvalid_next' from process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:943$proc$636'.
+No latch inferred for signal `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.\genblk2.store_axi_r_input_to_output' from process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:943$proc$636'.
+No latch inferred for signal `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.\genblk2.store_axi_r_input_to_temp' from process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:943$proc$636'.
+No latch inferred for signal `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.\genblk2.store_axi_r_temp_to_output' from process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:943$proc$636'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\check.\phase' using process `\check.$design.sv:1968$proc$603'.
+  created $dff cell `$procdff$2968' with positive edge clock.
+Creating register for signal `\check.\age' using process `\check.$design.sv:1968$proc$603'.
+  created $dff cell `$procdff$2969' with positive edge clock.
+Creating register for signal `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.\phase' using process `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$design.sv:1919$proc$1013'.
+  created $dff cell `$procdff$2970' with positive edge clock.
+Creating register for signal `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.\beat' using process `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$design.sv:1919$proc$1013'.
+  created $dff cell `$procdff$2971' with positive edge clock.
+Creating register for signal `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.\present' using process `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$design.sv:1919$proc$1013'.
+  created $dff cell `$procdff$2972' with positive edge clock.
+Creating register for signal `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$bitselwrite$pos$design.sv:1924$958' using process `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$design.sv:1919$proc$1013'.
+  created $dff cell `$procdff$2973' with positive edge clock.
+Creating register for signal `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.\slot$func$design.sv:1928$959.$result' using process `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$design.sv:1919$proc$1013'.
+  created $dff cell `$procdff$2974' with positive edge clock.
+Creating register for signal `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.\slot$func$design.sv:1928$959.k' using process `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$design.sv:1919$proc$1013'.
+  created $dff cell `$procdff$2975' with positive edge clock.
+Creating register for signal `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.\slot$func$design.sv:1928$960.$result' using process `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$design.sv:1919$proc$1013'.
+  created $dff cell `$procdff$2976' with positive edge clock.
+Creating register for signal `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.\slot$func$design.sv:1928$960.k' using process `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$design.sv:1919$proc$1013'.
+  created $dff cell `$procdff$2977' with positive edge clock.
+Creating register for signal `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.\slot$func$design.sv:1928$961.$result' using process `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$design.sv:1919$proc$1013'.
+  created $dff cell `$procdff$2978' with positive edge clock.
+Creating register for signal `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.\slot$func$design.sv:1928$961.k' using process `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$design.sv:1919$proc$1013'.
+  created $dff cell `$procdff$2979' with positive edge clock.
+Creating register for signal `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$bitselwrite$pos$design.sv:1928$962' using process `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$design.sv:1919$proc$1013'.
+  created $dff cell `$procdff$2980' with positive edge clock.
+Creating register for signal `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$memwr$\cache$design.sv:1928$964_ADDR' using process `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$design.sv:1919$proc$1013'.
+  created $dff cell `$procdff$2981' with positive edge clock.
+Creating register for signal `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$memwr$\cache$design.sv:1928$964_DATA' using process `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$design.sv:1919$proc$1013'.
+  created $dff cell `$procdff$2982' with positive edge clock.
+Creating register for signal `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$memwr$\cache$design.sv:1928$964_EN' using process `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$design.sv:1919$proc$1013'.
+  created $dff cell `$procdff$2983' with positive edge clock.
+Creating register for signal `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$memwr$\tags$design.sv:1928$965_ADDR' using process `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$design.sv:1919$proc$1013'.
+  created $dff cell `$procdff$2984' with positive edge clock.
+Creating register for signal `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$memwr$\tags$design.sv:1928$965_DATA' using process `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$design.sv:1919$proc$1013'.
+  created $dff cell `$procdff$2985' with positive edge clock.
+Creating register for signal `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$memwr$\tags$design.sv:1928$965_EN' using process `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$design.sv:1919$proc$1013'.
+  created $dff cell `$procdff$2986' with positive edge clock.
+Creating register for signal `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$lookahead\present$1012' using process `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$design.sv:1919$proc$1013'.
+  created $dff cell `$procdff$2987' with positive edge clock.
+Creating register for signal `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.\genblk1.s_axis_tready_reg' using process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1248$proc$941'.
+  created $dff cell `$procdff$2988' with positive edge clock.
+Creating register for signal `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.\genblk1.m_axis_tdata_reg' using process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1248$proc$941'.
+  created $dff cell `$procdff$2989' with positive edge clock.
+Creating register for signal `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.\genblk1.m_axis_tkeep_reg' using process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1248$proc$941'.
+  created $dff cell `$procdff$2990' with positive edge clock.
+Creating register for signal `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.\genblk1.m_axis_tvalid_reg' using process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1248$proc$941'.
+  created $dff cell `$procdff$2991' with positive edge clock.
+Creating register for signal `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.\genblk1.m_axis_tlast_reg' using process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1248$proc$941'.
+  created $dff cell `$procdff$2992' with positive edge clock.
+Creating register for signal `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.\genblk1.m_axis_tid_reg' using process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1248$proc$941'.
+  created $dff cell `$procdff$2993' with positive edge clock.
+Creating register for signal `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.\genblk1.m_axis_tdest_reg' using process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1248$proc$941'.
+  created $dff cell `$procdff$2994' with positive edge clock.
+Creating register for signal `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.\genblk1.m_axis_tuser_reg' using process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1248$proc$941'.
+  created $dff cell `$procdff$2995' with positive edge clock.
+Creating register for signal `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.\genblk1.temp_m_axis_tdata_reg' using process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1248$proc$941'.
+  created $dff cell `$procdff$2996' with positive edge clock.
+Creating register for signal `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.\genblk1.temp_m_axis_tkeep_reg' using process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1248$proc$941'.
+  created $dff cell `$procdff$2997' with positive edge clock.
+Creating register for signal `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.\genblk1.temp_m_axis_tvalid_reg' using process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1248$proc$941'.
+  created $dff cell `$procdff$2998' with positive edge clock.
+Creating register for signal `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.\genblk1.temp_m_axis_tlast_reg' using process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1248$proc$941'.
+  created $dff cell `$procdff$2999' with positive edge clock.
+Creating register for signal `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.\genblk1.temp_m_axis_tid_reg' using process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1248$proc$941'.
+  created $dff cell `$procdff$3000' with positive edge clock.
+Creating register for signal `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.\genblk1.temp_m_axis_tdest_reg' using process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1248$proc$941'.
+  created $dff cell `$procdff$3001' with positive edge clock.
+Creating register for signal `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.\genblk1.temp_m_axis_tuser_reg' using process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1248$proc$941'.
+  created $dff cell `$procdff$3002' with positive edge clock.
+Creating register for signal `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$past$design.sv:1756$821$0' using process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1755$proc$921'.
+  created $dff cell `$procdff$3003' with positive edge clock.
+Creating register for signal `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$past$design.sv:1740$818$0' using process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1739$proc$908'.
+  created $dff cell `$procdff$3004' with positive edge clock.
+Creating register for signal `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$past$design.sv:1742$819$0' using process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1739$proc$908'.
+  created $dff cell `$procdff$3005' with positive edge clock.
+Creating register for signal `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$past$design.sv:1745$820$0' using process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1739$proc$908'.
+  created $dff cell `$procdff$3006' with positive edge clock.
+Creating register for signal `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$past$design.sv:1711$815$0' using process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1710$proc$892'.
+  created $dff cell `$procdff$3007' with positive edge clock.
+Creating register for signal `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$past$design.sv:1711$816$0' using process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1710$proc$892'.
+  created $dff cell `$procdff$3008' with positive edge clock.
+Creating register for signal `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$past$design.sv:1713$817$0' using process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1710$proc$892'.
+  created $dff cell `$procdff$3009' with positive edge clock.
+Creating register for signal `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$past$design.sv:1701$814$0' using process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1700$proc$887'.
+  created $dff cell `$procdff$3010' with positive edge clock.
+Creating register for signal `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$past$design.sv:1680$812$0' using process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1675$proc$871'.
+  created $dff cell `$procdff$3011' with positive edge clock.
+Creating register for signal `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$past$design.sv:1683$813$0' using process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1675$proc$871'.
+  created $dff cell `$procdff$3012' with positive edge clock.
+Creating register for signal `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.\o_data' using process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1578$proc$866'.
+  created $dff cell `$procdff$3013' with positive edge clock.
+Creating register for signal `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.\LOGIC.REG_OUTPUT.ro_valid' using process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1566$proc$862'.
+  created $dff cell `$procdff$3014' with positive edge clock.
+Creating register for signal `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.\LOGIC.r_data' using process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1519$proc$854'.
+  created $dff cell `$procdff$3015' with positive edge clock.
+Creating register for signal `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.\LOGIC.r_valid' using process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1506$proc$849'.
+  created $dff cell `$procdff$3016' with positive edge clock.
+Creating register for signal `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$past$design.sv:1643$810$0' using process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1639$proc$827'.
+  created $dff cell `$procdff$3017' with positive edge clock.
+Creating register for signal `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$past$design.sv:1644$811$0' using process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1639$proc$827'.
+  created $dff cell `$procdff$3018' with positive edge clock.
+Creating register for signal `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.\f_past_valid' using process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1626$proc$823'.
+  created $dff cell `$procdff$3019' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\read_state_reg' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:513$proc$780'.
+  created $dff cell `$procdff$3020' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\read_id_reg' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:513$proc$780'.
+  created $dff cell `$procdff$3021' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\read_addr_reg' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:513$proc$780'.
+  created $dff cell `$procdff$3022' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\read_count_reg' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:513$proc$780'.
+  created $dff cell `$procdff$3023' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\read_size_reg' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:513$proc$780'.
+  created $dff cell `$procdff$3024' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\read_burst_reg' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:513$proc$780'.
+  created $dff cell `$procdff$3025' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\s_axi_arready_reg' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:513$proc$780'.
+  created $dff cell `$procdff$3026' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\s_axi_rid_reg' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:513$proc$780'.
+  created $dff cell `$procdff$3027' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\s_axi_rdata_reg' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:513$proc$780'.
+  created $dff cell `$procdff$3028' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\s_axi_rlast_reg' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:513$proc$780'.
+  created $dff cell `$procdff$3029' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\s_axi_rvalid_reg' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:513$proc$780'.
+  created $dff cell `$procdff$3030' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\s_axi_rid_pipe_reg' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:513$proc$780'.
+  created $dff cell `$procdff$3031' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\s_axi_rdata_pipe_reg' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:513$proc$780'.
+  created $dff cell `$procdff$3032' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\s_axi_rlast_pipe_reg' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:513$proc$780'.
+  created $dff cell `$procdff$3033' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\s_axi_rvalid_pipe_reg' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:513$proc$780'.
+  created $dff cell `$procdff$3034' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\i' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3035' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\write_state_reg' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3036' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\write_id_reg' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3037' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\write_addr_reg' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3038' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\write_count_reg' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3039' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\write_size_reg' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3040' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\write_burst_reg' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3041' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\s_axi_awready_reg' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3042' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\s_axi_wready_reg' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3043' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\s_axi_bid_reg' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3044' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.\s_axi_bvalid_reg' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3045' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$memwr$\mem$design.sv:441$653_ADDR' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3046' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$memwr$\mem$design.sv:441$653_DATA' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3047' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$memwr$\mem$design.sv:441$653_EN' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3048' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$memwr$\mem$design.sv:443$654_ADDR' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3049' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$memwr$\mem$design.sv:443$654_DATA' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3050' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$memwr$\mem$design.sv:443$654_EN' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3051' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$memwr$\mem$design.sv:441$655_ADDR' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3052' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$memwr$\mem$design.sv:441$655_DATA' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3053' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$memwr$\mem$design.sv:441$655_EN' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3054' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$memwr$\mem$design.sv:443$656_ADDR' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3055' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$memwr$\mem$design.sv:443$656_DATA' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3056' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$memwr$\mem$design.sv:443$656_EN' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3057' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$memwr$\mem$design.sv:441$657_ADDR' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3058' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$memwr$\mem$design.sv:441$657_DATA' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3059' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$memwr$\mem$design.sv:441$657_EN' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3060' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$memwr$\mem$design.sv:443$658_ADDR' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3061' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$memwr$\mem$design.sv:443$658_DATA' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3062' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$memwr$\mem$design.sv:443$658_EN' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3063' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$memwr$\mem$design.sv:441$659_ADDR' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3064' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$memwr$\mem$design.sv:441$659_DATA' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3065' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$memwr$\mem$design.sv:441$659_EN' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3066' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$memwr$\mem$design.sv:443$660_ADDR' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3067' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$memwr$\mem$design.sv:443$660_DATA' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3068' with positive edge clock.
+Creating register for signal `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$memwr$\mem$design.sv:443$660_EN' using process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+  created $dff cell `$procdff$3069' with positive edge clock.
+Creating register for signal `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.\genblk2.m_axi_rready_reg' using process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:971$proc$639'.
+  created $dff cell `$procdff$3070' with positive edge clock.
+Creating register for signal `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.\genblk2.s_axi_rid_reg' using process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:971$proc$639'.
+  created $dff cell `$procdff$3071' with positive edge clock.
+Creating register for signal `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.\genblk2.s_axi_rdata_reg' using process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:971$proc$639'.
+  created $dff cell `$procdff$3072' with positive edge clock.
+Creating register for signal `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.\genblk2.s_axi_rresp_reg' using process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:971$proc$639'.
+  created $dff cell `$procdff$3073' with positive edge clock.
+Creating register for signal `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.\genblk2.s_axi_rlast_reg' using process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:971$proc$639'.
+  created $dff cell `$procdff$3074' with positive edge clock.
+Creating register for signal `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.\genblk2.s_axi_ruser_reg' using process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:971$proc$639'.
+  created $dff cell `$procdff$3075' with positive edge clock.
+Creating register for signal `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.\genblk2.s_axi_rvalid_reg' using process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:971$proc$639'.
+  created $dff cell `$procdff$3076' with positive edge clock.
+Creating register for signal `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.\genblk2.temp_s_axi_rid_reg' using process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:971$proc$639'.
+  created $dff cell `$procdff$3077' with positive edge clock.
+Creating register for signal `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.\genblk2.temp_s_axi_rdata_reg' using process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:971$proc$639'.
+  created $dff cell `$procdff$3078' with positive edge clock.
+Creating register for signal `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.\genblk2.temp_s_axi_rresp_reg' using process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:971$proc$639'.
+  created $dff cell `$procdff$3079' with positive edge clock.
+Creating register for signal `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.\genblk2.temp_s_axi_rlast_reg' using process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:971$proc$639'.
+  created $dff cell `$procdff$3080' with positive edge clock.
+Creating register for signal `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.\genblk2.temp_s_axi_ruser_reg' using process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:971$proc$639'.
+  created $dff cell `$procdff$3081' with positive edge clock.
+Creating register for signal `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.\genblk2.temp_s_axi_rvalid_reg' using process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:971$proc$639'.
+  created $dff cell `$procdff$3082' with positive edge clock.
+Creating register for signal `\meridian_guard.\active' using process `\meridian_guard.$design.sv:35$proc$38'.
+  created $dff cell `$procdff$3083' with positive edge clock.
+Creating register for signal `\meridian_guard.\pending' using process `\meridian_guard.$design.sv:35$proc$38'.
+  created $dff cell `$procdff$3084' with positive edge clock.
+Creating register for signal `\meridian_fifo.\rd' using process `\meridian_fifo.$design.sv:12$proc$13'.
+  created $dff cell `$procdff$3085' with positive edge clock.
+Creating register for signal `\meridian_fifo.\wr' using process `\meridian_fifo.$design.sv:12$proc$13'.
+  created $dff cell `$procdff$3086' with positive edge clock.
+Creating register for signal `\meridian_fifo.\count' using process `\meridian_fifo.$design.sv:12$proc$13'.
+  created $dff cell `$procdff$3087' with positive edge clock.
+Creating register for signal `\meridian_fifo.$memwr$\words$design.sv:15$2_ADDR' using process `\meridian_fifo.$design.sv:12$proc$13'.
+  created $dff cell `$procdff$3088' with positive edge clock.
+Creating register for signal `\meridian_fifo.$memwr$\words$design.sv:15$2_DATA' using process `\meridian_fifo.$design.sv:12$proc$13'.
+  created $dff cell `$procdff$3089' with positive edge clock.
+Creating register for signal `\meridian_fifo.$memwr$\words$design.sv:15$2_EN' using process `\meridian_fifo.$design.sv:12$proc$13'.
+  created $dff cell `$procdff$3090' with positive edge clock.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `check.$design.sv:1948$proc$629'.
+Removing empty process `check.$design.sv:1947$proc$628'.
+Found and cleaned up 5 empty switches in `\check.$design.sv:1968$proc$603'.
+Removing empty process `check.$design.sv:1968$proc$603'.
+Removing empty process `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$design.sv:1901$proc$1141'.
+Found and cleaned up 10 empty switches in `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$design.sv:1919$proc$1013'.
+Removing empty process `$paramod\joint_link\LINE=s32'00000000000000000000000000000100.$design.sv:1919$proc$1013'.
+Removing empty process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1200$proc$956'.
+Removing empty process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1199$proc$955'.
+Removing empty process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1198$proc$954'.
+Removing empty process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1197$proc$953'.
+Removing empty process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1196$proc$952'.
+Removing empty process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1195$proc$951'.
+Removing empty process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1194$proc$950'.
+Removing empty process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1192$proc$949'.
+Removing empty process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1191$proc$948'.
+Removing empty process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1190$proc$947'.
+Removing empty process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1189$proc$946'.
+Removing empty process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1188$proc$945'.
+Removing empty process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1187$proc$944'.
+Removing empty process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1186$proc$943'.
+Removing empty process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1184$proc$942'.
+Found and cleaned up 4 empty switches in `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1248$proc$941'.
+Removing empty process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1248$proc$941'.
+Found and cleaned up 3 empty switches in `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1220$proc$938'.
+Removing empty process `$paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.$design.sv:1220$proc$938'.
+Removing empty process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1577$proc$931'.
+Removing empty process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1565$proc$930'.
+Removing empty process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1518$proc$929'.
+Removing empty process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1505$proc$928'.
+Removing empty process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1625$proc$927'.
+Found and cleaned up 1 empty switch in `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1755$proc$921'.
+Removing empty process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1755$proc$921'.
+Found and cleaned up 3 empty switches in `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1739$proc$908'.
+Removing empty process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1739$proc$908'.
+Found and cleaned up 1 empty switch in `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1710$proc$892'.
+Removing empty process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1710$proc$892'.
+Found and cleaned up 1 empty switch in `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1700$proc$887'.
+Removing empty process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1700$proc$887'.
+Found and cleaned up 2 empty switches in `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1675$proc$871'.
+Removing empty process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1675$proc$871'.
+Found and cleaned up 4 empty switches in `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1578$proc$866'.
+Removing empty process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1578$proc$866'.
+Found and cleaned up 2 empty switches in `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1566$proc$862'.
+Removing empty process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1566$proc$862'.
+Found and cleaned up 3 empty switches in `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1519$proc$854'.
+Removing empty process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1519$proc$854'.
+Found and cleaned up 3 empty switches in `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1506$proc$849'.
+Removing empty process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1506$proc$849'.
+Found and cleaned up 1 empty switch in `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1778$proc$843'.
+Removing empty process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1778$proc$843'.
+Found and cleaned up 2 empty switches in `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1639$proc$827'.
+Removing empty process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1639$proc$827'.
+Found and cleaned up 1 empty switch in `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1629$proc$824'.
+Removing empty process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1629$proc$824'.
+Removing empty process `$paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.$design.sv:1626$proc$823'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:328$proc$808'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:327$proc$807'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:326$proc$806'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:325$proc$805'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:324$proc$804'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:323$proc$803'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:322$proc$802'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:321$proc$801'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:320$proc$800'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:319$proc$799'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:318$proc$798'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:317$proc$797'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:315$proc$796'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:314$proc$795'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:313$proc$794'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:312$proc$793'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:311$proc$792'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:310$proc$791'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:309$proc$790'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:308$proc$789'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:307$proc$788'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:306$proc$787'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:301$proc$786'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:294$proc$785'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:329$proc$809'.
+Found and cleaned up 3 empty switches in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:513$proc$780'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:513$proc$780'.
+Found and cleaned up 5 empty switches in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:456$proc$759'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:456$proc$759'.
+Found and cleaned up 9 empty switches in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:426$proc$682'.
+Found and cleaned up 7 empty switches in `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:353$proc$665'.
+Removing empty process `$paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.$design.sv:353$proc$665'.
+Removing empty process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:924$proc$652'.
+Removing empty process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:923$proc$651'.
+Removing empty process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:922$proc$650'.
+Removing empty process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:921$proc$649'.
+Removing empty process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:920$proc$648'.
+Removing empty process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:919$proc$647'.
+Removing empty process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:917$proc$646'.
+Removing empty process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:916$proc$645'.
+Removing empty process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:915$proc$644'.
+Removing empty process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:914$proc$643'.
+Removing empty process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:913$proc$642'.
+Removing empty process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:912$proc$641'.
+Removing empty process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:910$proc$640'.
+Found and cleaned up 4 empty switches in `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:971$proc$639'.
+Removing empty process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:971$proc$639'.
+Found and cleaned up 3 empty switches in `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:943$proc$636'.
+Removing empty process `$paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.$design.sv:943$proc$636'.
+Found and cleaned up 5 empty switches in `\meridian_guard.$design.sv:35$proc$38'.
+Removing empty process `meridian_guard.$design.sv:35$proc$38'.
+Found and cleaned up 4 empty switches in `\meridian_fifo.$design.sv:12$proc$13'.
+Removing empty process `meridian_fifo.$design.sv:12$proc$13'.
+Cleaned up 86 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module check.
+<suppressed ~2 debug messages>
+Optimizing module $paramod\joint_link\LINE=s32'00000000000000000000000000000100.
+<suppressed ~130 debug messages>
+Optimizing module $paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.
+Optimizing module $paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.
+<suppressed ~26 debug messages>
+Optimizing module $paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.
+<suppressed ~48 debug messages>
+Optimizing module $paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.
+Optimizing module meridian_memory.
+Optimizing module meridian_guard.
+Optimizing module meridian_fifo.
+<suppressed ~1 debug messages>
+
+2.3. Executing CHECK pass (checking for obvious problems).
+Checking module check...
+Checking module $paramod\joint_link\LINE=s32'00000000000000000000000000000100...
+Checking module $paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register...
+Checking module $paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer...
+Checking module $paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram...
+Checking module $paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd...
+Checking module meridian_memory...
+Checking module meridian_guard...
+Checking module meridian_fifo...
+Found and reported 0 problems.
+
+2.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\joint_link\LINE=s32'00000000000000000000000000000100.
+Deleting now unused module $paramod$e225f26d2cfd66dc364d0b189c383613a7afb3b3\axis_register.
+Deleting now unused module $paramod$406cd39722e8b13a2d9ff1c886fa7e27fe1a7516\skidbuffer.
+Deleting now unused module $paramod$78104e7646deb95d803ca1393f1df5c1495c3234\axi_ram.
+Deleting now unused module $paramod$b98f9c816eea9f62aab22584aab8c70b6f3f82b4\axi_register_rd.
+Deleting now unused module meridian_memory.
+Deleting now unused module meridian_guard.
+Deleting now unused module meridian_fifo.
+<suppressed ~8 debug messages>
+
+2.5. Executing FUTURE pass.
+
+2.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module check.
+<suppressed ~69 debug messages>
+
+2.7. Executing CHECK pass (checking for obvious problems).
+Checking module check...
+Found and reported 0 problems.
+
+2.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \check..
+Removed 256 unused cells and 1316 unused wires.
+<suppressed ~283 debug messages>
+
+2.9. Executing OPT pass (performing simple optimizations).
+
+2.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module check.
+
+2.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\check'.
+Computing hashes of 841 cells of `\check'.
+Finding duplicate cells in `\check'.
+Computing hashes of 717 cells of `\check'.
+Finding duplicate cells in `\check'.
+Computing hashes of 711 cells of `\check'.
+Finding duplicate cells in `\check'.
+Computing hashes of 710 cells of `\check'.
+Finding duplicate cells in `\check'.
+<suppressed ~393 debug messages>
+Removed a total of 131 cells.
+
+2.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \check..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $flatten\mem.\ram.$procmux$2472.
+    dead port 1/2 on $mux $flatten\mem.\ram.$procmux$2466.
+    dead port 1/2 on $mux $flatten\mem.\ram.$procmux$2460.
+    dead port 1/2 on $mux $flatten\mem.\ram.$procmux$2436.
+    dead port 1/2 on $mux $flatten\mem.\ram.$procmux$2430.
+    dead port 1/2 on $mux $flatten\mem.\ram.$procmux$2424.
+    dead port 1/2 on $mux $flatten\mem.\ram.$procmux$2400.
+    dead port 1/2 on $mux $flatten\mem.\ram.$procmux$2394.
+    dead port 1/2 on $mux $flatten\mem.\ram.$procmux$2388.
+    dead port 1/2 on $mux $flatten\mem.\ram.$procmux$2364.
+    dead port 1/2 on $mux $flatten\mem.\ram.$procmux$2358.
+    dead port 1/2 on $mux $flatten\mem.\ram.$procmux$2352.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2722.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2714.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2706.
+    dead port 1/2 on $mux $flatten\mem.\ram.$procmux$2313.
+    dead port 1/2 on $mux $flatten\mem.\ram.$procmux$2307.
+    dead port 1/2 on $mux $flatten\mem.\ram.$procmux$2301.
+    dead port 1/2 on $mux $flatten\mem.\ram.$procmux$2295.
+    dead port 1/2 on $mux $flatten\mem.\ram.$procmux$2289.
+    dead port 1/2 on $mux $flatten\mem.\ram.$procmux$2283.
+    dead port 1/2 on $mux $flatten\mem.\ram.$procmux$2277.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2271.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2266.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2261.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2256.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2251.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2246.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2241.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2236.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2231.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2229.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2223.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2221.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2215.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2213.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2730.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2698.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2690.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2683.
+    dead port 2/2 on $mux $flatten\mem.\bridge.$procmux$2892.
+    dead port 2/2 on $mux $flatten\mem.\bridge.$procmux$2886.
+    dead port 2/2 on $mux $flatten\mem.\bridge.$procmux$2880.
+    dead port 2/2 on $mux $flatten\mem.\bridge.$procmux$2874.
+    dead port 1/2 on $mux $flatten\mem.\bridge.$procmux$2868.
+    dead port 1/2 on $mux $flatten\mem.\bridge.$procmux$2862.
+    dead port 1/2 on $mux $flatten\mem.\bridge.$procmux$2856.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2676.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2669.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2510.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2662.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2655.
+    dead port 2/2 on $mux $flatten\link.$procmux$1171.
+    dead port 2/2 on $mux $flatten\link.$procmux$1173.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2641.
+    dead port 2/2 on $mux $flatten\link.$procmux$1175.
+    dead port 2/2 on $mux $flatten\link.$procmux$1178.
+    dead port 2/2 on $mux $flatten\link.$procmux$1227.
+    dead port 2/2 on $mux $flatten\link.$procmux$1229.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2634.
+    dead port 2/2 on $mux $flatten\link.$procmux$1231.
+    dead port 2/2 on $mux $flatten\link.$procmux$1234.
+    dead port 2/2 on $mux $flatten\link.$procmux$1241.
+    dead port 2/2 on $mux $flatten\link.$procmux$1243.
+    dead port 2/2 on $mux $flatten\link.$procmux$1245.
+    dead port 2/2 on $mux $flatten\link.$procmux$1248.
+    dead port 2/2 on $mux $flatten\link.$procmux$1255.
+    dead port 2/2 on $mux $flatten\link.$procmux$1257.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2632.
+    dead port 2/2 on $mux $flatten\link.$procmux$1259.
+    dead port 2/2 on $mux $flatten\link.$procmux$1262.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2624.
+    dead port 2/2 on $mux $flatten\link.$procmux$1297.
+    dead port 2/2 on $mux $flatten\link.$procmux$1299.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2504.
+    dead port 2/2 on $mux $flatten\link.$procmux$1301.
+    dead port 2/2 on $mux $flatten\link.$procmux$1304.
+    dead port 2/2 on $mux $flatten\link.$procmux$1311.
+    dead port 2/2 on $mux $flatten\link.$procmux$1313.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2622.
+    dead port 2/2 on $mux $flatten\link.$procmux$1315.
+    dead port 2/2 on $mux $flatten\link.$procmux$1318.
+    dead port 2/2 on $mux $flatten\link.$procmux$1325.
+    dead port 2/2 on $mux $flatten\link.$procmux$1327.
+    dead port 2/2 on $mux $flatten\link.$procmux$1329.
+    dead port 2/2 on $mux $flatten\link.$procmux$1332.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2614.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2612.
+    dead port 2/2 on $mux $flatten\link.$procmux$1369.
+    dead port 2/2 on $mux $flatten\link.$procmux$1371.
+    dead port 2/2 on $mux $flatten\link.$procmux$1374.
+    dead port 2/2 on $mux $flatten\link.$procmux$1383.
+    dead port 2/2 on $mux $flatten\link.$procmux$1385.
+    dead port 2/2 on $mux $flatten\link.$procmux$1388.
+    dead port 2/2 on $mux $flatten\link.$procmux$1397.
+    dead port 2/2 on $mux $flatten\link.$procmux$1399.
+    dead port 2/2 on $mux $flatten\link.$procmux$1402.
+    dead port 2/2 on $mux $flatten\link.$procmux$1411.
+    dead port 2/2 on $mux $flatten\link.$procmux$1413.
+    dead port 2/2 on $mux $flatten\link.$procmux$1416.
+    dead port 2/2 on $mux $flatten\link.$procmux$1425.
+    dead port 2/2 on $mux $flatten\link.$procmux$1427.
+    dead port 2/2 on $mux $flatten\link.$procmux$1430.
+    dead port 2/2 on $mux $flatten\link.$procmux$1439.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2594.
+    dead port 2/2 on $mux $flatten\link.$procmux$1441.
+    dead port 2/2 on $mux $flatten\link.$procmux$1444.
+    dead port 2/2 on $mux $flatten\link.$procmux$1453.
+    dead port 2/2 on $mux $flatten\link.$procmux$1455.
+    dead port 2/2 on $mux $flatten\link.$procmux$1458.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2592.
+    dead port 2/2 on $mux $flatten\link.$procmux$1564.
+    dead port 2/2 on $mux $flatten\link.$procmux$1567.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2584.
+    dead port 2/2 on $mux $flatten\link.$procmux$1575.
+    dead port 2/2 on $mux $flatten\link.$procmux$1578.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2746.
+    dead port 2/2 on $mux $flatten\link.$procmux$1586.
+    dead port 2/2 on $mux $flatten\link.$procmux$1589.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2582.
+    dead port 2/2 on $mux $flatten\link.$procmux$1597.
+    dead port 2/2 on $mux $flatten\link.$procmux$1600.
+    dead port 2/2 on $mux $flatten\link.$procmux$1608.
+    dead port 2/2 on $mux $flatten\link.$procmux$1611.
+    dead port 2/2 on $mux $flatten\link.$procmux$1619.
+    dead port 2/2 on $mux $flatten\link.$procmux$1622.
+    dead port 2/2 on $mux $flatten\link.$procmux$1630.
+    dead port 2/2 on $mux $flatten\link.$procmux$1633.
+    dead port 2/2 on $mux $flatten\mem.\bufF.$procmux$2927.
+    dead port 2/2 on $mux $flatten\mem.\bufF.$procmux$2933.
+    dead port 2/2 on $mux $flatten\mem.\bufF.$procmux$2939.
+    dead port 1/2 on $mux $flatten\link.$procmux$1720.
+    dead port 2/2 on $mux $flatten\link.$procmux$1725.
+    dead port 2/2 on $mux $flatten\link.$procmux$1728.
+    dead port 2/2 on $mux $flatten\link.$procmux$1758.
+    dead port 2/2 on $mux $flatten\link.$procmux$1761.
+    dead port 2/2 on $mux $flatten\link.$procmux$1785.
+    dead port 2/2 on $mux $flatten\link.$procmux$1788.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2561.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2559.
+    dead port 2/2 on $mux $flatten\link.$procmux$1809.
+    dead port 1/2 on $mux $flatten\mem.\ram.$procmux$2557.
+    dead port 2/2 on $mux $flatten\link.$procmux$1826.
+    dead port 2/2 on $mux $flatten\link.$procmux$1834.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2548.
+    dead port 2/2 on $mux $flatten\link.$procmux$1842.
+    dead port 2/2 on $mux $flatten\link.$procmux$1850.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2546.
+    dead port 2/2 on $mux $flatten\link.$procmux$1858.
+    dead port 1/2 on $mux $flatten\mem.\ram.$procmux$2544.
+    dead port 2/2 on $mux $flatten\link.$procmux$1866.
+    dead port 1/2 on $mux $flatten\mem.\bufA.$procmux$2072.
+    dead port 1/2 on $mux $flatten\mem.\bufA.$procmux$2078.
+    dead port 1/2 on $mux $flatten\mem.\bufA.$procmux$2084.
+    dead port 2/2 on $mux $flatten\mem.\bufA.$procmux$2090.
+    dead port 2/2 on $mux $flatten\mem.\bufA.$procmux$2096.
+    dead port 2/2 on $mux $flatten\mem.\bufA.$procmux$2102.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2535.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2738.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2533.
+    dead port 1/2 on $mux $flatten\mem.\ram.$procmux$2531.
+    dead port 2/2 on $mux $flatten\mem.\bufA.$procmux$2108.
+    dead port 2/2 on $mux $flatten\mem.\ram.$procmux$2516.
+Removed 163 multiplexer ports.
+<suppressed ~533 debug messages>
+
+2.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \check.
+    Consolidated identical input bits for $mux cell $flatten\mem.\ram.$procmux$2385:
+      Old ports: A=0, B=16711680, Y=$flatten\mem.\ram.$procmux$2385_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\mem.\ram.$procmux$2385_Y [16]
+      New connections: { $flatten\mem.\ram.$procmux$2385_Y [31:17] $flatten\mem.\ram.$procmux$2385_Y [15:0] } = { 8'00000000 $flatten\mem.\ram.$procmux$2385_Y [16] $flatten\mem.\ram.$procmux$2385_Y [16] $flatten\mem.\ram.$procmux$2385_Y [16] $flatten\mem.\ram.$procmux$2385_Y [16] $flatten\mem.\ram.$procmux$2385_Y [16] $flatten\mem.\ram.$procmux$2385_Y [16] $flatten\mem.\ram.$procmux$2385_Y [16] 16'0000000000000000 }
+    Consolidated identical input bits for $mux cell $flatten\mem.\ram.$procmux$2367:
+      Old ports: A=0, B=32'11111111000000000000000000000000, Y=$flatten\mem.\ram.$0$memwr$\mem$design.sv:441$659_EN[31:0]$703
+      New ports: A=1'0, B=1'1, Y=$flatten\mem.\ram.$0$memwr$\mem$design.sv:441$659_EN[31:0]$703 [24]
+      New connections: { $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$659_EN[31:0]$703 [31:25] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$659_EN[31:0]$703 [23:0] } = { $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$659_EN[31:0]$703 [24] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$659_EN[31:0]$703 [24] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$659_EN[31:0]$703 [24] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$659_EN[31:0]$703 [24] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$659_EN[31:0]$703 [24] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$659_EN[31:0]$703 [24] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$659_EN[31:0]$703 [24] 24'000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $flatten\mem.\ram.$procmux$2475:
+      Old ports: A=0, B=255, Y=$flatten\mem.\ram.$0$memwr$\mem$design.sv:441$653_EN[31:0]$685
+      New ports: A=1'0, B=1'1, Y=$flatten\mem.\ram.$0$memwr$\mem$design.sv:441$653_EN[31:0]$685 [0]
+      New connections: $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$653_EN[31:0]$685 [31:1] = { 24'000000000000000000000000 $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$653_EN[31:0]$685 [0] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$653_EN[31:0]$685 [0] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$653_EN[31:0]$685 [0] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$653_EN[31:0]$685 [0] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$653_EN[31:0]$685 [0] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$653_EN[31:0]$685 [0] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$653_EN[31:0]$685 [0] }
+    Consolidated identical input bits for $mux cell $flatten\mem.\ram.$procmux$2349:
+      Old ports: A=0, B=32'11111111000000000000000000000000, Y=$flatten\mem.\ram.$procmux$2349_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\mem.\ram.$procmux$2349_Y [24]
+      New connections: { $flatten\mem.\ram.$procmux$2349_Y [31:25] $flatten\mem.\ram.$procmux$2349_Y [23:0] } = { $flatten\mem.\ram.$procmux$2349_Y [24] $flatten\mem.\ram.$procmux$2349_Y [24] $flatten\mem.\ram.$procmux$2349_Y [24] $flatten\mem.\ram.$procmux$2349_Y [24] $flatten\mem.\ram.$procmux$2349_Y [24] $flatten\mem.\ram.$procmux$2349_Y [24] $flatten\mem.\ram.$procmux$2349_Y [24] 24'000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $flatten\mem.\ram.$procmux$2457:
+      Old ports: A=0, B=255, Y=$flatten\mem.\ram.$procmux$2457_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\mem.\ram.$procmux$2457_Y [0]
+      New connections: $flatten\mem.\ram.$procmux$2457_Y [31:1] = { 24'000000000000000000000000 $flatten\mem.\ram.$procmux$2457_Y [0] $flatten\mem.\ram.$procmux$2457_Y [0] $flatten\mem.\ram.$procmux$2457_Y [0] $flatten\mem.\ram.$procmux$2457_Y [0] $flatten\mem.\ram.$procmux$2457_Y [0] $flatten\mem.\ram.$procmux$2457_Y [0] $flatten\mem.\ram.$procmux$2457_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\link.$procmux$1381:
+      Old ports: A=7'0000000, B=$flatten\link.$5$memwr$\tags$design.sv:1928$965_EN[6:0]$1118, Y=$flatten\link.$procmux$1381_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\link.$procmux$1381_Y [0]
+      New connections: $flatten\link.$procmux$1381_Y [6:1] = { $flatten\link.$procmux$1381_Y [0] $flatten\link.$procmux$1381_Y [0] $flatten\link.$procmux$1381_Y [0] $flatten\link.$procmux$1381_Y [0] $flatten\link.$procmux$1381_Y [0] $flatten\link.$procmux$1381_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\mem.\ram.$procmux$2439:
+      Old ports: A=0, B=65280, Y=$flatten\mem.\ram.$0$memwr$\mem$design.sv:441$655_EN[31:0]$691
+      New ports: A=1'0, B=1'1, Y=$flatten\mem.\ram.$0$memwr$\mem$design.sv:441$655_EN[31:0]$691 [8]
+      New connections: { $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$655_EN[31:0]$691 [31:9] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$655_EN[31:0]$691 [7:0] } = { 16'0000000000000000 $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$655_EN[31:0]$691 [8] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$655_EN[31:0]$691 [8] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$655_EN[31:0]$691 [8] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$655_EN[31:0]$691 [8] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$655_EN[31:0]$691 [8] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$655_EN[31:0]$691 [8] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$655_EN[31:0]$691 [8] 8'00000000 }
+    Consolidated identical input bits for $mux cell $flatten\link.$procmux$1423:
+      Old ports: A=0, B=$flatten\link.$5$memwr$\cache$design.sv:1928$964_EN[31:0]$1115, Y=$flatten\link.$procmux$1423_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\link.$procmux$1423_Y [0]
+      New connections: $flatten\link.$procmux$1423_Y [31:1] = { $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] $flatten\link.$procmux$1423_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\mem.\ram.$procmux$2421:
+      Old ports: A=0, B=65280, Y=$flatten\mem.\ram.$procmux$2421_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\mem.\ram.$procmux$2421_Y [8]
+      New connections: { $flatten\mem.\ram.$procmux$2421_Y [31:9] $flatten\mem.\ram.$procmux$2421_Y [7:0] } = { 16'0000000000000000 $flatten\mem.\ram.$procmux$2421_Y [8] $flatten\mem.\ram.$procmux$2421_Y [8] $flatten\mem.\ram.$procmux$2421_Y [8] $flatten\mem.\ram.$procmux$2421_Y [8] $flatten\mem.\ram.$procmux$2421_Y [8] $flatten\mem.\ram.$procmux$2421_Y [8] $flatten\mem.\ram.$procmux$2421_Y [8] 8'00000000 }
+    Consolidated identical input bits for $mux cell $flatten\mem.\ram.$procmux$2403:
+      Old ports: A=0, B=16711680, Y=$flatten\mem.\ram.$0$memwr$\mem$design.sv:441$657_EN[31:0]$697
+      New ports: A=1'0, B=1'1, Y=$flatten\mem.\ram.$0$memwr$\mem$design.sv:441$657_EN[31:0]$697 [16]
+      New connections: { $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$657_EN[31:0]$697 [31:17] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$657_EN[31:0]$697 [15:0] } = { 8'00000000 $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$657_EN[31:0]$697 [16] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$657_EN[31:0]$697 [16] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$657_EN[31:0]$697 [16] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$657_EN[31:0]$697 [16] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$657_EN[31:0]$697 [16] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$657_EN[31:0]$697 [16] $flatten\mem.\ram.$0$memwr$\mem$design.sv:441$657_EN[31:0]$697 [16] 16'0000000000000000 }
+    Consolidated identical input bits for $mux cell $flatten\mem.\bufF.$procmux$2924:
+      Old ports: A=43'0000000000000000000000000000000000000000000, B=43'1111111111111111111111111111111111111111111, Y=$flatten\mem.\bufF.$procmux$2924_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\mem.\bufF.$procmux$2924_Y [0]
+      New connections: $flatten\mem.\bufF.$procmux$2924_Y [42:1] = { $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] $flatten\mem.\bufF.$procmux$2924_Y [0] }
+  Optimizing cells in module \check.
+    Consolidated identical input bits for $mux cell $flatten\mem.\ram.$procmux$2376:
+      Old ports: A=$flatten\mem.\ram.$2$memwr$\mem$design.sv:443$660_EN[31:0]$758, B=0, Y=$flatten\mem.\ram.$0$memwr$\mem$design.sv:443$660_EN[31:0]$706
+      New ports: A=$flatten\mem.\ram.$procmux$2349_Y [24], B=1'0, Y=$flatten\mem.\ram.$0$memwr$\mem$design.sv:443$660_EN[31:0]$706 [24]
+      New connections: { $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$660_EN[31:0]$706 [31:25] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$660_EN[31:0]$706 [23:0] } = { $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$660_EN[31:0]$706 [24] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$660_EN[31:0]$706 [24] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$660_EN[31:0]$706 [24] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$660_EN[31:0]$706 [24] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$660_EN[31:0]$706 [24] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$660_EN[31:0]$706 [24] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$660_EN[31:0]$706 [24] 24'000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $flatten\mem.\ram.$procmux$2448:
+      Old ports: A=$flatten\mem.\ram.$2$memwr$\mem$design.sv:443$656_EN[31:0]$732, B=0, Y=$flatten\mem.\ram.$0$memwr$\mem$design.sv:443$656_EN[31:0]$694
+      New ports: A=$flatten\mem.\ram.$procmux$2421_Y [8], B=1'0, Y=$flatten\mem.\ram.$0$memwr$\mem$design.sv:443$656_EN[31:0]$694 [8]
+      New connections: { $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$656_EN[31:0]$694 [31:9] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$656_EN[31:0]$694 [7:0] } = { 16'0000000000000000 $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$656_EN[31:0]$694 [8] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$656_EN[31:0]$694 [8] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$656_EN[31:0]$694 [8] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$656_EN[31:0]$694 [8] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$656_EN[31:0]$694 [8] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$656_EN[31:0]$694 [8] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$656_EN[31:0]$694 [8] 8'00000000 }
+    Consolidated identical input bits for $mux cell $flatten\link.$procmux$1573:
+      Old ports: A=7'0000000, B=$flatten\link.$4$memwr$\tags$design.sv:1928$965_EN[6:0]$1104, Y=$flatten\link.$procmux$1573_Y
+      New ports: A=1'0, B=$flatten\link.$procmux$1381_Y [0], Y=$flatten\link.$procmux$1573_Y [0]
+      New connections: $flatten\link.$procmux$1573_Y [6:1] = { $flatten\link.$procmux$1573_Y [0] $flatten\link.$procmux$1573_Y [0] $flatten\link.$procmux$1573_Y [0] $flatten\link.$procmux$1573_Y [0] $flatten\link.$procmux$1573_Y [0] $flatten\link.$procmux$1573_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\mem.\ram.$procmux$2412:
+      Old ports: A=$flatten\mem.\ram.$2$memwr$\mem$design.sv:443$658_EN[31:0]$745, B=0, Y=$flatten\mem.\ram.$0$memwr$\mem$design.sv:443$658_EN[31:0]$700
+      New ports: A=$flatten\mem.\ram.$procmux$2385_Y [16], B=1'0, Y=$flatten\mem.\ram.$0$memwr$\mem$design.sv:443$658_EN[31:0]$700 [16]
+      New connections: { $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$658_EN[31:0]$700 [31:17] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$658_EN[31:0]$700 [15:0] } = { 8'00000000 $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$658_EN[31:0]$700 [16] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$658_EN[31:0]$700 [16] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$658_EN[31:0]$700 [16] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$658_EN[31:0]$700 [16] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$658_EN[31:0]$700 [16] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$658_EN[31:0]$700 [16] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$658_EN[31:0]$700 [16] 16'0000000000000000 }
+    Consolidated identical input bits for $mux cell $flatten\link.$procmux$1606:
+      Old ports: A=0, B=$flatten\link.$4$memwr$\cache$design.sv:1928$964_EN[31:0]$1101, Y=$flatten\link.$procmux$1606_Y
+      New ports: A=1'0, B=$flatten\link.$procmux$1423_Y [0], Y=$flatten\link.$procmux$1606_Y [0]
+      New connections: $flatten\link.$procmux$1606_Y [31:1] = { $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] $flatten\link.$procmux$1606_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\mem.\bufF.$procmux$2949:
+      Old ports: A=43'0000000000000000000000000000000000000000000, B=$flatten\mem.\bufF.$2$memwr$\words$design.sv:15$2_EN[42:0]$22, Y=$flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16
+      New ports: A=1'0, B=$flatten\mem.\bufF.$procmux$2924_Y [0], Y=$flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0]
+      New connections: $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [42:1] = { $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] $flatten\mem.\bufF.$0$memwr$\words$design.sv:15$2_EN[42:0]$16 [0] }
+    Consolidated identical input bits for $mux cell $flatten\mem.\ram.$procmux$2484:
+      Old ports: A=$flatten\mem.\ram.$2$memwr$\mem$design.sv:443$654_EN[31:0]$719, B=0, Y=$flatten\mem.\ram.$0$memwr$\mem$design.sv:443$654_EN[31:0]$688
+      New ports: A=$flatten\mem.\ram.$procmux$2457_Y [0], B=1'0, Y=$flatten\mem.\ram.$0$memwr$\mem$design.sv:443$654_EN[31:0]$688 [0]
+      New connections: $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$654_EN[31:0]$688 [31:1] = { 24'000000000000000000000000 $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$654_EN[31:0]$688 [0] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$654_EN[31:0]$688 [0] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$654_EN[31:0]$688 [0] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$654_EN[31:0]$688 [0] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$654_EN[31:0]$688 [0] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$654_EN[31:0]$688 [0] $flatten\mem.\ram.$0$memwr$\mem$design.sv:443$654_EN[31:0]$688 [0] }
+  Optimizing cells in module \check.
+    Consolidated identical input bits for $mux cell $flatten\link.$procmux$1823:
+      Old ports: A=7'0000000, B=$flatten\link.$3$memwr$\tags$design.sv:1928$965_EN[6:0]$1089, Y=$flatten\link.$procmux$1823_Y
+      New ports: A=1'0, B=$flatten\link.$procmux$1573_Y [0], Y=$flatten\link.$procmux$1823_Y [0]
+      New connections: $flatten\link.$procmux$1823_Y [6:1] = { $flatten\link.$procmux$1823_Y [0] $flatten\link.$procmux$1823_Y [0] $flatten\link.$procmux$1823_Y [0] $flatten\link.$procmux$1823_Y [0] $flatten\link.$procmux$1823_Y [0] $flatten\link.$procmux$1823_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\link.$procmux$1847:
+      Old ports: A=0, B=$flatten\link.$3$memwr$\cache$design.sv:1928$964_EN[31:0]$1086, Y=$flatten\link.$procmux$1847_Y
+      New ports: A=1'0, B=$flatten\link.$procmux$1606_Y [0], Y=$flatten\link.$procmux$1847_Y [0]
+      New connections: $flatten\link.$procmux$1847_Y [31:1] = { $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] $flatten\link.$procmux$1847_Y [0] }
+  Optimizing cells in module \check.
+    Consolidated identical input bits for $mux cell $flatten\link.$procmux$1928:
+      Old ports: A=7'0000000, B=$flatten\link.$2$memwr$\tags$design.sv:1928$965_EN[6:0]$1058, Y=$flatten\link.$0$memwr$\tags$design.sv:1928$965_EN[6:0]$1027
+      New ports: A=1'0, B=$flatten\link.$procmux$1823_Y [0], Y=$flatten\link.$0$memwr$\tags$design.sv:1928$965_EN[6:0]$1027 [0]
+      New connections: $flatten\link.$0$memwr$\tags$design.sv:1928$965_EN[6:0]$1027 [6:1] = { $flatten\link.$0$memwr$\tags$design.sv:1928$965_EN[6:0]$1027 [0] $flatten\link.$0$memwr$\tags$design.sv:1928$965_EN[6:0]$1027 [0] $flatten\link.$0$memwr$\tags$design.sv:1928$965_EN[6:0]$1027 [0] $flatten\link.$0$memwr$\tags$design.sv:1928$965_EN[6:0]$1027 [0] $flatten\link.$0$memwr$\tags$design.sv:1928$965_EN[6:0]$1027 [0] $flatten\link.$0$memwr$\tags$design.sv:1928$965_EN[6:0]$1027 [0] }
+    Consolidated identical input bits for $mux cell $flatten\link.$procmux$1937:
+      Old ports: A=0, B=$flatten\link.$2$memwr$\cache$design.sv:1928$964_EN[31:0]$1055, Y=$flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024
+      New ports: A=1'0, B=$flatten\link.$procmux$1847_Y [0], Y=$flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0]
+      New connections: $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [31:1] = { $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] $flatten\link.$0$memwr$\cache$design.sv:1928$964_EN[31:0]$1024 [0] }
+  Optimizing cells in module \check.
+Performed a total of 22 changes.
+
+2.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\check'.
+Computing hashes of 547 cells of `\check'.
+Finding duplicate cells in `\check'.
+Computing hashes of 531 cells of `\check'.
+Finding duplicate cells in `\check'.
+Computing hashes of 529 cells of `\check'.
+Finding duplicate cells in `\check'.
+Computing hashes of 527 cells of `\check'.
+Finding duplicate cells in `\check'.
+Computing hashes of 525 cells of `\check'.
+Finding duplicate cells in `\check'.
+Computing hashes of 524 cells of `\check'.
+Finding duplicate cells in `\check'.
+<suppressed ~69 debug messages>
+Removed a total of 23 cells.
+
+2.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \check..
+Removed 0 unused cells and 316 unused wires.
+<suppressed ~1 debug messages>
+
+2.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module check.
+<suppressed ~19 debug messages>
+
+2.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \check..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~345 debug messages>
+
+2.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \check.
+Performed a total of 0 changes.
+
+2.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\check'.
+Computing hashes of 523 cells of `\check'.
+Finding duplicate cells in `\check'.
+Removed a total of 0 cells.
+
+2.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \check..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module check.
+
+2.9.14. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.9.15. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \check..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~345 debug messages>
+
+2.9.16. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \check.
+Performed a total of 0 changes.
+
+2.9.17. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\check'.
+Computing hashes of 523 cells of `\check'.
+Finding duplicate cells in `\check'.
+Removed a total of 0 cells.
+
+2.9.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \check..
+
+2.9.19. Executing OPT_EXPR pass (perform const folding).
+Optimizing module check.
+
+2.9.20. Finished fast OPT passes. (There is nothing left to do.)
+
+2.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 30 bits (of 32) from port B of cell check.$design.sv:1949$ge$591 ($ge).
+Removed top 1 bits (of 2) from port B of cell check.$design.sv:1953$eq$595 ($eq).
+Removed top 28 bits (of 32) from mux cell check.$design.sv:1953$ternary$597 ($mux).
+Removed top 31 bits (of 32) from port B of cell check.$design.sv:1969$add$604 ($add).
+Removed top 26 bits (of 32) from port Y of cell check.$design.sv:1969$add$604 ($add).
+Removed top 31 bits (of 32) from port B of cell check.$design.sv:1970$add$606 ($add).
+Removed top 30 bits (of 32) from port Y of cell check.$design.sv:1970$add$606 ($add).
+Removed top 1 bits (of 4) from port B of cell check.$design.sv:1976$eq$624 ($eq).
+Removed top 25 bits (of 32) from port B of cell check.$flatten\link.$design.sv:1896$ge$1146 ($ge).
+Removed top 27 bits (of 32) from port B of cell check.$flatten\link.$design.sv:1896$lt$1145 ($lt).
+Removed top 31 bits (of 32) from port B of cell check.$flatten\link.$design.sv:1930$add$1136 ($add).
+Removed top 30 bits (of 32) from port Y of cell check.$flatten\link.$design.sv:1930$add$1136 ($add).
+Converting cell check.$flatten\link.$design.sv:1928$neg$1129 ($neg) from signed to unsigned.
+Removed top 1 bits (of 6) from port A of cell check.$flatten\link.$design.sv:1928$neg$1129 ($neg).
+Removed top 25 bits (of 32) from port B of cell check.$flatten\link.$design.sv:1896$ge$1121 ($ge).
+Removed top 27 bits (of 32) from port B of cell check.$flatten\link.$design.sv:1896$lt$1120 ($lt).
+Converting cell check.$flatten\link.$design.sv:1924$neg$1070 ($neg) from signed to unsigned.
+Removed top 1 bits (of 6) from port A of cell check.$flatten\link.$design.sv:1924$neg$1070 ($neg).
+Removed top 1 bits (of 3) from port B of cell check.$flatten\link.$design.sv:1912$eq$989 ($eq).
+Removed top 1 bits (of 3) from port B of cell check.$flatten\link.$design.sv:1909$eq$987 ($eq).
+Removed top 2 bits (of 3) from port B of cell check.$flatten\link.$design.sv:1906$eq$984 ($eq).
+Removed top 31 bits (of 32) from port A of cell check.$flatten\mem.\ram.$design.sv:393$shl$674 ($shl).
+Removed top 17 bits (of 32) from port Y of cell check.$flatten\mem.\ram.$design.sv:393$add$675 ($add).
+Removed top 17 bits (of 32) from port B of cell check.$flatten\mem.\ram.$design.sv:393$add$675 ($add).
+Removed top 31 bits (of 32) from port B of cell check.$flatten\mem.\ram.$design.sv:395$sub$676 ($sub).
+Removed top 24 bits (of 32) from port Y of cell check.$flatten\mem.\ram.$design.sv:395$sub$676 ($sub).
+Removed top 31 bits (of 32) from port B of cell check.$flatten\mem.\ram.$design.sv:396$gt$677 ($gt).
+Removed top 31 bits (of 32) from port A of cell check.$flatten\mem.\ram.$design.sv:497$shl$776 ($shl).
+Removed top 17 bits (of 32) from port Y of cell check.$flatten\mem.\ram.$design.sv:497$add$777 ($add).
+Removed top 17 bits (of 32) from port B of cell check.$flatten\mem.\ram.$design.sv:497$add$777 ($add).
+Removed top 31 bits (of 32) from port B of cell check.$flatten\mem.\ram.$design.sv:499$sub$778 ($sub).
+Removed top 24 bits (of 32) from port Y of cell check.$flatten\mem.\ram.$design.sv:499$sub$778 ($sub).
+Removed top 31 bits (of 32) from port B of cell check.$flatten\mem.\ram.$design.sv:500$gt$779 ($gt).
+Removed top 30 bits (of 32) from port B of cell check.$flatten\mem.\bufF.$design.sv:9$lt$8 ($lt).
+Removed top 1 bits (of 2) from mux cell check.$flatten\mem.\ram.$procmux$2696 ($mux).
+Removed top 1 bits (of 2) from port B of cell check.$flatten\mem.\ram.$procmux$2799_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell check.$flatten\mem.\bufF.$procmux$2943_CMP0 ($eq).
+Removed top 17 bits (of 32) from port Y of cell check.$flatten\mem.\ram.$design.sv:393$shl$674 ($shl).
+Removed top 17 bits (of 32) from port Y of cell check.$flatten\mem.\ram.$design.sv:497$shl$776 ($shl).
+Removed top 8 bits (of 32) from wire check.$flatten\mem.\ram.$2$memwr$\mem$design.sv:443$658_EN[31:0]$745.
+Removed top 16 bits (of 32) from wire check.$flatten\mem.\ram.$2$memwr$\mem$design.sv:443$656_EN[31:0]$732.
+Removed top 30 bits (of 32) from wire check.$flatten\link.$design.sv:1930$add$1136_Y.
+Removed top 24 bits (of 32) from wire check.$flatten\mem.\ram.$2$memwr$\mem$design.sv:443$654_EN[31:0]$719.
+Removed top 8 bits (of 32) from wire check.$flatten\mem.\ram.$0$memwr$\mem$design.sv:443$658_EN[31:0]$700.
+Removed top 16 bits (of 32) from wire check.$flatten\mem.\ram.$0$memwr$\mem$design.sv:443$656_EN[31:0]$694.
+Removed top 24 bits (of 32) from wire check.$flatten\mem.\ram.$0$memwr$\mem$design.sv:443$654_EN[31:0]$688.
+Removed top 24 bits (of 32) from wire check.$flatten\mem.\ram.$0$memwr$\mem$design.sv:441$653_EN[31:0]$685.
+Removed top 24 bits (of 32) from wire check.$flatten\mem.\ram.$design.sv:395$sub$676_Y.
+Removed top 17 bits (of 32) from wire check.$flatten\mem.\ram.$design.sv:393$add$675_Y.
+Removed top 17 bits (of 32) from wire check.$flatten\mem.\ram.$design.sv:393$shl$674_Y.
+Removed top 1 bits (of 2) from wire check.$flatten\mem.\ram.$2\write_state_next[1:0].
+Removed top 24 bits (of 32) from wire check.$flatten\mem.\ram.$design.sv:499$sub$778_Y.
+Removed top 17 bits (of 32) from wire check.$flatten\mem.\ram.$design.sv:497$add$777_Y.
+Removed top 17 bits (of 32) from wire check.$flatten\mem.\ram.$design.sv:497$shl$776_Y.
+Removed top 30 bits (of 32) from wire check.$design.sv:1970$add$606_Y.
+Removed top 6 bits (of 15) from wire check.awaddr.
+Removed top 6 bits (of 15) from wire check.araddr.
+Removed top 23 bits (of 32) from wire check.addr.
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \check..
+Removed 0 unused cells and 21 unused wires.
+<suppressed ~1 debug messages>
+
+2.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.13. Executing OPT pass (performing simple optimizations).
+
+2.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module check.
+
+2.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\check'.
+Computing hashes of 512 cells of `\check'.
+Finding duplicate cells in `\check'.
+Computing hashes of 511 cells of `\check'.
+Finding duplicate cells in `\check'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \check..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.13.4. Finished fast OPT passes.
+
+2.14. Executing SORT pass.
+
+2.15. Printing statistics.
+
+=== check ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      722 wires
+     5455 wire bits
+      363 public wires
+     2506 public wire bits
+        1 ports
+        1 port bits
+      511 cells
+        9   $add
+        5   $and
+        4   $anyconst
+       16   $check
+       66   $dff
+       21   $eq
+        3   $ge
+        2   $gt
+       70   $logic_and
+       26   $logic_not
+       11   $logic_or
+        3   $lt
+        4   $mem_v2
+      212   $mux
+        2   $ne
+        2   $neg
+        7   $not
+        6   $or
+       21   $pmux
+        3   $reduce_bool
+        1   $reduce_or
+        8   $scopeinfo
+        3   $shift
+        1   $shiftx
+        2   $shl
+        3   $sub
+
+2.16. Executing CHECK pass (checking for obvious problems).
+Checking module check...
+Found and reported 0 problems.
+
+3. Executing ASYNC2SYNC pass.
+
+4. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+5. Executing SMT2 backend.
+
+5.1. Executing BMUXMAP pass.
+
+5.2. Executing DEMUXMAP pass.
+Creating SMT-LIBv2 representation of module check.
+
+End of script. Logfile hash: 98e4ee0d4f
+Yosys 0.71+245 (git sha1 db1aa28dd, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+Time spent: 3% 7x opt_expr (0 sec), 3% 6x opt_clean (0 sec), ...

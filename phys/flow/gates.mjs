@@ -30,7 +30,8 @@ function compileGateSim(net){
   if(n.RN)expr='('+expr+'&'+ref(n.RN)+')'
   if(n.SN)expr='('+expr+'|~'+ref(n.SN)+')'
   updates.push('q['+i+']='+expr+';')
-  commit.push(ref(n.Q)+'=q['+i+'];'+(n.QN?ref(n.QN)+'=~q['+i+'];':''))
+  assert(n.Q || n.QN,'unconnected register outputs')
+  commit.push((n.Q?ref(n.Q)+'=q['+i+'];':'')+(n.QN?ref(n.QN)+'=~q['+i+'];':''))
  })
  const functions=[]
  for(const statements of [lines,updates,commit]){

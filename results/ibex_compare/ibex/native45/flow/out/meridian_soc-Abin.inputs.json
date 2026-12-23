@@ -1,0 +1,124 @@
+{
+  "cmd": "read_verilog -sv -DSYNTHESIS soc.sv; synth -top meridian_soc -flatten -noabc; dfflibmap -liberty cells.lib; abc -liberty cells.lib -constr load.txt; clean; stat -liberty cells.lib; write_json mapped.json",
+  "rtl": "d99ebaced75f2889c5736339fd687ea2afa223e05d25b76a98091a060e048f9d",
+  "synth": "b6efb039f46f154e658defbebafcb882e8231910dac2e7705dd4a8e4c1b9a609",
+  "library": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+  "ports": {
+    "clk": {
+      "direction": "input",
+      "bits": [
+        2
+      ]
+    },
+    "rstn": {
+      "direction": "input",
+      "bits": [
+        3
+      ]
+    },
+    "load": {
+      "direction": "input",
+      "bits": [
+        4
+      ]
+    },
+    "index": {
+      "direction": "input",
+      "bits": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "word": {
+      "direction": "input",
+      "bits": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ]
+    },
+    "trap": {
+      "direction": "output",
+      "bits": [
+        44
+      ]
+    },
+    "done": {
+      "direction": "output",
+      "bits": [
+        45
+      ]
+    },
+    "result": {
+      "direction": "output",
+      "bits": [
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77
+      ]
+    }
+  }
+}

@@ -9,13 +9,13 @@ function trace(top,cycles,periodPs,vars){
  }
  return lines.join('\n')+'\n)))\n'
 }
-const arg=process.argv[2], d=arg+'/result/'
+const arg=process.argv[2], d=process.argv[5] ? process.argv[5]+'/' : arg+'/result/'
 const get=f=>fs.readFileSync(f,'utf8')
 const programRoot=process.argv[3]||(arg.split('/').includes('full')?'../unified-mixed':'rebuild')
 const filename=process.argv[4]||'final.v'
 assert(['grt.v','final.v'].includes(filename))
 const batch=JSON.parse(get(programRoot+'/flow/results/Abin/batch.json'))
-assert.equal(batch.length,32)
+assert(batch.length>0)
 const lib=get('../phys/flow/lab/Nangate45.lib'), netlist=get(d+filename).replaceAll('\\','')
 const libs={},drivers=new Map(),names=['',''],index=new Map(),regs=[],nodes=[],clock=new Set()
 const num=n=>{if(!index.has(n)){index.set(n,names.length);names.push(n)}return index.get(n)}
@@ -45,7 +45,8 @@ for(const [,id,inst,body] of netlist.matchAll(/^\s*(\w+)\s+(\S+)\s*\(([^;]*)\)\s
     else {assert.equal(lib.pins[name].dir,'output');cell.outputs.push(name)}
  }
  if(id.startsWith('DFF')){
-    assert(/^DFF_X/.test(id))
+    assert(/^DFF(?:R|S|RS)?_X/.test(id)&&cell.nets.D&&cell.nets.CK)
+    assert(cell.nets.Q||cell.nets.QN)
     regs.push(cell)
     for(const q of cell.outputs)roots.add(cell.nets[q])
  } else if(cell.outputs.length===1){
@@ -81,15 +82,19 @@ for(const r of regs)assert(clock.has(r.nets.CK),'unexpected clock')
 const size=names.length,sim=compileGateSim({nodes,regs,size})
 const s=new Int32Array(size),prev=new Int32Array(size),q=new Int32Array(regs.length)
 const high=new Float64Array(size),toggle=new Float64Array(size)
-let mask=-1,total=0,seen=0
+let total=0,seen=0
 const commits=[]
+for(let offset=0;offset<batch.length;offset+=32){
+const chunk=batch.slice(offset,offset+32)
+let mask=chunk.length===32?-1:(1<<chunk.length)-1
+s.fill(0);q.fill(0);prev.fill(0)
 for(const r of regs)if(r.nets.QN)s[r.nets.QN]=-1
 for(let t=-127;t<50000 && mask;t++){
  s[rst]=t>0?-1:0;s[load]=t>0?0:-1
  for(let i=0;i<7;i++)s[ix[i]]=t<=0&&((t+127)>>i&1)?-1:0
  for(let i=0;i<32;i++){
     let v=0
-    if(t<=0)for(let j=0;j<32;j++)v|=(batch[j].words[t+127]>>>i&1)<<j
+    if(t<=0)for(let j=0;j<chunk.length;j++)v|=(chunk[j].words[t+127]>>>i&1)<<j
     s[word[i]]=v
  }
  sim(s,q,0)
@@ -102,16 +107,19 @@ for(let t=-127;t<50000 && mask;t++){
    prev.set(s)
    assert.equal(s[trap]&mask,0,'trap '+t)
    const retired=mask&s[done]
-   for(let j=0;j<32;j++)if(retired>>>j&1){
+   for(let j=0;j<chunk.length;j++)if(retired>>>j&1){
       const z=result.reduce((x,n,i)=>x|((s[n]>>>j&1)<<i),0)
-      assert.deepEqual([t,z],[batch[j].cycles,batch[j].gold])
-      commits.push({index:j,cycle:t,value:z});seen++
+      assert.deepEqual([t,z],[chunk[j].cycles,chunk[j].gold])
+      commits.push({index:offset+j,cycle:t,value:z});seen++
    }
    mask&=~retired
  }
  sim(s,q,1);sim(s,q,2)
 }
-assert.equal(seen,32)
+assert.equal(mask,0)
+}
+assert.equal(seen,batch.length)
+assert.equal(total,batch.reduce((a,x)=>a+x.cycles,0))
 const vars=[]
 for(let n=2;n<size;n++)vars.push([names[n].replace(/[[\]]/g,m=>'\\'+m),clock.has(n)?total/2:high[n],clock.has(n)?2*total:toggle[n]])
 if(filename==='final.v')fs.writeFileSync(d+'post.saif',trace('meridian_soc',total,5000,vars))

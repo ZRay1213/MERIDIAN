@@ -3,6 +3,7 @@ from discover import discover,holdout
 from diagnose import observer
 from formal import bmc
 from certify import combinational
+from mul_observer import monitor,validate
 def simulation(r,key,h,arch,batch):
     d=r/'flow/results'/key
     link,soc=design(h,arch)
@@ -23,9 +24,10 @@ def simulation(r,key,h,arch,batch):
    end
    if(done)$display("EVENTS %0d %0d %0d",j,reads,mults);
  end""")
-    put(d/'tb.sv',tb)
+    put(d/'tb.sv',monitor(tb,arch))
     cmd(d,'build',['iverilog','-g2012','-s','tb','-o','sim.vvp','soc.sv','observer.sv','tb.sv'])
     log=cmd(d,'rtl',['vvp','sim.vvp'],limit=480)
+    validate(log,batch)
     got=re.findall(r'COMMIT (\d+) (\d+) (\w+)',log)
     events={int(i):(int(a),int(b)) for i,a,b in re.findall(r'EVENTS (\d+) (\d+) (\d+)',log)}
     check(len(got)==len(events)==len(batch),'incomplete output')
@@ -37,7 +39,7 @@ def simulation(r,key,h,arch,batch):
     rows(d/'commits.csv',[{k:v for k,v in t.items() if k not in ('a','b','words')} for t in batch])
     print('RTL',key,len(batch),sum(t['cycles']for t in batch),flush=True)
 def prepare(r,j,model,arch):
-    a=js(j);batch,shapes=lower_tasks(a);dump(r/'input.json',a)
+    a=js(j);batch,shapes=lower_tasks(a,arch);dump(r/'input.json',a)
     seed=batch[0]['words'][80]&0xffffff00
     d=r/model/'learn'
     m=Target(BASE/'oracles'/(model+'.py'))
@@ -49,7 +51,7 @@ def prepare(r,j,model,arch):
     shutil.copytree(BASE/'flow',r/'flow');shutil.copyfile(BASE/'util.mjs',r/'util.mjs')
     dump(r/'flow/keys.json',[key])
     dump(r/'spec.json',dict(memory=h,encoding='bin',backend=arch,queries=len(js(d/'queries.json')),history_checks=n,
-         supplied={'lhs':'signed int8','rhs':'signed int8','out':'signed int32','tiles':'1..192 MACs per reset','bus':'private 512B RAM, no concurrency','clock':'one domain, synchronous inputs','firmware':'LB LB MUL ADD, store at 96'},shapes=shapes))
+         supplied={'lhs':'signed int8','rhs':'signed int8','out':'signed int32','tiles':'1..128 MACs per reset' if arch=='ibex' else '1..192 MACs per reset','bus':'private 512B RAM, no concurrency','clock':'one domain, synchronous inputs','firmware':'LB LB MUL ADD, store at 96'},shapes=shapes))
     simulation(r,key,h,arch,batch)
     for s in shapes:
         w=s['shape'][1];nums=[t['actual'] for t in batch[s['first']:s['first']+s['count']]]

@@ -1,0 +1,326 @@
+3.2.0
+PHASE_A
+Startpoint: rstn (input port clocked by core)
+Endpoint: g28618 (recovery check against rising-edge clock core)
+Path Group: asynchronous
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock core (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.00000    0.00000 ^ input external delay
+   0.00000    0.00000 ^ rstn (in)
+   0.00000    0.00000 ^ g28618/SN (DFFS_X1)
+              0.00000   data arrival time
+
+   5.00000    5.00000   clock core (rise edge)
+   0.00000    5.00000   clock network delay (ideal)
+   0.00000    5.00000   clock reconvergence pessimism
+              5.00000 ^ g28618/CK (DFFS_X1)
+   0.04793    5.04793   library recovery time
+              5.04793   data required time
+---------------------------------------------------------------
+              5.04793   data required time
+             -0.00000   data arrival time
+---------------------------------------------------------------
+              5.04793   slack (MET)
+
+
+Startpoint: g29021 (rising edge-triggered flip-flop clocked by core)
+Endpoint: g29493 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock core (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.00000    0.00000 ^ g29021/CK (DFFR_X1)
+   0.11140    0.11140 ^ g29021/Q (DFFR_X1)
+   0.02967    0.14108 ^ g7100/Z (BUF_X4)
+   0.03785    0.17892 ^ g7101/Z (BUF_X2)
+   0.04083    0.21976 ^ g7102/Z (BUF_X2)
+   0.04170    0.26146 ^ g7103/Z (BUF_X2)
+   0.04241    0.30387 ^ g7104/Z (BUF_X2)
+   0.04046    0.34433 ^ g7105/Z (BUF_X2)
+   0.04104    0.38537 ^ g7106/Z (BUF_X2)
+   0.04114    0.42651 ^ g7107/Z (BUF_X2)
+   0.06001    0.48652 v g8286/Z (MUX2_X1)
+   0.08416    0.57068 ^ g8287/ZN (AOI222_X1)
+   0.01941    0.59008 v g8288/ZN (AOI21_X1)
+   0.01961    0.60969 ^ g8289/ZN (NAND2_X1)
+   0.02663    0.63632 v g8294/ZN (OAI211_X1)
+   0.11336    0.74968 ^ g8295/ZN (OAI22_X1)
+   0.01286    0.76254 v g9064/ZN (NOR2_X1)
+   0.10309    0.86563 ^ g9069/ZN (AOI21_X1)
+   0.01384    0.87947 v g10265/ZN (NOR2_X1)
+   0.08801    0.96748 ^ g10306/ZN (AOI211_X1)
+   0.06459    1.03207 ^ g10312/Z (XOR2_X1)
+   0.03737    1.06944 v g10724/ZN (OAI33_X1)
+   0.04813    1.11758 ^ g10725/ZN (AOI21_X2)
+   0.02875    1.14633 v g10726/ZN (OAI211_X2)
+   0.04097    1.18730 v g10727/ZN (AND3_X2)
+   0.02917    1.21647 ^ g10728/ZN (OAI21_X2)
+   0.01849    1.23495 v g10729/ZN (AOI21_X1)
+   0.10899    1.34395 ^ g10730/ZN (OAI33_X1)
+   0.04112    1.38507 v g10731/ZN (OAI211_X1)
+   0.04953    1.43459 v g10732/ZN (AND3_X1)
+   0.11278    1.54738 ^ g10733/ZN (OAI33_X1)
+   0.04492    1.59230 v g10734/ZN (OAI211_X1)
+   0.04616    1.63846 v g10735/ZN (AND3_X2)
+   0.11213    1.75059 ^ g10736/ZN (OAI33_X1)
+   0.04153    1.79212 v g10737/ZN (OAI211_X1)
+   0.04997    1.84209 v g10738/ZN (AND3_X1)
+   0.11515    1.95723 ^ g12258/ZN (OAI33_X1)
+   0.03298    1.99021 v g12259/Z (XOR2_X2)
+   0.11185    2.10205 v g12279/ZN (OR4_X2)
+   0.06849    2.17054 ^ g12280/Z (MUX2_X1)
+   0.01876    2.18930 v g13959/ZN (OAI21_X4)
+   0.02425    2.21354 ^ g13963/ZN (NAND3_X2)
+   0.01160    2.22514 v g13979/ZN (NOR4_X2)
+   0.07575    2.30089 v g13980/ZN (OR3_X4)
+   0.10183    2.40272 v g13982/ZN (OR4_X4)
+   0.03355    2.43627 v g14001/ZN (AND4_X2)
+   0.02853    2.46480 v g14002/Z (BUF_X4)
+   0.01525    2.48005 ^ g14008/ZN (NAND2_X4)
+   0.09110    2.57115 v g14009/Z (MUX2_X2)
+   0.03494    2.60609 v g14010/Z (BUF_X4)
+   0.04478    2.65087 v g14039/Z (MUX2_X1)
+   0.00000    2.65087 v g29493/D (DFFR_X1)
+              2.65087   data arrival time
+
+   5.00000    5.00000   clock core (rise edge)
+   0.00000    5.00000   clock network delay (ideal)
+   0.00000    5.00000   clock reconvergence pessimism
+              5.00000 ^ g29493/CK (DFFR_X1)
+  -0.03450    4.96550   library setup time
+              4.96550   data required time
+---------------------------------------------------------------
+              4.96550   data required time
+             -2.65087   data arrival time
+---------------------------------------------------------------
+              2.31463   slack (MET)
+
+
+Startpoint: rstn (input port clocked by core)
+Endpoint: g24206 (removal check against rising-edge clock core)
+Path Group: asynchronous
+Path Type: min
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock core (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.00000    0.00000 ^ input external delay
+   0.00000    0.00000 ^ rstn (in)
+   0.00000    0.00000 ^ g24206/RN (DFFR_X1)
+              0.00000   data arrival time
+
+   0.00000    0.00000   clock core (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.00000    0.00000   clock reconvergence pessimism
+              0.00000 ^ g24206/CK (DFFR_X1)
+   0.21064    0.21064   library removal time
+              0.21064   data required time
+---------------------------------------------------------------
+              0.21064   data required time
+             -0.00000   data arrival time
+---------------------------------------------------------------
+             -0.21064   slack (VIOLATED)
+
+
+Startpoint: g30571 (rising edge-triggered flip-flop clocked by core)
+Endpoint: g30622 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock core (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.00000    0.00000 ^ g30571/CK (DFF_X1)
+   0.06960    0.06960 ^ g30571/QN (DFF_X1)
+   0.01503    0.08463 v g23788/ZN (OAI221_X1)
+   0.00000    0.08463 v g30622/D (DFF_X1)
+              0.08463   data arrival time
+
+   0.00000    0.00000   clock core (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.00000    0.00000   clock reconvergence pessimism
+              0.00000 ^ g30622/CK (DFF_X1)
+   0.00584    0.00584   library hold time
+              0.00584   data required time
+---------------------------------------------------------------
+              0.00584   data required time
+             -0.08463   data arrival time
+---------------------------------------------------------------
+              0.07879   slack (MET)
+
+
+worst slack max 2.31463
+worst slack min -0.21064
+tns max 0.00000
+tns min -416.57571
+PHASE_B
+Startpoint: rstn (input port clocked by core)
+Endpoint: g28618 (recovery check against rising-edge clock core)
+Path Group: asynchronous
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock core (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   2.60000    2.60000 ^ input external delay
+   0.00000    2.60000 ^ rstn (in)
+   0.00000    2.60000 ^ g28618/SN (DFFS_X1)
+              2.60000   data arrival time
+
+   5.00000    5.00000   clock core (rise edge)
+   0.00000    5.00000   clock network delay (ideal)
+   0.00000    5.00000   clock reconvergence pessimism
+              5.00000 ^ g28618/CK (DFFS_X1)
+   0.04793    5.04793   library recovery time
+              5.04793   data required time
+---------------------------------------------------------------
+              5.04793   data required time
+             -2.60000   data arrival time
+---------------------------------------------------------------
+              2.44793   slack (MET)
+
+
+Startpoint: rstn (input port clocked by core)
+Endpoint: g29471 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock core (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   2.60000    2.60000 ^ input external delay
+   0.00000    2.60000 ^ rstn (in)
+   0.03832    2.63832 ^ g8927/Z (BUF_X1)
+   0.05956    2.69788 v g8932/ZN (NAND4_X1)
+   0.03512    2.73300 ^ g8996/ZN (NAND2_X1)
+   0.02305    2.75605 v g11400/ZN (NAND2_X1)
+   0.02924    2.78529 ^ g14005/ZN (NOR2_X1)
+   0.01841    2.80370 v g14006/ZN (AOI211_X1)
+   0.09221    2.89591 ^ g14007/ZN (NOR2_X1)
+   0.06886    2.96477 ^ g14110/ZN (AND3_X1)
+   0.03185    2.99661 v g14111/ZN (NAND3_X1)
+   0.05847    3.05508 ^ g14112/ZN (NOR2_X1)
+   0.05968    3.11476 ^ g14113/ZN (AND3_X1)
+   0.03852    3.15328 ^ g14114/ZN (AND2_X1)
+   0.04111    3.19439 ^ g14115/ZN (AND2_X1)
+   0.05518    3.24956 ^ g14116/ZN (AND3_X1)
+   0.04337    3.29294 ^ g14117/ZN (AND2_X1)
+   0.05527    3.34821 ^ g14118/ZN (AND3_X1)
+   0.04337    3.39158 ^ g14119/ZN (AND2_X1)
+   0.05527    3.44685 ^ g14120/ZN (AND3_X1)
+   0.04337    3.49022 ^ g14121/ZN (AND2_X1)
+   0.05527    3.54549 ^ g14122/ZN (AND3_X1)
+   0.03455    3.58005 ^ g14123/ZN (AND2_X1)
+   0.04071    3.62076 ^ g14124/ZN (AND2_X1)
+   0.03856    3.65931 ^ g14125/ZN (AND2_X1)
+   0.04179    3.70110 ^ g14126/ZN (AND2_X1)
+   0.05067    3.75177 ^ g14127/ZN (AND3_X1)
+   0.04778    3.79955 ^ g14128/ZN (AND2_X1)
+   0.02935    3.82890 v g14129/ZN (NAND3_X1)
+   0.05768    3.88658 v g24078/Z (XOR2_X1)
+   0.02356    3.91014 ^ g24079/ZN (OAI21_X1)
+   0.03614    3.94628 ^ g24080/Z (MUX2_X1)
+   0.00000    3.94628 ^ g29471/D (DFFR_X1)
+              3.94628   data arrival time
+
+   5.00000    5.00000   clock core (rise edge)
+   0.00000    5.00000   clock network delay (ideal)
+   0.00000    5.00000   clock reconvergence pessimism
+              5.00000 ^ g29471/CK (DFFR_X1)
+  -0.03074    4.96926   library setup time
+              4.96926   data required time
+---------------------------------------------------------------
+              4.96926   data required time
+             -3.94628   data arrival time
+---------------------------------------------------------------
+              1.02299   slack (MET)
+
+
+Startpoint: rstn (input port clocked by core)
+Endpoint: g24206 (removal check against rising-edge clock core)
+Path Group: asynchronous
+Path Type: min
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock core (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   2.40000    2.40000 ^ input external delay
+   0.00000    2.40000 ^ rstn (in)
+   0.00000    2.40000 ^ g24206/RN (DFFR_X1)
+              2.40000   data arrival time
+
+   0.00000    0.00000   clock core (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.00000    0.00000   clock reconvergence pessimism
+              0.00000 ^ g24206/CK (DFFR_X1)
+   0.21064    0.21064   library removal time
+              0.21064   data required time
+---------------------------------------------------------------
+              0.21064   data required time
+             -2.40000   data arrival time
+---------------------------------------------------------------
+              2.18936   slack (MET)
+
+
+Startpoint: g30571 (rising edge-triggered flip-flop clocked by core)
+Endpoint: g30622 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock core (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.00000    0.00000 ^ g30571/CK (DFF_X1)
+   0.06960    0.06960 ^ g30571/QN (DFF_X1)
+   0.01503    0.08463 v g23788/ZN (OAI221_X1)
+   0.00000    0.08463 v g30622/D (DFF_X1)
+              0.08463   data arrival time
+
+   0.00000    0.00000   clock core (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.00000    0.00000   clock reconvergence pessimism
+              0.00000 ^ g30622/CK (DFF_X1)
+   0.00584    0.00584   library hold time
+              0.00584   data required time
+---------------------------------------------------------------
+              0.00584   data required time
+             -0.08463   data arrival time
+---------------------------------------------------------------
+              0.07879   slack (MET)
+
+
+worst slack max 1.02299
+worst slack min 0.07879
+tns max 0.00000
+tns min 0.00000
+ACT_batch
+Annotated 118126 pin activities.
+saif        118126
+unannotated     1
+Unannotated pins:
+ g30611/D
+Group                     Internal     Switching       Leakage         Total
+                             Power         Power         Power         Power (Watts)
+----------------------------------------------------------------------------
+Sequential           8.6735496e-03 1.3892266e-05 5.1527977e-04 9.2027215e-03  88.0%
+Combinational        2.8338059e-04 3.3856070e-04 6.3305523e-04 1.2549965e-03  12.0%
+Clock                0.0000000e+00 0.0000000e+00 0.0000000e+00 0.0000000e+00   0.0%
+Macro                0.0000000e+00 0.0000000e+00 0.0000000e+00 0.0000000e+00   0.0%
+Pad                  0.0000000e+00 0.0000000e+00 0.0000000e+00 0.0000000e+00   0.0%
+----------------------------------------------------------------------------
+Total                8.9570070e-03 3.5245219e-04 1.1483858e-03 1.0457845e-02 100.0%
+                             85.6%          3.4%         11.0%
+FINISHED

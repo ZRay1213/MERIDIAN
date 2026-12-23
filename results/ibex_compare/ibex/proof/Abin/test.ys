@@ -1,0 +1,5 @@
+read_verilog -sv certify.sv
+prep -top certify -flatten
+memory_map
+opt
+sat -verify -prove wrong 0 -show-inputs

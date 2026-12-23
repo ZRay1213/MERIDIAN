@@ -10,18 +10,23 @@ def matrix(m):
     n=len(vec(m[0]))
     check(all(len(vec(r))==n for r in m),'ragged matrix')
     return len(m),n
-def make_image(a,b):
+def make_image(a,b,arch='mul8'):
     def addi(rd,rs,i):return (i&4095)<<20|rs<<15|rd<<7|0x13
+    code_base = 128 if arch == 'ibex' else 0
+    data_a = 256 if arch == 'ibex' else 128
+    data_b = 384 if arch == 'ibex' else 320
+    check(len(a)==len(b) and len(a)<=data_b-data_a and data_b+len(b)<=512,
+          f'{arch} vector windows would overlap or exceed 512 B')
     d=-28
     branch=(d>>12&1)<<31|(d>>5&63)<<25|29<<15|0x1000|(d>>1&15)<<8|(d>>11&1)<<7|0x63
-    fw=[addi(10,0,128),addi(11,0,320),addi(12,0,96),addi(28,0,0),addi(29,0,len(a)),
+    fw=[addi(10,0,data_a),addi(11,0,data_b),addi(12,0,96),addi(28,0,0),addi(29,0,len(a)),
         0x00050283,0x00058303,0x026283b3,0x007e0e33,addi(10,10,1),addi(11,11,1),addi(29,29,-1),
         branch,0x01c62023,0x00100073]
     img=bytearray(512)
-    for k,x in enumerate(fw):img[4*k:4*k+4]=x.to_bytes(4,'little')
-    for addr,v in [(128,a),(320,b)]:img[addr:addr+len(v)]=bytes(x&255 for x in v)
+    for k,x in enumerate(fw):img[code_base+4*k:code_base+4*k+4]=x.to_bytes(4,'little')
+    for addr,v in [(data_a,a),(data_b,b)]:img[addr:addr+len(v)]=bytes(x&255 for x in v)
     return [int.from_bytes(img[i:i+4],'little') for i in range(0,512,4)]
-def lower_tasks(src):
+def lower_tasks(src,arch='mul8'):
     tests=[];shapes=[]
     check(type(src)==dict and set(src)=={'tasks'} and type(src['tasks'])==list and src['tasks'],'expected tasks array')
     for idx,t in enumerate(src['tasks']):
@@ -30,7 +35,7 @@ def lower_tasks(src):
         def emit(i,j,x,y,value):
             check(len(x)==len(y) and len(x)<=192,'invalid reduction')
             check(value==sum(v*w for v,w in zip(x,y)),'lowering mismatch')
-            tests.append(dict(id=len(tests),task=idx,op=op,row=i,col=j,n=len(x),a=x,b=y,words=make_image(x,y),gold=value))
+            tests.append(dict(id=len(tests),task=idx,op=op,row=i,col=j,n=len(x),a=x,b=y,words=make_image(x,y,arch),gold=value))
         if op=='dot':
             check(len(vec(a))==len(vec(b)),'dot mismatch')
             shape=[1,1];emit(0,0,a,b,sum(a[k]*b[k] for k in range(len(a))))
@@ -70,7 +75,7 @@ endmodule
 """
 def design(h,arch):
     from synth import synth
-    link,soc=synth(h,'bin')
+    link,soc=synth(h,'bin',arch)
     if arch=='mul8':
         # Only the MUL executed by signed LB/LB firmware can reach this port.
         soc=soc[:soc.index('module chip(')]+product_unit()+soc[soc.index('module system('):]

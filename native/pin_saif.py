@@ -6,6 +6,8 @@ def pin_trace(k):
     base=P('round2')/k
     src=base/'olresume/result'
     lane=base/'pin_power'
+    expand_trace(src,lane,k=='full')
+def expand_trace(src,lane,precise=True):
     work=lane/'input'
     work.mkdir(parents=True)
     s=(src/'post.saif').read_text()
@@ -47,7 +49,7 @@ def pin_trace(k):
     for n in ('final.spef','final.odb'):shutil.copyfile(src/n,work/n)
     for n in ('cells.lib','clock.sdc'):shutil.copyfile(src.parent/'input'/n,work/n)
     t=P('audit.tcl').read_text()
-    if k=='full':
+    if precise:
         t=t.replace('puts "REPLAY_OK"','report_check_types -max_slew -max_capacitance -max_fanout -violators -digits 6 > pinpoint.rpt\nputs "REPLAY_OK"')
     (work/'run.tcl').write_bytes(t.encode())
     def digest(f):return hashlib.sha256(f.read_bytes()).hexdigest()

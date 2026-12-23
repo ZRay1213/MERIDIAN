@@ -1,0 +1,185 @@
+3.2.0
+PHASE_A
+Startpoint: g31573 (rising edge-triggered flip-flop clocked by core)
+Endpoint: g31121 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock core (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.00000    0.00000 ^ g31573/CK (DFF_X1)
+   0.09342    0.09342 ^ g31573/Q (DFF_X1)
+   0.03164    0.12506 ^ g1065/Z (BUF_X2)
+   0.05651    0.18157 ^ g12789/Z (XOR2_X2)
+   0.02155    0.20312 v g12790/ZN (AOI21_X2)
+   0.03250    0.23562 ^ g12792/ZN (OAI21_X2)
+   0.01807    0.25369 v g12794/ZN (OAI21_X2)
+   0.05082    0.30451 ^ g12795/ZN (OAI21_X1)
+   0.02297    0.32748 v g12797/ZN (OAI21_X2)
+   0.03876    0.36624 ^ g12798/ZN (OAI21_X2)
+   0.01806    0.38430 v g12800/ZN (OAI21_X2)
+   0.05082    0.43512 ^ g12801/ZN (OAI21_X1)
+   0.02008    0.45520 v g12803/ZN (OAI21_X2)
+   0.05192    0.50712 ^ g12804/ZN (OAI21_X1)
+   0.02008    0.52720 v g12806/ZN (OAI21_X2)
+   0.05192    0.57912 ^ g12807/ZN (OAI21_X1)
+   0.02305    0.60217 v g12809/ZN (OAI21_X2)
+   0.04279    0.64496 ^ g12810/ZN (OAI21_X2)
+   0.02579    0.67075 v g12812/ZN (OAI211_X2)
+   0.04084    0.71159 ^ g12813/ZN (AOI21_X1)
+   0.01929    0.73088 v g12814/ZN (AOI21_X2)
+   0.04189    0.77277 ^ g12815/ZN (OAI21_X2)
+   0.02609    0.79886 v g12817/ZN (OAI211_X2)
+   0.02994    0.82879 ^ g12819/ZN (OAI221_X1)
+   0.03740    0.86619 v g12820/ZN (OAI211_X1)
+   0.02282    0.88901 ^ g12821/ZN (NAND3_X1)
+   0.04295    0.93197 ^ g12822/ZN (AND2_X1)
+   0.01857    0.95054 v g12823/ZN (AOI21_X2)
+   0.03470    0.98524 ^ g12825/ZN (AOI21_X2)
+   0.02048    1.00572 v g12826/ZN (AOI21_X2)
+   0.07647    1.08219 ^ g12828/ZN (AOI211_X1)
+   0.02318    1.10537 v g12833/ZN (OAI21_X2)
+   0.03892    1.14428 ^ g24023/ZN (AOI21_X1)
+   0.01818    1.16247 v g24024/ZN (AOI21_X1)
+   0.03864    1.20110 v g24026/ZN (XNOR2_X1)
+   0.07003    1.27113 ^ g24029/ZN (AOI221_X1)
+   0.02622    1.29736 v g24030/ZN (AOI22_X1)
+   0.00000    1.29736 v g31121/D (DFF_X1)
+              1.29736   data arrival time
+
+   5.00000    5.00000   clock core (rise edge)
+   0.00000    5.00000   clock network delay (ideal)
+   0.00000    5.00000   clock reconvergence pessimism
+              5.00000 ^ g31121/CK (DFF_X1)
+  -0.03579    4.96421   library setup time
+              4.96421   data required time
+---------------------------------------------------------------
+              4.96421   data required time
+             -1.29736   data arrival time
+---------------------------------------------------------------
+              3.66685   slack (MET)
+
+
+Startpoint: g31350 (rising edge-triggered flip-flop clocked by core)
+Endpoint: g31450 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock core (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.00000    0.00000 ^ g31350/CK (DFF_X1)
+   0.06961    0.06961 ^ g31350/QN (DFF_X1)
+   0.01441    0.08402 v g24071/ZN (OAI21_X1)
+   0.00000    0.08402 v g31450/D (DFF_X1)
+              0.08402   data arrival time
+
+   0.00000    0.00000   clock core (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.00000    0.00000   clock reconvergence pessimism
+              0.00000 ^ g31450/CK (DFF_X1)
+   0.00579    0.00579   library hold time
+              0.00579   data required time
+---------------------------------------------------------------
+              0.00579   data required time
+             -0.08402   data arrival time
+---------------------------------------------------------------
+              0.07823   slack (MET)
+
+
+worst slack max 3.66685
+worst slack min 0.07823
+tns max 0.00000
+tns min 0.00000
+PHASE_B
+Startpoint: rstn (input port clocked by core)
+Endpoint: g25482 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock core (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   2.60000    2.60000 ^ input external delay
+   0.00000    2.60000 ^ rstn (in)
+   0.05791    2.65791 ^ g9407/Z (BUF_X1)
+   0.01987    2.67777 v g10703/ZN (NAND2_X1)
+   0.05869    2.73646 v g10720/ZN (OR2_X1)
+   0.10638    2.84284 ^ g18011/ZN (NOR3_X1)
+   0.06746    2.91030 ^ g18012/Z (BUF_X1)
+   0.07564    2.98594 v g18026/Z (MUX2_X1)
+   0.02048    3.00642 ^ g18438/ZN (INV_X1)
+   0.03206    3.03849 v g19682/ZN (NAND2_X1)
+   0.08791    3.12639 ^ g22003/ZN (NOR2_X1)
+   0.03616    3.16256 v g22004/ZN (NAND2_X1)
+   0.10472    3.26728 ^ g22029/ZN (NOR2_X1)
+   0.06230    3.32958 v g22036/Z (MUX2_X1)
+   0.00000    3.32958 v g25482/D (DFF_X1)
+              3.32958   data arrival time
+
+   5.00000    5.00000   clock core (rise edge)
+   0.00000    5.00000   clock network delay (ideal)
+   0.00000    5.00000   clock reconvergence pessimism
+              5.00000 ^ g25482/CK (DFF_X1)
+  -0.03384    4.96616   library setup time
+              4.96616   data required time
+---------------------------------------------------------------
+              4.96616   data required time
+             -3.32958   data arrival time
+---------------------------------------------------------------
+              1.63658   slack (MET)
+
+
+Startpoint: g31350 (rising edge-triggered flip-flop clocked by core)
+Endpoint: g31450 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock core (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.00000    0.00000 ^ g31350/CK (DFF_X1)
+   0.06961    0.06961 ^ g31350/QN (DFF_X1)
+   0.01441    0.08402 v g24071/ZN (OAI21_X1)
+   0.00000    0.08402 v g31450/D (DFF_X1)
+              0.08402   data arrival time
+
+   0.00000    0.00000   clock core (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.00000    0.00000   clock reconvergence pessimism
+              0.00000 ^ g31450/CK (DFF_X1)
+   0.00579    0.00579   library hold time
+              0.00579   data required time
+---------------------------------------------------------------
+              0.00579   data required time
+             -0.08402   data arrival time
+---------------------------------------------------------------
+              0.07823   slack (MET)
+
+
+worst slack max 1.63658
+worst slack min 0.07823
+tns max 0.00000
+tns min 0.00000
+ACT_batch
+Annotated 117477 pin activities.
+saif        117477
+unannotated     0
+Unannotated pins:
+Group                     Internal     Switching       Leakage         Total
+                             Power         Power         Power         Power (Watts)
+----------------------------------------------------------------------------
+Sequential           9.1819158e-03 1.7355957e-05 5.3311995e-04 9.7323917e-03  86.8%
+Combinational        3.8529461e-04 4.6740595e-04 6.3029351e-04 1.4829941e-03  13.2%
+Clock                0.0000000e+00 0.0000000e+00 0.0000000e+00 0.0000000e+00   0.0%
+Macro                0.0000000e+00 0.0000000e+00 0.0000000e+00 0.0000000e+00   0.0%
+Pad                  0.0000000e+00 0.0000000e+00 0.0000000e+00 0.0000000e+00   0.0%
+----------------------------------------------------------------------------
+Total                9.5672030e-03 4.8476260e-04 1.1633445e-03 1.1215311e-02 100.0%
+                             85.3%          4.3%         10.4%
+FINISHED
