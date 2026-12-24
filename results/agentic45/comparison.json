@@ -1,0 +1,1132 @@
+[
+  {
+    "core": "picorv32",
+    "banks": 1,
+    "flow": "OpenROAD",
+    "active_um2": 66048.066,
+    "tap_um2": 0,
+    "with_taps_um2": 66048.066,
+    "cycles": 13617,
+    "commits": 55,
+    "independent": {
+      "setup_ns": 1.963295,
+      "hold_ns": 0.085193,
+      "setup_tns_ns": 0.0,
+      "hold_tns_ns": 0.0,
+      "area_um2": 66048.0,
+      "capacitance": 277,
+      "slew": 2,
+      "fanout": 0,
+      "total_mW": 18.28012,
+      "energy_nJ": 1244.6019701999999
+    },
+    "filled_drc": {
+      "total": 6,
+      "errors": {
+        "METAL4_ANTENNA": 4,
+        "METAL5_ANTENNA": 2
+      }
+    },
+    "lvs": true
+  },
+  {
+    "core": "picorv32",
+    "banks": 1,
+    "flow": "pnr",
+    "active_um2": 61362.742,
+    "tap_um2": 364.42,
+    "with_taps_um2": 61727.162,
+    "cycles": 13617,
+    "commits": 55,
+    "cec_outputs": 13958,
+    "flops": 6962,
+    "screen": {
+      "setup_ns": 1.47456,
+      "hold_ns": 0.108187,
+      "cap": 1389,
+      "slew": 293
+    },
+    "route": {
+      "nets": 36870,
+      "multi_pin": 30056,
+      "missing": 0,
+      "examples": [],
+      "passed": true
+    },
+    "def_sha": "fb675cc4e5ae45cc728468fdd83da188bb882f91cd5eaad109a310168874508d",
+    "independent": {
+      "setup_ns": 1.930012,
+      "hold_ns": 0.108183,
+      "setup_tns_ns": 0.0,
+      "hold_tns_ns": 0.0,
+      "area_um2": 61727.0,
+      "capacitance": 699,
+      "slew": 13,
+      "fanout": 0,
+      "mapped": 113374,
+      "unused": 0,
+      "rc": {
+        "no_receiver": 6814,
+        "raw": 6814,
+        "partial": 0,
+        "unresolved": 0,
+        "passed": true,
+        "sample": []
+      },
+      "total_mW": 15.05338,
+      "internal_mW": 10.100430000000001,
+      "switching_mW": 3.814186,
+      "leakage_mW": 1.1387630000000002,
+      "energy_nJ": 1024.9093773000002,
+      "spef_sha256": "bacd2db62f40cedf81ff8fb206b22f1b76a60cca03981a8f072ca4d037bf411e",
+      "sta_input": "673a272df5864f4b053cafd9f2f922dedce2d7c98ea9166de4bed3a734f111e3",
+      "def_after_fill": "fac2bdc568b5efe35f8f1d2262cb6d31e022c7a392a3f66073a4051c23272c65"
+    },
+    "screen_vs_sta": {
+      "cap": {
+        "screen": 1389,
+        "independent": 699,
+        "overlap": 699,
+        "missed": [],
+        "median_actual_over_estimate": 0.8184126417838993
+      },
+      "slew": {
+        "screen": 293,
+        "independent": 13,
+        "overlap": 13,
+        "missed": [],
+        "median_actual_over_estimate": 0.7992692818684008
+      }
+    },
+    "before_fill_drc": {
+      "total": 5765,
+      "errors": {
+        "WELL.1": 541,
+        "WELL.4": 5215,
+        "METAL4_ANTENNA": 9
+      }
+    },
+    "filled_drc": {
+      "total": 9,
+      "errors": {
+        "METAL4_ANTENNA": 9
+      }
+    },
+    "lvs": true
+  },
+  {
+    "core": "picorv32",
+    "banks": 1,
+    "flow": "eco",
+    "active_um2": 62225.38,
+    "tap_um2": 364.42,
+    "with_taps_um2": 62589.8,
+    "cycles": 13617,
+    "commits": 55,
+    "cec_outputs": 13958,
+    "flops": 6962,
+    "screen": {
+      "setup_ns": 1.7607,
+      "hold_ns": 0.108237,
+      "cap": 4,
+      "slew": 0
+    },
+    "route": {
+      "nets": 37028,
+      "multi_pin": 30214,
+      "missing": 0,
+      "examples": [],
+      "passed": true
+    },
+    "def_sha": "75671e514b199ce37ded5f9555ec1beb9c3597e2ab3f711e214e453575c2859c",
+    "independent": {
+      "setup_ns": 2.112714,
+      "hold_ns": 0.108238,
+      "setup_tns_ns": 0.0,
+      "hold_tns_ns": 0.0,
+      "area_um2": 62590.0,
+      "capacitance": 0,
+      "slew": 0,
+      "fanout": 0,
+      "mapped": 113690,
+      "unused": 0,
+      "rc": {
+        "no_receiver": 6814,
+        "raw": 6814,
+        "partial": 0,
+        "unresolved": 0,
+        "passed": true,
+        "sample": []
+      },
+      "total_mW": 15.11604,
+      "internal_mW": 10.10024,
+      "switching_mW": 3.830865,
+      "leakage_mW": 1.184935,
+      "energy_nJ": 1029.1755834,
+      "spef_sha256": "d1450b74e3c7bbf31706a0e42fe80499d672adb19dec8a7c3fd218bf67bdf53c",
+      "sta_input": "61943241d4c1b13ff455f56ad2a1a20757f7d767efa94ebba43a9f3e039fcc26",
+      "def_after_fill": "943559199cf6dfe122a3822f888d322e2cc83c082eaf1e7b8f44ffb250d3620a"
+    },
+    "screen_vs_sta": {
+      "cap": {
+        "screen": 4,
+        "independent": 0,
+        "overlap": 0,
+        "missed": [],
+        "median_actual_over_estimate": null
+      },
+      "slew": {
+        "screen": 0,
+        "independent": 0,
+        "overlap": 0,
+        "missed": [],
+        "median_actual_over_estimate": null
+      }
+    },
+    "edits": {
+      "parent": "fb675cc4e5ae45cc728468fdd83da188bb882f91cd5eaad109a310168874508d",
+      "guard": 1.16,
+      "upgrades": 1549,
+      "buffers": 158,
+      "max_displacement_um": 5.13,
+      "added_sites": 3243
+    },
+    "before_fill_antenna": {
+      "total": 1,
+      "errors": {
+        "METAL4_ANTENNA": 1
+      }
+    },
+    "filled_drc": {
+      "total": 1,
+      "errors": {
+        "METAL4_ANTENNA": 1
+      }
+    },
+    "lvs": true
+  },
+  {
+    "core": "picorv32",
+    "banks": 1,
+    "flow": "leaneco",
+    "active_um2": 61972.68,
+    "tap_um2": 364.42,
+    "with_taps_um2": 62337.1,
+    "cycles": 13617,
+    "commits": 55,
+    "cec_outputs": 13958,
+    "flops": 6962,
+    "screen": {
+      "setup_ns": 1.71392,
+      "hold_ns": 0.108165,
+      "cap": 115,
+      "slew": 0
+    },
+    "route": {
+      "nets": 36944,
+      "multi_pin": 30130,
+      "missing": 0,
+      "examples": [],
+      "passed": true
+    },
+    "def_sha": "599449c6dc5a5af02f6a760556fa53af74061adae6d7f7bfd0c6b3b20d6711dc",
+    "independent": {
+      "setup_ns": 2.053383,
+      "hold_ns": 0.108459,
+      "setup_tns_ns": 0.0,
+      "hold_tns_ns": 0.0,
+      "area_um2": 62337.0,
+      "capacitance": 0,
+      "slew": 0,
+      "fanout": 0,
+      "mapped": 113522,
+      "unused": 0,
+      "rc": {
+        "no_receiver": 6814,
+        "raw": 6814,
+        "partial": 0,
+        "unresolved": 0,
+        "passed": true,
+        "sample": []
+      },
+      "total_mW": 15.093,
+      "internal_mW": 10.094209999999999,
+      "switching_mW": 3.82505,
+      "leakage_mW": 1.173734,
+      "energy_nJ": 1027.606905,
+      "spef_sha256": "a546c97218cd41bd2a2b594c695be3e757e4525558f8d57f476fabdc21e4d75d",
+      "sta_input": "0aa06657da9d0602cb2bdb9fe4c6355f8c7cc34c706b1ed79600dc7f9aba4bd5",
+      "def_after_fill": "4858e646bb11148455f85bc11f08a5cc475538e01803b4c57b6368225b4b9b1d"
+    },
+    "screen_vs_sta": {
+      "cap": {
+        "screen": 115,
+        "independent": 0,
+        "overlap": 0,
+        "missed": [],
+        "median_actual_over_estimate": null
+      },
+      "slew": {
+        "screen": 0,
+        "independent": 0,
+        "overlap": 0,
+        "missed": [],
+        "median_actual_over_estimate": null
+      }
+    },
+    "edits": {
+      "parent": "fb675cc4e5ae45cc728468fdd83da188bb882f91cd5eaad109a310168874508d",
+      "guard": 0.96,
+      "upgrades": 1261,
+      "buffers": 67,
+      "max_displacement_um": 4.56,
+      "added_sites": 2293,
+      "feedback_sha": "329335493b3953b0c2f197e3563fda22636df3916109c859f8ea11d6f7ecdc3e",
+      "matched": 712,
+      "unmatched": [],
+      "antenna_parents": [
+        "index[1]",
+        "index[2]",
+        "index[4]",
+        "index[5]"
+      ],
+      "isolated_inputs": [
+        "index[0]",
+        "index[1]",
+        "index[2]",
+        "index[3]",
+        "index[4]",
+        "index[5]",
+        "index[6]"
+      ],
+      "markers_sha": "96a1798b40d979960e778503d1f3ac229f2050cd19498a21090911094cfed241"
+    },
+    "before_fill_antenna": {
+      "total": 0,
+      "errors": {}
+    },
+    "filled_drc": {
+      "total": 0,
+      "errors": {}
+    },
+    "lvs": true
+  },
+  {
+    "core": "picorv32",
+    "banks": 4,
+    "flow": "pnr",
+    "active_um2": 61535.376,
+    "tap_um2": 364.42,
+    "with_taps_um2": 61899.796,
+    "cycles": 13617,
+    "commits": 55,
+    "cec_outputs": 13958,
+    "flops": 6962,
+    "screen": {
+      "setup_ns": 1.48414,
+      "hold_ns": 0.10059,
+      "cap": 1354,
+      "slew": 295
+    },
+    "route": {
+      "nets": 37027,
+      "multi_pin": 30217,
+      "missing": 0,
+      "examples": [],
+      "passed": true
+    },
+    "def_sha": "cadd4213b3f05ba5f42de05e4c67e8c42dfe37906bc083bebc12a483948e6315",
+    "independent": {
+      "setup_ns": 1.909016,
+      "hold_ns": 0.106733,
+      "setup_tns_ns": 0.0,
+      "hold_tns_ns": 0.0,
+      "area_um2": 61900.0,
+      "capacitance": 625,
+      "slew": 25,
+      "fanout": 0,
+      "mapped": 114087,
+      "unused": 0,
+      "rc": {
+        "no_receiver": 6810,
+        "raw": 6810,
+        "partial": 0,
+        "unresolved": 0,
+        "passed": true,
+        "sample": []
+      },
+      "total_mW": 14.9866,
+      "internal_mW": 10.08892,
+      "switching_mW": 3.756115,
+      "leakage_mW": 1.1415590000000002,
+      "energy_nJ": 1020.362661,
+      "spef_sha256": "44deb954863e31ac111b665cff52f6eb52ce486f3011bb2e4c83207a1df036d6",
+      "sta_input": "11925613cdbcfb569417787fc0ba52feed60d575091a808a86032d838858c9c2",
+      "def_after_fill": "80e7ca10849598296f3aacada458ed3681acebe9181fb8153837c752a20b1539"
+    },
+    "screen_vs_sta": {
+      "cap": {
+        "screen": 1354,
+        "independent": 625,
+        "overlap": 625,
+        "missed": [],
+        "median_actual_over_estimate": 0.8139944207520046
+      },
+      "slew": {
+        "screen": 295,
+        "independent": 25,
+        "overlap": 25,
+        "missed": [],
+        "median_actual_over_estimate": 0.7944615191620147
+      }
+    },
+    "before_fill_drc": {
+      "total": 6389,
+      "errors": {
+        "WELL.1": 487,
+        "WELL.4": 5897,
+        "METAL5_ANTENNA": 5
+      }
+    },
+    "filled_drc": {
+      "total": 5,
+      "errors": {
+        "METAL5_ANTENNA": 5
+      }
+    },
+    "lvs": true
+  },
+  {
+    "core": "picorv32",
+    "banks": 4,
+    "flow": "eco",
+    "active_um2": 62398.546,
+    "tap_um2": 364.42,
+    "with_taps_um2": 62762.966,
+    "cycles": 13617,
+    "commits": 55,
+    "cec_outputs": 13958,
+    "flops": 6962,
+    "screen": {
+      "setup_ns": 2.02712,
+      "hold_ns": 0.0969181,
+      "cap": 1,
+      "slew": 0
+    },
+    "route": {
+      "nets": 37189,
+      "multi_pin": 30379,
+      "missing": 0,
+      "examples": [],
+      "passed": true
+    },
+    "def_sha": "8f749ec3e9dc6642f2b1997b114162f6624e79f8e48c0f05180e4b3d401daa81",
+    "independent": {
+      "setup_ns": 2.251292,
+      "hold_ns": 0.106128,
+      "setup_tns_ns": 0.0,
+      "hold_tns_ns": 0.0,
+      "area_um2": 62763.0,
+      "capacitance": 0,
+      "slew": 0,
+      "fanout": 0,
+      "mapped": 114411,
+      "unused": 0,
+      "rc": {
+        "no_receiver": 6810,
+        "raw": 6810,
+        "partial": 0,
+        "unresolved": 0,
+        "passed": true,
+        "sample": []
+      },
+      "total_mW": 15.03969,
+      "internal_mW": 10.085500000000001,
+      "switching_mW": 3.767973,
+      "leakage_mW": 1.186218,
+      "energy_nJ": 1023.97729365,
+      "spef_sha256": "dec9bbe77ba4a9b96a097967bfee72ad12e2a6451f26a149a3e0b5b755c19736",
+      "sta_input": "cf659eace3d68348730fc4b9f9a48fe7e42e07b8654cc477867c51bfb8a866a6",
+      "def_after_fill": "b00d477a60f2ce327ff0d8ac8152f49ed10efacbf511ad275da47bd21618767f"
+    },
+    "screen_vs_sta": {
+      "cap": {
+        "screen": 1,
+        "independent": 0,
+        "overlap": 0,
+        "missed": [],
+        "median_actual_over_estimate": null
+      },
+      "slew": {
+        "screen": 0,
+        "independent": 0,
+        "overlap": 0,
+        "missed": [],
+        "median_actual_over_estimate": null
+      }
+    },
+    "edits": {
+      "parent": "cadd4213b3f05ba5f42de05e4c67e8c42dfe37906bc083bebc12a483948e6315",
+      "guard": 1.16,
+      "upgrades": 1542,
+      "buffers": 162,
+      "max_displacement_um": 6.6,
+      "added_sites": 3245
+    },
+    "before_fill_antenna": {
+      "total": 0,
+      "errors": {}
+    },
+    "filled_drc": {
+      "total": 1,
+      "errors": {
+        "METAL1.5": 1
+      }
+    },
+    "lvs": true
+  },
+  {
+    "core": "picorv32",
+    "banks": 4,
+    "flow": "cellfix",
+    "active_um2": 62398.812,
+    "tap_um2": 364.42,
+    "with_taps_um2": 62763.232,
+    "cycles": 13617,
+    "commits": 55,
+    "cec_outputs": 13958,
+    "flops": 6962,
+    "screen": {
+      "setup_ns": 1.99355,
+      "hold_ns": 0.097028,
+      "cap": 0,
+      "slew": 0
+    },
+    "route": {
+      "nets": 37190,
+      "multi_pin": 30380,
+      "missing": 0,
+      "examples": [],
+      "passed": true
+    },
+    "def_sha": "a798d283a4aa34d825dae3d20cbff66fd3a523e6df39005e5e168abca7380688",
+    "independent": {
+      "setup_ns": 2.249047,
+      "hold_ns": 0.106068,
+      "setup_tns_ns": 0.0,
+      "hold_tns_ns": 0.0,
+      "area_um2": 62763.0,
+      "capacitance": 0,
+      "slew": 0,
+      "fanout": 0,
+      "mapped": 114413,
+      "unused": 0,
+      "rc": {
+        "no_receiver": 6810,
+        "raw": 6810,
+        "partial": 0,
+        "unresolved": 0,
+        "passed": true,
+        "sample": []
+      },
+      "total_mW": 15.03914,
+      "internal_mW": 10.08544,
+      "switching_mW": 3.7674980000000002,
+      "leakage_mW": 1.186208,
+      "energy_nJ": 1023.9398469,
+      "spef_sha256": "c6b75c1b3d479ea1de4fe905f5c836ab9116743df299cda302272295bc410c1d",
+      "sta_input": "7c7b6a8f66fe2ffc27b1ea607992ca8f88ee3e3744134702dbd95eda25758f52",
+      "def_after_fill": "e4662a7d06b7b014c4448e835bb525571b4e819b478848f37e6b7e769c12f4a2"
+    },
+    "screen_vs_sta": {
+      "cap": {
+        "screen": 0,
+        "independent": 0,
+        "overlap": 0,
+        "missed": [],
+        "median_actual_over_estimate": null
+      },
+      "slew": {
+        "screen": 0,
+        "independent": 0,
+        "overlap": 0,
+        "missed": [],
+        "median_actual_over_estimate": null
+      }
+    },
+    "edits": {
+      "parent": "cadd4213b3f05ba5f42de05e4c67e8c42dfe37906bc083bebc12a483948e6315",
+      "guard": 1.16,
+      "upgrades": 1541,
+      "buffers": 163,
+      "max_displacement_um": 6.6,
+      "added_sites": 3246,
+      "excluded": [
+        "OAI221_X4"
+      ],
+      "drc_source": "eco",
+      "drc_sha": "727331dece21a9fba6f41999d7a70d78fa6872da73227416f537e2435fe5303e"
+    },
+    "filled_drc": {
+      "total": 0,
+      "errors": {}
+    },
+    "lvs": true
+  },
+  {
+    "core": "ibex",
+    "banks": 1,
+    "flow": "OpenROAD",
+    "active_um2": 65396.366,
+    "tap_um2": 0,
+    "with_taps_um2": 65396.366,
+    "cycles": 27608,
+    "commits": 55,
+    "independent": {
+      "setup_ns": 0.506819,
+      "hold_ns": 0.081019,
+      "setup_tns_ns": 0.0,
+      "hold_tns_ns": 0.0,
+      "area_um2": 65396.0,
+      "capacitance": 316,
+      "slew": 1,
+      "fanout": 0,
+      "total_mW": 17.25056,
+      "energy_nJ": 2381.2673024000005
+    },
+    "filled_drc": {
+      "total": 10,
+      "errors": {
+        "METAL5_ANTENNA": 5,
+        "METAL6_ANTENNA": 2,
+        "METAL7_ANTENNA": 3
+      }
+    },
+    "lvs": true
+  },
+  {
+    "core": "ibex",
+    "banks": 1,
+    "flow": "pnr",
+    "active_um2": 60790.576,
+    "tap_um2": 363.09,
+    "with_taps_um2": 61153.666,
+    "cycles": 27608,
+    "commits": 55,
+    "cec_outputs": 14968,
+    "flops": 6477,
+    "screen": {
+      "setup_ns": 0.368603,
+      "hold_ns": 0.0811609,
+      "cap": 1339,
+      "slew": 275
+    },
+    "route": {
+      "nets": 35764,
+      "multi_pin": 29457,
+      "missing": 0,
+      "examples": [],
+      "passed": true
+    },
+    "def_sha": "d525698d71727deee1013f537a78fd19e331146223384f69185609bcb0ab6740",
+    "independent": {
+      "setup_ns": 0.824042,
+      "hold_ns": 0.096303,
+      "setup_tns_ns": 0.0,
+      "hold_tns_ns": 0.0,
+      "area_um2": 61154.0,
+      "capacitance": 643,
+      "slew": 72,
+      "fanout": 0,
+      "mapped": 114844,
+      "unused": 0,
+      "rc": {
+        "no_receiver": 6307,
+        "raw": 6307,
+        "partial": 0,
+        "unresolved": 0,
+        "passed": true,
+        "sample": []
+      },
+      "total_mW": 13.92085,
+      "internal_mW": 9.449287,
+      "switching_mW": 3.342547,
+      "leakage_mW": 1.129012,
+      "energy_nJ": 1921.6341340000001,
+      "spef_sha256": "899ec88f80b79e4fa687b0f7bad9951a67349ad3a9103430b650bd9f282944f1",
+      "sta_input": "28c95ade9433111eef0dc1841316e1ddafaab2d485b2752eee40fccc8a24395d",
+      "def_after_fill": "31246ee7353f2685d4120935f150d4559fd32e0a99354b645c8451e63383ce2e"
+    },
+    "screen_vs_sta": {
+      "cap": {
+        "screen": 1339,
+        "independent": 643,
+        "overlap": 643,
+        "missed": [],
+        "median_actual_over_estimate": 0.8182064880639079
+      },
+      "slew": {
+        "screen": 275,
+        "independent": 72,
+        "overlap": 70,
+        "missed": [
+          "g14716/ZN",
+          "g14573/ZN"
+        ],
+        "median_actual_over_estimate": 0.8149130575112629
+      }
+    },
+    "before_fill_drc": {
+      "total": 7829,
+      "errors": {
+        "WELL.1": 1984,
+        "WELL.4": 5845
+      }
+    },
+    "filled_drc": {
+      "total": 0,
+      "errors": {}
+    },
+    "lvs": true
+  },
+  {
+    "core": "ibex",
+    "banks": 1,
+    "flow": "eco",
+    "active_um2": 61720.778,
+    "tap_um2": 363.09,
+    "with_taps_um2": 62083.868,
+    "cycles": 27608,
+    "commits": 55,
+    "cec_outputs": 14968,
+    "flops": 6477,
+    "screen": {
+      "setup_ns": 0.508571,
+      "hold_ns": 0.0882665,
+      "cap": 2,
+      "slew": 0
+    },
+    "route": {
+      "nets": 36102,
+      "multi_pin": 29795,
+      "missing": 0,
+      "examples": [],
+      "passed": true
+    },
+    "def_sha": "30bc3f22fb505248af1e6e30e62401bd44671bc4921faa753de98a1d834ac435",
+    "independent": {
+      "setup_ns": 0.938791,
+      "hold_ns": 0.101678,
+      "setup_tns_ns": 0.0,
+      "hold_tns_ns": 0.0,
+      "area_um2": 62084.0,
+      "capacitance": 0,
+      "slew": 0,
+      "fanout": 0,
+      "mapped": 115520,
+      "unused": 0,
+      "rc": {
+        "no_receiver": 6307,
+        "raw": 6307,
+        "partial": 0,
+        "unresolved": 0,
+        "passed": true,
+        "sample": []
+      },
+      "total_mW": 13.97759,
+      "internal_mW": 9.448772,
+      "switching_mW": 3.354676,
+      "leakage_mW": 1.174144,
+      "energy_nJ": 1929.4665236,
+      "spef_sha256": "d36e8f1f915994492aec7e2595f757c1f299addd2cbdf65e090b4ecae0537f34",
+      "sta_input": "df8d30444d95cac4879402d64562daf897e0d0d2ebf3ad9e386008b9aba73401",
+      "def_after_fill": "8c81cd6c79660b0da1be28ac6c9e8c94f83ffc231cd544d4eae3b866bb3ca8f5"
+    },
+    "screen_vs_sta": {
+      "cap": {
+        "screen": 2,
+        "independent": 0,
+        "overlap": 0,
+        "missed": [],
+        "median_actual_over_estimate": null
+      },
+      "slew": {
+        "screen": 0,
+        "independent": 0,
+        "overlap": 0,
+        "missed": [],
+        "median_actual_over_estimate": null
+      }
+    },
+    "edits": {
+      "parent": "d525698d71727deee1013f537a78fd19e331146223384f69185609bcb0ab6740",
+      "guard": 1.16,
+      "upgrades": 1333,
+      "buffers": 338,
+      "max_displacement_um": 7.29,
+      "added_sites": 3497
+    },
+    "before_fill_antenna": {
+      "total": 0,
+      "errors": {}
+    },
+    "filled_drc": {
+      "total": 0,
+      "errors": {}
+    },
+    "lvs": true
+  },
+  {
+    "core": "ibex",
+    "banks": 1,
+    "flow": "leaneco",
+    "active_um2": 61458.768,
+    "tap_um2": 363.09,
+    "with_taps_um2": 61821.858,
+    "cycles": 27608,
+    "commits": 55,
+    "cec_outputs": 14968,
+    "flops": 6477,
+    "screen": {
+      "setup_ns": 0.486419,
+      "hold_ns": 0.0882173,
+      "cap": 102,
+      "slew": 0
+    },
+    "route": {
+      "nets": 35967,
+      "multi_pin": 29660,
+      "missing": 0,
+      "examples": [],
+      "passed": true
+    },
+    "def_sha": "31ac25b5d3eff0c9f8f84785c9fd8a9f4756f7eba1829e13b0a89b7d0c32cffe",
+    "independent": {
+      "setup_ns": 0.912387,
+      "hold_ns": 0.100445,
+      "setup_tns_ns": 0.0,
+      "hold_tns_ns": 0.0,
+      "area_um2": 61822.0,
+      "capacitance": 1,
+      "slew": 0,
+      "fanout": 0,
+      "mapped": 115250,
+      "unused": 0,
+      "rc": {
+        "no_receiver": 6307,
+        "raw": 6307,
+        "partial": 0,
+        "unresolved": 0,
+        "passed": true,
+        "sample": []
+      },
+      "total_mW": 13.958,
+      "internal_mW": 9.44501,
+      "switching_mW": 3.350632,
+      "leakage_mW": 1.162356,
+      "energy_nJ": 1926.76232,
+      "spef_sha256": "94609e635a815e95c5d1783eb7d3dd80998c9a46a86b7af87bf6d9d8ea029329",
+      "sta_input": "b66e438545a6de30b9bad9334dca1364efbeb702f5832c2d0b34e09da0d40405",
+      "def_after_fill": "6924dc72770633c8dfc07b1f2252cb899bc1cd084d6db974cec099c8495b8821"
+    },
+    "screen_vs_sta": {
+      "cap": {
+        "screen": 102,
+        "independent": 1,
+        "overlap": 1,
+        "missed": [],
+        "median_actual_over_estimate": 0.8686940742091115
+      },
+      "slew": {
+        "screen": 0,
+        "independent": 0,
+        "overlap": 0,
+        "missed": [],
+        "median_actual_over_estimate": null
+      }
+    },
+    "edits": {
+      "parent": "d525698d71727deee1013f537a78fd19e331146223384f69185609bcb0ab6740",
+      "guard": 0.96,
+      "upgrades": 1079,
+      "buffers": 203,
+      "max_displacement_um": 6.84,
+      "added_sites": 2512,
+      "feedback_sha": "4594ea11629678a0975223289ae9f9f31682da9e1e46f613b183c0bfc009887d",
+      "matched": 715,
+      "unmatched": [],
+      "antenna_parents": [],
+      "isolated_inputs": [],
+      "markers_sha": "e179a6598f03216e37e068f23a8f54dd2ee51cb3802a4edece94a636794562a5"
+    },
+    "before_fill_antenna": {
+      "total": 0,
+      "errors": {}
+    },
+    "filled_drc": {
+      "total": 0,
+      "errors": {}
+    },
+    "lvs": true
+  },
+  {
+    "core": "ibex",
+    "banks": 1,
+    "flow": "trim",
+    "active_um2": 61459.034,
+    "tap_um2": 363.09,
+    "with_taps_um2": 61822.124,
+    "cycles": 27608,
+    "commits": 55,
+    "cec_outputs": 14968,
+    "flops": 6477,
+    "screen": {
+      "setup_ns": 0.486426,
+      "hold_ns": 0.0882173,
+      "cap": 101,
+      "slew": 0
+    },
+    "route": {
+      "nets": 35967,
+      "multi_pin": 29660,
+      "missing": 0,
+      "examples": [],
+      "passed": true
+    },
+    "def_sha": "5967bffabf88361048a3836fd63a8acdee00aec8305818ed58edb87ce9a6762d",
+    "independent": {
+      "setup_ns": 0.91239,
+      "hold_ns": 0.100449,
+      "setup_tns_ns": 0.0,
+      "hold_tns_ns": 0.0,
+      "area_um2": 61822.0,
+      "capacitance": 0,
+      "slew": 0,
+      "fanout": 0,
+      "mapped": 115250,
+      "unused": 0,
+      "rc": {
+        "no_receiver": 6307,
+        "raw": 6307,
+        "partial": 0,
+        "unresolved": 0,
+        "passed": true,
+        "sample": []
+      },
+      "total_mW": 13.95801,
+      "internal_mW": 9.444986,
+      "switching_mW": 3.350645,
+      "leakage_mW": 1.162379,
+      "energy_nJ": 1926.7637004,
+      "spef_sha256": "baea18a86dd1a780195c7c1061d9297414f7fc8c2d92bb726d19f8b77c67d8f5",
+      "sta_input": "7e378d6317758b3e406f3e9cf29bb223bc7713392958068af5b9a669459672e8",
+      "def_after_fill": "d3bc97fe945839d478e81d4b7e9a11962e9ce6f8ad3dad5c0b540fc810a2c0f0"
+    },
+    "screen_vs_sta": {
+      "cap": {
+        "screen": 101,
+        "independent": 0,
+        "overlap": 0,
+        "missed": [],
+        "median_actual_over_estimate": null
+      },
+      "slew": {
+        "screen": 0,
+        "independent": 0,
+        "overlap": 0,
+        "missed": [],
+        "median_actual_over_estimate": null
+      }
+    },
+    "edits": {
+      "parent": "31ac25b5d3eff0c9f8f84785c9fd8a9f4756f7eba1829e13b0a89b7d0c32cffe",
+      "guard": 0.0,
+      "upgrades": 1,
+      "buffers": 0,
+      "max_displacement_um": 0.0,
+      "added_sites": 1,
+      "feedback_sha": "e5895647c19b60dc4b00bf7e4c405fd2ee9f276922179598cd92a551411575dd",
+      "matched": 1,
+      "unmatched": []
+    },
+    "filled_drc": {
+      "total": 0,
+      "errors": {}
+    },
+    "lvs": true
+  },
+  {
+    "core": "ibex",
+    "banks": 4,
+    "flow": "pnr",
+    "active_um2": 61243.042,
+    "tap_um2": 363.09,
+    "with_taps_um2": 61606.132,
+    "cycles": 27608,
+    "commits": 55,
+    "cec_outputs": 14968,
+    "flops": 6477,
+    "screen": {
+      "setup_ns": 0.41414,
+      "hold_ns": 0.111023,
+      "cap": 1282,
+      "slew": 236
+    },
+    "route": {
+      "nets": 36240,
+      "multi_pin": 29937,
+      "missing": 0,
+      "examples": [],
+      "passed": true
+    },
+    "def_sha": "2dfaa2c7e547c5bbb4b8d71ae589b453d19abb57a3da90b0ba986c6fe677e50b",
+    "independent": {
+      "setup_ns": 0.872064,
+      "hold_ns": 0.108281,
+      "setup_tns_ns": 0.0,
+      "hold_tns_ns": 0.0,
+      "area_um2": 61606.0,
+      "capacitance": 577,
+      "slew": 68,
+      "fanout": 0,
+      "mapped": 116409,
+      "unused": 0,
+      "rc": {
+        "no_receiver": 6303,
+        "raw": 6303,
+        "partial": 0,
+        "unresolved": 0,
+        "passed": true,
+        "sample": []
+      },
+      "total_mW": 13.9152,
+      "internal_mW": 9.459146,
+      "switching_mW": 3.324341,
+      "leakage_mW": 1.131712,
+      "energy_nJ": 1920.854208,
+      "spef_sha256": "0221bb58ff22856232b419cc47ef56e5e9571d4cf051202248d12ae7c78af24a",
+      "sta_input": "5dd190f7986e94192ae7ae00042fef6eae6ad0421ea9cbf71e115e53079da0cf",
+      "def_after_fill": "e6398f5d15b0abd927e93d0edcaeb335bd589915239e5b64a8d5e5852fa3e980"
+    },
+    "screen_vs_sta": {
+      "cap": {
+        "screen": 1282,
+        "independent": 577,
+        "overlap": 577,
+        "missed": [],
+        "median_actual_over_estimate": 0.819456570977348
+      },
+      "slew": {
+        "screen": 236,
+        "independent": 68,
+        "overlap": 67,
+        "missed": [
+          "g4951/ZN"
+        ],
+        "median_actual_over_estimate": 0.8027090194800386
+      }
+    },
+    "before_fill_drc": {
+      "total": 7736,
+      "errors": {
+        "WELL.1": 1939,
+        "WELL.4": 5796,
+        "METAL7_ANTENNA": 1
+      }
+    },
+    "filled_drc": {
+      "total": 1,
+      "errors": {
+        "METAL7_ANTENNA": 1
+      }
+    },
+    "lvs": true
+  },
+  {
+    "core": "ibex",
+    "banks": 4,
+    "flow": "eco",
+    "active_um2": 62068.174,
+    "tap_um2": 363.09,
+    "with_taps_um2": 62431.264,
+    "cycles": 27608,
+    "commits": 55,
+    "cec_outputs": 14968,
+    "flops": 6477,
+    "screen": {
+      "setup_ns": 0.490138,
+      "hold_ns": 0.111065,
+      "cap": 2,
+      "slew": 0
+    },
+    "route": {
+      "nets": 36487,
+      "multi_pin": 30184,
+      "missing": 0,
+      "examples": [],
+      "passed": true
+    },
+    "def_sha": "6202eb6490d16dc8ee71c705fab792e13b44da8e457c50cc6266851192163dbb",
+    "independent": {
+      "setup_ns": 0.940983,
+      "hold_ns": 0.108333,
+      "setup_tns_ns": 0.0,
+      "hold_tns_ns": 0.0,
+      "area_um2": 62431.0,
+      "capacitance": 0,
+      "slew": 0,
+      "fanout": 0,
+      "mapped": 116903,
+      "unused": 0,
+      "rc": {
+        "no_receiver": 6303,
+        "raw": 6303,
+        "partial": 0,
+        "unresolved": 0,
+        "passed": true,
+        "sample": []
+      },
+      "total_mW": 13.96871,
+      "internal_mW": 9.455319,
+      "switching_mW": 3.3387759999999997,
+      "leakage_mW": 1.1746180000000002,
+      "energy_nJ": 1928.2407284,
+      "spef_sha256": "e63681d6a536cdd875cd488c85fc20d34cdbbfe62df57e83b764a8d411ec3845",
+      "sta_input": "346e507064ef0388142f086a3f62a336213fdf7883712db68ae730644a5c9afb",
+      "def_after_fill": "91d93e038cecead1dc331cc1cc6bc714b495a0935d938425f9741e040f85a262"
+    },
+    "screen_vs_sta": {
+      "cap": {
+        "screen": 2,
+        "independent": 0,
+        "overlap": 0,
+        "missed": [],
+        "median_actual_over_estimate": null
+      },
+      "slew": {
+        "screen": 0,
+        "independent": 0,
+        "overlap": 0,
+        "missed": [],
+        "median_actual_over_estimate": null
+      }
+    },
+    "edits": {
+      "parent": "2dfaa2c7e547c5bbb4b8d71ae589b453d19abb57a3da90b0ba986c6fe677e50b",
+      "guard": 1.16,
+      "upgrades": 1374,
+      "buffers": 247,
+      "max_displacement_um": 10.16,
+      "added_sites": 3102
+    },
+    "before_fill_antenna": {
+      "total": 0,
+      "errors": {}
+    },
+    "filled_drc": {
+      "total": 0,
+      "errors": {}
+    },
+    "lvs": true
+  }
+]

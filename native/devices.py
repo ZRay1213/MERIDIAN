@@ -5,7 +5,8 @@ def lib():
     cdl=P('nangate.cdl').read_text().replace('\n+',' ')
     return {n:(pins.split(),[s.split() for s in body.splitlines() if s.startswith('M')]) for n,pins,body in re.findall(r'(?ims)^\.SUBCKT (\S+) ([^\n]+)\n(.*?)^\.ENDS',cdl)}
 def access(l,scale):
-    lef=P('../phys/pd/NangateOpenCellLibrary.macro.lef').read_text()
+    import os
+    lef=P(os.environ.get('MERIDIAN_CELL_LEF','../phys/pd/NangateOpenCellLibrary.macro.lef')).read_text()
     pins={}
     for body in lef.split('\nMACRO ')[1:]:
         n=body.split()[0]

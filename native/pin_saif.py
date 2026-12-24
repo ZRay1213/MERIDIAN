@@ -1,13 +1,12 @@
 """Expand per-net sampled activity into exact top port and instance pin names."""
 from pathlib import Path as P
 import json,re,sys,hashlib,shutil
-from vm import run
 def pin_trace(k):
     base=P('round2')/k
     src=base/'olresume/result'
     lane=base/'pin_power'
     expand_trace(src,lane,k=='full')
-def expand_trace(src,lane,precise=True):
+def map_pins(src,lane):
     work=lane/'input'
     work.mkdir(parents=True)
     s=(src/'post.saif').read_text()
@@ -21,6 +20,9 @@ def expand_trace(src,lane,precise=True):
         assert n not in defs
         defs[n]=stat
     netlist=(src/'final.v').read_text()
+    if 'input wire clk' in netlist.split(';')[0]:
+        header_ports=netlist.split('(',1)[1].split(');',1)[0]
+        netlist='\n'.join(p.strip().replace(' wire ',' ')+';' for p in header_ports.split(','))+'\n'+netlist.split(');',1)[1]
     ports=[]
     for d,msb,name in re.findall(r'(?m)^\s*(input|output)\s+(?:\[(\d+):0\]\s+)?(\w+);',netlist):
         ports.extend([name+'['+str(i)+']'for i in range(int(msb)+1)]if msb else[name])
@@ -46,6 +48,12 @@ def expand_trace(src,lane,precise=True):
     trace.append('))')
     assert used==set(defs)
     (work/'post.saif').write_bytes(('\n'.join(trace)+'\n').encode())
+    data=dict(ports=len(ports),cell_pins=count,cells=len(inst),nets=len(used))
+    (lane/'mapped.json').write_bytes(json.dumps(data,indent=2).encode());print(data,flush=True)
+    return data
+def expand_trace(src,lane,precise=True):
+    map_pins(src,lane)
+    work=lane/'input'
     for n in ('final.spef','final.odb'):shutil.copyfile(src/n,work/n)
     for n in ('cells.lib','clock.sdc'):shutil.copyfile(src.parent/'input'/n,work/n)
     t=P('audit.tcl').read_text()
@@ -54,8 +62,6 @@ def expand_trace(src,lane,precise=True):
     (work/'run.tcl').write_bytes(t.encode())
     def digest(f):return hashlib.sha256(f.read_bytes()).hexdigest()
     (lane/'input.json').write_bytes(json.dumps({**{f.name:digest(f)for f in work.iterdir()},'net_saif':digest(src/'post.saif'),'netlist':digest(src/'final.v')},indent=2).encode())
-    data=dict(ports=len(ports),cell_pins=count,cells=len(inst),nets=len(used))
-    (lane/'mapped.json').write_bytes(json.dumps(data,indent=2).encode());print(data,flush=True)
 def verify(k):
     base=P('round2')/k
     src=base/'olresume/result'
@@ -90,6 +96,7 @@ def verify(k):
     assert [m['setup_ns'],m['hold_ns']]==times
     (r/'pin_power.json').write_bytes(json.dumps(data,indent=2).encode())
 if __name__=='__main__':
+    from vm import run
     k=sys.argv[1];d=P('round2')/k/'pin_power'
     if not d.exists():pin_trace(k)
     if not (d/'result').exists():run(d)

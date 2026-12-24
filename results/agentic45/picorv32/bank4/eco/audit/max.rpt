@@ -1,0 +1,689 @@
+Startpoint: rstn (input port clocked by core)
+Endpoint: done (output port clocked by core)
+Path Group: core
+Path Type: max
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                1.25000    1.25000 ^ input external delay
+     3   47.28737    0.00000    0.00000    1.25000 ^ rstn (in)
+                                                     rstn (net)
+                     0.01464    0.01198    1.26198 ^ pnr_buf_3/A (BUF_X2)
+    18   49.40585    0.05558    0.07472    1.33670 ^ pnr_buf_3/Z (BUF_X2)
+                                                     pnr_wire_3 (net)
+                     0.05633    0.00723    1.34393 ^ g3032/A1 (NAND4_X1)
+     3    4.90366    0.03144    0.05130    1.39523 v g3032/ZN (NAND4_X1)
+                                                     wire_4328 (net)
+                     0.03144    0.00006    1.39529 v g3322/A2 (NOR3_X1)
+     1    1.98614    0.03377    0.05528    1.45057 ^ g3322/ZN (NOR3_X1)
+                                                     wire_4810 (net)
+                     0.03377    0.00006    1.45062 ^ g3323/A2 (NOR2_X1)
+     2    5.87377    0.01390    0.02266    1.47328 v g3323/ZN (NOR2_X1)
+                                                     wire_4811 (net)
+                     0.01390    0.00011    1.47339 v g3324/A2 (OR2_X1)
+     2    4.92024    0.01231    0.05860    1.53198 v g3324/ZN (OR2_X1)
+                                                     wire_4812 (net)
+                     0.01231    0.00029    1.53228 v pnr_buf_170/A (BUF_X2)
+    21   57.92382    0.03051    0.05818    1.59046 v pnr_buf_170/Z (BUF_X2)
+                                                     pnr_wire_170 (net)
+                     0.03235    0.00852    1.59898 v g24644/A2 (NOR4_X4)
+     1    1.96561    0.03197    0.06036    1.65934 ^ g24644/ZN (NOR4_X4)
+                                                     local_net_0 (net)
+                     0.03197    0.00005    1.65939 ^ local_buf_0/A (BUF_X2)
+     1   45.74283    0.04791    0.06655    1.72594 ^ local_buf_0/Z (BUF_X2)
+                                                     done (net)
+                     0.05612    0.02277    1.74871 ^ done (out)
+                                           1.74871   data arrival time
+
+                                5.00000    5.00000   clock core (rise edge)
+                                0.00000    5.00000   clock network delay (propagated)
+                                0.00000    5.00000   clock reconvergence pessimism
+                               -1.00000    4.00000   output external delay
+                                           4.00000   data required time
+-----------------------------------------------------------------------------------------
+                                           4.00000   data required time
+                                          -1.74871   data arrival time
+-----------------------------------------------------------------------------------------
+                                           2.25129   slack (MET)
+
+
+Startpoint: rstn (input port clocked by core)
+Endpoint: trap (output port clocked by core)
+Path Group: core
+Path Type: max
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                1.25000    1.25000 ^ input external delay
+     3   47.28737    0.00000    0.00000    1.25000 ^ rstn (in)
+                                                     rstn (net)
+                     0.01464    0.01198    1.26198 ^ pnr_buf_3/A (BUF_X2)
+    18   49.40585    0.05558    0.07472    1.33670 ^ pnr_buf_3/Z (BUF_X2)
+                                                     pnr_wire_3 (net)
+                     0.05622    0.00650    1.34320 ^ g24097/A1 (NAND2_X1)
+     2    5.75095    0.02216    0.03371    1.37691 v g24097/ZN (NAND2_X1)
+                                                     wire_31223 (net)
+                     0.02216    0.00041    1.37732 v g24645/A3 (NAND3_X1)
+     1    2.09049    0.01384    0.02723    1.40455 ^ g24645/ZN (NAND3_X1)
+                                                     local_net_1 (net)
+                     0.01384    0.00006    1.40461 ^ local_buf_1/A (BUF_X2)
+     1   48.72060    0.04756    0.06029    1.46490 ^ local_buf_1/Z (BUF_X2)
+                                                     trap (net)
+                     0.06354    0.03185    1.49675 ^ trap (out)
+                                           1.49675   data arrival time
+
+                                5.00000    5.00000   clock core (rise edge)
+                                0.00000    5.00000   clock network delay (propagated)
+                                0.00000    5.00000   clock reconvergence pessimism
+                               -1.00000    4.00000   output external delay
+                                           4.00000   data required time
+-----------------------------------------------------------------------------------------
+                                           4.00000   data required time
+                                          -1.49675   data arrival time
+-----------------------------------------------------------------------------------------
+                                           2.50325   slack (MET)
+
+
+Startpoint: rstn (input port clocked by core)
+Endpoint: g26431 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                1.25000    1.25000 ^ input external delay
+     3   47.28737    0.00000    0.00000    1.25000 ^ rstn (in)
+                                                     rstn (net)
+                     0.01464    0.01198    1.26198 ^ pnr_buf_3/A (BUF_X2)
+    18   49.40585    0.05558    0.07472    1.33670 ^ pnr_buf_3/Z (BUF_X2)
+                                                     pnr_wire_3 (net)
+                     0.05660    0.00879    1.34549 ^ g8218/A1 (AND3_X1)
+     1    1.84848    0.01138    0.05573    1.40122 ^ g8218/ZN (AND3_X1)
+                                                     wire_10886 (net)
+                     0.01138    0.00005    1.40127 ^ g8219/A3 (NAND3_X1)
+     4   10.42623    0.03143    0.04682    1.44809 v g8219/ZN (NAND3_X1)
+                                                     wire_10889 (net)
+                     0.03143    0.00047    1.44856 v g15122/A2 (NOR2_X2)
+     9   33.92489    0.08095    0.10827    1.55683 ^ g15122/ZN (NOR2_X2)
+                                                     wire_21917 (net)
+                     0.08219    0.01151    1.56834 ^ g17816/A2 (NAND2_X1)
+     3    7.62869    0.02434    0.04216    1.61050 v g17816/ZN (NAND2_X1)
+                                                     wire_24719 (net)
+                     0.02434    0.00020    1.61070 v g20286/A3 (NOR3_X1)
+     3   10.96507    0.08921    0.12729    1.73799 ^ g20286/ZN (NOR3_X1)
+                                                     wire_27196 (net)
+                     0.08921    0.00035    1.73834 ^ g20290/A1 (NOR4_X4)
+     1    1.36172    0.02009    0.00507    1.74341 v g20290/ZN (NOR4_X4)
+                                                     local_net_160 (net)
+                     0.02009    0.00005    1.74345 v local_buf_160/A (BUF_X1)
+     2   29.66576    0.03090    0.06263    1.80608 v local_buf_160/Z (BUF_X1)
+                                                     wire_27200 (net)
+                     0.03359    0.01017    1.81625 v pnr_buf_858/A (BUF_X4)
+    20   84.68149    0.02043    0.05445    1.87070 v pnr_buf_858/Z (BUF_X4)
+                                                     pnr_wire_858 (net)
+                     0.02191    0.00503    1.87572 v g20295/S (MUX2_X1)
+     5    9.68972    0.02541    0.07607    1.95179 ^ g20295/Z (MUX2_X1)
+                                                     wire_27205 (net)
+                     0.02541    0.00042    1.95221 ^ g20478/A1 (NAND2_X1)
+     5   18.64261    0.03568    0.05403    2.00624 v g20478/ZN (NAND2_X1)
+                                                     wire_27388 (net)
+                     0.03569    0.00052    2.00676 v g20778/A (INV_X1)
+     4    7.23037    0.02182    0.03976    2.04652 ^ g20778/ZN (INV_X1)
+                                                     wire_27688 (net)
+                     0.02182    0.00028    2.04679 ^ g20779/A2 (NAND3_X1)
+     4   28.19445    0.07910    0.10138    2.14817 v g20779/ZN (NAND3_X1)
+                                                     wire_27689 (net)
+                     0.07910    0.00040    2.14857 v g20790/A2 (NOR2_X1)
+     1    1.10340    0.02073    0.04527    2.19383 ^ g20790/ZN (NOR2_X1)
+                                                     local_net_129 (net)
+                     0.02073    0.00002    2.19386 ^ local_buf_129/A (BUF_X1)
+     8   40.38696    0.08935    0.11415    2.30801 ^ local_buf_129/Z (BUF_X1)
+                                                     wire_27700 (net)
+                     0.09003    0.00871    2.31672 ^ g20797/S (MUX2_X1)
+     1    1.36103    0.00974    0.06328    2.38000 v g20797/Z (MUX2_X1)
+                                                     wire_27707 (net)
+                     0.00974    0.00004    2.38004 v g26431/D (DFF_X1)
+                                           2.38004   data arrival time
+
+                                5.00000    5.00000   clock core (rise edge)
+                                0.12836    5.12836   clock network delay (propagated)
+                                0.00000    5.12836   clock reconvergence pessimism
+                                           5.12836 ^ g26431/CK (DFF_X1)
+                               -0.03338    5.09498   library setup time
+                                           5.09498   data required time
+-----------------------------------------------------------------------------------------
+                                           5.09498   data required time
+                                          -2.38004   data arrival time
+-----------------------------------------------------------------------------------------
+                                           2.71494   slack (MET)
+
+
+Startpoint: rstn (input port clocked by core)
+Endpoint: g26438 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                1.25000    1.25000 ^ input external delay
+     3   47.28737    0.00000    0.00000    1.25000 ^ rstn (in)
+                                                     rstn (net)
+                     0.01464    0.01198    1.26198 ^ pnr_buf_3/A (BUF_X2)
+    18   49.40585    0.05558    0.07472    1.33670 ^ pnr_buf_3/Z (BUF_X2)
+                                                     pnr_wire_3 (net)
+                     0.05660    0.00879    1.34549 ^ g8218/A1 (AND3_X1)
+     1    1.84848    0.01138    0.05573    1.40122 ^ g8218/ZN (AND3_X1)
+                                                     wire_10886 (net)
+                     0.01138    0.00005    1.40127 ^ g8219/A3 (NAND3_X1)
+     4   10.42623    0.03143    0.04682    1.44809 v g8219/ZN (NAND3_X1)
+                                                     wire_10889 (net)
+                     0.03143    0.00047    1.44856 v g15122/A2 (NOR2_X2)
+     9   33.92489    0.08095    0.10827    1.55683 ^ g15122/ZN (NOR2_X2)
+                                                     wire_21917 (net)
+                     0.08219    0.01151    1.56834 ^ g17816/A2 (NAND2_X1)
+     3    7.62869    0.02434    0.04216    1.61050 v g17816/ZN (NAND2_X1)
+                                                     wire_24719 (net)
+                     0.02434    0.00020    1.61070 v g20286/A3 (NOR3_X1)
+     3   10.96507    0.08921    0.12729    1.73799 ^ g20286/ZN (NOR3_X1)
+                                                     wire_27196 (net)
+                     0.08921    0.00035    1.73834 ^ g20290/A1 (NOR4_X4)
+     1    1.36172    0.02009    0.00507    1.74341 v g20290/ZN (NOR4_X4)
+                                                     local_net_160 (net)
+                     0.02009    0.00005    1.74345 v local_buf_160/A (BUF_X1)
+     2   29.66576    0.03090    0.06263    1.80608 v local_buf_160/Z (BUF_X1)
+                                                     wire_27200 (net)
+                     0.03359    0.01017    1.81625 v pnr_buf_858/A (BUF_X4)
+    20   84.68149    0.02043    0.05445    1.87070 v pnr_buf_858/Z (BUF_X4)
+                                                     pnr_wire_858 (net)
+                     0.02191    0.00503    1.87572 v g20295/S (MUX2_X1)
+     5    9.68972    0.02541    0.07607    1.95179 ^ g20295/Z (MUX2_X1)
+                                                     wire_27205 (net)
+                     0.02541    0.00042    1.95221 ^ g20478/A1 (NAND2_X1)
+     5   18.64261    0.03568    0.05403    2.00624 v g20478/ZN (NAND2_X1)
+                                                     wire_27388 (net)
+                     0.03569    0.00052    2.00676 v g20778/A (INV_X1)
+     4    7.23037    0.02182    0.03976    2.04652 ^ g20778/ZN (INV_X1)
+                                                     wire_27688 (net)
+                     0.02182    0.00028    2.04679 ^ g20779/A2 (NAND3_X1)
+     4   28.19445    0.07910    0.10138    2.14817 v g20779/ZN (NAND3_X1)
+                                                     wire_27689 (net)
+                     0.07910    0.00040    2.14857 v g20790/A2 (NOR2_X1)
+     1    1.10340    0.02073    0.04527    2.19383 ^ g20790/ZN (NOR2_X1)
+                                                     local_net_129 (net)
+                     0.02073    0.00002    2.19386 ^ local_buf_129/A (BUF_X1)
+     8   40.38696    0.08935    0.11415    2.30801 ^ local_buf_129/Z (BUF_X1)
+                                                     wire_27700 (net)
+                     0.08988    0.00741    2.31541 ^ g23477/S (MUX2_X1)
+     1    1.27993    0.00963    0.06303    2.37845 v g23477/Z (MUX2_X1)
+                                                     wire_30477 (net)
+                     0.00963    0.00005    2.37849 v g26438/D (DFF_X1)
+                                           2.37849   data arrival time
+
+                                5.00000    5.00000   clock core (rise edge)
+                                0.12728    5.12728   clock network delay (propagated)
+                                0.00000    5.12728   clock reconvergence pessimism
+                                           5.12728 ^ g26438/CK (DFF_X1)
+                               -0.03345    5.09383   library setup time
+                                           5.09383   data required time
+-----------------------------------------------------------------------------------------
+                                           5.09383   data required time
+                                          -2.37849   data arrival time
+-----------------------------------------------------------------------------------------
+                                           2.71534   slack (MET)
+
+
+Startpoint: rstn (input port clocked by core)
+Endpoint: g26432 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                1.25000    1.25000 ^ input external delay
+     3   47.28737    0.00000    0.00000    1.25000 ^ rstn (in)
+                                                     rstn (net)
+                     0.01464    0.01198    1.26198 ^ pnr_buf_3/A (BUF_X2)
+    18   49.40585    0.05558    0.07472    1.33670 ^ pnr_buf_3/Z (BUF_X2)
+                                                     pnr_wire_3 (net)
+                     0.05660    0.00879    1.34549 ^ g8218/A1 (AND3_X1)
+     1    1.84848    0.01138    0.05573    1.40122 ^ g8218/ZN (AND3_X1)
+                                                     wire_10886 (net)
+                     0.01138    0.00005    1.40127 ^ g8219/A3 (NAND3_X1)
+     4   10.42623    0.03143    0.04682    1.44809 v g8219/ZN (NAND3_X1)
+                                                     wire_10889 (net)
+                     0.03143    0.00047    1.44856 v g15122/A2 (NOR2_X2)
+     9   33.92489    0.08095    0.10827    1.55683 ^ g15122/ZN (NOR2_X2)
+                                                     wire_21917 (net)
+                     0.08219    0.01151    1.56834 ^ g17816/A2 (NAND2_X1)
+     3    7.62869    0.02434    0.04216    1.61050 v g17816/ZN (NAND2_X1)
+                                                     wire_24719 (net)
+                     0.02434    0.00020    1.61070 v g20286/A3 (NOR3_X1)
+     3   10.96507    0.08921    0.12729    1.73799 ^ g20286/ZN (NOR3_X1)
+                                                     wire_27196 (net)
+                     0.08921    0.00035    1.73834 ^ g20290/A1 (NOR4_X4)
+     1    1.36172    0.02009    0.00507    1.74341 v g20290/ZN (NOR4_X4)
+                                                     local_net_160 (net)
+                     0.02009    0.00005    1.74345 v local_buf_160/A (BUF_X1)
+     2   29.66576    0.03090    0.06263    1.80608 v local_buf_160/Z (BUF_X1)
+                                                     wire_27200 (net)
+                     0.03359    0.01017    1.81625 v pnr_buf_858/A (BUF_X4)
+    20   84.68149    0.02043    0.05445    1.87070 v pnr_buf_858/Z (BUF_X4)
+                                                     pnr_wire_858 (net)
+                     0.02191    0.00503    1.87572 v g20295/S (MUX2_X1)
+     5    9.68972    0.02541    0.07607    1.95179 ^ g20295/Z (MUX2_X1)
+                                                     wire_27205 (net)
+                     0.02541    0.00042    1.95221 ^ g20478/A1 (NAND2_X1)
+     5   18.64261    0.03568    0.05403    2.00624 v g20478/ZN (NAND2_X1)
+                                                     wire_27388 (net)
+                     0.03569    0.00052    2.00676 v g20778/A (INV_X1)
+     4    7.23037    0.02182    0.03976    2.04652 ^ g20778/ZN (INV_X1)
+                                                     wire_27688 (net)
+                     0.02182    0.00028    2.04679 ^ g20779/A2 (NAND3_X1)
+     4   28.19445    0.07910    0.10138    2.14817 v g20779/ZN (NAND3_X1)
+                                                     wire_27689 (net)
+                     0.07910    0.00040    2.14857 v g20790/A2 (NOR2_X1)
+     1    1.10340    0.02073    0.04527    2.19383 ^ g20790/ZN (NOR2_X1)
+                                                     local_net_129 (net)
+                     0.02073    0.00002    2.19386 ^ local_buf_129/A (BUF_X1)
+     8   40.38696    0.08935    0.11415    2.30801 ^ local_buf_129/Z (BUF_X1)
+                                                     wire_27700 (net)
+                     0.09015    0.00963    2.31764 ^ g20796/S (MUX2_X1)
+     1    1.34892    0.00974    0.06325    2.38088 v g20796/Z (MUX2_X1)
+                                                     wire_27706 (net)
+                     0.00974    0.00004    2.38092 v g26432/D (DFF_X1)
+                                           2.38092   data arrival time
+
+                                5.00000    5.00000   clock core (rise edge)
+                                0.13019    5.13019   clock network delay (propagated)
+                                0.00000    5.13019   clock reconvergence pessimism
+                                           5.13019 ^ g26432/CK (DFF_X1)
+                               -0.03391    5.09628   library setup time
+                                           5.09628   data required time
+-----------------------------------------------------------------------------------------
+                                           5.09628   data required time
+                                          -2.38092   data arrival time
+-----------------------------------------------------------------------------------------
+                                           2.71536   slack (MET)
+
+
+Startpoint: rstn (input port clocked by core)
+Endpoint: g26434 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                1.25000    1.25000 ^ input external delay
+     3   47.28737    0.00000    0.00000    1.25000 ^ rstn (in)
+                                                     rstn (net)
+                     0.01464    0.01198    1.26198 ^ pnr_buf_3/A (BUF_X2)
+    18   49.40585    0.05558    0.07472    1.33670 ^ pnr_buf_3/Z (BUF_X2)
+                                                     pnr_wire_3 (net)
+                     0.05660    0.00879    1.34549 ^ g8218/A1 (AND3_X1)
+     1    1.84848    0.01138    0.05573    1.40122 ^ g8218/ZN (AND3_X1)
+                                                     wire_10886 (net)
+                     0.01138    0.00005    1.40127 ^ g8219/A3 (NAND3_X1)
+     4   10.42623    0.03143    0.04682    1.44809 v g8219/ZN (NAND3_X1)
+                                                     wire_10889 (net)
+                     0.03143    0.00047    1.44856 v g15122/A2 (NOR2_X2)
+     9   33.92489    0.08095    0.10827    1.55683 ^ g15122/ZN (NOR2_X2)
+                                                     wire_21917 (net)
+                     0.08219    0.01151    1.56834 ^ g17816/A2 (NAND2_X1)
+     3    7.62869    0.02434    0.04216    1.61050 v g17816/ZN (NAND2_X1)
+                                                     wire_24719 (net)
+                     0.02434    0.00020    1.61070 v g20286/A3 (NOR3_X1)
+     3   10.96507    0.08921    0.12729    1.73799 ^ g20286/ZN (NOR3_X1)
+                                                     wire_27196 (net)
+                     0.08921    0.00035    1.73834 ^ g20290/A1 (NOR4_X4)
+     1    1.36172    0.02009    0.00507    1.74341 v g20290/ZN (NOR4_X4)
+                                                     local_net_160 (net)
+                     0.02009    0.00005    1.74345 v local_buf_160/A (BUF_X1)
+     2   29.66576    0.03090    0.06263    1.80608 v local_buf_160/Z (BUF_X1)
+                                                     wire_27200 (net)
+                     0.03359    0.01017    1.81625 v pnr_buf_858/A (BUF_X4)
+    20   84.68149    0.02043    0.05445    1.87070 v pnr_buf_858/Z (BUF_X4)
+                                                     pnr_wire_858 (net)
+                     0.02191    0.00503    1.87572 v g20295/S (MUX2_X1)
+     5    9.68972    0.02541    0.07607    1.95179 ^ g20295/Z (MUX2_X1)
+                                                     wire_27205 (net)
+                     0.02541    0.00042    1.95221 ^ g20478/A1 (NAND2_X1)
+     5   18.64261    0.03568    0.05403    2.00624 v g20478/ZN (NAND2_X1)
+                                                     wire_27388 (net)
+                     0.03569    0.00052    2.00676 v g20778/A (INV_X1)
+     4    7.23037    0.02182    0.03976    2.04652 ^ g20778/ZN (INV_X1)
+                                                     wire_27688 (net)
+                     0.02182    0.00028    2.04679 ^ g20779/A2 (NAND3_X1)
+     4   28.19445    0.07910    0.10138    2.14817 v g20779/ZN (NAND3_X1)
+                                                     wire_27689 (net)
+                     0.07910    0.00040    2.14857 v g20790/A2 (NOR2_X1)
+     1    1.10340    0.02073    0.04527    2.19383 ^ g20790/ZN (NOR2_X1)
+                                                     local_net_129 (net)
+                     0.02073    0.00002    2.19386 ^ local_buf_129/A (BUF_X1)
+     8   40.38696    0.08935    0.11415    2.30801 ^ local_buf_129/Z (BUF_X1)
+                                                     wire_27700 (net)
+                     0.09009    0.00918    2.31719 ^ g20794/S (MUX2_X1)
+     1    1.45177    0.00985    0.06356    2.38075 v g20794/Z (MUX2_X1)
+                                                     wire_27704 (net)
+                     0.00985    0.00004    2.38079 v g26434/D (DFF_X1)
+                                           2.38079   data arrival time
+
+                                5.00000    5.00000   clock core (rise edge)
+                                0.13037    5.13037   clock network delay (propagated)
+                                0.00000    5.13037   clock reconvergence pessimism
+                                           5.13037 ^ g26434/CK (DFF_X1)
+                               -0.03395    5.09642   library setup time
+                                           5.09642   data required time
+-----------------------------------------------------------------------------------------
+                                           5.09642   data required time
+                                          -2.38079   data arrival time
+-----------------------------------------------------------------------------------------
+                                           2.71563   slack (MET)
+
+
+Startpoint: rstn (input port clocked by core)
+Endpoint: g26661 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                1.25000    1.25000 ^ input external delay
+     3   47.28737    0.00000    0.00000    1.25000 ^ rstn (in)
+                                                     rstn (net)
+                     0.01464    0.01198    1.26198 ^ pnr_buf_3/A (BUF_X2)
+    18   49.40585    0.05558    0.07472    1.33670 ^ pnr_buf_3/Z (BUF_X2)
+                                                     pnr_wire_3 (net)
+                     0.05660    0.00879    1.34549 ^ g8218/A1 (AND3_X1)
+     1    1.84848    0.01138    0.05573    1.40122 ^ g8218/ZN (AND3_X1)
+                                                     wire_10886 (net)
+                     0.01138    0.00005    1.40127 ^ g8219/A3 (NAND3_X1)
+     4   10.42623    0.03143    0.04682    1.44809 v g8219/ZN (NAND3_X1)
+                                                     wire_10889 (net)
+                     0.03143    0.00047    1.44856 v g15122/A2 (NOR2_X2)
+     9   33.92489    0.08095    0.10827    1.55683 ^ g15122/ZN (NOR2_X2)
+                                                     wire_21917 (net)
+                     0.08219    0.01151    1.56834 ^ g17816/A2 (NAND2_X1)
+     3    7.62869    0.02434    0.04216    1.61050 v g17816/ZN (NAND2_X1)
+                                                     wire_24719 (net)
+                     0.02434    0.00020    1.61070 v g20286/A3 (NOR3_X1)
+     3   10.96507    0.08921    0.12729    1.73799 ^ g20286/ZN (NOR3_X1)
+                                                     wire_27196 (net)
+                     0.08921    0.00035    1.73834 ^ g20290/A1 (NOR4_X4)
+     1    1.36172    0.02009    0.00507    1.74341 v g20290/ZN (NOR4_X4)
+                                                     local_net_160 (net)
+                     0.02009    0.00005    1.74345 v local_buf_160/A (BUF_X1)
+     2   29.66576    0.03090    0.06263    1.80608 v local_buf_160/Z (BUF_X1)
+                                                     wire_27200 (net)
+                     0.03232    0.00704    1.81312 v pnr_buf_859/A (BUF_X2)
+    19   61.09940    0.03222    0.07055    1.88366 v pnr_buf_859/Z (BUF_X2)
+                                                     pnr_wire_859 (net)
+                     0.03272    0.00423    1.88790 v g20301/S (MUX2_X1)
+     5    8.82566    0.01703    0.07270    1.96060 v g20301/Z (MUX2_X1)
+                                                     wire_27211 (net)
+                     0.01703    0.00023    1.96083 v g20302/A2 (NOR2_X1)
+     2    3.72671    0.02431    0.04177    2.00260 ^ g20302/ZN (NOR2_X1)
+                                                     wire_27212 (net)
+                     0.02431    0.00014    2.00275 ^ g20513/A1 (NAND2_X1)
+     4   16.77587    0.03221    0.04913    2.05188 v g20513/ZN (NAND2_X1)
+                                                     wire_27423 (net)
+                     0.03231    0.00195    2.05382 v g20514/A2 (NOR2_X1)
+     4   19.89018    0.09580    0.12788    2.18170 ^ g20514/ZN (NOR2_X1)
+                                                     wire_27424 (net)
+                     0.09580    0.00078    2.18248 ^ g20523/A2 (NAND2_X1)
+     8   41.64351    0.07675    0.11799    2.30047 v g20523/ZN (NAND2_X1)
+                                                     wire_27433 (net)
+                     0.07693    0.00391    2.30439 v g20524/S (MUX2_X1)
+     1    1.22242    0.01152    0.07535    2.37974 v g20524/Z (MUX2_X1)
+                                                     wire_27434 (net)
+                     0.01152    0.00002    2.37975 v g26661/D (DFF_X1)
+                                           2.37975   data arrival time
+
+                                5.00000    5.00000   clock core (rise edge)
+                                0.14119    5.14119   clock network delay (propagated)
+                                0.00000    5.14119   clock reconvergence pessimism
+                                           5.14119 ^ g26661/CK (DFF_X1)
+                               -0.03375    5.10744   library setup time
+                                           5.10744   data required time
+-----------------------------------------------------------------------------------------
+                                           5.10744   data required time
+                                          -2.37975   data arrival time
+-----------------------------------------------------------------------------------------
+                                           2.72768   slack (MET)
+
+
+Startpoint: rstn (input port clocked by core)
+Endpoint: g26656 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                1.25000    1.25000 ^ input external delay
+     3   47.28737    0.00000    0.00000    1.25000 ^ rstn (in)
+                                                     rstn (net)
+                     0.01464    0.01198    1.26198 ^ pnr_buf_3/A (BUF_X2)
+    18   49.40585    0.05558    0.07472    1.33670 ^ pnr_buf_3/Z (BUF_X2)
+                                                     pnr_wire_3 (net)
+                     0.05660    0.00879    1.34549 ^ g8218/A1 (AND3_X1)
+     1    1.84848    0.01138    0.05573    1.40122 ^ g8218/ZN (AND3_X1)
+                                                     wire_10886 (net)
+                     0.01138    0.00005    1.40127 ^ g8219/A3 (NAND3_X1)
+     4   10.42623    0.03143    0.04682    1.44809 v g8219/ZN (NAND3_X1)
+                                                     wire_10889 (net)
+                     0.03143    0.00047    1.44856 v g15122/A2 (NOR2_X2)
+     9   33.92489    0.08095    0.10827    1.55683 ^ g15122/ZN (NOR2_X2)
+                                                     wire_21917 (net)
+                     0.08219    0.01151    1.56834 ^ g17816/A2 (NAND2_X1)
+     3    7.62869    0.02434    0.04216    1.61050 v g17816/ZN (NAND2_X1)
+                                                     wire_24719 (net)
+                     0.02434    0.00020    1.61070 v g20286/A3 (NOR3_X1)
+     3   10.96507    0.08921    0.12729    1.73799 ^ g20286/ZN (NOR3_X1)
+                                                     wire_27196 (net)
+                     0.08921    0.00035    1.73834 ^ g20290/A1 (NOR4_X4)
+     1    1.36172    0.02009    0.00507    1.74341 v g20290/ZN (NOR4_X4)
+                                                     local_net_160 (net)
+                     0.02009    0.00005    1.74345 v local_buf_160/A (BUF_X1)
+     2   29.66576    0.03090    0.06263    1.80608 v local_buf_160/Z (BUF_X1)
+                                                     wire_27200 (net)
+                     0.03232    0.00704    1.81312 v pnr_buf_859/A (BUF_X2)
+    19   61.09940    0.03222    0.07055    1.88366 v pnr_buf_859/Z (BUF_X2)
+                                                     pnr_wire_859 (net)
+                     0.03272    0.00423    1.88790 v g20301/S (MUX2_X1)
+     5    8.82566    0.01703    0.07270    1.96060 v g20301/Z (MUX2_X1)
+                                                     wire_27211 (net)
+                     0.01703    0.00023    1.96083 v g20302/A2 (NOR2_X1)
+     2    3.72671    0.02431    0.04177    2.00260 ^ g20302/ZN (NOR2_X1)
+                                                     wire_27212 (net)
+                     0.02431    0.00014    2.00275 ^ g20513/A1 (NAND2_X1)
+     4   16.77587    0.03221    0.04913    2.05188 v g20513/ZN (NAND2_X1)
+                                                     wire_27423 (net)
+                     0.03231    0.00195    2.05382 v g20514/A2 (NOR2_X1)
+     4   19.89018    0.09580    0.12788    2.18170 ^ g20514/ZN (NOR2_X1)
+                                                     wire_27424 (net)
+                     0.09580    0.00078    2.18248 ^ g20523/A2 (NAND2_X1)
+     8   41.64351    0.07675    0.11799    2.30047 v g20523/ZN (NAND2_X1)
+                                                     wire_27433 (net)
+                     0.07686    0.00313    2.30361 v g20529/S (MUX2_X1)
+     1    1.22139    0.01151    0.07532    2.37892 v g20529/Z (MUX2_X1)
+                                                     wire_27439 (net)
+                     0.01151    0.00002    2.37894 v g26656/D (DFF_X1)
+                                           2.37894   data arrival time
+
+                                5.00000    5.00000   clock core (rise edge)
+                                0.14122    5.14122   clock network delay (propagated)
+                                0.00000    5.14122   clock reconvergence pessimism
+                                           5.14122 ^ g26656/CK (DFF_X1)
+                               -0.03375    5.10747   library setup time
+                                           5.10747   data required time
+-----------------------------------------------------------------------------------------
+                                           5.10747   data required time
+                                          -2.37894   data arrival time
+-----------------------------------------------------------------------------------------
+                                           2.72853   slack (MET)
+
+
+Startpoint: rstn (input port clocked by core)
+Endpoint: g26660 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                1.25000    1.25000 ^ input external delay
+     3   47.28737    0.00000    0.00000    1.25000 ^ rstn (in)
+                                                     rstn (net)
+                     0.01464    0.01198    1.26198 ^ pnr_buf_3/A (BUF_X2)
+    18   49.40585    0.05558    0.07472    1.33670 ^ pnr_buf_3/Z (BUF_X2)
+                                                     pnr_wire_3 (net)
+                     0.05660    0.00879    1.34549 ^ g8218/A1 (AND3_X1)
+     1    1.84848    0.01138    0.05573    1.40122 ^ g8218/ZN (AND3_X1)
+                                                     wire_10886 (net)
+                     0.01138    0.00005    1.40127 ^ g8219/A3 (NAND3_X1)
+     4   10.42623    0.03143    0.04682    1.44809 v g8219/ZN (NAND3_X1)
+                                                     wire_10889 (net)
+                     0.03143    0.00047    1.44856 v g15122/A2 (NOR2_X2)
+     9   33.92489    0.08095    0.10827    1.55683 ^ g15122/ZN (NOR2_X2)
+                                                     wire_21917 (net)
+                     0.08219    0.01151    1.56834 ^ g17816/A2 (NAND2_X1)
+     3    7.62869    0.02434    0.04216    1.61050 v g17816/ZN (NAND2_X1)
+                                                     wire_24719 (net)
+                     0.02434    0.00020    1.61070 v g20286/A3 (NOR3_X1)
+     3   10.96507    0.08921    0.12729    1.73799 ^ g20286/ZN (NOR3_X1)
+                                                     wire_27196 (net)
+                     0.08921    0.00035    1.73834 ^ g20290/A1 (NOR4_X4)
+     1    1.36172    0.02009    0.00507    1.74341 v g20290/ZN (NOR4_X4)
+                                                     local_net_160 (net)
+                     0.02009    0.00005    1.74345 v local_buf_160/A (BUF_X1)
+     2   29.66576    0.03090    0.06263    1.80608 v local_buf_160/Z (BUF_X1)
+                                                     wire_27200 (net)
+                     0.03232    0.00704    1.81312 v pnr_buf_859/A (BUF_X2)
+    19   61.09940    0.03222    0.07055    1.88366 v pnr_buf_859/Z (BUF_X2)
+                                                     pnr_wire_859 (net)
+                     0.03272    0.00423    1.88790 v g20301/S (MUX2_X1)
+     5    8.82566    0.01703    0.07270    1.96060 v g20301/Z (MUX2_X1)
+                                                     wire_27211 (net)
+                     0.01703    0.00023    1.96083 v g20302/A2 (NOR2_X1)
+     2    3.72671    0.02431    0.04177    2.00260 ^ g20302/ZN (NOR2_X1)
+                                                     wire_27212 (net)
+                     0.02431    0.00014    2.00275 ^ g20513/A1 (NAND2_X1)
+     4   16.77587    0.03221    0.04913    2.05188 v g20513/ZN (NAND2_X1)
+                                                     wire_27423 (net)
+                     0.03231    0.00195    2.05382 v g20514/A2 (NOR2_X1)
+     4   19.89018    0.09580    0.12788    2.18170 ^ g20514/ZN (NOR2_X1)
+                                                     wire_27424 (net)
+                     0.09580    0.00078    2.18248 ^ g20523/A2 (NAND2_X1)
+     8   41.64351    0.07675    0.11799    2.30047 v g20523/ZN (NAND2_X1)
+                                                     wire_27433 (net)
+                     0.07796    0.01087    2.31135 v g20525/S (MUX2_X1)
+     1    1.42005    0.01178    0.07643    2.38778 v g20525/Z (MUX2_X1)
+                                                     wire_27435 (net)
+                     0.01178    0.00004    2.38782 v g26660/D (DFF_X1)
+                                           2.38782   data arrival time
+
+                                5.00000    5.00000   clock core (rise edge)
+                                0.15268    5.15268   clock network delay (propagated)
+                                0.00000    5.15268   clock reconvergence pessimism
+                                           5.15268 ^ g26660/CK (DFF_X1)
+                               -0.03504    5.11764   library setup time
+                                           5.11764   data required time
+-----------------------------------------------------------------------------------------
+                                           5.11764   data required time
+                                          -2.38782   data arrival time
+-----------------------------------------------------------------------------------------
+                                           2.72982   slack (MET)
+
+
+Startpoint: rstn (input port clocked by core)
+Endpoint: g26437 (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+Fanout        Cap       Slew      Delay       Time   Description
+-----------------------------------------------------------------------------------------
+                                0.00000    0.00000   clock core (rise edge)
+                                0.00000    0.00000   clock network delay (propagated)
+                                1.25000    1.25000 ^ input external delay
+     3   47.28737    0.00000    0.00000    1.25000 ^ rstn (in)
+                                                     rstn (net)
+                     0.01464    0.01198    1.26198 ^ pnr_buf_3/A (BUF_X2)
+    18   49.40585    0.05558    0.07472    1.33670 ^ pnr_buf_3/Z (BUF_X2)
+                                                     pnr_wire_3 (net)
+                     0.05660    0.00879    1.34549 ^ g8218/A1 (AND3_X1)
+     1    1.84848    0.01138    0.05573    1.40122 ^ g8218/ZN (AND3_X1)
+                                                     wire_10886 (net)
+                     0.01138    0.00005    1.40127 ^ g8219/A3 (NAND3_X1)
+     4   10.42623    0.03143    0.04682    1.44809 v g8219/ZN (NAND3_X1)
+                                                     wire_10889 (net)
+                     0.03143    0.00047    1.44856 v g15122/A2 (NOR2_X2)
+     9   33.92489    0.08095    0.10827    1.55683 ^ g15122/ZN (NOR2_X2)
+                                                     wire_21917 (net)
+                     0.08219    0.01151    1.56834 ^ g17816/A2 (NAND2_X1)
+     3    7.62869    0.02434    0.04216    1.61050 v g17816/ZN (NAND2_X1)
+                                                     wire_24719 (net)
+                     0.02434    0.00020    1.61070 v g20286/A3 (NOR3_X1)
+     3   10.96507    0.08921    0.12729    1.73799 ^ g20286/ZN (NOR3_X1)
+                                                     wire_27196 (net)
+                     0.08921    0.00035    1.73834 ^ g20290/A1 (NOR4_X4)
+     1    1.36172    0.02009    0.00507    1.74341 v g20290/ZN (NOR4_X4)
+                                                     local_net_160 (net)
+                     0.02009    0.00005    1.74345 v local_buf_160/A (BUF_X1)
+     2   29.66576    0.03090    0.06263    1.80608 v local_buf_160/Z (BUF_X1)
+                                                     wire_27200 (net)
+                     0.03359    0.01017    1.81625 v pnr_buf_858/A (BUF_X4)
+    20   84.68149    0.02043    0.05445    1.87070 v pnr_buf_858/Z (BUF_X4)
+                                                     pnr_wire_858 (net)
+                     0.02191    0.00503    1.87572 v g20295/S (MUX2_X1)
+     5    9.68972    0.02541    0.07607    1.95179 ^ g20295/Z (MUX2_X1)
+                                                     wire_27205 (net)
+                     0.02541    0.00042    1.95221 ^ g20478/A1 (NAND2_X1)
+     5   18.64261    0.03568    0.05403    2.00624 v g20478/ZN (NAND2_X1)
+                                                     wire_27388 (net)
+                     0.03569    0.00052    2.00676 v g20778/A (INV_X1)
+     4    7.23037    0.02182    0.03976    2.04652 ^ g20778/ZN (INV_X1)
+                                                     wire_27688 (net)
+                     0.02182    0.00028    2.04679 ^ g20779/A2 (NAND3_X1)
+     4   28.19445    0.07910    0.10138    2.14817 v g20779/ZN (NAND3_X1)
+                                                     wire_27689 (net)
+                     0.07910    0.00040    2.14857 v g20790/A2 (NOR2_X1)
+     1    1.10340    0.02073    0.04527    2.19383 ^ g20790/ZN (NOR2_X1)
+                                                     local_net_129 (net)
+                     0.02073    0.00002    2.19386 ^ local_buf_129/A (BUF_X1)
+     8   40.38696    0.08935    0.11415    2.30801 ^ local_buf_129/Z (BUF_X1)
+                                                     wire_27700 (net)
+                     0.09023    0.01024    2.31824 ^ g20791/S (MUX2_X1)
+     1    1.31797    0.00971    0.06315    2.38140 v g20791/Z (MUX2_X1)
+                                                     wire_27701 (net)
+                     0.00971    0.00004    2.38143 v g26437/D (DFF_X1)
+                                           2.38143   data arrival time
+
+                                5.00000    5.00000   clock core (rise edge)
+                                0.14454    5.14454   clock network delay (propagated)
+                                0.00000    5.14454   clock reconvergence pessimism
+                                           5.14454 ^ g26437/CK (DFF_X1)
+                               -0.03314    5.11140   library setup time
+                                           5.11140   data required time
+-----------------------------------------------------------------------------------------
+                                           5.11140   data required time
+                                          -2.38143   data arrival time
+-----------------------------------------------------------------------------------------
+                                           2.72997   slack (MET)
+
+

@@ -63,7 +63,7 @@ for(const [,lhs,rhs] of netlist.matchAll(/^\s*assign\s+([\w$]+(?:\s*\[\d+\])?)\s
  aliases++
 }
 assert.equal(aliases,(netlist.match(/^\s*assign\b/gm)||[]).length)
-const stack=new Set()
+const stack=new Set(),invertedClock=new Set()
 function visit(n){
  if(roots.has(n))return
  assert(!stack.has(n),'logic cycle');stack.add(n)
@@ -72,13 +72,16 @@ function visit(n){
  const ins=c.inputs.map(k=>c.nets[k])
  ins.forEach(visit)
  if(ins.some(m=>clock.has(m))){
-   assert(/BUF/.test(c.lib.id)&&ins.length===1&&c.lib.pins[c.outputs[0]].fn===c.inputs[0])
+   const fn=c.lib.pins[c.outputs[0]].fn.replace(/[()\s]/g,'')
+   const inv=/^INV_X/.test(c.lib.id)&&fn==='!'+c.inputs[0]
+   assert(ins.length===1&&(inv||(/BUF/.test(c.lib.id)&&fn===c.inputs[0])),c.lib.id+' '+fn)
+   if(inv!==invertedClock.has(ins[0]))invertedClock.add(n)
    clock.add(n)
  }
  nodes.push(c);roots.add(n);stack.delete(n)
 }
 for(let n=2;n<names.length;n++)visit(n)
-for(const r of regs)assert(clock.has(r.nets.CK),'unexpected clock')
+for(const r of regs)assert(clock.has(r.nets.CK)&&!invertedClock.has(r.nets.CK),'unexpected clock phase')
 const size=names.length,sim=compileGateSim({nodes,regs,size})
 const s=new Int32Array(size),prev=new Int32Array(size),q=new Int32Array(regs.length)
 const high=new Float64Array(size),toggle=new Float64Array(size)

@@ -53,6 +53,11 @@ def lvs(d,fault=None):
         expected[k]=dict(zip(pins,nets))
     for k,(n,tr) in cells.items():
         if n.startswith('FILLCELL_'):expected[k]={'VDD':'VDD','VSS':'VSS'}
+        # OpenROAD may omit physical-only well taps from the logical CDL.
+        # Both supply terminals are still probed on the actual metal.
+        if n=='TAPCELL_X1' and k not in expected:
+            assert library[n][0]==['VDD','VSS'] and not library[n][1]
+            expected[k]={'VDD':'VDD','VSS':'VSS'}
     assert set(expected)==set(cells)
     print('Validated placement',len(cells),'masters',len(used),round(time.time()-t,1),flush=True)
     layers={i:db.Region(top.begin_shapes_rec(l.layer(i,0))) for i in range(11,30)}
