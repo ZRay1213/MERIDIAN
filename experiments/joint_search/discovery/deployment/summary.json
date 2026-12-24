@@ -1,0 +1,85 @@
+{
+  "scope": "synthetic INT8 projections, functional gate simulation, host INT32 reduction",
+  "netlist_sha256": "92f24ae65a4108989f3733906f4453e30ca456741183dee86467661e054e6854",
+  "cells_sha256": "e277f587b7107c79094412c556289189b05de384ecd1a7adc2d321fc6d6c5bf2",
+  "weight_seed": 982451653,
+  "random_token_seed": 15485863,
+  "weights_i8_sha256": "fc140827aad3832a5289787d210f993d655751938ca2089cc88ae862c829ac53",
+  "per_projection": {
+    "shape": [
+      1,
+      3584,
+      6
+    ],
+    "tile": [
+      1,
+      4,
+      6
+    ],
+    "tiles": 896,
+    "activation_bytes": 3584,
+    "weight_bytes": 21504,
+    "dummy_ticks": 5376,
+    "partial_i32_words": 5376,
+    "cycles": 30464,
+    "clock_mhz": 200,
+    "ideal_us": 152.32,
+    "max_projections_per_second": 6565.12605
+  },
+  "checked": {
+    "reset_ticks": 1,
+    "trailing_idle_ticks": 1,
+    "out_valid_ticks": 60930,
+    "partial_results": 10752,
+    "full_results": 12
+  },
+  "runs": [
+    {
+      "token": "random",
+      "input_sha256": "6ca5a12a472580cb1606b94070879aa9b11e0eb846fde8298d243afced0fed1b",
+      "partials_i32le_sha256": "42074c8ccfec004ae75885b44569b0b25a5555cf85ff9c4d7ae76ecebee87ae7",
+      "gate_plus_external_i32": [
+        -28197,
+        -413480,
+        -725956,
+        436476,
+        -4328,
+        -353977
+      ],
+      "full_matrix_reference": [
+        -28197,
+        -413480,
+        -725956,
+        436476,
+        -4328,
+        -353977
+      ]
+    },
+    {
+      "token": "alternating_extremes",
+      "input_sha256": "2dc91caefc0afeaeee88a77cfa9c92a285c13897e2a193d858de5fe6f156cc2f",
+      "partials_i32le_sha256": "58df416cd2e60c38099d0c9ffbcceb0144ca5c2a504ec9956fba8350ab4f7130",
+      "gate_plus_external_i32": [
+        761414,
+        44394,
+        -110583,
+        -95264,
+        490703,
+        1231638
+      ],
+      "full_matrix_reference": [
+        761414,
+        44394,
+        -110583,
+        -95264,
+        490703,
+        1231638
+      ]
+    }
+  ],
+  "energy_proxy": {
+    "source": "previous m3 post-route test activity, excludes host and memory",
+    "test_power_mw": 0.777028443,
+    "per_projection_nj": 118.356972438
+  }
+}

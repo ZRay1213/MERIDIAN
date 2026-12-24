@@ -6,6 +6,12 @@ Meridian studies whether a workload, an executable memory model and a partial ha
 
 [实验报告](docs/Meridian-ASIC.pdf) · [测量表](docs/Meridian-ASIC-Results.csv) · [复现说明](docs/reproduction.md) · [实验记录](results/)
 
+## LLM 提案、形式验证和后端反馈
+
+[单任务优化与复现](experiments/joint_search/discovery/README.md) · [14 题同预算对照](experiments/joint_search/discovery/RESULTS.md) · [独立矩阵分解探索](experiments/joint_search/discovery/explore/README.md) · [3584 维投影门级验证](experiments/joint_search/discovery/DEPLOYMENT.md)
+
+本地 Qwen2.5-Coder 在 MatMul 和 FIR 上提案，再把冻结的规则迁移到新形状及首次加入的 Conv2D。全组没有显示稳定优势。事后从 FIR 和卷积中提取的等幅系数归约原语，在两个额外算例上较各自完整模板库降低 9.95% 和 9.48% 的综合代价。
+
 ## MatMul 与 FIR 联合搜索
 
 [生成器和八题对照](experiments/joint_search/README.md) · [逐题结果](experiments/joint_search/evidence/summary.csv) · [从已验证电路提取可复用规则](experiments/joint_search/RESEARCH.md)

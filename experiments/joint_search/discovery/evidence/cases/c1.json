@@ -1,0 +1,2270 @@
+{
+  "task_sha": "9b27a08db6abc63a345f977c211352f1737d46f82bdceddaada71d607b0f705f",
+  "split": "holdout",
+  "op": "conv2d",
+  "legacy": [
+    "baseline",
+    "csd",
+    "fold",
+    "tail"
+  ],
+  "supplement": [],
+  "vectors": {
+    "regression": {
+      "ticks": 1677,
+      "valid": 986
+    },
+    "train": {
+      "ticks": 316,
+      "valid": 216
+    },
+    "test": {
+      "ticks": 596,
+      "valid": 408
+    }
+  },
+  "messages": {
+    "c1_start": {
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You synthesize verified hardware. Minimize geometric mean of normalized post-route area, energy per output, and period, baseline cost=1. Lower is better. Keep critical paths short and data movement local."
+          },
+          {
+            "role": "user",
+            "content": "Streaming conv2d signed INT8. Signed sample groups G represent equal absolute weights with signs folded into each group. Target ascending group index 0 to 0, weights W=[5]. Invent a short shared arithmetic DAG computing sum(W[i]*G[i]). Each program entry pair='i,j' contributes t*(G[i]+h*G[j]). One to three reusable bases allowed or [] for separate signed-digit multipliers. You choose which groups interact, h, t and reduction scheduling. Include explicit residual vector W minus all contributions. Prefer residuals zero or signed powers of two, t cheap to shift, avoid large cancellation. tree 0 balanced,1 arrival,2 width. late true groups current sample last. Signed power-of-two terms lower to shifts and adds.\nChoose a new design. Adapt or reuse transferable rules when appropriate. No identical retry. Use only the JSON schema.\n{\"baseline\":{\"cost\":1.0,\"area\":1235.304,\"energy\":4.570524,\"period\":2.295089,\"wire\":4953,\"fanout\":9,\"depth\":23,\"start\":\"pixel[3]\"},\"transferred_rules\":[],\"attempted\":[],\"round\":1}"
+          }
+        ],
+        "seed": 73020,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "program": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 0,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "pair": {
+                    "type": "string",
+                    "enum": [
+                      "0,0"
+                    ]
+                  },
+                  "h": {
+                    "type": "integer",
+                    "enum": [
+                      -8,
+                      -5,
+                      -4,
+                      -3,
+                      -2,
+                      -1,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      8
+                    ]
+                  },
+                  "t": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 128
+                  }
+                },
+                "required": [
+                  "pair",
+                  "h",
+                  "t"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "residual": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": -2048,
+                "maximum": 2048
+              },
+              "minItems": 1,
+              "maxItems": 1
+            },
+            "tree": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2
+              ]
+            },
+            "late": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "program",
+            "residual",
+            "tree",
+            "late"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "response": {
+        "model": "qwen2.5-coder:7b",
+        "created_at": "2026-12-24T14:55:17.938735Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"program\": [\n    \t\t   \t\t],\n  \"residual\": [5],\n  \"tree\": 0,\n  \"late\": true\n}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1332150917,
+        "load_duration": 1091083,
+        "prompt_eval_count": 312,
+        "prompt_eval_cached_count": 85,
+        "prompt_eval_duration": 287013000,
+        "eval_count": 37,
+        "eval_duration": 1032232000
+      }
+    },
+    "c1_llm_2": {
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You synthesize verified hardware. Minimize geometric mean of normalized post-route area, energy per output, and period, baseline cost=1. Lower is better. Keep critical paths short and data movement local."
+          },
+          {
+            "role": "user",
+            "content": "Streaming conv2d signed INT8. Signed sample groups G represent equal absolute weights with signs folded into each group. Target ascending group index 0 to 0, weights W=[5]. Invent a short shared arithmetic DAG computing sum(W[i]*G[i]). Each program entry pair='i,j' contributes t*(G[i]+h*G[j]). One to three reusable bases allowed or [] for separate signed-digit multipliers. You choose which groups interact, h, t and reduction scheduling. Include explicit residual vector W minus all contributions. Prefer residuals zero or signed powers of two, t cheap to shift, avoid large cancellation. tree 0 balanced,1 arrival,2 width. late true groups current sample last. Signed power-of-two terms lower to shifts and adds.\nChoose a new design. Adapt or reuse transferable rules when appropriate. No identical retry. Use only the JSON schema.\n{\"baseline\":{\"cost\":1.0,\"area\":1235.304,\"energy\":4.570524,\"period\":2.295089,\"wire\":4953,\"fanout\":9,\"depth\":23,\"start\":\"pixel[3]\"},\"transferred_rules\":[],\"attempted\":[{\"proposal\":{\"program\":[],\"residual\":[5],\"tree\":0,\"late\":true},\"measured\":{\"cost\":0.70137,\"area\":842.156,\"energy\":2.9817529,\"period\":1.780423,\"wire\":3112,\"fanout\":6,\"depth\":15,\"start\":\"pixel[1]\"},\"verification\":{\"status\":\"exact\",\"sha256\":\"c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd\",\"negated_identity\":\"unsat\"}}],\"round\":2}"
+          }
+        ],
+        "seed": 73021,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "program": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 0,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "pair": {
+                    "type": "string",
+                    "enum": [
+                      "0,0"
+                    ]
+                  },
+                  "h": {
+                    "type": "integer",
+                    "enum": [
+                      -8,
+                      -5,
+                      -4,
+                      -3,
+                      -2,
+                      -1,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      8
+                    ]
+                  },
+                  "t": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 128
+                  }
+                },
+                "required": [
+                  "pair",
+                  "h",
+                  "t"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "residual": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": -2048,
+                "maximum": 2048
+              },
+              "minItems": 1,
+              "maxItems": 1
+            },
+            "tree": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2
+              ]
+            },
+            "late": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "program",
+            "residual",
+            "tree",
+            "late"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "response": {
+        "model": "qwen2.5-coder:7b",
+        "created_at": "2026-12-24T14:55:43.563292Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"program\": [\n    \n  ],\n  \"residual\": [\n    5\n  ],\n  \"tree\": 0,\n  \"late\": true\n}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1283856625,
+        "load_duration": 2005375,
+        "prompt_eval_count": 472,
+        "prompt_eval_cached_count": 301,
+        "prompt_eval_duration": 259468000,
+        "eval_count": 40,
+        "eval_duration": 1010571000
+      }
+    },
+    "c1_llm_3": {
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You synthesize verified hardware. Minimize geometric mean of normalized post-route area, energy per output, and period, baseline cost=1. Lower is better. Keep critical paths short and data movement local."
+          },
+          {
+            "role": "user",
+            "content": "Streaming conv2d signed INT8. Signed sample groups G represent equal absolute weights with signs folded into each group. Target ascending group index 0 to 0, weights W=[5]. Invent a short shared arithmetic DAG computing sum(W[i]*G[i]). Each program entry pair='i,j' contributes t*(G[i]+h*G[j]). One to three reusable bases allowed or [] for separate signed-digit multipliers. You choose which groups interact, h, t and reduction scheduling. Include explicit residual vector W minus all contributions. Prefer residuals zero or signed powers of two, t cheap to shift, avoid large cancellation. tree 0 balanced,1 arrival,2 width. late true groups current sample last. Signed power-of-two terms lower to shifts and adds.\nChoose a new design. Adapt or reuse transferable rules when appropriate. No identical retry. Use only the JSON schema.\n{\"baseline\":{\"cost\":1.0,\"area\":1235.304,\"energy\":4.570524,\"period\":2.295089,\"wire\":4953,\"fanout\":9,\"depth\":23,\"start\":\"pixel[3]\"},\"transferred_rules\":[],\"attempted\":[{\"proposal\":{\"program\":[],\"residual\":[5],\"tree\":0,\"late\":true},\"measured\":{\"cost\":0.70137,\"area\":842.156,\"energy\":2.9817529,\"period\":1.780423,\"wire\":3112,\"fanout\":6,\"depth\":15,\"start\":\"pixel[1]\"},\"verification\":{\"status\":\"exact\",\"sha256\":\"c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd\",\"negated_identity\":\"unsat\"}},{\"proposal\":{\"program\":[],\"residual\":[5],\"tree\":0,\"late\":true},\"measured\":{\"cost\":0.70137,\"area\":842.156,\"energy\":2.9817529,\"period\":1.780423,\"wire\":3112,\"fanout\":6,\"depth\":15,\"start\":\"pixel[1]\"},\"verification\":{\"status\":\"exact\",\"sha256\":\"c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd\",\"negated_identity\":\"unsat\"}}],\"round\":3}"
+          }
+        ],
+        "seed": 73022,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "program": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 0,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "pair": {
+                    "type": "string",
+                    "enum": [
+                      "0,0"
+                    ]
+                  },
+                  "h": {
+                    "type": "integer",
+                    "enum": [
+                      -8,
+                      -5,
+                      -4,
+                      -3,
+                      -2,
+                      -1,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      8
+                    ]
+                  },
+                  "t": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 128
+                  }
+                },
+                "required": [
+                  "pair",
+                  "h",
+                  "t"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "residual": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": -2048,
+                "maximum": 2048
+              },
+              "minItems": 1,
+              "maxItems": 1
+            },
+            "tree": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2
+              ]
+            },
+            "late": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "program",
+            "residual",
+            "tree",
+            "late"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "response": {
+        "model": "qwen2.5-coder:7b",
+        "created_at": "2026-12-24T14:55:44.920756Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"program\": [\n     ],\n  \"residual\": [5],\n  \"tree\": 0,\n  \"late\": true\n}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1194547250,
+        "load_duration": 970584,
+        "prompt_eval_count": 633,
+        "prompt_eval_cached_count": 461,
+        "prompt_eval_duration": 245434000,
+        "eval_count": 35,
+        "eval_duration": 944155000
+      }
+    },
+    "c1_frozen_2": {
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You synthesize verified hardware. Minimize geometric mean of normalized post-route area, energy per output, and period, baseline cost=1. Lower is better. Keep critical paths short and data movement local."
+          },
+          {
+            "role": "user",
+            "content": "Streaming conv2d signed INT8. Signed sample groups G represent equal absolute weights with signs folded into each group. Target ascending group index 0 to 0, weights W=[5]. Invent a short shared arithmetic DAG computing sum(W[i]*G[i]). Each program entry pair='i,j' contributes t*(G[i]+h*G[j]). One to three reusable bases allowed or [] for separate signed-digit multipliers. You choose which groups interact, h, t and reduction scheduling. Include explicit residual vector W minus all contributions. Prefer residuals zero or signed powers of two, t cheap to shift, avoid large cancellation. tree 0 balanced,1 arrival,2 width. late true groups current sample last. Signed power-of-two terms lower to shifts and adds.\nChoose a new design. Adapt or reuse transferable rules when appropriate. No identical retry. Use only the JSON schema.\n{\"baseline\":{\"cost\":1.0,\"area\":1235.304,\"energy\":4.570524,\"period\":2.295089,\"wire\":4953,\"fanout\":9,\"depth\":23,\"start\":\"pixel[3]\"},\"transferred_rules\":[],\"attempted\":[{\"proposal\":{\"program\":[],\"residual\":[5],\"tree\":0,\"late\":true}}],\"round\":2}"
+          }
+        ],
+        "seed": 73021,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "program": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 0,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "pair": {
+                    "type": "string",
+                    "enum": [
+                      "0,0"
+                    ]
+                  },
+                  "h": {
+                    "type": "integer",
+                    "enum": [
+                      -8,
+                      -5,
+                      -4,
+                      -3,
+                      -2,
+                      -1,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      8
+                    ]
+                  },
+                  "t": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 128
+                  }
+                },
+                "required": [
+                  "pair",
+                  "h",
+                  "t"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "residual": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": -2048,
+                "maximum": 2048
+              },
+              "minItems": 1,
+              "maxItems": 1
+            },
+            "tree": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2
+              ]
+            },
+            "late": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "program",
+            "residual",
+            "tree",
+            "late"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "response": {
+        "model": "qwen2.5-coder:7b",
+        "created_at": "2026-12-24T14:57:30.27123Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"program\": [\n    \t],\n  \"residual\": [0],\n  \"tree\": 0,\n  \"late\": true\n}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1007417000,
+        "load_duration": 1709291,
+        "prompt_eval_count": 330,
+        "prompt_eval_cached_count": 319,
+        "prompt_eval_duration": 125126000,
+        "eval_count": 33,
+        "eval_duration": 867450000
+      }
+    },
+    "c1_frozen_3": {
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You synthesize verified hardware. Minimize geometric mean of normalized post-route area, energy per output, and period, baseline cost=1. Lower is better. Keep critical paths short and data movement local."
+          },
+          {
+            "role": "user",
+            "content": "Streaming conv2d signed INT8. Signed sample groups G represent equal absolute weights with signs folded into each group. Target ascending group index 0 to 0, weights W=[5]. Invent a short shared arithmetic DAG computing sum(W[i]*G[i]). Each program entry pair='i,j' contributes t*(G[i]+h*G[j]). One to three reusable bases allowed or [] for separate signed-digit multipliers. You choose which groups interact, h, t and reduction scheduling. Include explicit residual vector W minus all contributions. Prefer residuals zero or signed powers of two, t cheap to shift, avoid large cancellation. tree 0 balanced,1 arrival,2 width. late true groups current sample last. Signed power-of-two terms lower to shifts and adds.\nChoose a new design. Adapt or reuse transferable rules when appropriate. No identical retry. Use only the JSON schema.\n{\"baseline\":{\"cost\":1.0,\"area\":1235.304,\"energy\":4.570524,\"period\":2.295089,\"wire\":4953,\"fanout\":9,\"depth\":23,\"start\":\"pixel[3]\"},\"transferred_rules\":[],\"attempted\":[{\"proposal\":{\"program\":[],\"residual\":[5],\"tree\":0,\"late\":true}},{\"proposal\":{\"program\":[],\"residual\":[0],\"tree\":0,\"late\":true}}],\"round\":3}"
+          }
+        ],
+        "seed": 73022,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "program": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 0,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "pair": {
+                    "type": "string",
+                    "enum": [
+                      "0,0"
+                    ]
+                  },
+                  "h": {
+                    "type": "integer",
+                    "enum": [
+                      -8,
+                      -5,
+                      -4,
+                      -3,
+                      -2,
+                      -1,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      8
+                    ]
+                  },
+                  "t": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 128
+                  }
+                },
+                "required": [
+                  "pair",
+                  "h",
+                  "t"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "residual": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": -2048,
+                "maximum": 2048
+              },
+              "minItems": 1,
+              "maxItems": 1
+            },
+            "tree": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2
+              ]
+            },
+            "late": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "program",
+            "residual",
+            "tree",
+            "late"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "response": {
+        "model": "qwen2.5-coder:7b",
+        "created_at": "2026-12-24T14:57:31.639637Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"program\": [\n    \t],\n    \"residual\": [0],\n    \"tree\": 0,\n    \"late\": true\n}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1055122583,
+        "load_duration": 883208,
+        "prompt_eval_count": 349,
+        "prompt_eval_cached_count": 319,
+        "prompt_eval_duration": 115155000,
+        "eval_count": 35,
+        "eval_duration": 934743000
+      }
+    },
+    "c1_no_library_2": {
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You synthesize verified hardware. Minimize geometric mean of normalized post-route area, energy per output, and period, baseline cost=1. Lower is better. Keep critical paths short and data movement local."
+          },
+          {
+            "role": "user",
+            "content": "Streaming conv2d signed INT8. Signed sample groups G represent equal absolute weights with signs folded into each group. Target ascending group index 0 to 0, weights W=[5]. Invent a short shared arithmetic DAG computing sum(W[i]*G[i]). Each program entry pair='i,j' contributes t*(G[i]+h*G[j]). One to three reusable bases allowed or [] for separate signed-digit multipliers. You choose which groups interact, h, t and reduction scheduling. Include explicit residual vector W minus all contributions. Prefer residuals zero or signed powers of two, t cheap to shift, avoid large cancellation. tree 0 balanced,1 arrival,2 width. late true groups current sample last. Signed power-of-two terms lower to shifts and adds.\nChoose a new design. Adapt or reuse transferable rules when appropriate. No identical retry. Use only the JSON schema.\n{\"baseline\":{\"cost\":1.0,\"area\":1235.304,\"energy\":4.570524,\"period\":2.295089,\"wire\":4953,\"fanout\":9,\"depth\":23,\"start\":\"pixel[3]\"},\"transferred_rules\":[],\"attempted\":[{\"proposal\":{\"program\":[],\"residual\":[5],\"tree\":0,\"late\":true},\"measured\":{\"cost\":0.70137,\"area\":842.156,\"energy\":2.9817529,\"period\":1.780423,\"wire\":3112,\"fanout\":6,\"depth\":15,\"start\":\"pixel[1]\"},\"verification\":{\"status\":\"exact\",\"sha256\":\"c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd\",\"negated_identity\":\"unsat\"}}],\"round\":2}"
+          }
+        ],
+        "seed": 73021,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "program": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 0,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "pair": {
+                    "type": "string",
+                    "enum": [
+                      "0,0"
+                    ]
+                  },
+                  "h": {
+                    "type": "integer",
+                    "enum": [
+                      -8,
+                      -5,
+                      -4,
+                      -3,
+                      -2,
+                      -1,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      8
+                    ]
+                  },
+                  "t": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 128
+                  }
+                },
+                "required": [
+                  "pair",
+                  "h",
+                  "t"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "residual": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": -2048,
+                "maximum": 2048
+              },
+              "minItems": 1,
+              "maxItems": 1
+            },
+            "tree": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2
+              ]
+            },
+            "late": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "program",
+            "residual",
+            "tree",
+            "late"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "response": {
+        "model": "qwen2.5-coder:7b",
+        "created_at": "2026-12-24T15:00:03.318854Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"program\": [\n    \n  ],\n  \"residual\": [\n    5\n  ],\n  \"tree\": 0,\n  \"late\": true\n}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1271092750,
+        "load_duration": 1155084,
+        "prompt_eval_count": 472,
+        "prompt_eval_cached_count": 319,
+        "prompt_eval_duration": 249283000,
+        "eval_count": 40,
+        "eval_duration": 1010825000
+      }
+    },
+    "c1_no_library_3": {
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You synthesize verified hardware. Minimize geometric mean of normalized post-route area, energy per output, and period, baseline cost=1. Lower is better. Keep critical paths short and data movement local."
+          },
+          {
+            "role": "user",
+            "content": "Streaming conv2d signed INT8. Signed sample groups G represent equal absolute weights with signs folded into each group. Target ascending group index 0 to 0, weights W=[5]. Invent a short shared arithmetic DAG computing sum(W[i]*G[i]). Each program entry pair='i,j' contributes t*(G[i]+h*G[j]). One to three reusable bases allowed or [] for separate signed-digit multipliers. You choose which groups interact, h, t and reduction scheduling. Include explicit residual vector W minus all contributions. Prefer residuals zero or signed powers of two, t cheap to shift, avoid large cancellation. tree 0 balanced,1 arrival,2 width. late true groups current sample last. Signed power-of-two terms lower to shifts and adds.\nChoose a new design. Adapt or reuse transferable rules when appropriate. No identical retry. Use only the JSON schema.\n{\"baseline\":{\"cost\":1.0,\"area\":1235.304,\"energy\":4.570524,\"period\":2.295089,\"wire\":4953,\"fanout\":9,\"depth\":23,\"start\":\"pixel[3]\"},\"transferred_rules\":[],\"attempted\":[{\"proposal\":{\"program\":[],\"residual\":[5],\"tree\":0,\"late\":true},\"measured\":{\"cost\":0.70137,\"area\":842.156,\"energy\":2.9817529,\"period\":1.780423,\"wire\":3112,\"fanout\":6,\"depth\":15,\"start\":\"pixel[1]\"},\"verification\":{\"status\":\"exact\",\"sha256\":\"c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd\",\"negated_identity\":\"unsat\"}},{\"proposal\":{\"program\":[],\"residual\":[5],\"tree\":0,\"late\":true},\"measured\":{\"cost\":0.70137,\"area\":842.156,\"energy\":2.9817529,\"period\":1.780423,\"wire\":3112,\"fanout\":6,\"depth\":15,\"start\":\"pixel[1]\"},\"verification\":{\"status\":\"exact\",\"sha256\":\"c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd\",\"negated_identity\":\"unsat\"}}],\"round\":3}"
+          }
+        ],
+        "seed": 73022,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "program": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 0,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "pair": {
+                    "type": "string",
+                    "enum": [
+                      "0,0"
+                    ]
+                  },
+                  "h": {
+                    "type": "integer",
+                    "enum": [
+                      -8,
+                      -5,
+                      -4,
+                      -3,
+                      -2,
+                      -1,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      8
+                    ]
+                  },
+                  "t": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 128
+                  }
+                },
+                "required": [
+                  "pair",
+                  "h",
+                  "t"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "residual": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": -2048,
+                "maximum": 2048
+              },
+              "minItems": 1,
+              "maxItems": 1
+            },
+            "tree": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2
+              ]
+            },
+            "late": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "program",
+            "residual",
+            "tree",
+            "late"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "response": {
+        "model": "qwen2.5-coder:7b",
+        "created_at": "2026-12-24T15:00:04.628807Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"program\": [\n     ],\n  \"residual\": [5],\n  \"tree\": 0,\n  \"late\": true\n}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1148001333,
+        "load_duration": 945292,
+        "prompt_eval_count": 633,
+        "prompt_eval_cached_count": 461,
+        "prompt_eval_duration": 242658000,
+        "eval_count": 35,
+        "eval_duration": 900126000
+      }
+    }
+  },
+  "traces": {
+    "llm": [
+      {
+        "name": "llm_1",
+        "raw": {
+          "program": [],
+          "residual": [
+            5
+          ],
+          "tree": 0,
+          "late": true
+        },
+        "spec": {
+          "program": [],
+          "residual": [
+            5
+          ],
+          "tree": 0,
+          "late": true
+        },
+        "formal": {
+          "status": "exact",
+          "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+          "negated_identity": "unsat"
+        },
+        "observation": {
+          "cost": 0.70137,
+          "area": 842.156,
+          "energy": 2.9817529,
+          "period": 1.780423,
+          "wire": 3112,
+          "fanout": 6,
+          "depth": 15,
+          "start": "pixel[1]"
+        },
+        "query": "c1_start"
+      },
+      {
+        "name": "llm_2",
+        "raw": {
+          "program": [],
+          "residual": [
+            5
+          ],
+          "tree": 0,
+          "late": true
+        },
+        "spec": {
+          "program": [],
+          "residual": [
+            5
+          ],
+          "tree": 0,
+          "late": true
+        },
+        "formal": {
+          "status": "exact",
+          "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+          "negated_identity": "unsat"
+        },
+        "observation": {
+          "cost": 0.70137,
+          "area": 842.156,
+          "energy": 2.9817529,
+          "period": 1.780423,
+          "wire": 3112,
+          "fanout": 6,
+          "depth": 15,
+          "start": "pixel[1]"
+        },
+        "query": "c1_llm_2"
+      },
+      {
+        "name": "llm_3",
+        "raw": {
+          "program": [],
+          "residual": [
+            5
+          ],
+          "tree": 0,
+          "late": true
+        },
+        "spec": {
+          "program": [],
+          "residual": [
+            5
+          ],
+          "tree": 0,
+          "late": true
+        },
+        "formal": {
+          "status": "exact",
+          "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+          "negated_identity": "unsat"
+        },
+        "observation": {
+          "cost": 0.70137,
+          "area": 842.156,
+          "energy": 2.9817529,
+          "period": 1.780423,
+          "wire": 3112,
+          "fanout": 6,
+          "depth": 15,
+          "start": "pixel[1]"
+        },
+        "query": "c1_llm_3"
+      }
+    ],
+    "frozen": [
+      {
+        "name": "frozen_1",
+        "raw": {
+          "program": [],
+          "residual": [
+            5
+          ],
+          "tree": 0,
+          "late": true
+        },
+        "spec": {
+          "program": [],
+          "residual": [
+            5
+          ],
+          "tree": 0,
+          "late": true
+        },
+        "formal": {
+          "status": "exact",
+          "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+          "negated_identity": "unsat"
+        },
+        "observation": {
+          "cost": 0.70137,
+          "area": 842.156,
+          "energy": 2.9817529,
+          "period": 1.780423,
+          "wire": 3112,
+          "fanout": 6,
+          "depth": 15,
+          "start": "pixel[1]"
+        },
+        "query": "c1_start"
+      },
+      {
+        "name": "frozen_2",
+        "raw": {
+          "program": [],
+          "residual": [
+            0
+          ],
+          "tree": 0,
+          "late": true
+        },
+        "spec": {
+          "program": [],
+          "residual": [
+            5
+          ],
+          "tree": 0,
+          "late": true
+        },
+        "formal": {
+          "status": "counterexample; compiler solved residual",
+          "one_hot_group": 0,
+          "expected": 5,
+          "actual": 0,
+          "corrected": [
+            5
+          ],
+          "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+          "negated_identity": "unsat"
+        },
+        "observation": {
+          "cost": 0.70137,
+          "area": 842.156,
+          "energy": 2.9817529,
+          "period": 1.780423,
+          "wire": 3112,
+          "fanout": 6,
+          "depth": 15,
+          "start": "pixel[1]"
+        },
+        "query": "c1_frozen_2"
+      },
+      {
+        "name": "frozen_3",
+        "raw": {
+          "program": [],
+          "residual": [
+            0
+          ],
+          "tree": 0,
+          "late": true
+        },
+        "spec": {
+          "program": [],
+          "residual": [
+            5
+          ],
+          "tree": 0,
+          "late": true
+        },
+        "formal": {
+          "status": "counterexample; compiler solved residual",
+          "one_hot_group": 0,
+          "expected": 5,
+          "actual": 0,
+          "corrected": [
+            5
+          ],
+          "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+          "negated_identity": "unsat"
+        },
+        "observation": {
+          "cost": 0.70137,
+          "area": 842.156,
+          "energy": 2.9817529,
+          "period": 1.780423,
+          "wire": 3112,
+          "fanout": 6,
+          "depth": 15,
+          "start": "pixel[1]"
+        },
+        "query": "c1_frozen_3"
+      }
+    ],
+    "no_library": [
+      {
+        "name": "no_library_1",
+        "raw": {
+          "program": [],
+          "residual": [
+            5
+          ],
+          "tree": 0,
+          "late": true
+        },
+        "spec": {
+          "program": [],
+          "residual": [
+            5
+          ],
+          "tree": 0,
+          "late": true
+        },
+        "formal": {
+          "status": "exact",
+          "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+          "negated_identity": "unsat"
+        },
+        "observation": {
+          "cost": 0.70137,
+          "area": 842.156,
+          "energy": 2.9817529,
+          "period": 1.780423,
+          "wire": 3112,
+          "fanout": 6,
+          "depth": 15,
+          "start": "pixel[1]"
+        },
+        "query": "c1_start"
+      },
+      {
+        "name": "no_library_2",
+        "raw": {
+          "program": [],
+          "residual": [
+            5
+          ],
+          "tree": 0,
+          "late": true
+        },
+        "spec": {
+          "program": [],
+          "residual": [
+            5
+          ],
+          "tree": 0,
+          "late": true
+        },
+        "formal": {
+          "status": "exact",
+          "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+          "negated_identity": "unsat"
+        },
+        "observation": {
+          "cost": 0.70137,
+          "area": 842.156,
+          "energy": 2.9817529,
+          "period": 1.780423,
+          "wire": 3112,
+          "fanout": 6,
+          "depth": 15,
+          "start": "pixel[1]"
+        },
+        "query": "c1_no_library_2"
+      },
+      {
+        "name": "no_library_3",
+        "raw": {
+          "program": [],
+          "residual": [
+            5
+          ],
+          "tree": 0,
+          "late": true
+        },
+        "spec": {
+          "program": [],
+          "residual": [
+            5
+          ],
+          "tree": 0,
+          "late": true
+        },
+        "formal": {
+          "status": "exact",
+          "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+          "negated_identity": "unsat"
+        },
+        "observation": {
+          "cost": 0.70137,
+          "area": 842.156,
+          "energy": 2.9817529,
+          "period": 1.780423,
+          "wire": 3112,
+          "fanout": 6,
+          "depth": 15,
+          "start": "pixel[1]"
+        },
+        "query": "c1_no_library_3"
+      }
+    ]
+  },
+  "trials": {
+    "baseline": {
+      "spec": "baseline",
+      "physical": "baseline"
+    },
+    "csd": {
+      "spec": "csd",
+      "physical": "csd"
+    },
+    "fold": {
+      "spec": "fold",
+      "physical": "fold"
+    },
+    "tail": {
+      "spec": "tail",
+      "physical": "tail"
+    },
+    "llm_1": {
+      "spec": {
+        "program": [],
+        "residual": [
+          5
+        ],
+        "tree": 0,
+        "late": true
+      },
+      "algebra": {
+        "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+        "negated_identity": "unsat"
+      },
+      "physical": "llm_1"
+    },
+    "llm_2": {
+      "spec": {
+        "program": [],
+        "residual": [
+          5
+        ],
+        "tree": 0,
+        "late": true
+      },
+      "algebra": {
+        "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+        "negated_identity": "unsat"
+      },
+      "physical": "llm_1"
+    },
+    "llm_3": {
+      "spec": {
+        "program": [],
+        "residual": [
+          5
+        ],
+        "tree": 0,
+        "late": true
+      },
+      "algebra": {
+        "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+        "negated_identity": "unsat"
+      },
+      "physical": "llm_1"
+    },
+    "frozen_1": {
+      "spec": {
+        "program": [],
+        "residual": [
+          5
+        ],
+        "tree": 0,
+        "late": true
+      },
+      "algebra": {
+        "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+        "negated_identity": "unsat"
+      },
+      "physical": "llm_1"
+    },
+    "frozen_2": {
+      "spec": {
+        "program": [],
+        "residual": [
+          5
+        ],
+        "tree": 0,
+        "late": true
+      },
+      "algebra": {
+        "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+        "negated_identity": "unsat"
+      },
+      "physical": "llm_1"
+    },
+    "frozen_3": {
+      "spec": {
+        "program": [],
+        "residual": [
+          5
+        ],
+        "tree": 0,
+        "late": true
+      },
+      "algebra": {
+        "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+        "negated_identity": "unsat"
+      },
+      "physical": "llm_1"
+    },
+    "no_library_1": {
+      "spec": {
+        "program": [],
+        "residual": [
+          5
+        ],
+        "tree": 0,
+        "late": true
+      },
+      "algebra": {
+        "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+        "negated_identity": "unsat"
+      },
+      "physical": "llm_1"
+    },
+    "no_library_2": {
+      "spec": {
+        "program": [],
+        "residual": [
+          5
+        ],
+        "tree": 0,
+        "late": true
+      },
+      "algebra": {
+        "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+        "negated_identity": "unsat"
+      },
+      "physical": "llm_1"
+    },
+    "no_library_3": {
+      "spec": {
+        "program": [],
+        "residual": [
+          5
+        ],
+        "tree": 0,
+        "late": true
+      },
+      "algebra": {
+        "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+        "negated_identity": "unsat"
+      },
+      "physical": "llm_1"
+    },
+    "random2039_1": {
+      "spec": {
+        "program": [],
+        "residual": [
+          5
+        ],
+        "tree": 2,
+        "late": true
+      },
+      "raw": {
+        "program": [],
+        "residual": null,
+        "tree": 2,
+        "late": true
+      },
+      "algebra": {
+        "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+        "negated_identity": "unsat"
+      },
+      "physical": "random10889_1"
+    },
+    "random2039_2": {
+      "spec": {
+        "program": [],
+        "residual": [
+          5
+        ],
+        "tree": 2,
+        "late": false
+      },
+      "raw": {
+        "program": [],
+        "residual": null,
+        "tree": 2,
+        "late": false
+      },
+      "algebra": {
+        "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+        "negated_identity": "unsat"
+      },
+      "physical": "random7027_1"
+    },
+    "random2039_3": {
+      "spec": {
+        "program": [],
+        "residual": [
+          5
+        ],
+        "tree": 0,
+        "late": false
+      },
+      "raw": {
+        "program": [],
+        "residual": null,
+        "tree": 0,
+        "late": false
+      },
+      "algebra": {
+        "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+        "negated_identity": "unsat"
+      },
+      "physical": "random7027_3"
+    },
+    "random7027_1": {
+      "spec": {
+        "program": [],
+        "residual": [
+          5
+        ],
+        "tree": 2,
+        "late": false
+      },
+      "raw": {
+        "program": [],
+        "residual": null,
+        "tree": 2,
+        "late": false
+      },
+      "algebra": {
+        "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+        "negated_identity": "unsat"
+      },
+      "physical": "random7027_1"
+    },
+    "random7027_2": {
+      "spec": {
+        "program": [],
+        "residual": [
+          5
+        ],
+        "tree": 1,
+        "late": true
+      },
+      "raw": {
+        "program": [],
+        "residual": null,
+        "tree": 1,
+        "late": true
+      },
+      "algebra": {
+        "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+        "negated_identity": "unsat"
+      },
+      "physical": "random10889_1"
+    },
+    "random7027_3": {
+      "spec": {
+        "program": [],
+        "residual": [
+          5
+        ],
+        "tree": 0,
+        "late": false
+      },
+      "raw": {
+        "program": [],
+        "residual": null,
+        "tree": 0,
+        "late": false
+      },
+      "algebra": {
+        "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+        "negated_identity": "unsat"
+      },
+      "physical": "random7027_3"
+    },
+    "random10889_1": {
+      "spec": {
+        "program": [],
+        "residual": [
+          5
+        ],
+        "tree": 2,
+        "late": true
+      },
+      "raw": {
+        "program": [],
+        "residual": null,
+        "tree": 2,
+        "late": true
+      },
+      "algebra": {
+        "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+        "negated_identity": "unsat"
+      },
+      "physical": "random10889_1"
+    },
+    "random10889_2": {
+      "spec": {
+        "program": [],
+        "residual": [
+          5
+        ],
+        "tree": 0,
+        "late": true
+      },
+      "raw": {
+        "program": [],
+        "residual": null,
+        "tree": 0,
+        "late": true
+      },
+      "algebra": {
+        "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+        "negated_identity": "unsat"
+      },
+      "physical": "llm_1"
+    },
+    "random10889_3": {
+      "spec": {
+        "program": [],
+        "residual": [
+          5
+        ],
+        "tree": 2,
+        "late": true
+      },
+      "raw": {
+        "program": [],
+        "residual": null,
+        "tree": 2,
+        "late": true
+      },
+      "algebra": {
+        "sha256": "c94b503b0118eb549b0dc47bd306af706847144bd5f65777ec4c9aeda8ea24fd",
+        "negated_identity": "unsat"
+      },
+      "physical": "random10889_1"
+    }
+  },
+  "physical": {
+    "baseline": {
+      "metrics": {
+        "name": "baseline",
+        "cycles": 35,
+        "outputs": 24,
+        "area": 1235.304,
+        "power": 0.626814726,
+        "test_power": 0.616681355,
+        "energy": 4.570524,
+        "test_energy": 4.4966349,
+        "period": 2.295089,
+        "setup": 2.704911,
+        "hold": 0.108705,
+        "max_mhz": 435,
+        "fail_mhz": 436,
+        "wire": 4953,
+        "vias": 4363,
+        "dff": 87,
+        "start": "pixel[3]",
+        "end": "_1332_",
+        "max_fanout": 9,
+        "logic_depth": 23,
+        "mux_cells": 2,
+        "switching_frac": 0.3876,
+        "clk_frac": 0.1138,
+        "train_power_parts": [
+          0.357360404,
+          0.242977199,
+          0.026477115
+        ],
+        "side": 68,
+        "gate_valid": 986,
+        "pin_sha": "9141ca2ac7152bba1026cf1073e7ae52a75bc6d66ad8a664a0b568cb95027009",
+        "route_sha": "468e481b32b61fb78b5bed1d63d94bfaa368c181df6d468c7cf342609f576c2a",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "ad0dde482f8cb30286ebc288c8fff07185fab32202e3f67cbeef22debea20f60",
+        "net_sha": "a3d2e0784290f8bb520ea453daf8ee9907b0a8148705cf07c7f1c419ba140bbd",
+        "spef_sha": "ae9fccb161cccb8a4a3d020b2ec35d020696cad867e7b791ab21a40d1e48e0f3",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proof": {
+        "proved": true,
+        "outputs": 24,
+        "length": 35,
+        "forms": 24,
+        "rtl_sha256": "ad0dde482f8cb30286ebc288c8fff07185fab32202e3f67cbeef22debea20f60",
+        "sha256": "ad0dde482f8cb30286ebc288c8fff07185fab32202e3f67cbeef22debea20f60"
+      },
+      "layout": {
+        "design": "baseline",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 1948,
+        "nonfill": 781,
+        "via_instances": 4585,
+        "masters": 29,
+        "mos": 7378,
+        "terminals": 6496,
+        "nets": 881,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 808,
+        "connected_nets": 808,
+        "def_um": 4953.275,
+        "flex_um": 3401.25,
+        "fixed_um": 4089.615,
+        "def_sha256": "5073bdefc7025d3800d015ead95ad7b15e1bfc609a08b19c38c65771e2a2402c"
+      },
+      "fingerprint": "8a2e379c5fa66ed9b43d090d59fa8306e49cb63091598d858f867e6b9a4b1515",
+      "frequency": {
+        "435": [
+          0.00376077,
+          0.10870475
+        ],
+        "436": [
+          -0.00151146,
+          0.10870475
+        ]
+      },
+      "gds_sha": "f67117ace4df02b57eb43a351414b0068f863576179cc5b93365f7e2e102468f",
+      "limits": "",
+      "mapped_sha": "79da107cc1dd88e3f4ab38334a4ae205e4ce8455f75959fc9b078f576fdcbdec",
+      "seconds": 20.08
+    },
+    "csd": {
+      "metrics": {
+        "name": "csd",
+        "cycles": 35,
+        "outputs": 24,
+        "area": 993.244,
+        "power": 0.528965902,
+        "test_power": 0.521314156,
+        "energy": 3.857043,
+        "test_energy": 3.8012491,
+        "period": 2.095599,
+        "setup": 2.904401,
+        "hold": 0.106185,
+        "max_mhz": 477,
+        "fail_mhz": 478,
+        "wire": 3917,
+        "vias": 3212,
+        "dff": 87,
+        "start": "pixel[1]",
+        "end": "_0992_",
+        "max_fanout": 5,
+        "logic_depth": 21,
+        "mux_cells": 0,
+        "switching_frac": 0.364,
+        "clk_frac": 0.1178,
+        "train_power_parts": [
+          0.315317884,
+          0.192568448,
+          0.021079561
+        ],
+        "side": 68,
+        "gate_valid": 986,
+        "pin_sha": "9141ca2ac7152bba1026cf1073e7ae52a75bc6d66ad8a664a0b568cb95027009",
+        "route_sha": "468e481b32b61fb78b5bed1d63d94bfaa368c181df6d468c7cf342609f576c2a",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "7da81322c39b21f374aaa998d40df91775b086ecb3507bfdeab5c03771ac14b2",
+        "net_sha": "2544c90706c0ffc8a564513ef901a03cabbae68ffd3913be296752b1c7c466be",
+        "spef_sha": "d651b40a4e609f043a203bea95390f5642d440a819076b6255dcf5b2ec288e6b",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proof": {
+        "proved": true,
+        "outputs": 24,
+        "length": 35,
+        "forms": 24,
+        "rtl_sha256": "7da81322c39b21f374aaa998d40df91775b086ecb3507bfdeab5c03771ac14b2",
+        "sha256": "7da81322c39b21f374aaa998d40df91775b086ecb3507bfdeab5c03771ac14b2"
+      },
+      "layout": {
+        "design": "csd",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 1560,
+        "nonfill": 580,
+        "via_instances": 3434,
+        "masters": 28,
+        "mos": 5960,
+        "terminals": 5067,
+        "nets": 680,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 610,
+        "connected_nets": 610,
+        "def_um": 3917.805,
+        "flex_um": 2859.14,
+        "fixed_um": 3354.445,
+        "def_sha256": "7552aea9a807c47e55419e41cdd58a4f7d1eee4c06fb59e647d327dfaacd723a"
+      },
+      "fingerprint": "1786b68337f1b3e3eebe7776e64273989ea8e9e75a2b3b720534c938acfd863d",
+      "frequency": {
+        "477": [
+          0.00083644,
+          0.10618522
+        ],
+        "478": [
+          -0.00354938,
+          0.10618522
+        ]
+      },
+      "gds_sha": "88fcb092bc4080f255b4d1e7f7bec6129b8c6330ac4ecb4a5f2c2f87757d8ae9",
+      "limits": "",
+      "mapped_sha": "5e1829375b520cc04ec2a08b19f15d600cf4cff0efa1ffa3cb121f31bce2a7ae",
+      "seconds": 15.78
+    },
+    "fold": {
+      "metrics": {
+        "name": "fold",
+        "cycles": 35,
+        "outputs": 24,
+        "area": 846.412,
+        "power": 0.437564711,
+        "test_power": 0.432327943,
+        "energy": 3.190576,
+        "test_energy": 3.1523913,
+        "period": 1.990454,
+        "setup": 3.009546,
+        "hold": 0.103659,
+        "max_mhz": 502,
+        "fail_mhz": 503,
+        "wire": 3132,
+        "vias": 2571,
+        "dff": 87,
+        "start": "pixel[2]",
+        "end": "_695_",
+        "max_fanout": 3,
+        "logic_depth": 18,
+        "mux_cells": 0,
+        "switching_frac": 0.3297,
+        "clk_frac": 0.1406,
+        "train_power_parts": [
+          0.275751401,
+          0.144249178,
+          0.01756412
+        ],
+        "side": 68,
+        "gate_valid": 986,
+        "pin_sha": "9141ca2ac7152bba1026cf1073e7ae52a75bc6d66ad8a664a0b568cb95027009",
+        "route_sha": "468e481b32b61fb78b5bed1d63d94bfaa368c181df6d468c7cf342609f576c2a",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "63e750bd06adf3148750ae1f7be78c926db5c12a830f7044fd9018113a1cb35a",
+        "net_sha": "f88d1c0b7a11902ed4bff16de780e5ec97966b54132e0850080aa304bd8a5436",
+        "spef_sha": "776082359eb70cfb5d0a9790a95433eda23f49c8fcbf9a8168f5def9b17136c2",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proof": {
+        "proved": true,
+        "outputs": 24,
+        "length": 35,
+        "forms": 24,
+        "rtl_sha256": "63e750bd06adf3148750ae1f7be78c926db5c12a830f7044fd9018113a1cb35a",
+        "sha256": "63e750bd06adf3148750ae1f7be78c926db5c12a830f7044fd9018113a1cb35a"
+      },
+      "layout": {
+        "design": "fold",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 1379,
+        "nonfill": 465,
+        "via_instances": 2793,
+        "masters": 25,
+        "mos": 5086,
+        "terminals": 4322,
+        "nets": 565,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 491,
+        "connected_nets": 491,
+        "def_um": 3132.405,
+        "flex_um": 2315.715,
+        "fixed_um": 2678.775,
+        "def_sha256": "b2b6a01b838f7dfda3859bc34f3fc09546b9998f2a0f2585b68b60c921058030"
+      },
+      "fingerprint": "fa19eb7367bb7566b29b917926ccd6971e92ea160e8e72db418c2d56906101cc",
+      "frequency": {
+        "502": [
+          0.00157785,
+          0.10365872
+        ],
+        "503": [
+          -0.00238254,
+          0.10365872
+        ]
+      },
+      "gds_sha": "d4b989b11fc0ec5f435d19ba73da8be539408ae402bdc972eddd072941e5f6d6",
+      "limits": "",
+      "mapped_sha": "320f6f041934f30ca51779571b57d78b53a9efe74fed9dc4fadd9fedc616a7ba",
+      "seconds": 16.19
+    },
+    "tail": {
+      "metrics": {
+        "name": "tail",
+        "cycles": 35,
+        "outputs": 24,
+        "area": 1012.662,
+        "power": 0.480300252,
+        "test_power": 0.474908244,
+        "energy": 3.5021893,
+        "test_energy": 3.4628726,
+        "period": 1.776292,
+        "setup": 3.223708,
+        "hold": 0.105245,
+        "max_mhz": 562,
+        "fail_mhz": 563,
+        "wire": 3928,
+        "vias": 3263,
+        "dff": 87,
+        "start": "pixel[2]",
+        "end": "_1019_",
+        "max_fanout": 4,
+        "logic_depth": 16,
+        "mux_cells": 0,
+        "switching_frac": 0.3476,
+        "clk_frac": 0.1321,
+        "train_power_parts": [
+          0.291820528,
+          0.166971993,
+          0.02150774
+        ],
+        "side": 68,
+        "gate_valid": 986,
+        "pin_sha": "9141ca2ac7152bba1026cf1073e7ae52a75bc6d66ad8a664a0b568cb95027009",
+        "route_sha": "468e481b32b61fb78b5bed1d63d94bfaa368c181df6d468c7cf342609f576c2a",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "add30c6df7f63e6fd65bfe87c95a0dcd6c4d0d7a041145964b05e2a08c85e0de",
+        "net_sha": "187a171915f9cc4064d83a4c4909ba4870cbf6306d91e54fe01ed8b33c786659",
+        "spef_sha": "e494583404257c05c019bef6c2222c51cd58ff8c79b9a16ac4c7b76a94ecfa0f",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proof": {
+        "proved": true,
+        "outputs": 24,
+        "length": 35,
+        "forms": 24,
+        "rtl_sha256": "add30c6df7f63e6fd65bfe87c95a0dcd6c4d0d7a041145964b05e2a08c85e0de",
+        "sha256": "add30c6df7f63e6fd65bfe87c95a0dcd6c4d0d7a041145964b05e2a08c85e0de"
+      },
+      "layout": {
+        "design": "tail",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 1599,
+        "nonfill": 600,
+        "via_instances": 3485,
+        "masters": 23,
+        "mos": 6066,
+        "terminals": 5186,
+        "nets": 700,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 624,
+        "connected_nets": 624,
+        "def_um": 3928.055,
+        "flex_um": 2907.93,
+        "fixed_um": 3398.105,
+        "def_sha256": "1882d47efb0f76004a278e277a9e27f63630741f9fc37fac019dda6c0fe3684a"
+      },
+      "fingerprint": "4b12b553bb76810ebb97ca6e4ffe34fd46ab4e87bf477803eecd4f43a75fc5a8",
+      "frequency": {
+        "562": [
+          0.00306799,
+          0.10524504
+        ],
+        "563": [
+          -9.248e-05,
+          0.10524504
+        ]
+      },
+      "gds_sha": "0fc2777303583363ae4b22f1a90b7f9f475503c1d6f5dd187a833b11181b1b8d",
+      "limits": "",
+      "mapped_sha": "406d8640b207de40d2aebca7ddc7a90ceb32287ceecbd7946815cdc16be929fc",
+      "seconds": 14.35
+    },
+    "llm_1": {
+      "metrics": {
+        "name": "llm_1",
+        "cycles": 35,
+        "outputs": 24,
+        "area": 842.156,
+        "power": 0.408926106,
+        "test_power": 0.404310558,
+        "energy": 2.9817529,
+        "test_energy": 2.9480978,
+        "period": 1.780423,
+        "setup": 3.219577,
+        "hold": 0.10931,
+        "max_mhz": 561,
+        "fail_mhz": 562,
+        "wire": 3112,
+        "vias": 2505,
+        "dff": 87,
+        "start": "pixel[1]",
+        "end": "_665_",
+        "max_fanout": 6,
+        "logic_depth": 15,
+        "mux_cells": 0,
+        "switching_frac": 0.3197,
+        "clk_frac": 0.1515,
+        "train_power_parts": [
+          0.260778907,
+          0.130741319,
+          0.01740589
+        ],
+        "side": 68,
+        "gate_valid": 986,
+        "pin_sha": "9141ca2ac7152bba1026cf1073e7ae52a75bc6d66ad8a664a0b568cb95027009",
+        "route_sha": "468e481b32b61fb78b5bed1d63d94bfaa368c181df6d468c7cf342609f576c2a",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "9a361d894d6ca46fedd564aaa4c2850da1f56b4e58ca8c9bb46d2b8d8dba9f43",
+        "net_sha": "9789c13a3325f14d4c445953c4e505ba79347b8d445f890633ccf489fd531123",
+        "spef_sha": "d497d8b334602ecf7806368d635c7a530e896bcb292145f52e1d765c37d8e113",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proof": {
+        "proved": true,
+        "outputs": 24,
+        "length": 35,
+        "forms": 24,
+        "rtl_sha256": "9a361d894d6ca46fedd564aaa4c2850da1f56b4e58ca8c9bb46d2b8d8dba9f43",
+        "sha256": "9a361d894d6ca46fedd564aaa4c2850da1f56b4e58ca8c9bb46d2b8d8dba9f43"
+      },
+      "layout": {
+        "design": "llm_1",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 1362,
+        "nonfill": 452,
+        "via_instances": 2727,
+        "masters": 25,
+        "mos": 5080,
+        "terminals": 4257,
+        "nets": 552,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 473,
+        "connected_nets": 473,
+        "def_um": 3112.57,
+        "flex_um": 2344.175,
+        "fixed_um": 2700.385,
+        "def_sha256": "b00f9b5230567a7cf3a8b33448bdfd78262be16e8db8ca93656b70ca2332e432"
+      },
+      "fingerprint": "ca486864d5510eeadb48cf01956cf4dd67f9a426dfd0bfed5f1e4233b53f5e1d",
+      "frequency": {
+        "561": [
+          0.00210831,
+          0.10931049
+        ],
+        "562": [
+          -0.00106337,
+          0.10931049
+        ]
+      },
+      "gds_sha": "97c794466592307f158651a0e3773d66170c17e5ae7cd461eefa909107af6bc0",
+      "limits": "",
+      "mapped_sha": "2fc162cd3f4d79d68c55960bb3adccafc0b5eb671cf84a42018b0939d1b2bf76",
+      "seconds": 23.18
+    },
+    "random10889_1": {
+      "metrics": {
+        "name": "random10889_1",
+        "cycles": 35,
+        "outputs": 24,
+        "area": 841.89,
+        "power": 0.408655265,
+        "test_power": 0.404246181,
+        "energy": 2.979778,
+        "test_energy": 2.9476284,
+        "period": 1.785038,
+        "setup": 3.214962,
+        "hold": 0.10829,
+        "max_mhz": 560,
+        "fail_mhz": 561,
+        "wire": 3144,
+        "vias": 2498,
+        "dff": 87,
+        "start": "pixel[1]",
+        "end": "_665_",
+        "max_fanout": 6,
+        "logic_depth": 15,
+        "mux_cells": 0,
+        "switching_frac": 0.3195,
+        "clk_frac": 0.1495,
+        "train_power_parts": [
+          0.260709057,
+          0.130571396,
+          0.017374825
+        ],
+        "side": 68,
+        "gate_valid": 986,
+        "pin_sha": "9141ca2ac7152bba1026cf1073e7ae52a75bc6d66ad8a664a0b568cb95027009",
+        "route_sha": "468e481b32b61fb78b5bed1d63d94bfaa368c181df6d468c7cf342609f576c2a",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "aa1d92e443bdf7aa2762cbdc530c04d2339ef36c453d546ff4806fa697c6bcc1",
+        "net_sha": "c5c1a706da83ed216b1af04e18aab3a991a660a152d185b1eb4d3642337691b8",
+        "spef_sha": "1b07ea052524898e9eb25d79ee8918cb12f80cb1f560f98c98a3c920883293d0",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proof": {
+        "proved": true,
+        "outputs": 24,
+        "length": 35,
+        "forms": 24,
+        "rtl_sha256": "aa1d92e443bdf7aa2762cbdc530c04d2339ef36c453d546ff4806fa697c6bcc1",
+        "sha256": "aa1d92e443bdf7aa2762cbdc530c04d2339ef36c453d546ff4806fa697c6bcc1"
+      },
+      "layout": {
+        "design": "random10889_1",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 1354,
+        "nonfill": 452,
+        "via_instances": 2720,
+        "masters": 26,
+        "mos": 5078,
+        "terminals": 4241,
+        "nets": 552,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 473,
+        "connected_nets": 473,
+        "def_um": 3144.335,
+        "flex_um": 2332.59,
+        "fixed_um": 2689.755,
+        "def_sha256": "e6d22ed90ac05b2076e01f87ef2f0c2e3206c17e211fa9655b25efafbc5775b5"
+      },
+      "fingerprint": "7252d60a29a51720bdc180f5f4794ee538d4ab6bfb3019e1ff1f5b4cd124e5f6",
+      "frequency": {
+        "560": [
+          0.00067579,
+          0.10829032
+        ],
+        "561": [
+          -0.00250722,
+          0.10829032
+        ]
+      },
+      "gds_sha": "ca8379730a14f7d125c9e10026583a641fdd9507983546ecc8164798ff70c1cf",
+      "limits": "",
+      "mapped_sha": "9820983058c32c82276b7f73adb2e3c274c14979782e9cbc2aa8c0e6a09a93ee",
+      "seconds": 14.29
+    },
+    "random7027_1": {
+      "metrics": {
+        "name": "random7027_1",
+        "cycles": 35,
+        "outputs": 24,
+        "area": 843.22,
+        "power": 0.435136346,
+        "test_power": 0.430308341,
+        "energy": 3.1728692,
+        "test_energy": 3.137665,
+        "period": 2.077049,
+        "setup": 2.922951,
+        "hold": 0.104982,
+        "max_mhz": 481,
+        "fail_mhz": 482,
+        "wire": 3179,
+        "vias": 2567,
+        "dff": 87,
+        "start": "pixel[2]",
+        "end": "_694_",
+        "max_fanout": 3,
+        "logic_depth": 18,
+        "mux_cells": 0,
+        "switching_frac": 0.3348,
+        "clk_frac": 0.1339,
+        "train_power_parts": [
+          0.27191182,
+          0.145704951,
+          0.017519578
+        ],
+        "side": 68,
+        "gate_valid": 986,
+        "pin_sha": "9141ca2ac7152bba1026cf1073e7ae52a75bc6d66ad8a664a0b568cb95027009",
+        "route_sha": "468e481b32b61fb78b5bed1d63d94bfaa368c181df6d468c7cf342609f576c2a",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "b3ad371a837a5a51c35325631368a58c86960330ec3b2382acd5fbeeaa2b5845",
+        "net_sha": "e4f39e17e0f4a0e6f67eda269a7b8e8fc9da2f748d8846c2f96844cad240c504",
+        "spef_sha": "618908513fad816e38d91049df32cc259ae62e301e9f757ed15fb73bfac7e38d",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proof": {
+        "proved": true,
+        "outputs": 24,
+        "length": 35,
+        "forms": 24,
+        "rtl_sha256": "b3ad371a837a5a51c35325631368a58c86960330ec3b2382acd5fbeeaa2b5845",
+        "sha256": "b3ad371a837a5a51c35325631368a58c86960330ec3b2382acd5fbeeaa2b5845"
+      },
+      "layout": {
+        "design": "random7027_1",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 1396,
+        "nonfill": 460,
+        "via_instances": 2789,
+        "masters": 25,
+        "mos": 5072,
+        "terminals": 4358,
+        "nets": 560,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 492,
+        "connected_nets": 492,
+        "def_um": 3179.105,
+        "flex_um": 2337.15,
+        "fixed_um": 2709.235,
+        "def_sha256": "149029ce6676c099cab994d805f455288903e23701bafe40fb6e7d83e9ce752f"
+      },
+      "fingerprint": "a5850398da891c7d7fe9718b346e109af530a0af645eab1bea67d59bd22683a7",
+      "frequency": {
+        "481": [
+          0.00195266,
+          0.10498214
+        ],
+        "482": [
+          -0.00236078,
+          0.10498214
+        ]
+      },
+      "gds_sha": "b8d2e9ca135b043e990efd10a36048c3823c10797ce62e2d87364072468ec699",
+      "limits": "",
+      "mapped_sha": "2344513f7dd62b26141710e3403abf409e46b71e13dea65a51a3d3a4a9c65604",
+      "seconds": 23.28
+    },
+    "random7027_3": {
+      "metrics": {
+        "name": "random7027_3",
+        "cycles": 35,
+        "outputs": 24,
+        "area": 843.22,
+        "power": 0.435136346,
+        "test_power": 0.430308341,
+        "energy": 3.1728692,
+        "test_energy": 3.137665,
+        "period": 2.077049,
+        "setup": 2.922951,
+        "hold": 0.104982,
+        "max_mhz": 481,
+        "fail_mhz": 482,
+        "wire": 3179,
+        "vias": 2567,
+        "dff": 87,
+        "start": "pixel[2]",
+        "end": "_694_",
+        "max_fanout": 3,
+        "logic_depth": 18,
+        "mux_cells": 0,
+        "switching_frac": 0.3348,
+        "clk_frac": 0.1339,
+        "train_power_parts": [
+          0.27191182,
+          0.145704951,
+          0.017519578
+        ],
+        "side": 68,
+        "gate_valid": 986,
+        "pin_sha": "9141ca2ac7152bba1026cf1073e7ae52a75bc6d66ad8a664a0b568cb95027009",
+        "route_sha": "468e481b32b61fb78b5bed1d63d94bfaa368c181df6d468c7cf342609f576c2a",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "c718bf9a0d3f8756a4b43bde9a5613374a79fdd0d54ef17b0f916854fee9cf16",
+        "net_sha": "e4f39e17e0f4a0e6f67eda269a7b8e8fc9da2f748d8846c2f96844cad240c504",
+        "spef_sha": "826f32c3e16284b6c30ce8e2ed2d562804d7b23d55ef0c7103c33164399ce549",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proof": {
+        "proved": true,
+        "outputs": 24,
+        "length": 35,
+        "forms": 24,
+        "rtl_sha256": "c718bf9a0d3f8756a4b43bde9a5613374a79fdd0d54ef17b0f916854fee9cf16",
+        "sha256": "c718bf9a0d3f8756a4b43bde9a5613374a79fdd0d54ef17b0f916854fee9cf16"
+      },
+      "layout": {
+        "design": "random7027_3",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 1396,
+        "nonfill": 460,
+        "via_instances": 2789,
+        "masters": 25,
+        "mos": 5072,
+        "terminals": 4358,
+        "nets": 560,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 492,
+        "connected_nets": 492,
+        "def_um": 3179.105,
+        "flex_um": 2337.15,
+        "fixed_um": 2709.235,
+        "def_sha256": "149029ce6676c099cab994d805f455288903e23701bafe40fb6e7d83e9ce752f"
+      },
+      "fingerprint": "a5850398da891c7d7fe9718b346e109af530a0af645eab1bea67d59bd22683a7",
+      "frequency": {
+        "481": [
+          0.00195266,
+          0.10498214
+        ],
+        "482": [
+          -0.00236078,
+          0.10498214
+        ]
+      },
+      "gds_sha": "cc5260a3f6745ccca0ea66199c75450b6eff769d4cfa5866c2ae6a52a6d88646",
+      "limits": "",
+      "mapped_sha": "2344513f7dd62b26141710e3403abf409e46b71e13dea65a51a3d3a4a9c65604",
+      "seconds": 12.58
+    }
+  }
+}

@@ -1,0 +1,102 @@
+module stencil(input wire clk,rst,in_valid,input wire signed [7:0] pixel,
+               output reg out_valid,output reg signed [31:0] result);
+  reg [6:0] pos;
+  reg [2:0] col;
+  wire signed [15:0] x0 = pixel;
+  reg signed [7:0] d1;
+  wire signed [15:0] x1 = d1;
+  reg signed [7:0] d2;
+  wire signed [15:0] x2 = d2;
+  reg signed [7:0] d3;
+  wire signed [15:0] x3 = d3;
+  reg signed [7:0] d4;
+  reg signed [7:0] d5;
+  reg signed [7:0] d6;
+  reg signed [7:0] d7;
+  reg signed [7:0] d8;
+  wire signed [15:0] x8 = d8;
+  reg signed [7:0] d9;
+  wire signed [15:0] x9 = d9;
+  reg signed [7:0] d10;
+  wire signed [15:0] x10 = d10;
+  reg signed [7:0] d11;
+  wire signed [15:0] x11 = d11;
+  reg signed [7:0] d12;
+  reg signed [7:0] d13;
+  reg signed [7:0] d14;
+  reg signed [7:0] d15;
+  reg signed [7:0] d16;
+  wire signed [15:0] x16 = d16;
+  reg signed [7:0] d17;
+  wire signed [15:0] x17 = d17;
+  reg signed [7:0] d18;
+  wire signed [15:0] x18 = d18;
+  reg signed [7:0] d19;
+  wire signed [15:0] x19 = d19;
+  reg signed [7:0] d20;
+  reg signed [7:0] d21;
+  reg signed [7:0] d22;
+  reg signed [7:0] d23;
+  reg signed [7:0] d24;
+  wire signed [15:0] x24 = d24;
+  reg signed [7:0] d25;
+  wire signed [15:0] x25 = d25;
+  reg signed [7:0] d26;
+  wire signed [15:0] x26 = d26;
+  reg signed [7:0] d27;
+  wire signed [15:0] x27 = d27;
+  (* keep *) wire signed [9:0] z0;
+  assign z0 = ((x9 + x10) + (x17 + x18));
+  wire signed [15:0] v0 = z0;
+  (* keep *) wire signed [11:0] z1;
+  assign z1 = (((-x1 + -x2) + (-x8 + -x11)) + ((-x16 + -x19) + (-x25 + -x26)));
+  wire signed [15:0] v1 = z1;
+  (* keep *) wire signed [9:0] z2;
+  assign z2 = ((x0 + x3) + (x24 + x27));
+  wire signed [15:0] v2 = z2;
+  (* keep *) wire signed [11:0] z3;
+  assign z3 = (v0 + (v1 <<< 0));
+  wire signed [15:0] v3 = z3;
+  (* keep *) wire signed [11:0] z4;
+  assign z4 = (v1 + (v2 <<< 0));
+  wire signed [15:0] v4 = z4;
+  wire signed [14:0] y = ((((v3 <<< 1) + (v4 <<< 1)) + ((-(v0 <<< 0) + (v0 <<< 4)) + -(v1 <<< 0))) + -(v2 <<< 0));
+  always @(posedge clk) begin
+    if (rst) begin pos <= 0; out_valid <= 0; col <= 0; end
+    else begin
+      out_valid <= in_valid && (pos >= 7'd27) && (col >= 3'd3);
+      if (in_valid) begin
+        if (pos == 7'd79) pos <= 0; else pos <= pos + 1'b1;
+        if (col == 3'd7) col <= 0; else col <= col + 1'b1;
+        d1 <= pixel;
+        d2 <= d1;
+        d3 <= d2;
+        d4 <= d3;
+        d5 <= d4;
+        d6 <= d5;
+        d7 <= d6;
+        d8 <= d7;
+        d9 <= d8;
+        d10 <= d9;
+        d11 <= d10;
+        d12 <= d11;
+        d13 <= d12;
+        d14 <= d13;
+        d15 <= d14;
+        d16 <= d15;
+        d17 <= d16;
+        d18 <= d17;
+        d19 <= d18;
+        d20 <= d19;
+        d21 <= d20;
+        d22 <= d21;
+        d23 <= d22;
+        d24 <= d23;
+        d25 <= d24;
+        d26 <= d25;
+        d27 <= d26;
+        result <= y;
+      end
+    end
+  end
+endmodule

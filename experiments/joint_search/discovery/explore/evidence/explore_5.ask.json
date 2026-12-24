@@ -1,0 +1,85 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "Design exact arithmetic circuits. Minimize routed area, energy per result and period."
+    },
+    {
+      "role": "user",
+      "content": "Failed or measured attempts with verifier feedback:\\n[{\"proposal\":{\"P\":[[1,0],[0,1]],\"Q\":[[1,0],[0,1]]},\"verification\":{\"accepted\":false,\"PtQ\":[[1,0],[0,1]],\"reason\":\"identity or signed permutation. No row mixes both inputs\",\"z3_negated_identity\":\"unsat\",\"z3_sha256\":\"dd529cb7de0a5bb5d44d9e05bc41d2e7b07d44a9f0e55c4a1c46061b05af5728\"}},{\"proposal\":{\"P\":[[1,1],[-1,1]],\"Q\":[[1,0],[1,1]]},\"verification\":{\"accepted\":false,\"PtQ\":[[0,-1],[2,1]],\"reason\":\"wrong coefficient\",\"counterexample\":{\"x\":[1,0],\"y\":[1,0],\"actual\":0,\"expected\":1},\"z3_negated_identity\":\"sat\",\"z3_sha256\":\"b8d2189cb61eee9d6da18b719b7620013b9ea8ccdbc086f3991f3e97b02dfcba\"}},{\"proposal\":{\"P\":[[1,1],[-1,1]],\"Q\":[[1,0],[1,1]]},\"verification\":{\"accepted\":false,\"PtQ\":[[0,-1],[2,1]],\"reason\":\"wrong coefficient\",\"counterexample\":{\"x\":[1,0],\"y\":[1,0],\"actual\":0,\"expected\":1},\"z3_negated_identity\":\"sat\",\"z3_sha256\":\"b8d2189cb61eee9d6da18b719b7620013b9ea8ccdbc086f3991f3e97b02dfcba\"}},{\"proposal\":{\"P\":[[1,0],[0,1]],\"Q\":[[1,0],[0,1]]},\"verification\":{\"accepted\":false,\"PtQ\":[[1,0],[0,1]],\"reason\":\"identity or signed permutation. No row mixes both inputs\",\"z3_negated_identity\":\"unsat\",\"z3_sha256\":\"dd529cb7de0a5bb5d44d9e05bc41d2e7b07d44a9f0e55c4a1c46061b05af5728\"}}]\\nInvent a nontrivial exact integer decomposition of a*b+c*d into TWO products.\nInput vectors x=(a,c), y=(b,d). Choose complete 2x2 integer matrices P and Q.\nCompute (P[0] dot x)*(Q[0] dot y) + (P[1] dot x)*(Q[1] dot y).\nIt must equal a*b+c*d for ALL signed integers. Thus transpose(P) times Q must equal the identity.\nDo not use a signed permutation or the direct products. At least one row of each matrix must mix both inputs.\nReturn BOTH matrices, as eight named entries. Keep coefficients small for efficient hardware. Check all four coefficients yourself.\nNever repeat a previous answer. Output only JSON.\\nRows and columns are numbered from 0. P00 and P01 must BOTH be nonzero. Choose exactly one zero somewhere else in P, and determinant +1. Then set Q00 equal to P11, Q01 equal to NEGATIVE P10, Q10 equal to NEGATIVE P01, Q11 equal to P00. This is the general inverse-transpose rule for determinant +1. Do NOT return the identity."
+    }
+  ],
+  "seed": 8105,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "P00": {
+        "type": "integer",
+        "enum": [
+          1,
+          -1,
+          2,
+          -2,
+          3,
+          -3,
+          4,
+          -4
+        ]
+      },
+      "P01": {
+        "type": "integer",
+        "enum": [
+          1,
+          -1,
+          2,
+          -2,
+          3,
+          -3,
+          4,
+          -4
+        ]
+      },
+      "P10": {
+        "type": "integer",
+        "minimum": -4,
+        "maximum": 4
+      },
+      "P11": {
+        "type": "integer",
+        "minimum": -4,
+        "maximum": 4
+      },
+      "Q00": {
+        "type": "integer",
+        "minimum": -4,
+        "maximum": 4
+      },
+      "Q01": {
+        "type": "integer",
+        "minimum": -4,
+        "maximum": 4
+      },
+      "Q10": {
+        "type": "integer",
+        "minimum": -4,
+        "maximum": 4
+      },
+      "Q11": {
+        "type": "integer",
+        "minimum": -4,
+        "maximum": 4
+      }
+    },
+    "required": [
+      "P00",
+      "P01",
+      "P10",
+      "P11",
+      "Q00",
+      "Q01",
+      "Q10",
+      "Q11"
+    ],
+    "additionalProperties": false
+  }
+}

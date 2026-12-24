@@ -1,0 +1,203 @@
+[
+  {
+    "name": "llm_1",
+    "raw": {
+      "tree": 0,
+      "late": false,
+      "program": [
+        {
+          "pair": "0,1",
+          "h": 1,
+          "t": 2
+        },
+        {
+          "pair": "1,2",
+          "h": 1,
+          "t": 2
+        }
+      ],
+      "residual": null
+    },
+    "spec": {
+      "program": [
+        [
+          0,
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          1,
+          2
+        ]
+      ],
+      "residual": [
+        13,
+        3,
+        1
+      ],
+      "tree": 0,
+      "late": false
+    },
+    "formal": {
+      "status": "completed by construction",
+      "sha256": "1b7511ec7ecdb04d6ff3b1823390a4b0b0d42c5d4021a5a66a9c47fcac3288ae",
+      "negated_identity": "unsat"
+    },
+    "observation": {
+      "cost": 0.93389,
+      "area": 1046.71,
+      "energy": 3.970076,
+      "period": 2.519756,
+      "wire": 4508,
+      "fanout": 8,
+      "depth": 26,
+      "start": "pixel[1]"
+    },
+    "primitive": "linear_693593d4a861"
+  },
+  {
+    "name": "llm_2",
+    "raw": {
+      "program": [
+        {
+          "pair": "0,1",
+          "h": 1,
+          "t": 2
+        },
+        {
+          "pair": "1,2",
+          "h": 1,
+          "t": 2
+        }
+      ],
+      "residual": [
+        -15,
+        0,
+        0
+      ],
+      "tree": 0,
+      "late": false
+    },
+    "spec": {
+      "program": [
+        [
+          0,
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          1,
+          2
+        ]
+      ],
+      "residual": [
+        13,
+        3,
+        1
+      ],
+      "tree": 0,
+      "late": false
+    },
+    "formal": {
+      "status": "counterexample; compiler solved residual",
+      "one_hot_group": 0,
+      "expected": 15,
+      "actual": -13,
+      "corrected": [
+        13,
+        3,
+        1
+      ],
+      "sha256": "1b7511ec7ecdb04d6ff3b1823390a4b0b0d42c5d4021a5a66a9c47fcac3288ae",
+      "negated_identity": "unsat"
+    },
+    "observation": {
+      "cost": 0.93389,
+      "area": 1046.71,
+      "energy": 3.970076,
+      "period": 2.519756,
+      "wire": 4508,
+      "fanout": 8,
+      "depth": 26,
+      "start": "pixel[1]"
+    },
+    "query": "workload_llm_2"
+  },
+  {
+    "name": "llm_3",
+    "raw": {
+      "program": [
+        {
+          "pair": "0,1",
+          "h": 1,
+          "t": 2
+        },
+        {
+          "pair": "1,2",
+          "h": 1,
+          "t": 2
+        }
+      ],
+      "residual": [
+        -15,
+        0,
+        0
+      ],
+      "tree": 0,
+      "late": false
+    },
+    "spec": {
+      "program": [
+        [
+          0,
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          1,
+          2
+        ]
+      ],
+      "residual": [
+        13,
+        3,
+        1
+      ],
+      "tree": 0,
+      "late": false
+    },
+    "formal": {
+      "status": "counterexample; compiler solved residual",
+      "one_hot_group": 0,
+      "expected": 15,
+      "actual": -13,
+      "corrected": [
+        13,
+        3,
+        1
+      ],
+      "sha256": "1b7511ec7ecdb04d6ff3b1823390a4b0b0d42c5d4021a5a66a9c47fcac3288ae",
+      "negated_identity": "unsat"
+    },
+    "observation": {
+      "cost": 0.93389,
+      "area": 1046.71,
+      "energy": 3.970076,
+      "period": 2.519756,
+      "wire": 4508,
+      "fanout": 8,
+      "depth": 26,
+      "start": "pixel[1]"
+    },
+    "query": "workload_llm_3"
+  }
+]

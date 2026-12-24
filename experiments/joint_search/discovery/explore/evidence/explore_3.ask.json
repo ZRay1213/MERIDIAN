@@ -1,0 +1,53 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "Design exact arithmetic circuits. Minimize routed area, energy per result and period."
+    },
+    {
+      "role": "user",
+      "content": "Invent a nontrivial exact integer decomposition of a*b+c*d into TWO products.\nInput vectors x=(a,c), y=(b,d). Choose complete 2x2 integer matrices P and Q.\nCompute (P[0] dot x)*(Q[0] dot y) + (P[1] dot x)*(Q[1] dot y).\nIt must equal a*b+c*d for ALL signed integers. Thus transpose(P) times Q must equal the identity.\nDo not use a signed permutation or the direct products. At least one row of each matrix must mix both inputs.\nReturn BOTH matrices, row-major. Keep coefficients small for efficient hardware. Check all four coefficients yourself.\nNever repeat a previous answer. Output only JSON.\nRound 2 P has determinant 2, so there is no integer inverse. Revise P so determinant is +1 or -1. Keep at least three non-zero entries per matrix. Compute Q as the TRANSPOSE of the inverse of YOUR newly chosen P. Check your answer for x=(1,0) and y=(1,0) as well as the other three one-hot pairs.\nVerified previous attempts:\n[{\"proposal\":{\"P\":[[1,0],[0,1]],\"Q\":[[1,0],[0,1]]},\"verification\":{\"accepted\":false,\"PtQ\":[[1,0],[0,1]],\"reason\":\"identity or signed permutation. No row mixes both inputs\",\"z3_negated_identity\":\"unsat\",\"z3_sha256\":\"dd529cb7de0a5bb5d44d9e05bc41d2e7b07d44a9f0e55c4a1c46061b05af5728\"}},{\"proposal\":{\"P\":[[1,1],[-1,1]],\"Q\":[[1,0],[1,1]]},\"verification\":{\"accepted\":false,\"PtQ\":[[0,-1],[2,1]],\"reason\":\"wrong coefficient\",\"counterexample\":{\"x\":[1,0],\"y\":[1,0],\"actual\":0,\"expected\":1},\"z3_negated_identity\":\"sat\",\"z3_sha256\":\"b8d2189cb61eee9d6da18b719b7620013b9ea8ccdbc086f3991f3e97b02dfcba\"}}]"
+    }
+  ],
+  "seed": 8103,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "P": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": -4,
+            "maximum": 4
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "Q": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": -4,
+            "maximum": 4
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "required": [
+      "P",
+      "Q"
+    ],
+    "additionalProperties": false
+  }
+}

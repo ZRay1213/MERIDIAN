@@ -1,0 +1,12 @@
+{
+ "budget": 4, "train_rounds": 4, "model":"qwen2.5-coder:7b",
+ "random_seeds":[2039,7027,10889], "seed":332811,
+ "test":"14 held-out inputs. Conv2D absent from discovery. Three proposals plus common baseline. Rejects count. Holding out test energy and old/rival trajectories from prompts. One shared initial inference across identical arms.",
+ "training":"two FIR, two MatMul, four LLM proposals each. Lock accepted programs before held-out proposals. Selection uses only training activity. Frozen transfer does not learn from other test tasks.",
+ "arms":["legacy","llm","frozen","random2039","random7027","random10889","no_library"],
+ "legacy":{"matmul":["baseline","balanced","rotate","precompute"],"fir":["baseline","csd","fold","tail"],"conv2d":["baseline","csd","fold","tail"]},
+ "comparison":"geomean area, energy/output, critical period. Choose on train, evaluate independent energy. Compare random means over 3 log scores. Count attempted candidates not seconds.",
+ "clock_ns":5,"density":0.60,"routing_adjustment":0.30,"route_seed":42,
+ "admit":"at least 1% lower train cost than same task direct baseline, all checks, structurally distinct from direct baseline; versioned as experimental primitives. No automatic generalization claim.",
+ "flow":"identical standard timing protocol, die, pin, extraction, P&R and guardrails; separate unseen-task transfer and discovery results."
+}

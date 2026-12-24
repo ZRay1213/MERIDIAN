@@ -1,0 +1,6 @@
+(declare-const a Int)
+(declare-const b Int)
+(declare-const c Int)
+(declare-const d Int)
+(assert (not (= (+ (* a b) (* c d)) (+ (* (+ (* 1 a) (* 1 c)) (+ (* 1 b) (* 0 d))) (* (+ (* 0 a) (* 1 c)) (+ (* (- 1) b) (* 1 d)))))))
+(check-sat-using (then (using-params simplify :som true) smt))

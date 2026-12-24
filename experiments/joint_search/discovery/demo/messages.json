@@ -1,0 +1,230 @@
+{
+  "workload_llm_2": {
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You synthesize verified hardware. Minimize geometric mean of normalized post-route area, energy per output, and period, baseline cost=1. Lower is better. Keep critical paths short and data movement local."
+        },
+        {
+          "role": "user",
+          "content": "Streaming fir signed INT8. Signed sample groups G represent equal absolute weights with signs folded into each group. Target ascending group index 0 to 2, weights W=[15, 7, 3]. Invent a short shared arithmetic DAG computing sum(W[i]*G[i]). Each program entry pair='i,j' contributes t*(G[i]+h*G[j]). One to three reusable bases allowed or [] for separate signed-digit multipliers. You choose which groups interact, h, t and reduction scheduling. Include explicit residual vector W minus all contributions. Prefer residuals zero or signed powers of two, t cheap to shift, avoid large cancellation. tree 0 balanced,1 arrival,2 width. late true groups current sample last. Signed power-of-two terms lower to shifts and adds.\nChoose a new design. Adapt or reuse transferable rules when appropriate. No identical retry. Use only the JSON schema.\n{\"baseline\":{\"cost\":1.0,\"area\":1205.246,\"energy\":4.0766842,\"period\":2.616449,\"wire\":5290,\"fanout\":11,\"depth\":27,\"start\":\"pixel[3]\"},\"transferred_rules\":[{\"id\":\"linear_693593d4a861\",\"proposal\":{\"tree\":0,\"late\":false,\"program\":[{\"pair\":\"0,1\",\"h\":1,\"t\":2},{\"pair\":\"1,2\",\"h\":1,\"t\":2}],\"residual\":null},\"source_cost\":0.75837}],\"attempted\":[{\"proposal\":{\"tree\":0,\"late\":false,\"program\":[{\"pair\":\"0,1\",\"h\":1,\"t\":2},{\"pair\":\"1,2\",\"h\":1,\"t\":2}],\"residual\":null},\"measured\":{\"cost\":0.93389,\"area\":1046.71,\"energy\":3.970076,\"period\":2.519756,\"wire\":4508,\"fanout\":8,\"depth\":26,\"start\":\"pixel[1]\"},\"verification\":{\"status\":\"completed by construction\",\"sha256\":\"1b7511ec7ecdb04d6ff3b1823390a4b0b0d42c5d4021a5a66a9c47fcac3288ae\",\"negated_identity\":\"unsat\"}}],\"round\":2}"
+        }
+      ],
+      "seed": 73021,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "program": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "properties": {
+                "pair": {
+                  "type": "string",
+                  "enum": [
+                    "0,1",
+                    "0,2",
+                    "1,0",
+                    "1,2",
+                    "2,0",
+                    "2,1"
+                  ]
+                },
+                "h": {
+                  "type": "integer",
+                  "enum": [
+                    -8,
+                    -5,
+                    -4,
+                    -3,
+                    -2,
+                    -1,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    8
+                  ]
+                },
+                "t": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 128
+                }
+              },
+              "required": [
+                "pair",
+                "h",
+                "t"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "residual": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -2048,
+              "maximum": 2048
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "tree": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "late": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "program",
+          "residual",
+          "tree",
+          "late"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "response": {
+      "model": "qwen2.5-coder:7b",
+      "created_at": "2026-12-24T14:58:02.962959Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"program\": [\n    {\n      \"pair\": \"0,1\",\n      \"h\": 1,\n      \"t\": 2\n    },\n    {\n      \"pair\": \"1,2\",\n      \"h\": 1,\n      \"t\": 2\n    }\n  ],\n  \"residual\": [\n    -15,\n    0,\n    0\n  ],\n  \"tree\": 0,\n  \"late\": false\n}"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 3040601833,
+      "load_duration": 788583,
+      "prompt_eval_count": 586,
+      "prompt_eval_cached_count": 84,
+      "prompt_eval_duration": 507141000,
+      "eval_count": 100,
+      "eval_duration": 2528181000
+    }
+  },
+  "workload_llm_3": {
+    "request": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You synthesize verified hardware. Minimize geometric mean of normalized post-route area, energy per output, and period, baseline cost=1. Lower is better. Keep critical paths short and data movement local."
+        },
+        {
+          "role": "user",
+          "content": "Streaming fir signed INT8. Signed sample groups G represent equal absolute weights with signs folded into each group. Target ascending group index 0 to 2, weights W=[15, 7, 3]. Invent a short shared arithmetic DAG computing sum(W[i]*G[i]). Each program entry pair='i,j' contributes t*(G[i]+h*G[j]). One to three reusable bases allowed or [] for separate signed-digit multipliers. You choose which groups interact, h, t and reduction scheduling. Include explicit residual vector W minus all contributions. Prefer residuals zero or signed powers of two, t cheap to shift, avoid large cancellation. tree 0 balanced,1 arrival,2 width. late true groups current sample last. Signed power-of-two terms lower to shifts and adds.\nChoose a new design. Adapt or reuse transferable rules when appropriate. No identical retry. Use only the JSON schema.\n{\"baseline\":{\"cost\":1.0,\"area\":1205.246,\"energy\":4.0766842,\"period\":2.616449,\"wire\":5290,\"fanout\":11,\"depth\":27,\"start\":\"pixel[3]\"},\"transferred_rules\":[{\"id\":\"linear_693593d4a861\",\"proposal\":{\"tree\":0,\"late\":false,\"program\":[{\"pair\":\"0,1\",\"h\":1,\"t\":2},{\"pair\":\"1,2\",\"h\":1,\"t\":2}],\"residual\":null},\"source_cost\":0.75837}],\"attempted\":[{\"proposal\":{\"tree\":0,\"late\":false,\"program\":[{\"pair\":\"0,1\",\"h\":1,\"t\":2},{\"pair\":\"1,2\",\"h\":1,\"t\":2}],\"residual\":null},\"measured\":{\"cost\":0.93389,\"area\":1046.71,\"energy\":3.970076,\"period\":2.519756,\"wire\":4508,\"fanout\":8,\"depth\":26,\"start\":\"pixel[1]\"},\"verification\":{\"status\":\"completed by construction\",\"sha256\":\"1b7511ec7ecdb04d6ff3b1823390a4b0b0d42c5d4021a5a66a9c47fcac3288ae\",\"negated_identity\":\"unsat\"}},{\"proposal\":{\"program\":[{\"pair\":\"0,1\",\"h\":1,\"t\":2},{\"pair\":\"1,2\",\"h\":1,\"t\":2}],\"residual\":[-15,0,0],\"tree\":0,\"late\":false},\"measured\":{\"cost\":0.93389,\"area\":1046.71,\"energy\":3.970076,\"period\":2.519756,\"wire\":4508,\"fanout\":8,\"depth\":26,\"start\":\"pixel[1]\"},\"verification\":{\"status\":\"counterexample; compiler solved residual\",\"one_hot_group\":0,\"expected\":15,\"actual\":-13,\"corrected\":[13,3,1],\"sha256\":\"1b7511ec7ecdb04d6ff3b1823390a4b0b0d42c5d4021a5a66a9c47fcac3288ae\",\"negated_identity\":\"unsat\"}}],\"round\":3}"
+        }
+      ],
+      "seed": 73022,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "program": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "properties": {
+                "pair": {
+                  "type": "string",
+                  "enum": [
+                    "0,1",
+                    "0,2",
+                    "1,0",
+                    "1,2",
+                    "2,0",
+                    "2,1"
+                  ]
+                },
+                "h": {
+                  "type": "integer",
+                  "enum": [
+                    -8,
+                    -5,
+                    -4,
+                    -3,
+                    -2,
+                    -1,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    8
+                  ]
+                },
+                "t": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 128
+                }
+              },
+              "required": [
+                "pair",
+                "h",
+                "t"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "residual": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -2048,
+              "maximum": 2048
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "tree": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "late": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "program",
+          "residual",
+          "tree",
+          "late"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "response": {
+      "model": "qwen2.5-coder:7b",
+      "created_at": "2026-12-24T14:58:14.559404Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"program\": [\n    {\n      \"pair\": \"0,1\",\n      \"h\": 1,\n      \"t\": 2\n    },\n    {\n      \"pair\": \"1,2\",\n      \"h\": 1,\n      \"t\": 2\n    }\n  ],\n  \"residual\": [\n    -15,\n    0,\n    0\n  ],\n  \"tree\": 0,\n  \"late\": false\n}"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 2883355167,
+      "load_duration": 1197417,
+      "prompt_eval_count": 814,
+      "prompt_eval_cached_count": 575,
+      "prompt_eval_duration": 284169000,
+      "eval_count": 100,
+      "eval_duration": 2587998000
+    }
+  }
+}

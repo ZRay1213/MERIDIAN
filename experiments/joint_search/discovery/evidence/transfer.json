@@ -1,0 +1,100 @@
+{
+  "linear_693593d4a861": {
+    "source": "tf1",
+    "candidate": "learn_1",
+    "kind": "factorization",
+    "train_vs_direct": 0.7583732859347181,
+    "test_vs_direct": 0.7587685292883092,
+    "test_vs_legacy": 1.0980859786044674,
+    "tasks": {
+      "c3": {
+        "op": "conv2d",
+        "direct_ratio": 0.830170090047268,
+        "legacy_ratio": 1.017539923273071,
+        "selected": true
+      },
+      "c4": {
+        "op": "conv2d",
+        "direct_ratio": 0.8482114812046666,
+        "legacy_ratio": 1.0908307580078593,
+        "selected": true
+      },
+      "c5": {
+        "op": "conv2d",
+        "direct_ratio": 1.047305581700145,
+        "legacy_ratio": 1.2562304688674706,
+        "selected": false
+      },
+      "f3": {
+        "op": "fir",
+        "direct_ratio": 0.7991037263414574,
+        "legacy_ratio": 1.06568299649458,
+        "selected": true
+      },
+      "f4": {
+        "op": "fir",
+        "direct_ratio": 0.8218776288294758,
+        "legacy_ratio": 1.0239089792876908,
+        "selected": true
+      },
+      "f5": {
+        "op": "fir",
+        "direct_ratio": 0.9260911678596753,
+        "legacy_ratio": 1.2951643956833814,
+        "selected": true
+      }
+    },
+    "feasible_vs_templates": {
+      "tasks": 6,
+      "ratio": 1.1196924250631226,
+      "pct": 11.969242506312261,
+      "wins": 0,
+      "ties": 0,
+      "losses": 6,
+      "sign_flip_p": 0.03125
+    }
+  },
+  "matmul_561aabd2ca3b": {
+    "source": "tm2",
+    "candidate": "learn_1",
+    "kind": "schedule",
+    "train_vs_direct": 0.973238351138046,
+    "test_vs_direct": 0.9727833454304259,
+    "test_vs_legacy": 1.00496828699785,
+    "tasks": {
+      "m1": {
+        "op": "matmul",
+        "direct_ratio": 1.0051619562809975,
+        "legacy_ratio": 1.0051619562809975,
+        "selected": false
+      },
+      "m2": {
+        "op": "matmul",
+        "direct_ratio": 0.9868032576795509,
+        "legacy_ratio": 1.0015859339515016,
+        "selected": true
+      },
+      "m3": {
+        "op": "matmul",
+        "direct_ratio": 0.999763589028618,
+        "legacy_ratio": 1.034230121819745,
+        "selected": false
+      },
+      "m4": {
+        "op": "matmul",
+        "direct_ratio": 1.0008427364419301,
+        "legacy_ratio": 1.0210364641240914,
+        "selected": false
+      }
+    },
+    "feasible_vs_templates": {
+      "tasks": 4,
+      "ratio": 1.0154199075096488,
+      "pct": 1.5419907509648834,
+      "wins": 0,
+      "ties": 0,
+      "losses": 4,
+      "sign_flip_p": 0.125
+    }
+  }
+}

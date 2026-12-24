@@ -1,0 +1,148 @@
+{
+  "origin": {
+    "source": "explore_5",
+    "model_success": false,
+    "method": "compiler kept P and derived Q by exact inverse transpose",
+    "original": {
+      "P": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Q": [
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ]
+      ]
+    }
+  },
+  "cert": {
+    "spec": {
+      "P": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Q": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          1
+        ]
+      ]
+    },
+    "algebra": {
+      "accepted": true,
+      "PtQ": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "z3_negated_identity": "unsat",
+      "z3_sha256": "14059386d5b68a71db4c8281cff13baa8667acad71caddc60d753f3adf616230"
+    },
+    "schedule": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nodes": [
+      {
+        "name": "u_x0",
+        "expr": "x1 + x0",
+        "lo": -256,
+        "hi": 254,
+        "bits": 9
+      },
+      {
+        "name": "u_y0",
+        "expr": "y0",
+        "lo": -128,
+        "hi": 127,
+        "bits": 8
+      },
+      {
+        "name": "p0",
+        "expr": "u_x0 * u_y0",
+        "lo": -32512,
+        "hi": 32768,
+        "bits": 17
+      },
+      {
+        "name": "u_x1",
+        "expr": "x1",
+        "lo": -128,
+        "hi": 127,
+        "bits": 8
+      },
+      {
+        "name": "u_y1",
+        "expr": "y1 - y0",
+        "lo": -255,
+        "hi": 255,
+        "bits": 9
+      },
+      {
+        "name": "p1",
+        "expr": "u_x1 * u_y1",
+        "lo": -32640,
+        "hi": 32640,
+        "bits": 16
+      },
+      {
+        "name": "s0",
+        "expr": "p0 + p1",
+        "lo": -32512,
+        "hi": 32768,
+        "bits": 17
+      }
+    ],
+    "shape": [
+      2,
+      2,
+      6
+    ],
+    "accepted": 28,
+    "first": 17
+  },
+  "proof": {
+    "m": 2,
+    "k": 2,
+    "n": 6,
+    "variant": "derived",
+    "accepted": 28,
+    "first_result": 17,
+    "output_forms": 12,
+    "terms": 24,
+    "stall_positions": 28,
+    "reset": "pass",
+    "wrap": "pass",
+    "rtl_multiplier_nodes": 2,
+    "sha256": "fa914ccbe4415e8779e0d8b961e9aa01b07f34da7101df1874fc461b962576ab",
+    "yosys": "Yosys 0.72+post (git sha1 ce77108c5df1b0fb4cbe2edbc2953d702f792bff, Release, AppleClang clang++ 21.0.0.21000401)"
+  }
+}

@@ -2,8 +2,8 @@
 import json,random,math
 from pathlib import Path
 def parse(q):
-    if type(q)!=dict or set(q)!=set(('op','a','b')) or q['op'] not in ('matmul','fir'):
-        raise ValueError('expected one {op,a,b} task using matmul or fir')
+    if type(q)!=dict or set(q)!=set(('op','a','b')) or q['op'] not in ('matmul','fir','conv2d'):
+        raise ValueError('expected one {op,a,b} task using matmul, fir or conv2d')
     def vec(a):
         if type(a)!=list or not a or not all(type(x)==int and -128<=x<=127 for x in a):raise ValueError('expected nonempty signed INT8 list')
     a,b=q['a'],q['b']
@@ -15,10 +15,25 @@ def parse(q):
             if type(z)!=list or not z:raise ValueError('matrix empty')
             for row in z:vec(row)
             if len({len(row) for row in z})!=1:raise ValueError('ragged rows')
+        if q['op']=='conv2d':
+            if len(b)>len(a) or len(b[0])>len(a[0]):raise ValueError('kernel exceeds image')
+            return q
         if len(a[0])!=len(b):raise ValueError('inner dimension mismatch')
     return q
 def frame(q,early=False):
     a,b=q['a'],q['b']
+    if q['op']=='conv2d':
+        if early:raise ValueError('conv2d has no early mode')
+        # Row-major valid cross-correlation. Emit when the bottom-right sample arrives.
+        R,S=len(b),len(b[0])
+        records=[]
+        for i,row in enumerate(a):
+            for j,value in enumerate(row):
+                valid=i>=R-1 and j>=S-1
+                z=sum(b[u][v]*a[i-R+1+u][j-S+1+v] for u in range(R) for v in range(S)) if valid else 0
+                if not -(2**31)<=z<2**31:raise ValueError('INT32 overflow')
+                records.append((0,1,value,int(valid),z))
+        return records
     if q['op']=='matmul':
         stream=sum(a,[])+sum(b,[])
         outputs=[sum(x*y for x,y in zip(row,col)) for row in a for col in zip(*b)]
@@ -38,6 +53,7 @@ def stimulus(q,seed,early=False):
             return rng.randint(-128,127)
         if q['op']=='fir':return dict(op='fir',a=[val() for _ in q['a']],b=q['b'])
         mat=lambda m:[[val() for _ in row] for row in m]
+        if q['op']=='conv2d':return dict(op='conv2d',a=mat(q['a']),b=q['b'])
         return dict(op='matmul',a=mat(q['a']),b=mat(q['b']))
     reset=(1,0,0,0,0)
     original=frame(q,early)

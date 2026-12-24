@@ -1,0 +1,53 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "Design exact arithmetic circuits. Minimize routed area, energy per result and period."
+    },
+    {
+      "role": "user",
+      "content": "Invent a nontrivial exact integer decomposition of a*b+c*d into TWO products.\nInput vectors x=(a,c), y=(b,d). Choose complete 2x2 integer matrices P and Q.\nCompute (P[0] dot x)*(Q[0] dot y) + (P[1] dot x)*(Q[1] dot y).\nIt must equal a*b+c*d for ALL signed integers. Thus transpose(P) times Q must equal the identity.\nDo not use a signed permutation or the direct products. At least one row of each matrix must mix both inputs.\nReturn BOTH matrices, row-major. Keep coefficients small for efficient hardware. Check all four coefficients yourself.\nNever repeat a previous answer. Output only JSON.\n\nVerified previous attempts:\n[]"
+    }
+  ],
+  "seed": 8101,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "P": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": -4,
+            "maximum": 4
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "Q": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": -4,
+            "maximum": 4
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "required": [
+      "P",
+      "Q"
+    ],
+    "additionalProperties": false
+  }
+}
