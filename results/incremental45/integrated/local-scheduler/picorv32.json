@@ -1,0 +1,67 @@
+{
+  "core": "picorv32",
+  "full_validation": "archive_rechecked",
+  "candidates": [
+    {
+      "tag": "postfix",
+      "decision": "repair",
+      "whole_design": false,
+      "inputs": {
+        "final.def": "0337b2272eec1e781c44eb4d3fb32a0bd0fa3339e9343bf47612778f0b22e005",
+        "final.v": "e8233e9a871cc43e3ffba5f6648ed35e877ea1ccba6b122cb9f95cb9e19ac0f0"
+      },
+      "logic": {
+        "dispatches": 2,
+        "states": {
+          "activity": "done",
+          "proof": "done"
+        },
+        "elapsed_s": 82.074654,
+        "keys": {
+          "proof": "dc253d54b3385aa8bae678974481c40250c2dcfcc530e26e555f24ef5eafc4a7",
+          "activity": "1474d986e62c712380a4b0b42f3b906be1235d58c710251a37d967fd96558d1b"
+        }
+      },
+      "screen": {
+        "status": "reject",
+        "drc": {
+          "METAL1.2": 12,
+          "VIA2.2": 1
+        },
+        "shorts": [],
+        "gaps": [],
+        "elapsed_s": 27.753509
+      },
+      "wall_s": 111.605952
+    },
+    {
+      "tag": "contact",
+      "decision": "accepted",
+      "whole_design": true,
+      "inputs": {
+        "final.def": "f5614e139ce4982c9ed384d61eb517b0e0158ac094ea527857698ec4cdc174f4",
+        "final.v": "e8233e9a871cc43e3ffba5f6648ed35e877ea1ccba6b122cb9f95cb9e19ac0f0"
+      },
+      "logic": {
+        "dispatches": 0,
+        "states": {
+          "proof": "hit",
+          "activity": "hit"
+        },
+        "elapsed_s": 2.996801,
+        "keys": {
+          "proof": "dc253d54b3385aa8bae678974481c40250c2dcfcc530e26e555f24ef5eafc4a7",
+          "activity": "1474d986e62c712380a4b0b42f3b906be1235d58c710251a37d967fd96558d1b"
+        }
+      },
+      "screen": {
+        "status": "escalate",
+        "drc": {},
+        "shorts": [],
+        "gaps": [],
+        "elapsed_s": 21.338621
+      },
+      "wall_s": 30.117188
+    }
+  ]
+}

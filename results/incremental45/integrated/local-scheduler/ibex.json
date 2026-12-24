@@ -1,0 +1,72 @@
+{
+  "core": "ibex",
+  "full_validation": "archive_rechecked",
+  "candidates": [
+    {
+      "tag": "closure",
+      "decision": "repair",
+      "whole_design": false,
+      "inputs": {
+        "final.def": "26f5375f80e0e5d2b1bd6930e554a8ffad1b2ec162465413b40c0e5382437ef9",
+        "final.v": "2b4a8f775958773845422ac5c878ac1155567296930780d6011cf3722ebfd820"
+      },
+      "logic": {
+        "dispatches": 2,
+        "states": {
+          "activity": "done",
+          "proof": "done"
+        },
+        "elapsed_s": 80.584267,
+        "keys": {
+          "proof": "c66cfaa93b75d71ea1be5d3e6e20efbc787be7ce49101d9dd991570fe27ff5c0",
+          "activity": "1ca43ab8cf69ac91c0c84db7ca666f4d0f1b245da27a56794c5509026d56e65d"
+        }
+      },
+      "screen": {
+        "status": "reject",
+        "drc": {
+          "METAL1.2": 10,
+          "METAL3.2": 3
+        },
+        "shorts": [
+          [
+            "meridian_port_index1",
+            "meridian_port_index3"
+          ]
+        ],
+        "gaps": [],
+        "elapsed_s": 23.828666
+      },
+      "wall_s": 106.256457
+    },
+    {
+      "tag": "contact",
+      "decision": "accepted",
+      "whole_design": true,
+      "inputs": {
+        "final.def": "3e3c213bf552166849ba14aada0dbe8717ba072151d925a792b1334014225439",
+        "final.v": "2b4a8f775958773845422ac5c878ac1155567296930780d6011cf3722ebfd820"
+      },
+      "logic": {
+        "dispatches": 0,
+        "states": {
+          "proof": "hit",
+          "activity": "hit"
+        },
+        "elapsed_s": 0.663523,
+        "keys": {
+          "proof": "c66cfaa93b75d71ea1be5d3e6e20efbc787be7ce49101d9dd991570fe27ff5c0",
+          "activity": "1ca43ab8cf69ac91c0c84db7ca666f4d0f1b245da27a56794c5509026d56e65d"
+        }
+      },
+      "screen": {
+        "status": "escalate",
+        "drc": {},
+        "shorts": [],
+        "gaps": [],
+        "elapsed_s": 18.107981
+      },
+      "wall_s": 23.020136
+    }
+  ]
+}

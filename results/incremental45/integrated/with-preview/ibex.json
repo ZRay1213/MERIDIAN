@@ -1,0 +1,78 @@
+{
+  "core": "ibex",
+  "full_validation": "archive_rechecked",
+  "candidates": [
+    {
+      "tag": "closure",
+      "decision": "repair",
+      "whole_design": false,
+      "inputs": {
+        "final.def": "26f5375f80e0e5d2b1bd6930e554a8ffad1b2ec162465413b40c0e5382437ef9",
+        "final.v": "2b4a8f775958773845422ac5c878ac1155567296930780d6011cf3722ebfd820"
+      },
+      "logic": {
+        "dispatches": 2,
+        "states": {
+          "activity": "done",
+          "proof": "done"
+        },
+        "elapsed_s": 79.634113,
+        "keys": {
+          "proof": "a6d33878ce1a3584f6f7b0cc0e30be489bd21bdb7ad71c665ca139aab16d8266",
+          "activity": "9da5a286001507067d29381a847a509e4350aeaa5b1a45bed5ba6f6b689651a7"
+        }
+      },
+      "screen": {
+        "status": "reject",
+        "drc": {
+          "METAL1.2": 10,
+          "METAL3.2": 3
+        },
+        "shorts": [
+          [
+            "meridian_port_index1",
+            "meridian_port_index3"
+          ]
+        ],
+        "gaps": [],
+        "elapsed_s": 25.61805
+      },
+      "wall_s": 107.011095
+    },
+    {
+      "tag": "contact",
+      "decision": "accepted",
+      "whole_design": true,
+      "inputs": {
+        "final.def": "3e3c213bf552166849ba14aada0dbe8717ba072151d925a792b1334014225439",
+        "final.v": "2b4a8f775958773845422ac5c878ac1155567296930780d6011cf3722ebfd820"
+      },
+      "logic": {
+        "dispatches": 0,
+        "states": {
+          "proof": "hit",
+          "activity": "hit"
+        },
+        "elapsed_s": 0.297037,
+        "keys": {
+          "proof": "a6d33878ce1a3584f6f7b0cc0e30be489bd21bdb7ad71c665ca139aab16d8266",
+          "activity": "9da5a286001507067d29381a847a509e4350aeaa5b1a45bed5ba6f6b689651a7"
+        }
+      },
+      "screen": {
+        "status": "escalate",
+        "drc": {},
+        "shorts": [],
+        "gaps": [],
+        "elapsed_s": 22.14236
+      },
+      "preview": {
+        "source": "archived_local_rcx",
+        "merge_s": 1.413283,
+        "preview_sha256": "e17046627cf200a923a1e80773742d3e91a975d8f0f3863e8e6f5ceee0ef5051",
+        "changed_nets": 12
+      },
+      "wall_s": 28.46947
+    }
+  ]
+}

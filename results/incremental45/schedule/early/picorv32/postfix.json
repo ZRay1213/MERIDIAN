@@ -1,0 +1,294 @@
+{
+  "core": "picorv32",
+  "raw_def": true,
+  "requires_full_for_acceptance": true,
+  "elapsed_s": 19.249066,
+  "dispatch": {
+    "workers": 1,
+    "dedup": true,
+    "elapsed_s": 19.249066,
+    "requests": 1,
+    "distinct_keys": 1,
+    "dispatches": 1,
+    "repeated_dispatches": 0,
+    "ok": true,
+    "states": {
+      "postfix": "done"
+    },
+    "keys": {
+      "postfix": "285a6a8deee527ab5a00aa5832fcf186375714b746b17ae8c71fc856f586cdc2"
+    },
+    "manifests": {
+      "285a6a8deee527ab5a00aa5832fcf186375714b746b17ae8c71fc856f586cdc2": {
+        "tool": "unfilled-def-stream+local",
+        "config": {
+          "core": "picorv32",
+          "klayout": "0.30.14",
+          "fill": false
+        },
+        "inputs": {
+          "def_input": "0337b2272eec1e781c44eb4d3fb32a0bd0fa3339e9343bf47612778f0b22e005",
+          "netlist": "e8233e9a871cc43e3ffba5f6648ed35e877ea1ccba6b122cb9f95cb9e19ac0f0",
+          "proof": "52a379a512845ea48383337a60bc36fb86c56138ca151d69f0ca16630bd55f82",
+          "golden": "bc946826a65b1e360319c95c262994a5e9ebcc4d92ffea31858d3f3fd820545d",
+          "macro": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+          "original_def_gz": "2e1418b1e993b79734740d1b4e196f9a767a1a5082383f2b1a02e23e60f8fda3",
+          "cells": "7fdbd7f4e46283fdd9b9a369e1cae1a7f6f742c8e75cfe943c17f451626fe8e8",
+          "tech": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+          "lyt": "45382e7c1ad2c3727fec79fc0249dceff8ce8fab8ef815017ad5de3350a87a12",
+          "stream": "756dc1156ae1975970d4d19b79a7058589c7842d5cac0c3a7efa3be2dd9377b3",
+          "merge": "9e9adba5912e80dc7f924d0cf729bc6cf625304d3f7573ca7577f8da37dca74c",
+          "local": "473520556b5fa1d0390367617273a9e00e0cc03bfb461364e3891b78669f2f0a",
+          "tree": "63b328c21e146a0a5711722a2a5a1badf036f117353663dbcd4dd1b4f7fa0b7f",
+          "sdc": "98d0f012c2e14b39d2570b2ec45fa9640c36fa81cd6c4745d82dbd27b6e48e5d",
+          "adapter": "616ecbfbd9f1460e7e7499bf0e3d801d3339bc5fa867a709faf0f899522471b5"
+        }
+      }
+    },
+    "events": [
+      {
+        "name": "postfix",
+        "status": "queued",
+        "t_s": 2e-05
+      },
+      {
+        "name": "postfix",
+        "status": "dispatch",
+        "t_s": 0.126795
+      },
+      {
+        "name": "postfix",
+        "status": "done",
+        "t_s": 19.249001,
+        "action_s": 19.063314,
+        "output_sha256": [
+          "963a11ef4aec48bcc22acaee894600d7a98d80eb8e611f0354bbfe56b6d7ae66"
+        ]
+      }
+    ]
+  },
+  "tag": "postfix",
+  "sha256": {
+    "gds": "d916441d45390de57d88a236e1902992e6f59923b428c4235f06e64765895132",
+    "v": "e8233e9a871cc43e3ffba5f6648ed35e877ea1ccba6b122cb9f95cb9e19ac0f0",
+    "def": "0337b2272eec1e781c44eb4d3fb32a0bd0fa3339e9343bf47612778f0b22e005",
+    "cec": "52a379a512845ea48383337a60bc36fb86c56138ca151d69f0ca16630bd55f82",
+    "gold_v": "bc946826a65b1e360319c95c262994a5e9ebcc4d92ffea31858d3f3fd820545d"
+  },
+  "seconds": 8.633327399991686,
+  "triage_s": 6.454340099997353,
+  "stage_s": {
+    "delta": 0.597167800005991,
+    "gds": 1.6150648999901023,
+    "extract": 2.4715251000015996,
+    "drc": 1.1306772999814712,
+    "topology": 0.6399050000181887,
+    "hierarchy": 2.1789872999943327
+  },
+  "changed_nets": 552,
+  "segments": 5518,
+  "flat": {
+    "METAL1.2": 12,
+    "VIA2.2": 1
+  },
+  "layers": {
+    "11": 1774,
+    "12": 932,
+    "13": 5549,
+    "14": 1550,
+    "15": 7514,
+    "16": 40,
+    "17": 1312,
+    "18": 8,
+    "19": 269,
+    "20": 4,
+    "21": 132,
+    "23": 6,
+    "27": 3
+  },
+  "drc": {
+    "METAL1.2": 12,
+    "VIA2.2": 1
+  },
+  "marks": {
+    "METAL1.2": [
+      [
+        "meridian_soc",
+        [
+          1300200,
+          1320200,
+          1300350,
+          1320200,
+          1300350,
+          1320250,
+          1299552,
+          1320250
+        ]
+      ],
+      [
+        "meridian_soc",
+        [
+          1742300,
+          1490750,
+          1742300,
+          1491250,
+          1741700,
+          1491000,
+          1741700,
+          1490750
+        ]
+      ],
+      [
+        "meridian_soc",
+        [
+          1885400,
+          2946300,
+          1885400,
+          2947000,
+          1884800,
+          2947250,
+          1884800,
+          2946300
+        ]
+      ],
+      [
+        "meridian_soc",
+        [
+          2177400,
+          1476750,
+          2177400,
+          1477250,
+          2176800,
+          1477250,
+          2176800,
+          1477000
+        ]
+      ],
+      [
+        "meridian_soc",
+        [
+          2186900,
+          1476750,
+          2186900,
+          1477250,
+          2186300,
+          1477250,
+          2186300,
+          1477000
+        ]
+      ],
+      [
+        "meridian_soc",
+        [
+          2248300,
+          1449000,
+          2248300,
+          1449700,
+          2247900,
+          1449700,
+          2247900,
+          1448488
+        ]
+      ],
+      [
+        "meridian_soc",
+        [
+          2266700,
+          916750,
+          2266700,
+          917250,
+          2266100,
+          917250,
+          2266100,
+          917000
+        ]
+      ],
+      [
+        "meridian_soc",
+        [
+          2280000,
+          1168750,
+          2280000,
+          1169250,
+          2279400,
+          1169250,
+          2279400,
+          1169000
+        ]
+      ],
+      [
+        "meridian_soc",
+        [
+          2369300,
+          1476750,
+          2369300,
+          1477250,
+          2368700,
+          1477250,
+          2368700,
+          1477000
+        ]
+      ],
+      [
+        "meridian_soc",
+        [
+          2453500,
+          958750,
+          2453500,
+          959000,
+          2452900,
+          959250,
+          2452900,
+          958750
+        ]
+      ],
+      [
+        "meridian_soc",
+        [
+          2722400,
+          2274300,
+          2722400,
+          2275577,
+          2722100,
+          2275000,
+          2722100,
+          2274300
+        ]
+      ],
+      [
+        "meridian_soc",
+        [
+          2869000,
+          1322750,
+          2869000,
+          1323250,
+          2868400,
+          1323000,
+          2868400,
+          1322750
+        ]
+      ]
+    ],
+    "VIA2.2": [
+      [
+        "meridian_soc",
+        [
+          2966500,
+          1150450,
+          2967200,
+          1150450,
+          2967200,
+          1151150,
+          2966500,
+          1151150
+        ]
+      ]
+    ]
+  },
+  "shorts": [],
+  "gaps": [],
+  "status": "reject",
+  "prepare_s": 0.6028516999795102,
+  "stream_s": 9.768897200003266,
+  "screen_s": 8.647808200010331
+}

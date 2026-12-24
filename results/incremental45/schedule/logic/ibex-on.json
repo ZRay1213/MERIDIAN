@@ -1,0 +1,140 @@
+{
+  "workers": 2,
+  "dedup": true,
+  "elapsed_s": 67.958349,
+  "requests": 4,
+  "distinct_keys": 2,
+  "dispatches": 2,
+  "repeated_dispatches": 0,
+  "ok": true,
+  "states": {
+    "closure/activity": "done",
+    "closure/cec": "done",
+    "contact/cec": "hit",
+    "contact/activity": "hit"
+  },
+  "keys": {
+    "closure/cec": "8aa28392d9a87f2219b4e90995fae7bc37f15fce797fc8459c5bac12adda2c5c",
+    "closure/activity": "2c404b72a693619672e2d7399611e8009410cd2f85530bc744f5c52ad40c87f3",
+    "contact/cec": "8aa28392d9a87f2219b4e90995fae7bc37f15fce797fc8459c5bac12adda2c5c",
+    "contact/activity": "2c404b72a693619672e2d7399611e8009410cd2f85530bc744f5c52ad40c87f3"
+  },
+  "manifests": {
+    "8aa28392d9a87f2219b4e90995fae7bc37f15fce797fc8459c5bac12adda2c5c": {
+      "tool": "yosys+abc",
+      "config": {
+        "core": "ibex",
+        "corner": "Nangate45",
+        "scope": "geometry-only ECO",
+        "python": "3.11.9"
+      },
+      "inputs": {
+        "netlist": "2b4a8f775958773845422ac5c878ac1155567296930780d6011cf3722ebfd820",
+        "sdc": "98d0f012c2e14b39d2570b2ec45fa9640c36fa81cd6c4745d82dbd27b6e48e5d",
+        "library": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+        "driver": "1a31a1dacc6ac330fff9b2b20c18e4d62115412179720ec474419b25e5cbe093",
+        "adapter": "84be0844d59713bf1ce2d346ca5863ab0f33986e13ac2ebff5aa02ebb4f8c473",
+        "golden": "1f36af5a5c90735544829de52e69dbe4018e1884c0082c117a0518469f7b4976",
+        "cut": "11930727b863b80b2d4d5f048df879b8005ae2b1d94b13f74442d3b95539f8f4",
+        "yosys": "8011419b76644f4ee3c4cee687d639eba1070f89153de41e5068802408bd8dfd",
+        "abc": "6240d351a54be8ea98b8358aac7aec9db9718d6524f09a3c843145391b03adf4",
+        "expected": "f62dd9c6bafb6e9c773ec4daae1b57534f68ab8aa3a298e1b6f459fdd8e78044"
+      }
+    },
+    "2c404b72a693619672e2d7399611e8009410cd2f85530bc744f5c52ad40c87f3": {
+      "tool": "node+pin_saif",
+      "config": {
+        "core": "ibex",
+        "corner": "Nangate45",
+        "scope": "geometry-only ECO",
+        "python": "3.11.9"
+      },
+      "inputs": {
+        "netlist": "2b4a8f775958773845422ac5c878ac1155567296930780d6011cf3722ebfd820",
+        "sdc": "98d0f012c2e14b39d2570b2ec45fa9640c36fa81cd6c4745d82dbd27b6e48e5d",
+        "library": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+        "driver": "1a31a1dacc6ac330fff9b2b20c18e4d62115412179720ec474419b25e5cbe093",
+        "adapter": "84be0844d59713bf1ce2d346ca5863ab0f33986e13ac2ebff5aa02ebb4f8c473",
+        "node": "f691be7921d1e32d13307f3ed4ef16958d2ea36b69586c5a51043cbd220ca825",
+        "program": "10db0049be943043f26e43e3f0199a4a1fc175f610b70efa9ab7bbc686332923",
+        "batch": "449ed9359767a368ae29b03169382612c44dfa34b4c7e10cc1db2dfe391394ad",
+        "script": "436feb06a5b9696bba1a72c1180493dd66e60f030d12077d7b1d7b391f3c89e6",
+        "gates": "2a14b644f4a074ab82661761e39767caec4e677e1a02b5e0ddd3d1f9afb820e9",
+        "pinmap": "202e09cea9124045d59c13d5a6904aafe5ed2218b9eee69b23084cc7248b5506",
+        "liberty": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+        "trace": "784d672fbd03c30d22253e0b57472ef2da703adb3b04050303a6be01e0a721a1",
+        "activity": "99bc02a28532a695d0b41bc0563aca12973102b4719e317cdbaf8ac6ab3fb511",
+        "pin_saif": "2012f451b31c33f2a56b533214ceb6bcf260232f5efed682812c7833301aff89"
+      }
+    }
+  },
+  "events": [
+    {
+      "name": "closure/cec",
+      "status": "queued",
+      "t_s": 2.5e-05
+    },
+    {
+      "name": "closure/activity",
+      "status": "queued",
+      "t_s": 3.4e-05
+    },
+    {
+      "name": "contact/cec",
+      "status": "queued",
+      "t_s": 3.5e-05
+    },
+    {
+      "name": "contact/activity",
+      "status": "queued",
+      "t_s": 3.6e-05
+    },
+    {
+      "name": "closure/cec",
+      "status": "dispatch",
+      "t_s": 0.125964
+    },
+    {
+      "name": "closure/activity",
+      "status": "dispatch",
+      "t_s": 20.289573
+    },
+    {
+      "name": "closure/activity",
+      "status": "done",
+      "t_s": 51.589874,
+      "action_s": 31.054101,
+      "output_sha256": [
+        "784d672fbd03c30d22253e0b57472ef2da703adb3b04050303a6be01e0a721a1",
+        "99bc02a28532a695d0b41bc0563aca12973102b4719e317cdbaf8ac6ab3fb511",
+        "2012f451b31c33f2a56b533214ceb6bcf260232f5efed682812c7833301aff89"
+      ]
+    },
+    {
+      "name": "closure/cec",
+      "status": "done",
+      "t_s": 67.632717,
+      "action_s": 67.336616,
+      "output_sha256": [
+        "f62dd9c6bafb6e9c773ec4daae1b57534f68ab8aa3a298e1b6f459fdd8e78044",
+        "f63332c69b2982ee2187b204721524ae5c168bdb60124122d8f3bf723fdee96a"
+      ]
+    },
+    {
+      "name": "contact/cec",
+      "status": "hit",
+      "t_s": 67.795153
+    },
+    {
+      "name": "contact/activity",
+      "status": "hit",
+      "t_s": 67.958192
+    }
+  ],
+  "core": "ibex",
+  "mode": "on",
+  "parent": "closure",
+  "child": "contact",
+  "unit": "Meridian adapter invocation",
+  "timing": "host wall; includes input and output hashing"
+}

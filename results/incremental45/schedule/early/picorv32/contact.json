@@ -1,0 +1,114 @@
+{
+  "core": "picorv32",
+  "raw_def": true,
+  "requires_full_for_acceptance": true,
+  "elapsed_s": 17.238987,
+  "dispatch": {
+    "workers": 1,
+    "dedup": true,
+    "elapsed_s": 17.238987,
+    "requests": 1,
+    "distinct_keys": 1,
+    "dispatches": 1,
+    "repeated_dispatches": 0,
+    "ok": true,
+    "states": {
+      "contact": "done"
+    },
+    "keys": {
+      "contact": "57df710828214cb270c84a1ae969ebbe216bdbc649be246a78f2f730717f164a"
+    },
+    "manifests": {
+      "57df710828214cb270c84a1ae969ebbe216bdbc649be246a78f2f730717f164a": {
+        "tool": "unfilled-def-stream+local",
+        "config": {
+          "core": "picorv32",
+          "klayout": "0.30.14",
+          "fill": false
+        },
+        "inputs": {
+          "def_input": "f5614e139ce4982c9ed384d61eb517b0e0158ac094ea527857698ec4cdc174f4",
+          "netlist": "e8233e9a871cc43e3ffba5f6648ed35e877ea1ccba6b122cb9f95cb9e19ac0f0",
+          "proof": "52a379a512845ea48383337a60bc36fb86c56138ca151d69f0ca16630bd55f82",
+          "golden": "bc946826a65b1e360319c95c262994a5e9ebcc4d92ffea31858d3f3fd820545d",
+          "macro": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+          "original_def_gz": "2e1418b1e993b79734740d1b4e196f9a767a1a5082383f2b1a02e23e60f8fda3",
+          "cells": "7fdbd7f4e46283fdd9b9a369e1cae1a7f6f742c8e75cfe943c17f451626fe8e8",
+          "tech": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+          "lyt": "45382e7c1ad2c3727fec79fc0249dceff8ce8fab8ef815017ad5de3350a87a12",
+          "stream": "756dc1156ae1975970d4d19b79a7058589c7842d5cac0c3a7efa3be2dd9377b3",
+          "merge": "9e9adba5912e80dc7f924d0cf729bc6cf625304d3f7573ca7577f8da37dca74c",
+          "local": "473520556b5fa1d0390367617273a9e00e0cc03bfb461364e3891b78669f2f0a",
+          "tree": "63b328c21e146a0a5711722a2a5a1badf036f117353663dbcd4dd1b4f7fa0b7f",
+          "sdc": "98d0f012c2e14b39d2570b2ec45fa9640c36fa81cd6c4745d82dbd27b6e48e5d",
+          "adapter": "616ecbfbd9f1460e7e7499bf0e3d801d3339bc5fa867a709faf0f899522471b5"
+        }
+      }
+    },
+    "events": [
+      {
+        "name": "contact",
+        "status": "queued",
+        "t_s": 2.2e-05
+      },
+      {
+        "name": "contact",
+        "status": "dispatch",
+        "t_s": 0.095171
+      },
+      {
+        "name": "contact",
+        "status": "done",
+        "t_s": 17.238908,
+        "action_s": 17.050509,
+        "output_sha256": [
+          "bf5f8fbecaf20413186dd0895d24b0eaf41bb4fa3cf8c3f38d0639cd96105fa2"
+        ]
+      }
+    ]
+  },
+  "tag": "contact",
+  "sha256": {
+    "gds": "944a34b98024ffd853fb21741c4a0879d12896767394bcd07a6d5bfc7320be41",
+    "v": "e8233e9a871cc43e3ffba5f6648ed35e877ea1ccba6b122cb9f95cb9e19ac0f0",
+    "def": "f5614e139ce4982c9ed384d61eb517b0e0158ac094ea527857698ec4cdc174f4",
+    "cec": "52a379a512845ea48383337a60bc36fb86c56138ca151d69f0ca16630bd55f82",
+    "gold_v": "bc946826a65b1e360319c95c262994a5e9ebcc4d92ffea31858d3f3fd820545d"
+  },
+  "seconds": 6.051983799989102,
+  "triage_s": 6.051978800009238,
+  "stage_s": {
+    "delta": 0.5237571999896318,
+    "gds": 1.6144829000113532,
+    "extract": 2.2460474999970756,
+    "drc": 1.0144438999996055,
+    "topology": 0.6532473000115715,
+    "hierarchy": 4.999979864805937e-06
+  },
+  "changed_nets": 552,
+  "segments": 5519,
+  "flat": {},
+  "layers": {
+    "11": 1774,
+    "12": 932,
+    "13": 5549,
+    "14": 1549,
+    "15": 7513,
+    "16": 40,
+    "17": 1312,
+    "18": 8,
+    "19": 269,
+    "20": 4,
+    "21": 132,
+    "23": 6,
+    "27": 3
+  },
+  "drc": {},
+  "marks": {},
+  "shorts": [],
+  "gaps": [],
+  "status": "escalate",
+  "prepare_s": 0.76927109999815,
+  "stream_s": 10.015255699981935,
+  "screen_s": 6.063816800015047
+}

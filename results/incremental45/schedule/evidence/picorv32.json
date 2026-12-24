@@ -1,0 +1,169 @@
+{
+  "parent": {
+    "tag": "postfix",
+    "core": "picorv32",
+    "inputs": {
+      "cells.lib": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+      "clock.sdc": "98d0f012c2e14b39d2570b2ec45fa9640c36fa81cd6c4745d82dbd27b6e48e5d",
+      "design.def": "0337b2272eec1e781c44eb4d3fb32a0bd0fa3339e9343bf47612778f0b22e005",
+      "macro.mod.lef": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+      "nangate.cdl": "457f0e3836b369f56d2cb04aab2a16d0e40b56d32bf2c62f19475b0abca2f6b3",
+      "post.saif": "e24fb21bd27bf94053d66e1f3c59af039bf98df0eb7d628e5ed595d716f9b978",
+      "rc.tcl": "521df813bf4da9d7400df33e3f680c9a328cc720830dbfca1188083741503fa5",
+      "rcx_patterns.rules": "2f65fafbe2c704b378563c53a680b93cef080c2799997019d43df7d1e5a563e9",
+      "run.tcl": "ac135032e3e5a95b69d790e1041dca1c5620baf33c726259de496b32a951782f",
+      "tech.lef": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+      "netlist": "e8233e9a871cc43e3ffba5f6648ed35e877ea1ccba6b122cb9f95cb9e19ac0f0"
+    },
+    "cec": "52a379a512845ea48383337a60bc36fb86c56138ca151d69f0ca16630bd55f82",
+    "trace": "f8fda53bbc7775e1e993794a11954d129e9a8216e2e2993530ede4f26fc3de78",
+    "activity": "d17f6bcdf0097cf0973f39a616d5021188b029f3597ffa34220884493ea0a885",
+    "cuts": 13958,
+    "cycles": 13617,
+    "commits": 55,
+    "spef": "6046ccabc94b0ca900bd5d687eab0619930286b895f8c770ee699c0d50464231",
+    "gds": "5f7bac695b22625b1eb83d7255af80983338bd678e2934d82a265eec7db44679",
+    "cdl": "e131974e1f79bfd52d2085bb255c5feadf71ff638d7dbe6266823dfd2c090dd1",
+    "filled_def": "d4d0c6f64a15e8937f5ed15cc8741af637a8e265608a8352913600d82377b9e8",
+    "checks": {
+      "accept": false,
+      "sta": {
+        "setup_ns": 1.941753,
+        "hold_ns": 0.085193,
+        "setup_tns_ns": 0.0,
+        "hold_tns_ns": 0.0,
+        "area_um2": 66165.0
+      },
+      "electrical": {
+        "capacitance": 0,
+        "slew": 0,
+        "fanout": 0
+      },
+      "rc": {
+        "absent_output": 706,
+        "no_receiver": 6814,
+        "raw": 7520,
+        "partial": 0,
+        "unresolved": 0,
+        "passed": true,
+        "sample": []
+      },
+      "drc": {
+        "total": 13,
+        "errors": {
+          "METAL1.2": 12,
+          "VIA2.2": 1
+        }
+      },
+      "lvs": {
+        "passed": true,
+        "missing": 0,
+        "opens": 0,
+        "shorts": 0,
+        "terminals": 273379
+      },
+      "area_um2": 66165.372,
+      "power_mW": 18.29608
+    },
+    "openroad": "OpenROAD e1af4a192d",
+    "host_s": {
+      "cec": 64.594,
+      "audit": 604.475,
+      "physical": 645.365
+    },
+    "guest": {
+      "load_s": 59,
+      "rcx_s": 174,
+      "sta_s": 131,
+      "checks_s": 179,
+      "export_s": 7,
+      "guest_total_s": 550
+    },
+    "physical": {
+      "lvs_s": 429.7,
+      "deck_s": 635.5
+    }
+  },
+  "final": {
+    "tag": "contact",
+    "core": "picorv32",
+    "inputs": {
+      "cells.lib": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+      "clock.sdc": "98d0f012c2e14b39d2570b2ec45fa9640c36fa81cd6c4745d82dbd27b6e48e5d",
+      "design.def": "f5614e139ce4982c9ed384d61eb517b0e0158ac094ea527857698ec4cdc174f4",
+      "macro.mod.lef": "a43aea339f12a57a63497783e508ba16f3da2dc056d3247dec7d99707c2dedef",
+      "nangate.cdl": "457f0e3836b369f56d2cb04aab2a16d0e40b56d32bf2c62f19475b0abca2f6b3",
+      "post.saif": "e24fb21bd27bf94053d66e1f3c59af039bf98df0eb7d628e5ed595d716f9b978",
+      "rc.tcl": "521df813bf4da9d7400df33e3f680c9a328cc720830dbfca1188083741503fa5",
+      "rcx_patterns.rules": "2f65fafbe2c704b378563c53a680b93cef080c2799997019d43df7d1e5a563e9",
+      "run.tcl": "ac135032e3e5a95b69d790e1041dca1c5620baf33c726259de496b32a951782f",
+      "tech.lef": "834a79295054cd4209178d1bade67c353863c47bb4b3c22ee38b862b7cec37f2",
+      "netlist": "e8233e9a871cc43e3ffba5f6648ed35e877ea1ccba6b122cb9f95cb9e19ac0f0"
+    },
+    "cec": "52a379a512845ea48383337a60bc36fb86c56138ca151d69f0ca16630bd55f82",
+    "trace": "f8fda53bbc7775e1e993794a11954d129e9a8216e2e2993530ede4f26fc3de78",
+    "activity": "d17f6bcdf0097cf0973f39a616d5021188b029f3597ffa34220884493ea0a885",
+    "cuts": 13958,
+    "cycles": 13617,
+    "commits": 55,
+    "spef": "5eeb47bb9efeebda58bffe2bc471563027246aef22b15409cdf3d9780a3ca27b",
+    "gds": "fcb122a79e9ab8996e56688bb570c702d1ba93d1258648692a202199981be9e5",
+    "cdl": "e131974e1f79bfd52d2085bb255c5feadf71ff638d7dbe6266823dfd2c090dd1",
+    "filled_def": "002f8357a366df0f5f281fb65942a03c189ea4115c33f0adca12f89f7bb855df",
+    "checks": {
+      "accept": true,
+      "sta": {
+        "setup_ns": 1.941753,
+        "hold_ns": 0.085193,
+        "setup_tns_ns": 0.0,
+        "hold_tns_ns": 0.0,
+        "area_um2": 66165.0
+      },
+      "electrical": {
+        "capacitance": 0,
+        "slew": 0,
+        "fanout": 0
+      },
+      "rc": {
+        "absent_output": 706,
+        "no_receiver": 6814,
+        "raw": 7520,
+        "partial": 0,
+        "unresolved": 0,
+        "passed": true,
+        "sample": []
+      },
+      "drc": {
+        "total": 0,
+        "errors": {}
+      },
+      "lvs": {
+        "passed": true,
+        "missing": 0,
+        "opens": 0,
+        "shorts": 0,
+        "terminals": 273379
+      },
+      "area_um2": 66165.372,
+      "power_mW": 18.29608
+    },
+    "openroad": "OpenROAD e1af4a192d",
+    "host_s": {
+      "audit": 670.537,
+      "physical": 734.241
+    },
+    "guest": {
+      "load_s": 68,
+      "rcx_s": 218,
+      "sta_s": 152,
+      "checks_s": 197,
+      "export_s": 8,
+      "guest_total_s": 643
+    },
+    "physical": {
+      "lvs_s": 520.0,
+      "deck_s": 722.6
+    }
+  },
+  "final_digest": "5f50a1ad806d89f5756d35a79965c504e2638a65104638ea4f279c2584879cf8"
+}

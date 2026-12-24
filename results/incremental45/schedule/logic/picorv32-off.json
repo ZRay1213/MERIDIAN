@@ -1,0 +1,161 @@
+{
+  "workers": 2,
+  "dedup": false,
+  "elapsed_s": 145.424387,
+  "requests": 4,
+  "distinct_keys": 2,
+  "dispatches": 4,
+  "repeated_dispatches": 2,
+  "ok": true,
+  "states": {
+    "postfix/activity": "done",
+    "postfix/cec": "done",
+    "contact/activity": "done",
+    "contact/cec": "done"
+  },
+  "keys": {
+    "postfix/cec": "4940d76dfdcf4f47e62d270d9dfe2c3c5fe5a0a9ec571aaf24cf111971152e75",
+    "postfix/activity": "b9e81d5387b5a3bc3d1107b04ff8e6fed53b6fdbfc88bac1d0412d531066ef97",
+    "contact/cec": "4940d76dfdcf4f47e62d270d9dfe2c3c5fe5a0a9ec571aaf24cf111971152e75",
+    "contact/activity": "b9e81d5387b5a3bc3d1107b04ff8e6fed53b6fdbfc88bac1d0412d531066ef97"
+  },
+  "manifests": {
+    "4940d76dfdcf4f47e62d270d9dfe2c3c5fe5a0a9ec571aaf24cf111971152e75": {
+      "tool": "yosys+abc",
+      "config": {
+        "core": "picorv32",
+        "corner": "Nangate45",
+        "scope": "geometry-only ECO",
+        "python": "3.11.9"
+      },
+      "inputs": {
+        "netlist": "e8233e9a871cc43e3ffba5f6648ed35e877ea1ccba6b122cb9f95cb9e19ac0f0",
+        "sdc": "98d0f012c2e14b39d2570b2ec45fa9640c36fa81cd6c4745d82dbd27b6e48e5d",
+        "library": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+        "driver": "1a31a1dacc6ac330fff9b2b20c18e4d62115412179720ec474419b25e5cbe093",
+        "adapter": "84be0844d59713bf1ce2d346ca5863ab0f33986e13ac2ebff5aa02ebb4f8c473",
+        "golden": "bc946826a65b1e360319c95c262994a5e9ebcc4d92ffea31858d3f3fd820545d",
+        "cut": "11930727b863b80b2d4d5f048df879b8005ae2b1d94b13f74442d3b95539f8f4",
+        "yosys": "8011419b76644f4ee3c4cee687d639eba1070f89153de41e5068802408bd8dfd",
+        "abc": "6240d351a54be8ea98b8358aac7aec9db9718d6524f09a3c843145391b03adf4",
+        "expected": "52a379a512845ea48383337a60bc36fb86c56138ca151d69f0ca16630bd55f82"
+      }
+    },
+    "b9e81d5387b5a3bc3d1107b04ff8e6fed53b6fdbfc88bac1d0412d531066ef97": {
+      "tool": "node+pin_saif",
+      "config": {
+        "core": "picorv32",
+        "corner": "Nangate45",
+        "scope": "geometry-only ECO",
+        "python": "3.11.9"
+      },
+      "inputs": {
+        "netlist": "e8233e9a871cc43e3ffba5f6648ed35e877ea1ccba6b122cb9f95cb9e19ac0f0",
+        "sdc": "98d0f012c2e14b39d2570b2ec45fa9640c36fa81cd6c4745d82dbd27b6e48e5d",
+        "library": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+        "driver": "1a31a1dacc6ac330fff9b2b20c18e4d62115412179720ec474419b25e5cbe093",
+        "adapter": "84be0844d59713bf1ce2d346ca5863ab0f33986e13ac2ebff5aa02ebb4f8c473",
+        "node": "f691be7921d1e32d13307f3ed4ef16958d2ea36b69586c5a51043cbd220ca825",
+        "program": "51c001869a9e564cb6e19015b959d2640a5fc866c6c3d8d9a24e7a9af25a388d",
+        "batch": "1598271c8a872fda0a5377e0c4d8cc51899369f3e8fee97d8979b1db0de60785",
+        "script": "436feb06a5b9696bba1a72c1180493dd66e60f030d12077d7b1d7b391f3c89e6",
+        "gates": "2a14b644f4a074ab82661761e39767caec4e677e1a02b5e0ddd3d1f9afb820e9",
+        "pinmap": "202e09cea9124045d59c13d5a6904aafe5ed2218b9eee69b23084cc7248b5506",
+        "liberty": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+        "trace": "f8fda53bbc7775e1e993794a11954d129e9a8216e2e2993530ede4f26fc3de78",
+        "activity": "d17f6bcdf0097cf0973f39a616d5021188b029f3597ffa34220884493ea0a885",
+        "pin_saif": "e24fb21bd27bf94053d66e1f3c59af039bf98df0eb7d628e5ed595d716f9b978"
+      }
+    }
+  },
+  "events": [
+    {
+      "name": "postfix/cec",
+      "status": "queued",
+      "t_s": 2.4e-05
+    },
+    {
+      "name": "postfix/activity",
+      "status": "queued",
+      "t_s": 3.4e-05
+    },
+    {
+      "name": "contact/cec",
+      "status": "queued",
+      "t_s": 3.6e-05
+    },
+    {
+      "name": "contact/activity",
+      "status": "queued",
+      "t_s": 3.9e-05
+    },
+    {
+      "name": "postfix/cec",
+      "status": "dispatch",
+      "t_s": 0.1533
+    },
+    {
+      "name": "postfix/activity",
+      "status": "dispatch",
+      "t_s": 0.282699
+    },
+    {
+      "name": "postfix/activity",
+      "status": "done",
+      "t_s": 46.562941,
+      "action_s": 45.521341,
+      "output_sha256": [
+        "f8fda53bbc7775e1e993794a11954d129e9a8216e2e2993530ede4f26fc3de78",
+        "d17f6bcdf0097cf0973f39a616d5021188b029f3597ffa34220884493ea0a885",
+        "e24fb21bd27bf94053d66e1f3c59af039bf98df0eb7d628e5ed595d716f9b978"
+      ]
+    },
+    {
+      "name": "postfix/cec",
+      "status": "done",
+      "t_s": 72.79155,
+      "action_s": 71.748048,
+      "output_sha256": [
+        "52a379a512845ea48383337a60bc36fb86c56138ca151d69f0ca16630bd55f82",
+        "85521a43cc38c32d359b1f9f1e445d031ca383b9e16d3f63482b5383c0edc7c8"
+      ]
+    },
+    {
+      "name": "contact/cec",
+      "status": "dispatch",
+      "t_s": 72.998937
+    },
+    {
+      "name": "contact/activity",
+      "status": "dispatch",
+      "t_s": 92.926798
+    },
+    {
+      "name": "contact/activity",
+      "status": "done",
+      "t_s": 123.443182,
+      "action_s": 30.301622,
+      "output_sha256": [
+        "f8fda53bbc7775e1e993794a11954d129e9a8216e2e2993530ede4f26fc3de78",
+        "d17f6bcdf0097cf0973f39a616d5021188b029f3597ffa34220884493ea0a885",
+        "e24fb21bd27bf94053d66e1f3c59af039bf98df0eb7d628e5ed595d716f9b978"
+      ]
+    },
+    {
+      "name": "contact/cec",
+      "status": "done",
+      "t_s": 145.423978,
+      "action_s": 71.855674,
+      "output_sha256": [
+        "52a379a512845ea48383337a60bc36fb86c56138ca151d69f0ca16630bd55f82",
+        "446945b5f7082d7d081d8284f466a1055155caf43223e815ae171babc56b3fde"
+      ]
+    }
+  ],
+  "core": "picorv32",
+  "mode": "off",
+  "parent": "postfix",
+  "child": "contact",
+  "unit": "Meridian adapter invocation",
+  "timing": "host wall; includes input and output hashing"
+}
