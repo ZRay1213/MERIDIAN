@@ -1,0 +1,47 @@
+{
+  "instances": 33457,
+  "annotated": 33456,
+  "constants": {
+    "LOGIC0_X1": 1
+  },
+  "wire_records": 83698,
+  "iopath_records": 166760,
+  "pin_pairs": 85644,
+  "clamped_negative_delays": 52,
+  "precision_fs": 1,
+  "clock_probe": "clkbuf_0_clk.Z",
+  "clock_probe_fs": 67575,
+  "timingcheck_blocks": 6477,
+  "policy": "max rise/fall per pin pair across COND, negative clamped to 0",
+  "netlist": "687e588aec8e1339607d8120c036f0b7aa24799725449f11670136e410f1ff38",
+  "spef": "d48d705939ae73b1877ad0e4fbc678a80ee3d943dca4be2bd585bd85f61499ad",
+  "sdf": "8c7b1b10c2e0b5d8fbb44249f5e561fffcba07a0eecc3c8aeb250f598783e4e6",
+  "stimulus": "10db0049be943043f26e43e3f0199a4a1fc175f610b70efa9ab7bbc686332923",
+  "transcript": "7a3700c981388950823f77cbb8925487508ae430412ff259c271016a8fbf9f78",
+  "commits": 55,
+  "cycles": 27608,
+  "commands": [
+    [
+      "iverilog",
+      "-g2012",
+      "-Tmax",
+      "-gspecify",
+      "-s",
+      "tb",
+      "-o",
+      "run.vvp",
+      "cells.v",
+      "routed.v",
+      "tb.sv"
+    ],
+    [
+      "vvp",
+      "run.vvp"
+    ]
+  ],
+  "period_ns": 5,
+  "input_delay_ps": 800,
+  "clock_probe_measured_fs": 67575,
+  "timing_checks_simulated": false,
+  "matched": true
+}

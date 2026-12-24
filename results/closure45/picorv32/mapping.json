@@ -1,0 +1,21 @@
+{
+  "source": {
+    "rtl": "cef7a1ac73976dfca02c1babdb6040fdcad2e3f40f8fcb8f336ed97415819cd6",
+    "synth": "cef7a1ac73976dfca02c1babdb6040fdcad2e3f40f8fcb8f336ed97415819cd6",
+    "library": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+    "mapping": "2f1e2a63fabe0eb7282c20d318c91d5119240e0233a5f88857340b806c06d3f2",
+    "generic": "90607ce64d48532dfe4e7ece7b7b8b4394287f9143bf84da53c20bea29fecdad",
+    "command": "read_verilog -sv -DSYNTHESIS soc.sv; synth -top meridian_soc -flatten -noabc; dfflibmap -liberty cells.lib; write_json generic.json"
+  },
+  "mapped": "bc946826a65b1e360319c95c262994a5e9ebcc4d92ffea31858d3f3fd820545d",
+  "aig": {
+    "reference": "7d6dc62c6d5076187e1a02c563f1debf32aa19bad7c44350856f826645acd0e8",
+    "mapped": "82043ce52a6fcfd3d09fc4a11859fabd776677a79f42a49dd13531bf19b69e60"
+  },
+  "flops": 6962,
+  "cut_inputs": 7004,
+  "compared_bits": 13958,
+  "proved": true,
+  "x_constants_tied_low": 4,
+  "scope": "After Yosys synth -noabc and dfflibmap to pre-layout sized input. Equal cut states, two-state logic."
+}
