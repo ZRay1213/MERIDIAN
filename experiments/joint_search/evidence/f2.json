@@ -1,0 +1,4036 @@
+{
+  "traces": {
+    "guided": [
+      {
+        "name": "baseline",
+        "genes": null,
+        "metrics": {
+          "area": 1603.448,
+          "energy": 4.975485,
+          "period": 2.561001,
+          "wire": 7449,
+          "start": "pixel[5]",
+          "max_fanout": 12,
+          "logic_depth": 28,
+          "mux_cells": 0,
+          "switching_frac": 0.4414,
+          "clk_frac": 0.0778,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.1558484678991534
+        },
+        "score": 1.0,
+        "reason": "common reference"
+      },
+      {
+        "name": "guided_1",
+        "genes": [
+          255,
+          255,
+          255,
+          0,
+          2,
+          1
+        ],
+        "reason": "baseline pressure=period start=pixel[5] depth=28 fanout=12 switching=0.441 | detour=0.1558 density_index=2 reserve_index=1 | signed digit expansion, pair extraction and arrival-aware tree",
+        "metrics": {
+          "area": 886.046,
+          "energy": 2.9387254,
+          "period": 2.237153,
+          "wire": 3704,
+          "start": "pixel[1]",
+          "max_fanout": 4,
+          "logic_depth": 23,
+          "mux_cells": 1,
+          "switching_frac": 0.3908,
+          "clk_frac": 0.1066,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.14092782695591533
+        },
+        "score": 0.658168315048102,
+        "seconds": 16.858,
+        "incumbent": "guided_1"
+      },
+      {
+        "name": "guided_2",
+        "genes": [
+          255,
+          0,
+          255,
+          131,
+          3,
+          0
+        ],
+        "reason": "guided_1 pressure=period start=pixel[1] depth=23 fanout=4 switching=0.391 | detour=0.1409 density_index=3 reserve_index=0 | signed digit expansion, pair extraction and arrival-aware tree",
+        "metrics": {
+          "area": 1346.492,
+          "energy": 4.0378276,
+          "period": 2.082139,
+          "wire": 6144,
+          "start": "pixel[2]",
+          "max_fanout": 7,
+          "logic_depth": 22,
+          "mux_cells": 1,
+          "switching_frac": 0.4233,
+          "clk_frac": 0.0755,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.14312342691100666
+        },
+        "score": 0.8213351442744956,
+        "seconds": 28.089,
+        "incumbent": "guided_1"
+      },
+      {
+        "name": "guided_3",
+        "genes": [
+          255,
+          255,
+          0,
+          47,
+          2,
+          1
+        ],
+        "reason": "guided_1 pressure=area start=pixel[1] depth=23 fanout=4 switching=0.391 | detour=0.1409 density_index=2 reserve_index=1 | signed digit expansion, pair extraction and arrival-aware tree",
+        "metrics": {
+          "area": 896.686,
+          "energy": 3.0846873,
+          "period": 2.407002,
+          "wire": 3902,
+          "start": "pixel[1]",
+          "max_fanout": 8,
+          "logic_depth": 24,
+          "mux_cells": 1,
+          "switching_frac": 0.4009,
+          "clk_frac": 0.1027,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.1559733448272287
+        },
+        "score": 0.6881386937139795,
+        "seconds": 16.259,
+        "incumbent": "guided_1"
+      },
+      {
+        "name": "guided_4",
+        "genes": [
+          255,
+          255,
+          255,
+          223,
+          3,
+          0
+        ],
+        "reason": "guided_1 pressure=period start=pixel[1] depth=23 fanout=4 switching=0.391 | detour=0.1409 density_index=3 reserve_index=0 | signed digit expansion, pair extraction and arrival-aware tree",
+        "metrics": {
+          "area": 906.262,
+          "energy": 3.0730889,
+          "period": 2.147531,
+          "wire": 3765,
+          "start": "pixel[1]",
+          "max_fanout": 7,
+          "logic_depth": 21,
+          "mux_cells": 1,
+          "switching_frac": 0.3972,
+          "clk_frac": 0.1079,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.1509761222540591
+        },
+        "score": 0.663981677775417,
+        "seconds": 17.27,
+        "incumbent": "guided_1"
+      }
+    ],
+    "frozen": [
+      {
+        "genes": [
+          255,
+          255,
+          255,
+          0,
+          2,
+          1
+        ],
+        "name": "frozen_1",
+        "reason": "baseline pressure=period start=pixel[5] depth=28 fanout=12 switching=0.441 | detour=0.1558 density_index=2 reserve_index=1 | signed digit expansion, pair extraction and arrival-aware tree",
+        "score": 0.658168315048102,
+        "metrics": {
+          "area": 886.046,
+          "energy": 2.9387254,
+          "period": 2.237153,
+          "wire": 3704,
+          "start": "pixel[1]",
+          "max_fanout": 4,
+          "logic_depth": 23,
+          "mux_cells": 1,
+          "switching_frac": 0.3908,
+          "clk_frac": 0.1066,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.14092782695591533
+        }
+      },
+      {
+        "genes": [
+          255,
+          0,
+          255,
+          131,
+          3,
+          0
+        ],
+        "name": "frozen_2",
+        "reason": "baseline pressure=period start=pixel[5] depth=28 fanout=12 switching=0.441 | detour=0.1558 density_index=3 reserve_index=0 | signed digit expansion, pair extraction and arrival-aware tree",
+        "score": 0.8213351442744956,
+        "metrics": {
+          "area": 1346.492,
+          "energy": 4.0378276,
+          "period": 2.082139,
+          "wire": 6144,
+          "start": "pixel[2]",
+          "max_fanout": 7,
+          "logic_depth": 22,
+          "mux_cells": 1,
+          "switching_frac": 0.4233,
+          "clk_frac": 0.0755,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.14312342691100666
+        }
+      },
+      {
+        "genes": [
+          255,
+          255,
+          0,
+          47,
+          2,
+          2
+        ],
+        "name": "frozen_3",
+        "reason": "baseline pressure=area start=pixel[5] depth=28 fanout=12 switching=0.441 | detour=0.1558 density_index=2 reserve_index=2 | signed digit expansion, pair extraction and arrival-aware tree",
+        "score": 0.6881553348923821,
+        "metrics": {
+          "area": 896.686,
+          "energy": 3.0849457,
+          "period": 2.406975,
+          "wire": 3902,
+          "start": "pixel[1]",
+          "max_fanout": 8,
+          "logic_depth": 24,
+          "mux_cells": 1,
+          "switching_frac": 0.4009,
+          "clk_frac": 0.1027,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.15609360165531383
+        }
+      },
+      {
+        "genes": [
+          255,
+          168,
+          176,
+          223,
+          2,
+          2
+        ],
+        "name": "frozen_4",
+        "reason": "baseline pressure=area start=pixel[5] depth=28 fanout=12 switching=0.441 | detour=0.1558 density_index=2 reserve_index=2 | signed digit expansion, pair extraction and arrival-aware tree",
+        "score": 0.6652201105914916,
+        "metrics": {
+          "area": 906.794,
+          "energy": 3.0904346,
+          "period": 2.146189,
+          "wire": 3867,
+          "start": "pixel[1]",
+          "max_fanout": 7,
+          "logic_depth": 21,
+          "mux_cells": 1,
+          "switching_frac": 0.3989,
+          "clk_frac": 0.1124,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.15721143274280824
+        }
+      }
+    ],
+    "cross": [
+      {
+        "name": "new_default",
+        "source": "guided_1",
+        "metrics": {
+          "area": 886.046,
+          "energy": 2.9387254,
+          "period": 2.237153,
+          "wire": 3704,
+          "start": "pixel[1]",
+          "max_fanout": 4,
+          "logic_depth": 23,
+          "mux_cells": 1,
+          "switching_frac": 0.3908,
+          "clk_frac": 0.1066,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.14092782695591533
+        },
+        "score": 0.658168315048102,
+        "physical": [
+          0.6,
+          0.3
+        ]
+      },
+      {
+        "name": "legacy_retuned",
+        "source": "fold",
+        "metrics": {
+          "area": 966.378,
+          "energy": 3.3772613,
+          "period": 2.407436,
+          "wire": 4146,
+          "start": "pixel[2]",
+          "max_fanout": 6,
+          "logic_depth": 26,
+          "mux_cells": 1,
+          "switching_frac": 0.4047,
+          "clk_frac": 0.1069,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.14253124694349584
+        },
+        "score": 0.7272026725543403,
+        "physical": [
+          0.6,
+          0.25
+        ]
+      }
+    ],
+    "rand2039": [
+      {
+        "name": "baseline",
+        "genes": null,
+        "metrics": {
+          "area": 1603.448,
+          "energy": 4.975485,
+          "period": 2.561001,
+          "wire": 7449,
+          "start": "pixel[5]",
+          "max_fanout": 12,
+          "logic_depth": 28,
+          "mux_cells": 0,
+          "switching_frac": 0.4414,
+          "clk_frac": 0.0778,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.1558484678991534
+        },
+        "score": 1.0,
+        "reason": "common reference"
+      },
+      {
+        "name": "rand2039_1",
+        "genes": [
+          128,
+          0,
+          176,
+          223,
+          0,
+          0
+        ],
+        "reason": "uniform without replacement",
+        "metrics": {
+          "area": 1469.118,
+          "energy": 4.2648584,
+          "period": 2.074906,
+          "wire": 7174,
+          "start": "pixel[0]",
+          "max_fanout": 9,
+          "logic_depth": 19,
+          "mux_cells": 0,
+          "switching_frac": 0.4307,
+          "clk_frac": 0.0758,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.1532238425711978
+        },
+        "score": 0.8601084699676966,
+        "seconds": 31.752,
+        "incumbent": "rand2039_1"
+      },
+      {
+        "name": "rand2039_2",
+        "genes": [
+          0,
+          0,
+          255,
+          0,
+          1,
+          1
+        ],
+        "reason": "uniform without replacement",
+        "metrics": {
+          "area": 1297.814,
+          "energy": 3.8271257,
+          "period": 2.215538,
+          "wire": 5943,
+          "start": "pixel[2]",
+          "max_fanout": 7,
+          "logic_depth": 20,
+          "mux_cells": 2,
+          "switching_frac": 0.4147,
+          "clk_frac": 0.0861,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.14947747287761737
+        },
+        "score": 0.8136196803261797,
+        "seconds": 23.853,
+        "incumbent": "rand2039_2"
+      },
+      {
+        "name": "rand2039_3",
+        "genes": [
+          0,
+          80,
+          0,
+          47,
+          2,
+          2
+        ],
+        "reason": "uniform without replacement",
+        "metrics": {
+          "area": 1011.332,
+          "energy": 3.5514589,
+          "period": 2.455041,
+          "wire": 4322,
+          "start": "pixel[1]",
+          "max_fanout": 6,
+          "logic_depth": 26,
+          "mux_cells": 1,
+          "switching_frac": 0.4126,
+          "clk_frac": 0.0984,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.15952902423682347
+        },
+        "score": 0.7557063659716371,
+        "seconds": 18.119,
+        "incumbent": "rand2039_3"
+      },
+      {
+        "name": "rand2039_4",
+        "genes": [
+          128,
+          0,
+          96,
+          0,
+          1,
+          0
+        ],
+        "reason": "uniform without replacement",
+        "metrics": {
+          "area": 1364.846,
+          "energy": 4.3574899,
+          "period": 2.308692,
+          "wire": 6473,
+          "start": "pixel[1]",
+          "max_fanout": 6,
+          "logic_depth": 24,
+          "mux_cells": 1,
+          "switching_frac": 0.4304,
+          "clk_frac": 0.0716,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.1502225081002897
+        },
+        "score": 0.87591506578827,
+        "seconds": 22.593,
+        "incumbent": "rand2039_3"
+      }
+    ],
+    "rand7027": [
+      {
+        "name": "baseline",
+        "genes": null,
+        "metrics": {
+          "area": 1603.448,
+          "energy": 4.975485,
+          "period": 2.561001,
+          "wire": 7449,
+          "start": "pixel[5]",
+          "max_fanout": 12,
+          "logic_depth": 28,
+          "mux_cells": 0,
+          "switching_frac": 0.4414,
+          "clk_frac": 0.0778,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.1558484678991534
+        },
+        "score": 1.0,
+        "reason": "common reference"
+      },
+      {
+        "name": "rand7027_1",
+        "genes": [
+          192,
+          255,
+          0,
+          223,
+          0,
+          1
+        ],
+        "reason": "uniform without replacement",
+        "metrics": {
+          "area": 1207.374,
+          "energy": 4.2283559,
+          "period": 2.479835,
+          "wire": 5900,
+          "start": "pixel[1]",
+          "max_fanout": 8,
+          "logic_depth": 23,
+          "mux_cells": 1,
+          "switching_frac": 0.4325,
+          "clk_frac": 0.0767,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.1464098165421015
+        },
+        "score": 0.8525346316074793,
+        "seconds": 32.413,
+        "incumbent": "rand7027_1"
+      },
+      {
+        "name": "rand7027_2",
+        "genes": [
+          192,
+          80,
+          176,
+          131,
+          2,
+          2
+        ],
+        "reason": "uniform without replacement",
+        "metrics": {
+          "area": 1241.422,
+          "energy": 3.97094,
+          "period": 2.226823,
+          "wire": 5586,
+          "start": "pixel[0]",
+          "max_fanout": 13,
+          "logic_depth": 22,
+          "mux_cells": 1,
+          "switching_frac": 0.4276,
+          "clk_frac": 0.0953,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.14440024254144102
+        },
+        "score": 0.8129543085181576,
+        "seconds": 22.593,
+        "incumbent": "rand7027_2"
+      },
+      {
+        "name": "rand7027_3",
+        "genes": [
+          192,
+          80,
+          0,
+          223,
+          2,
+          2
+        ],
+        "reason": "uniform without replacement",
+        "metrics": {
+          "area": 1212.694,
+          "energy": 4.116649,
+          "period": 2.494524,
+          "wire": 5676,
+          "start": "pixel[1]",
+          "max_fanout": 9,
+          "logic_depth": 25,
+          "mux_cells": 1,
+          "switching_frac": 0.4252,
+          "clk_frac": 0.0774,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.14008170102005768
+        },
+        "score": 0.8478666798340456,
+        "seconds": 23.22,
+        "incumbent": "rand7027_2"
+      },
+      {
+        "name": "rand7027_4",
+        "genes": [
+          128,
+          255,
+          176,
+          223,
+          2,
+          3
+        ],
+        "reason": "uniform without replacement",
+        "metrics": {
+          "area": 1180.508,
+          "energy": 3.761665,
+          "period": 2.264016,
+          "wire": 5374,
+          "start": "pixel[0]",
+          "max_fanout": 11,
+          "logic_depth": 23,
+          "mux_cells": 1,
+          "switching_frac": 0.4189,
+          "clk_frac": 0.0867,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.1501827543259704
+        },
+        "score": 0.7894830876723068,
+        "seconds": 23.764,
+        "incumbent": "rand7027_4"
+      }
+    ],
+    "rand10889": [
+      {
+        "name": "baseline",
+        "genes": null,
+        "metrics": {
+          "area": 1603.448,
+          "energy": 4.975485,
+          "period": 2.561001,
+          "wire": 7449,
+          "start": "pixel[5]",
+          "max_fanout": 12,
+          "logic_depth": 28,
+          "mux_cells": 0,
+          "switching_frac": 0.4414,
+          "clk_frac": 0.0778,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.1558484678991534
+        },
+        "score": 1.0,
+        "reason": "common reference"
+      },
+      {
+        "name": "rand10889_1",
+        "genes": [
+          255,
+          168,
+          176,
+          47,
+          1,
+          3
+        ],
+        "reason": "uniform without replacement",
+        "metrics": {
+          "area": 893.494,
+          "energy": 2.9705619,
+          "period": 2.199068,
+          "wire": 3871,
+          "start": "pixel[1]",
+          "max_fanout": 5,
+          "logic_depth": 22,
+          "mux_cells": 1,
+          "switching_frac": 0.3938,
+          "clk_frac": 0.1059,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.15394658594494048
+        },
+        "score": 0.6586018588089754,
+        "seconds": 19.809,
+        "incumbent": "rand10889_1"
+      },
+      {
+        "name": "rand10889_2",
+        "genes": [
+          0,
+          168,
+          0,
+          223,
+          2,
+          3
+        ],
+        "reason": "uniform without replacement",
+        "metrics": {
+          "area": 955.206,
+          "energy": 3.1997615,
+          "period": 2.339119,
+          "wire": 3921,
+          "start": "pixel[1]",
+          "max_fanout": 6,
+          "logic_depth": 24,
+          "mux_cells": 0,
+          "switching_frac": 0.3969,
+          "clk_frac": 0.0978,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.1400559654032052
+        },
+        "score": 0.7046751757284342,
+        "seconds": 19.061,
+        "incumbent": "rand10889_1"
+      },
+      {
+        "name": "rand10889_3",
+        "genes": [
+          255,
+          80,
+          96,
+          47,
+          1,
+          0
+        ],
+        "reason": "uniform without replacement",
+        "metrics": {
+          "area": 1062.404,
+          "energy": 3.4629463,
+          "period": 2.178908,
+          "wire": 4923,
+          "start": "pixel[3]",
+          "max_fanout": 7,
+          "logic_depth": 24,
+          "mux_cells": 0,
+          "switching_frac": 0.4116,
+          "clk_frac": 0.0941,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.15451168058035392
+        },
+        "score": 0.732079253218084,
+        "seconds": 19.699,
+        "incumbent": "rand10889_1"
+      },
+      {
+        "name": "rand10889_4",
+        "genes": [
+          192,
+          0,
+          176,
+          0,
+          3,
+          0
+        ],
+        "reason": "uniform without replacement",
+        "metrics": {
+          "area": 1437.73,
+          "energy": 4.4317427,
+          "period": 2.502944,
+          "wire": 6335,
+          "start": "pixel[3]",
+          "max_fanout": 8,
+          "logic_depth": 27,
+          "mux_cells": 0,
+          "switching_frac": 0.4302,
+          "clk_frac": 0.0786,
+          "checks": {
+            "setup": true,
+            "hold": true,
+            "sta_complete": true,
+            "activity": true,
+            "parasitics": true,
+            "electrical": true,
+            "drt": true,
+            "pg": true,
+            "antenna": true,
+            "setup_constraints": true
+          },
+          "feasible": true,
+          "wire_excess": 0.15548951466633598
+        },
+        "score": 0.9207342927726327,
+        "seconds": 24.692,
+        "incumbent": "rand10889_1"
+      }
+    ]
+  },
+  "rows": {
+    "baseline": {
+      "metrics": {
+        "name": "baseline",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 1603.448,
+        "power": 0.803732197,
+        "test_power": 0.780714094,
+        "energy": 4.975485,
+        "test_energy": 4.832992,
+        "period": 2.561001,
+        "setup": 2.438999,
+        "hold": 0.08994,
+        "max_mhz": 390,
+        "fail_mhz": 391,
+        "wire": 7449,
+        "vias": 6630,
+        "dff": 61,
+        "start": "pixel[5]",
+        "end": "_2156_",
+        "max_fanout": 12,
+        "logic_depth": 28,
+        "mux_cells": 0,
+        "switching_frac": 0.4414,
+        "clk_frac": 0.0778,
+        "train_power_parts": [
+          0.412676396,
+          0.354754127,
+          0.03630167
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "b08f9e155b156296f65917020192e86df3a11a90f7924e18c980952acd246aa5",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "9a4f6263187f891b6a4074300109f6cbd67fa1d17ea28cf02376e27eba0197a5",
+        "net_sha": "e10764919d24fe7b067067f4c234cea299f66636d1238c64896622c24963e18f",
+        "spef_sha": "dac68bdf61b9f5e3870f1c020741bdeca2cbdcee726d266270987371475e9320",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": null,
+      "physical": [
+        0.6,
+        0.3
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "9a4f6263187f891b6a4074300109f6cbd67fa1d17ea28cf02376e27eba0197a5"
+      },
+      "layout": {
+        "design": "baseline",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 2793,
+        "nonfill": 1179,
+        "via_instances": 6888,
+        "masters": 28,
+        "mos": 9454,
+        "terminals": 9432,
+        "nets": 1253,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 1211,
+        "connected_nets": 1211,
+        "def_um": 7449.715,
+        "flex_um": 5322.96,
+        "fixed_um": 6445.235,
+        "def_sha256": "88c3cce8bfa6f2329028406b385b1828958d59b3da71719d78d02a4cfe318bab"
+      },
+      "fingerprint": "76aaaa9160802c762701b862bb4e452d82499efae44e5446f2bc56476698004a",
+      "frequency": {
+        "390": [
+          0.00310174,
+          0.08993994
+        ],
+        "391": [
+          -0.00345612,
+          0.08993994
+        ]
+      },
+      "gds_sha": "302771281b4cec106927828b439d61950db06111339666241057435f1293d177",
+      "limits": "",
+      "mapped_sha": "c8c6d9c33f38712acfcf968d00db9ec6e6f4ca6330a1511a8513633da867da42"
+    },
+    "csd": {
+      "metrics": {
+        "name": "csd",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 1390.116,
+        "power": 0.771849125,
+        "test_power": 0.760611729,
+        "energy": 4.7781136,
+        "test_energy": 4.7085488,
+        "period": 2.430277,
+        "setup": 2.569723,
+        "hold": 0.089422,
+        "max_mhz": 411,
+        "fail_mhz": 412,
+        "wire": 7025,
+        "vias": 5682,
+        "dff": 61,
+        "start": "pixel[2]",
+        "end": "_1822_",
+        "max_fanout": 8,
+        "logic_depth": 26,
+        "mux_cells": 1,
+        "switching_frac": 0.4359,
+        "clk_frac": 0.0735,
+        "train_power_parts": [
+          0.404104823,
+          0.336486904,
+          0.031257372
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "b08f9e155b156296f65917020192e86df3a11a90f7924e18c980952acd246aa5",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "249f81daa92f7eff5b92ad036593c59f15df300484cd9c19a97af24af56fd2bd",
+        "net_sha": "ec22f40e98b2ed2aa1ac567f4812c34dbdd441880c6a07f56b58e62a6bc12671",
+        "spef_sha": "bf85f07e72879416d791418275924032aa2224ca374630406fcbb6c2853f073b",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": null,
+      "physical": [
+        0.6,
+        0.3
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "249f81daa92f7eff5b92ad036593c59f15df300484cd9c19a97af24af56fd2bd"
+      },
+      "layout": {
+        "design": "csd",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 2442,
+        "nonfill": 990,
+        "via_instances": 5940,
+        "masters": 26,
+        "mos": 8228,
+        "terminals": 8107,
+        "nets": 1064,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 1038,
+        "connected_nets": 1038,
+        "def_um": 7025.885,
+        "flex_um": 5269.315,
+        "fixed_um": 6212.805,
+        "def_sha256": "b47713aca891b11649a869f38114d64287d46d6c2c4a6fc3ccb3e10f89bf7bb0"
+      },
+      "fingerprint": "fb3e0fad7530c0bea5eb8978628ec5f2556d37f35dbd9d8902429d43252c7227",
+      "frequency": {
+        "411": [
+          0.00281286,
+          0.08942185
+        ],
+        "412": [
+          -0.00309264,
+          0.08942185
+        ]
+      },
+      "gds_sha": "cb06838f4076170a727155b725179c3e7ed767881d9c36c26a2cc5a95947b975",
+      "limits": "",
+      "mapped_sha": "466eee262ab5943a56bcffcbd86105ddf8348d6bba537fa91ba912e0249c6142"
+    },
+    "fold": {
+      "metrics": {
+        "name": "fold",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 966.378,
+        "power": 0.545400369,
+        "test_power": 0.536183419,
+        "energy": 3.376288,
+        "test_energy": 3.3192307,
+        "period": 2.40745,
+        "setup": 2.59255,
+        "hold": 0.105948,
+        "max_mhz": 415,
+        "fail_mhz": 416,
+        "wire": 4148,
+        "vias": 3536,
+        "dff": 61,
+        "start": "pixel[2]",
+        "end": "_1095_",
+        "max_fanout": 6,
+        "logic_depth": 26,
+        "mux_cells": 1,
+        "switching_frac": 0.4046,
+        "clk_frac": 0.1066,
+        "train_power_parts": [
+          0.303423149,
+          0.220652713,
+          0.02132448
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "b08f9e155b156296f65917020192e86df3a11a90f7924e18c980952acd246aa5",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "bbc32a0b2b8d2e550b4d5130a1df9f8ba886037c83c6960c655cb19b7bc651bc",
+        "net_sha": "fc2201dcea940acd829e3cbebce521befdfc448eed40a5a4d63a175de4189f3d",
+        "spef_sha": "86b3bb77b396b8143d75a39b1a547f3a798f1f76f30ea938cb33df7c6944453a",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": null,
+      "physical": [
+        0.6,
+        0.3
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "bbc32a0b2b8d2e550b4d5130a1df9f8ba886037c83c6960c655cb19b7bc651bc"
+      },
+      "layout": {
+        "design": "fold",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 1846,
+        "nonfill": 646,
+        "via_instances": 3794,
+        "masters": 23,
+        "mos": 5730,
+        "terminals": 5787,
+        "nets": 720,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 666,
+        "connected_nets": 666,
+        "def_um": 4148.4,
+        "flex_um": 3051.37,
+        "fixed_um": 3629.235,
+        "def_sha256": "fcf533787cc92a84eb8ffcc6d25564426a8924d36bd9790cf3ece57e0dcb475b"
+      },
+      "fingerprint": "53ee509c5e1d980311094e238dfd78bc54c5bcc4cfa52d5f53828d08389a6ce4",
+      "frequency": {
+        "415": [
+          0.00218847,
+          0.10594766
+        ],
+        "416": [
+          -0.00360401,
+          0.10594766
+        ]
+      },
+      "gds_sha": "af2127b4a4e7bf1294ab9ac27ec0a55c0b5bffe163329f80e292400f2e2d3fb1",
+      "limits": "",
+      "mapped_sha": "9e1318356a6514705310542f6e07b67626034cf6a351ad8a3a8f8ad612880884"
+    },
+    "transpose": {
+      "metrics": {
+        "name": "transpose",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 1199.394,
+        "power": 0.634798896,
+        "test_power": 0.627032598,
+        "energy": 3.9297075,
+        "test_energy": 3.8816304,
+        "period": 2.196019,
+        "setup": 2.803981,
+        "hold": 0.090183,
+        "max_mhz": 455,
+        "fail_mhz": 456,
+        "wire": 5036,
+        "vias": 4097,
+        "dff": 92,
+        "start": "pixel[0]",
+        "end": "_1298_",
+        "max_fanout": 22,
+        "logic_depth": 18,
+        "mux_cells": 2,
+        "switching_frac": 0.3592,
+        "clk_frac": 0.1027,
+        "train_power_parts": [
+          0.380673417,
+          0.228017205,
+          0.026108299
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "b08f9e155b156296f65917020192e86df3a11a90f7924e18c980952acd246aa5",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "8866516d24a41b496eade349636ecf9886fbae05432d3685e78e58e7eb4198f6",
+        "net_sha": "41f30b80f98365cde62c6fcfb3501174310c169991dc9b9fbc03a4aa2da18889",
+        "spef_sha": "4cd47e6649832f06a30ab9d176ec3bc2a6db7ada988613d98c7422115e70fb36",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": null,
+      "physical": [
+        0.6,
+        0.3
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "8866516d24a41b496eade349636ecf9886fbae05432d3685e78e58e7eb4198f6"
+      },
+      "layout": {
+        "design": "transpose",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 2052,
+        "nonfill": 755,
+        "via_instances": 4355,
+        "masters": 28,
+        "mos": 7140,
+        "terminals": 6631,
+        "nets": 860,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 763,
+        "connected_nets": 763,
+        "def_um": 5036.56,
+        "flex_um": 3562.885,
+        "fixed_um": 4202.15,
+        "def_sha256": "2f89b2fd8383ce50c3505989f7e6addd209ca5d8549d6f5f66021c37261c0c92"
+      },
+      "fingerprint": "be766e41eb20eed58954f731b483f52b7546b88183884b4d25a126b0c2bdc846",
+      "frequency": {
+        "455": [
+          0.00178324,
+          0.09018327
+        ],
+        "456": [
+          -0.00303646,
+          0.09018327
+        ]
+      },
+      "gds_sha": "d01508dd0634a2a049d13fa8f8489111616214a255220812ddc0aa39c90c45c2",
+      "limits": "",
+      "mapped_sha": "0a6a0384fa268c4b7c4e9efd8778313826de7ed3b5341caa69642562f74cb19f"
+    },
+    "tail": {
+      "metrics": {
+        "name": "tail",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 1412.992,
+        "power": 0.668574998,
+        "test_power": 0.66261075,
+        "energy": 4.1387976,
+        "test_energy": 4.1018761,
+        "period": 1.96574,
+        "setup": 3.03426,
+        "hold": 0.090264,
+        "max_mhz": 508,
+        "fail_mhz": 509,
+        "wire": 6862,
+        "vias": 5692,
+        "dff": 61,
+        "start": "pixel[0]",
+        "end": "_1839_",
+        "max_fanout": 7,
+        "logic_depth": 18,
+        "mux_cells": 1,
+        "switching_frac": 0.4291,
+        "clk_frac": 0.0937,
+        "train_power_parts": [
+          0.349815382,
+          0.286892813,
+          0.031866759
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "b08f9e155b156296f65917020192e86df3a11a90f7924e18c980952acd246aa5",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "0218ff8b66cc39b66fc54116915eb19c60d60ab6f1f818a210f4cbd0dbece475",
+        "net_sha": "2aa383ee7faf427bf5f693d39d3ad13b572b81d322047b7c17a0c8cc63cb1223",
+        "spef_sha": "daeb11ac5598307f3a97be724f102d71c1777b97db172ede5c0ea456391df4b2",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": null,
+      "physical": [
+        0.6,
+        0.3
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "0218ff8b66cc39b66fc54116915eb19c60d60ab6f1f818a210f4cbd0dbece475"
+      },
+      "layout": {
+        "design": "tail",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 2469,
+        "nonfill": 1005,
+        "via_instances": 5950,
+        "masters": 22,
+        "mos": 8370,
+        "terminals": 8196,
+        "nets": 1079,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 1048,
+        "connected_nets": 1048,
+        "def_um": 6862.085,
+        "flex_um": 5167.425,
+        "fixed_um": 6098.345,
+        "def_sha256": "e81909e1a380a071269dc8acd5335737706695b1cafa3de91c88c25b1d57ce62"
+      },
+      "fingerprint": "0aaa0d2c64fd98e6cac7195d118fd0259ce3a147e0b23efe24951b9e2241a788",
+      "frequency": {
+        "508": [
+          0.00276379,
+          0.09026362
+        ],
+        "509": [
+          -0.00110356,
+          0.09026362
+        ]
+      },
+      "gds_sha": "fbcec9a63dabe3eb72e8604dda457d52b9318a692b642e950a2573acdca79e45",
+      "limits": "",
+      "mapped_sha": "595f7a41fcc73bec58e4e319b856260aca336efdb34f17ff6ccd9430d1db54b1"
+    },
+    "guided_1": {
+      "metrics": {
+        "name": "guided_1",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 886.046,
+        "power": 0.474717177,
+        "test_power": 0.46632631,
+        "energy": 2.9387254,
+        "test_energy": 2.8867819,
+        "period": 2.237153,
+        "setup": 2.762847,
+        "hold": 0.089735,
+        "max_mhz": 446,
+        "fail_mhz": 447,
+        "wire": 3704,
+        "vias": 3115,
+        "dff": 61,
+        "start": "pixel[1]",
+        "end": "_924_",
+        "max_fanout": 4,
+        "logic_depth": 23,
+        "mux_cells": 1,
+        "switching_frac": 0.3908,
+        "clk_frac": 0.1066,
+        "train_power_parts": [
+          0.26988826,
+          0.18551496,
+          0.019313948
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "58be4cea3ded844b7c7ee89d33f92bb4c111ba8029ed71f1fb3193fe6c8b3935",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "6ed4774c6f3b6614a1e6e8c4f2e7adee1d5c9446ed7438194af0dd0ce3de939b",
+        "net_sha": "d52ab8b20c98e5475ffabb3641954edd94fa74f72bfe3584f45b96b54506966d",
+        "spef_sha": "c12aaef41350cea307e8b7c07adcd364df07647c0d4dc89eae4ac1e410cd1e16",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": {
+        "genes": [
+          255,
+          255,
+          255,
+          0,
+          2,
+          1
+        ],
+        "reason": "baseline pressure=period start=pixel[5] depth=28 fanout=12 switching=0.441 | detour=0.1558 density_index=2 reserve_index=1 | signed digit expansion, pair extraction and arrival-aware tree",
+        "knobs": [
+          0.6,
+          0.25
+        ]
+      },
+      "physical": [
+        0.6,
+        0.25
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "6ed4774c6f3b6614a1e6e8c4f2e7adee1d5c9446ed7438194af0dd0ce3de939b"
+      },
+      "layout": {
+        "design": "guided_1",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 1732,
+        "nonfill": 576,
+        "via_instances": 3373,
+        "masters": 24,
+        "mos": 5266,
+        "terminals": 5338,
+        "nets": 650,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 577,
+        "connected_nets": 577,
+        "def_um": 3704.895,
+        "flex_um": 2758.98,
+        "fixed_um": 3247.265,
+        "def_sha256": "24323da1ed38eb297d34abcec7aaa43444c2caec2e9c1680bac947341bb01284"
+      },
+      "fingerprint": "63f9fac9cb03c8b5a9ed1195de338ac655ab96d2b6b9aa70f22c9f588aeaf7dc",
+      "frequency": {
+        "446": [
+          0.005,
+          0.08973533
+        ],
+        "447": [
+          -1.599e-05,
+          0.08973533
+        ]
+      },
+      "gds_sha": "01fd0e0246c98554334ce210ebb25b37b735a587b750505b7a21ce5386331b0f",
+      "limits": "",
+      "mapped_sha": "68c1ab97547b5cf92feaca04d510d5805676b925cc87b6043766a4c50ae1b71d"
+    },
+    "guided_2": {
+      "metrics": {
+        "name": "guided_2",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 1346.492,
+        "power": 0.652264454,
+        "test_power": 0.641833991,
+        "energy": 4.0378276,
+        "test_energy": 3.973258,
+        "period": 2.082139,
+        "setup": 2.917861,
+        "hold": 0.089684,
+        "max_mhz": 480,
+        "fail_mhz": 481,
+        "wire": 6144,
+        "vias": 5416,
+        "dff": 61,
+        "start": "pixel[2]",
+        "end": "_1643_",
+        "max_fanout": 7,
+        "logic_depth": 22,
+        "mux_cells": 1,
+        "switching_frac": 0.4233,
+        "clk_frac": 0.0755,
+        "train_power_parts": [
+          0.345838285,
+          0.27611453,
+          0.030311623
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "b3df65fd0834db5ed11db3299db39520b72a8ff315938af1e185bf09489f4950",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "4731638982a335e65fc44c44ccceab2841c46484c342dd80ecf80aa80d8e4029",
+        "net_sha": "d5c2f75c20ac49639beb569b3cbb5078254a0b2bb165d90b8ac53074069d82c1",
+        "spef_sha": "61ceeb0e8e507cf1df1d2f64125ef94fe9584d8685976c8e1e3ce60af4b66f45",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": {
+        "genes": [
+          255,
+          0,
+          255,
+          131,
+          3,
+          0
+        ],
+        "reason": "guided_1 pressure=period start=pixel[1] depth=23 fanout=4 switching=0.391 | detour=0.1409 density_index=3 reserve_index=0 | signed digit expansion, pair extraction and arrival-aware tree",
+        "knobs": [
+          0.66,
+          0.15
+        ]
+      },
+      "physical": [
+        0.66,
+        0.15
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "4731638982a335e65fc44c44ccceab2841c46484c342dd80ecf80aa80d8e4029"
+      },
+      "layout": {
+        "design": "guided_2",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 2336,
+        "nonfill": 961,
+        "via_instances": 5674,
+        "masters": 24,
+        "mos": 7958,
+        "terminals": 7775,
+        "nets": 1035,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 985,
+        "connected_nets": 985,
+        "def_um": 6144.94,
+        "flex_um": 4451.005,
+        "fixed_um": 5375.57,
+        "def_sha256": "97f689b9a64415ca1bf4e4908b639843b0aecd3a6cfcf5334c9686e9c7e36a2c"
+      },
+      "fingerprint": "e8f6d24823c734dea7bdc1421fbb5a42f106badb7e5a9e4ef24e33dbca78aec8",
+      "frequency": {
+        "480": [
+          0.00119416,
+          0.08968399
+        ],
+        "481": [
+          -0.00313705,
+          0.08968399
+        ]
+      },
+      "gds_sha": "25689a0e904f39664c1bec2423253afc2f6d9e42a14b13c51b041bce348c61c5",
+      "limits": "",
+      "mapped_sha": "893e35f47b11b5eaed57e923dc9846d1c4065b4ba14a837b4d22602d4caf8acf"
+    },
+    "guided_3": {
+      "metrics": {
+        "name": "guided_3",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 896.686,
+        "power": 0.498295645,
+        "test_power": 0.488112739,
+        "energy": 3.0846873,
+        "test_energy": 3.0216503,
+        "period": 2.407002,
+        "setup": 2.592998,
+        "hold": 0.090468,
+        "max_mhz": 415,
+        "fail_mhz": 416,
+        "wire": 3902,
+        "vias": 3257,
+        "dff": 61,
+        "start": "pixel[1]",
+        "end": "_967_",
+        "max_fanout": 8,
+        "logic_depth": 24,
+        "mux_cells": 1,
+        "switching_frac": 0.4009,
+        "clk_frac": 0.1027,
+        "train_power_parts": [
+          0.27887203,
+          0.199745482,
+          0.019678171
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "58be4cea3ded844b7c7ee89d33f92bb4c111ba8029ed71f1fb3193fe6c8b3935",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "7177ed3f525521381409a0fab6523e100359d072bedc34c0bb01bf769c8c4bf7",
+        "net_sha": "55d88808fd792636c5238fcb330f8e5356cb5d9dac57e58007d50d61d9e92f50",
+        "spef_sha": "1b3e07240fb4c4735be2ae01ec9ebad7bb78894b00637e923bbbf66a90a7bbb4",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": {
+        "genes": [
+          255,
+          255,
+          0,
+          47,
+          2,
+          1
+        ],
+        "reason": "guided_1 pressure=area start=pixel[1] depth=23 fanout=4 switching=0.391 | detour=0.1409 density_index=2 reserve_index=1 | signed digit expansion, pair extraction and arrival-aware tree",
+        "knobs": [
+          0.6,
+          0.25
+        ]
+      },
+      "physical": [
+        0.6,
+        0.25
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "7177ed3f525521381409a0fab6523e100359d072bedc34c0bb01bf769c8c4bf7"
+      },
+      "layout": {
+        "design": "guided_3",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 1760,
+        "nonfill": 593,
+        "via_instances": 3515,
+        "masters": 22,
+        "mos": 5312,
+        "terminals": 5458,
+        "nets": 667,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 596,
+        "connected_nets": 596,
+        "def_um": 3902.225,
+        "flex_um": 2852.345,
+        "fixed_um": 3375.705,
+        "def_sha256": "85b904147baa39eb6d2a592908234e202d8c9f21ada1f5d135447cccd0ceea10"
+      },
+      "fingerprint": "de193764beb1d062acb3bb197db8b0c53ae25aba3d3d16373310aa218f79aea2",
+      "frequency": {
+        "415": [
+          0.00263678,
+          0.09046812
+        ],
+        "416": [
+          -0.0031557,
+          0.09046812
+        ]
+      },
+      "gds_sha": "347033e79dd01a7bcf19b0a94662f6fa945063d8c58d5c3e4592086b79a1a74e",
+      "limits": "",
+      "mapped_sha": "6f1e794411661ba58c9982bb83ad7ac2df000b2549bf7ffa2e3731a9f5786cd4"
+    },
+    "guided_4": {
+      "metrics": {
+        "name": "guided_4",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 906.262,
+        "power": 0.496422057,
+        "test_power": 0.48830593,
+        "energy": 3.0730889,
+        "test_energy": 3.0228462,
+        "period": 2.147531,
+        "setup": 2.852469,
+        "hold": 0.089817,
+        "max_mhz": 465,
+        "fail_mhz": 466,
+        "wire": 3765,
+        "vias": 3188,
+        "dff": 61,
+        "start": "pixel[1]",
+        "end": "_934_",
+        "max_fanout": 7,
+        "logic_depth": 21,
+        "mux_cells": 1,
+        "switching_frac": 0.3972,
+        "clk_frac": 0.1079,
+        "train_power_parts": [
+          0.279420899,
+          0.197157045,
+          0.019844076
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "b3df65fd0834db5ed11db3299db39520b72a8ff315938af1e185bf09489f4950",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "0c991770f58e82fb8aa08dbd4cf2c75376a5a38607a20a3f2c350778dc35caa3",
+        "net_sha": "d75de0ebedfc33c361ec290c686c968d236453478e33a4dace530077a45747f5",
+        "spef_sha": "f1a00e117172892bbf73c7fd5b8c0392ab3fa0492236e0a9287c0e540ea5cb29",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": {
+        "genes": [
+          255,
+          255,
+          255,
+          223,
+          3,
+          0
+        ],
+        "reason": "guided_1 pressure=period start=pixel[1] depth=23 fanout=4 switching=0.391 | detour=0.1409 density_index=3 reserve_index=0 | signed digit expansion, pair extraction and arrival-aware tree",
+        "knobs": [
+          0.66,
+          0.15
+        ]
+      },
+      "physical": [
+        0.66,
+        0.15
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "0c991770f58e82fb8aa08dbd4cf2c75376a5a38607a20a3f2c350778dc35caa3"
+      },
+      "layout": {
+        "design": "guided_4",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 1740,
+        "nonfill": 598,
+        "via_instances": 3446,
+        "masters": 25,
+        "mos": 5374,
+        "terminals": 5408,
+        "nets": 672,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 585,
+        "connected_nets": 585,
+        "def_um": 3765.85,
+        "flex_um": 2763.44,
+        "fixed_um": 3271.875,
+        "def_sha256": "0fa7c7884d3ffe9a4ab15980c022e9b80897c3a4578c6618528250157fc626c5"
+      },
+      "fingerprint": "e973e8e587f038f77d2a191f30cdba4f104f68e307e9fb37f27dda60e1ff3a9a",
+      "frequency": {
+        "465": [
+          0.00300671,
+          0.08981663
+        ],
+        "466": [
+          -0.00160805,
+          0.08981663
+        ]
+      },
+      "gds_sha": "00fcd1e092662a54fd663be10902a79ae1f63a18d4b18ba5e66eeb1915e9ea4a",
+      "limits": "",
+      "mapped_sha": "c57de9cbe9208a4f85709fd05bccbfe931df08c97f234f25569cac5100b754a9"
+    },
+    "frozen_1": {
+      "metrics": {
+        "name": "frozen_1",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 886.046,
+        "power": 0.474717177,
+        "test_power": 0.46632631,
+        "energy": 2.9387254,
+        "test_energy": 2.8867819,
+        "period": 2.237153,
+        "setup": 2.762847,
+        "hold": 0.089735,
+        "max_mhz": 446,
+        "fail_mhz": 447,
+        "wire": 3704,
+        "vias": 3115,
+        "dff": 61,
+        "start": "pixel[1]",
+        "end": "_924_",
+        "max_fanout": 4,
+        "logic_depth": 23,
+        "mux_cells": 1,
+        "switching_frac": 0.3908,
+        "clk_frac": 0.1066,
+        "train_power_parts": [
+          0.26988826,
+          0.18551496,
+          0.019313948
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "58be4cea3ded844b7c7ee89d33f92bb4c111ba8029ed71f1fb3193fe6c8b3935",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "6ed4774c6f3b6614a1e6e8c4f2e7adee1d5c9446ed7438194af0dd0ce3de939b",
+        "net_sha": "d52ab8b20c98e5475ffabb3641954edd94fa74f72bfe3584f45b96b54506966d",
+        "spef_sha": "e29d447048282610d68c2a8a9a9ac71937662c73547ffaf2da10c9535e801ea2",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": {
+        "genes": [
+          255,
+          255,
+          255,
+          0,
+          2,
+          1
+        ],
+        "reason": "baseline pressure=period start=pixel[5] depth=28 fanout=12 switching=0.441 | detour=0.1558 density_index=2 reserve_index=1 | signed digit expansion, pair extraction and arrival-aware tree",
+        "knobs": [
+          0.6,
+          0.25
+        ]
+      },
+      "physical": [
+        0.6,
+        0.25
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "6ed4774c6f3b6614a1e6e8c4f2e7adee1d5c9446ed7438194af0dd0ce3de939b"
+      },
+      "layout": {
+        "design": "frozen_1",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 1732,
+        "nonfill": 576,
+        "via_instances": 3373,
+        "masters": 24,
+        "mos": 5266,
+        "terminals": 5338,
+        "nets": 650,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 577,
+        "connected_nets": 577,
+        "def_um": 3704.895,
+        "flex_um": 2758.98,
+        "fixed_um": 3247.265,
+        "def_sha256": "24323da1ed38eb297d34abcec7aaa43444c2caec2e9c1680bac947341bb01284"
+      },
+      "fingerprint": "63f9fac9cb03c8b5a9ed1195de338ac655ab96d2b6b9aa70f22c9f588aeaf7dc",
+      "frequency": {
+        "446": [
+          0.005,
+          0.08973533
+        ],
+        "447": [
+          -1.599e-05,
+          0.08973533
+        ]
+      },
+      "gds_sha": "88bdbc1fa09d4a818bd2a460ce26eb7bd5cfff6ed3696db1c1cfd3b775783488",
+      "limits": "",
+      "mapped_sha": "68c1ab97547b5cf92feaca04d510d5805676b925cc87b6043766a4c50ae1b71d"
+    },
+    "frozen_2": {
+      "metrics": {
+        "name": "frozen_2",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 1346.492,
+        "power": 0.652264454,
+        "test_power": 0.641833991,
+        "energy": 4.0378276,
+        "test_energy": 3.973258,
+        "period": 2.082139,
+        "setup": 2.917861,
+        "hold": 0.089684,
+        "max_mhz": 480,
+        "fail_mhz": 481,
+        "wire": 6144,
+        "vias": 5416,
+        "dff": 61,
+        "start": "pixel[2]",
+        "end": "_1643_",
+        "max_fanout": 7,
+        "logic_depth": 22,
+        "mux_cells": 1,
+        "switching_frac": 0.4233,
+        "clk_frac": 0.0755,
+        "train_power_parts": [
+          0.345838285,
+          0.27611453,
+          0.030311623
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "b3df65fd0834db5ed11db3299db39520b72a8ff315938af1e185bf09489f4950",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "4731638982a335e65fc44c44ccceab2841c46484c342dd80ecf80aa80d8e4029",
+        "net_sha": "d5c2f75c20ac49639beb569b3cbb5078254a0b2bb165d90b8ac53074069d82c1",
+        "spef_sha": "3f003e406236c77e0e7eae9b75dcf40d3abdc51b309cebae1b95d2c34ee27e9f",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": {
+        "genes": [
+          255,
+          0,
+          255,
+          131,
+          3,
+          0
+        ],
+        "reason": "baseline pressure=period start=pixel[5] depth=28 fanout=12 switching=0.441 | detour=0.1558 density_index=3 reserve_index=0 | signed digit expansion, pair extraction and arrival-aware tree",
+        "knobs": [
+          0.66,
+          0.15
+        ]
+      },
+      "physical": [
+        0.66,
+        0.15
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "4731638982a335e65fc44c44ccceab2841c46484c342dd80ecf80aa80d8e4029"
+      },
+      "layout": {
+        "design": "frozen_2",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 2336,
+        "nonfill": 961,
+        "via_instances": 5674,
+        "masters": 24,
+        "mos": 7958,
+        "terminals": 7775,
+        "nets": 1035,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 985,
+        "connected_nets": 985,
+        "def_um": 6144.94,
+        "flex_um": 4451.005,
+        "fixed_um": 5375.57,
+        "def_sha256": "97f689b9a64415ca1bf4e4908b639843b0aecd3a6cfcf5334c9686e9c7e36a2c"
+      },
+      "fingerprint": "e8f6d24823c734dea7bdc1421fbb5a42f106badb7e5a9e4ef24e33dbca78aec8",
+      "frequency": {
+        "480": [
+          0.00119416,
+          0.08968399
+        ],
+        "481": [
+          -0.00313705,
+          0.08968399
+        ]
+      },
+      "gds_sha": "ef9a214515ca7ed6f5221ceba7748b484dbbe764ff3060957229dade38e487f2",
+      "limits": "",
+      "mapped_sha": "893e35f47b11b5eaed57e923dc9846d1c4065b4ba14a837b4d22602d4caf8acf"
+    },
+    "frozen_3": {
+      "metrics": {
+        "name": "frozen_3",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 896.686,
+        "power": 0.49833738,
+        "test_power": 0.488153571,
+        "energy": 3.0849457,
+        "test_energy": 3.0219031,
+        "period": 2.406975,
+        "setup": 2.593025,
+        "hold": 0.090468,
+        "max_mhz": 415,
+        "fail_mhz": 416,
+        "wire": 3902,
+        "vias": 3258,
+        "dff": 61,
+        "start": "pixel[1]",
+        "end": "_967_",
+        "max_fanout": 8,
+        "logic_depth": 24,
+        "mux_cells": 1,
+        "switching_frac": 0.4009,
+        "clk_frac": 0.1027,
+        "train_power_parts": [
+          0.278875057,
+          0.199784146,
+          0.019678171
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "b08f9e155b156296f65917020192e86df3a11a90f7924e18c980952acd246aa5",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "7177ed3f525521381409a0fab6523e100359d072bedc34c0bb01bf769c8c4bf7",
+        "net_sha": "55d88808fd792636c5238fcb330f8e5356cb5d9dac57e58007d50d61d9e92f50",
+        "spef_sha": "eb2d429e84e11e72258d5027342ca4ca75a9a303430b7b9cda28167f4bfc158e",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": {
+        "genes": [
+          255,
+          255,
+          0,
+          47,
+          2,
+          2
+        ],
+        "reason": "baseline pressure=area start=pixel[5] depth=28 fanout=12 switching=0.441 | detour=0.1558 density_index=2 reserve_index=2 | signed digit expansion, pair extraction and arrival-aware tree",
+        "knobs": [
+          0.6,
+          0.3
+        ]
+      },
+      "physical": [
+        0.6,
+        0.3
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "7177ed3f525521381409a0fab6523e100359d072bedc34c0bb01bf769c8c4bf7"
+      },
+      "layout": {
+        "design": "frozen_3",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 1760,
+        "nonfill": 593,
+        "via_instances": 3516,
+        "masters": 22,
+        "mos": 5312,
+        "terminals": 5458,
+        "nets": 667,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 596,
+        "connected_nets": 596,
+        "def_um": 3902.735,
+        "flex_um": 2852.345,
+        "fixed_um": 3375.795,
+        "def_sha256": "ea0e425130414a36dae4f91c9e6d6848d30529fb4bfb992a43678e39d5a9017c"
+      },
+      "fingerprint": "de193764beb1d062acb3bb197db8b0c53ae25aba3d3d16373310aa218f79aea2",
+      "frequency": {
+        "415": [
+          0.0026632,
+          0.09046813
+        ],
+        "416": [
+          -0.00312927,
+          0.09046813
+        ]
+      },
+      "gds_sha": "251b16f41a916e0da1854fcca2a55db308c885e30883acc9b04d4f34515ce9db",
+      "limits": "",
+      "mapped_sha": "6f1e794411661ba58c9982bb83ad7ac2df000b2549bf7ffa2e3731a9f5786cd4"
+    },
+    "frozen_4": {
+      "metrics": {
+        "name": "frozen_4",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 906.794,
+        "power": 0.499224057,
+        "test_power": 0.491093437,
+        "energy": 3.0904346,
+        "test_energy": 3.0401022,
+        "period": 2.146189,
+        "setup": 2.853811,
+        "hold": 0.090691,
+        "max_mhz": 465,
+        "fail_mhz": 466,
+        "wire": 3867,
+        "vias": 3181,
+        "dff": 61,
+        "start": "pixel[1]",
+        "end": "_934_",
+        "max_fanout": 7,
+        "logic_depth": 21,
+        "mux_cells": 1,
+        "switching_frac": 0.3989,
+        "clk_frac": 0.1124,
+        "train_power_parts": [
+          0.280202454,
+          0.199148795,
+          0.019872783
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "b08f9e155b156296f65917020192e86df3a11a90f7924e18c980952acd246aa5",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "0c991770f58e82fb8aa08dbd4cf2c75376a5a38607a20a3f2c350778dc35caa3",
+        "net_sha": "638eee81336095501dce10e4e051a86e8912a21b61f0743d18be55acd32a4565",
+        "spef_sha": "e41fd25384527461113d55c977fd9cefb751f9a6bac9761f06ad9d4d9342be2a",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": {
+        "genes": [
+          255,
+          168,
+          176,
+          223,
+          2,
+          2
+        ],
+        "reason": "baseline pressure=area start=pixel[5] depth=28 fanout=12 switching=0.441 | detour=0.1558 density_index=2 reserve_index=2 | signed digit expansion, pair extraction and arrival-aware tree",
+        "knobs": [
+          0.6,
+          0.3
+        ]
+      },
+      "physical": [
+        0.6,
+        0.3
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "0c991770f58e82fb8aa08dbd4cf2c75376a5a38607a20a3f2c350778dc35caa3"
+      },
+      "layout": {
+        "design": "frozen_4",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 1759,
+        "nonfill": 598,
+        "via_instances": 3439,
+        "masters": 25,
+        "mos": 5378,
+        "terminals": 5446,
+        "nets": 672,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 585,
+        "connected_nets": 585,
+        "def_um": 3867.985,
+        "flex_um": 2827.515,
+        "fixed_um": 3342.505,
+        "def_sha256": "008b659d188c7992e57e07c2f3d743ae80b339522537a143f8d903d9ec8f8db5"
+      },
+      "fingerprint": "e973e8e587f038f77d2a191f30cdba4f104f68e307e9fb37f27dda60e1ff3a9a",
+      "frequency": {
+        "465": [
+          0.00434874,
+          0.09069122
+        ],
+        "466": [
+          -0.00026601,
+          0.09069122
+        ]
+      },
+      "gds_sha": "24bfce98f564e26d40af6dfd1c62f41f7c156c6003c37c34f8a4c2310b2028d0",
+      "limits": "",
+      "mapped_sha": "c57de9cbe9208a4f85709fd05bccbfe931df08c97f234f25569cac5100b754a9"
+    },
+    "new_default": {
+      "metrics": {
+        "name": "new_default",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 886.046,
+        "power": 0.474717177,
+        "test_power": 0.46632631,
+        "energy": 2.9387254,
+        "test_energy": 2.8867819,
+        "period": 2.237153,
+        "setup": 2.762847,
+        "hold": 0.089735,
+        "max_mhz": 446,
+        "fail_mhz": 447,
+        "wire": 3704,
+        "vias": 3115,
+        "dff": 61,
+        "start": "pixel[1]",
+        "end": "_924_",
+        "max_fanout": 4,
+        "logic_depth": 23,
+        "mux_cells": 1,
+        "switching_frac": 0.3908,
+        "clk_frac": 0.1066,
+        "train_power_parts": [
+          0.26988826,
+          0.18551496,
+          0.019313948
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "b08f9e155b156296f65917020192e86df3a11a90f7924e18c980952acd246aa5",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "6ed4774c6f3b6614a1e6e8c4f2e7adee1d5c9446ed7438194af0dd0ce3de939b",
+        "net_sha": "d52ab8b20c98e5475ffabb3641954edd94fa74f72bfe3584f45b96b54506966d",
+        "spef_sha": "d0d0f2a3fabb38bc1acccdfb4bd7a2f975914d90cd891039ea3e8f67f6968981",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": {
+        "genes": [
+          255,
+          255,
+          255,
+          0,
+          2,
+          2
+        ],
+        "reason": "same RTL as guided_1",
+        "knobs": [
+          0.6,
+          0.3
+        ]
+      },
+      "physical": [
+        0.6,
+        0.3
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "6ed4774c6f3b6614a1e6e8c4f2e7adee1d5c9446ed7438194af0dd0ce3de939b"
+      },
+      "layout": {
+        "design": "new_default",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 1732,
+        "nonfill": 576,
+        "via_instances": 3373,
+        "masters": 24,
+        "mos": 5266,
+        "terminals": 5338,
+        "nets": 650,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 577,
+        "connected_nets": 577,
+        "def_um": 3704.895,
+        "flex_um": 2758.98,
+        "fixed_um": 3247.265,
+        "def_sha256": "24323da1ed38eb297d34abcec7aaa43444c2caec2e9c1680bac947341bb01284"
+      },
+      "fingerprint": "63f9fac9cb03c8b5a9ed1195de338ac655ab96d2b6b9aa70f22c9f588aeaf7dc",
+      "frequency": {
+        "446": [
+          0.005,
+          0.08973533
+        ],
+        "447": [
+          -1.599e-05,
+          0.08973533
+        ]
+      },
+      "gds_sha": "23549323e43152409a688bc01926a76ede598861b0e1c7267cf93ae83c2ccb62",
+      "limits": "",
+      "mapped_sha": "68c1ab97547b5cf92feaca04d510d5805676b925cc87b6043766a4c50ae1b71d"
+    },
+    "legacy_retuned": {
+      "metrics": {
+        "name": "legacy_retuned",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 966.378,
+        "power": 0.545557588,
+        "test_power": 0.536336855,
+        "energy": 3.3772613,
+        "test_energy": 3.3201805,
+        "period": 2.407436,
+        "setup": 2.592564,
+        "hold": 0.105948,
+        "max_mhz": 415,
+        "fail_mhz": 416,
+        "wire": 4146,
+        "vias": 3528,
+        "dff": 61,
+        "start": "pixel[2]",
+        "end": "_1095_",
+        "max_fanout": 6,
+        "logic_depth": 26,
+        "mux_cells": 1,
+        "switching_frac": 0.4047,
+        "clk_frac": 0.1069,
+        "train_power_parts": [
+          0.303436595,
+          0.22079653,
+          0.02132448
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "58be4cea3ded844b7c7ee89d33f92bb4c111ba8029ed71f1fb3193fe6c8b3935",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "bbc32a0b2b8d2e550b4d5130a1df9f8ba886037c83c6960c655cb19b7bc651bc",
+        "net_sha": "fc2201dcea940acd829e3cbebce521befdfc448eed40a5a4d63a175de4189f3d",
+        "spef_sha": "1642c4937b7b566634afef6028498e84a5bd8cb7e604a6bfacaf6b8a8e2b92e4",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": {
+        "genes": [
+          255,
+          255,
+          255,
+          0,
+          2,
+          1
+        ],
+        "reason": "same RTL as fold",
+        "knobs": [
+          0.6,
+          0.25
+        ]
+      },
+      "physical": [
+        0.6,
+        0.25
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "bbc32a0b2b8d2e550b4d5130a1df9f8ba886037c83c6960c655cb19b7bc651bc"
+      },
+      "layout": {
+        "design": "legacy_retuned",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 1846,
+        "nonfill": 646,
+        "via_instances": 3786,
+        "masters": 23,
+        "mos": 5730,
+        "terminals": 5787,
+        "nets": 720,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 666,
+        "connected_nets": 666,
+        "def_um": 4146.88,
+        "flex_um": 3051.37,
+        "fixed_um": 3629.555,
+        "def_sha256": "ea1c02c8141a1637b77f2d51b199f30780fb1477fed35dc06ab06c9a09d63d0b"
+      },
+      "fingerprint": "53ee509c5e1d980311094e238dfd78bc54c5bcc4cfa52d5f53828d08389a6ce4",
+      "frequency": {
+        "415": [
+          0.00220268,
+          0.1059478
+        ],
+        "416": [
+          -0.0035898,
+          0.1059478
+        ]
+      },
+      "gds_sha": "ef69a33ddf5b98b895bbd9cc7c84816993298cef32f422284cbe96ea1e17d0e5",
+      "limits": "",
+      "mapped_sha": "9e1318356a6514705310542f6e07b67626034cf6a351ad8a3a8f8ad612880884"
+    },
+    "rand2039_1": {
+      "metrics": {
+        "name": "rand2039_1",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 1469.118,
+        "power": 0.688938657,
+        "test_power": 0.682471378,
+        "energy": 4.2648584,
+        "test_energy": 4.2248228,
+        "period": 2.074906,
+        "setup": 2.925094,
+        "hold": 0.105825,
+        "max_mhz": 481,
+        "fail_mhz": 482,
+        "wire": 7174,
+        "vias": 5897,
+        "dff": 61,
+        "start": "pixel[0]",
+        "end": "_1810_",
+        "max_fanout": 9,
+        "logic_depth": 19,
+        "mux_cells": 0,
+        "switching_frac": 0.4307,
+        "clk_frac": 0.0758,
+        "train_power_parts": [
+          0.359072641,
+          0.296701881,
+          0.033164175
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "a40cb1d58e5ddf4d50bbe45d2c0b1e7a72a6ffe8405440c98b1131f91bd88bed",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "94b7df9630dbdded04c0e2b4c1d596c377b7b1967f6f22bef32c525bd3c17178",
+        "net_sha": "31e9c8eb13df74445167c15164f228c1ed2fc9d1a378d9f58f610e363d3d095e",
+        "spef_sha": "e5e254e2a9263ebe06af3934d75d664179cd5f02621850a5750a3fe430e74e15",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": {
+        "genes": [
+          128,
+          0,
+          176,
+          223,
+          0,
+          0
+        ],
+        "reason": "uniform without replacement",
+        "knobs": [
+          0.51,
+          0.15
+        ]
+      },
+      "physical": [
+        0.51,
+        0.15
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "94b7df9630dbdded04c0e2b4c1d596c377b7b1967f6f22bef32c525bd3c17178"
+      },
+      "layout": {
+        "design": "rand2039_1",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 2705,
+        "nonfill": 1090,
+        "via_instances": 6155,
+        "masters": 25,
+        "mos": 8622,
+        "terminals": 8854,
+        "nets": 1164,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 1061,
+        "connected_nets": 1061,
+        "def_um": 7174.465,
+        "flex_um": 5235.505,
+        "fixed_um": 6221.225,
+        "def_sha256": "0abdb9237a6fd07a9bc1ffa14c3e12f5a6e32a4f726eb62c88956feed1cbbcf3"
+      },
+      "fingerprint": "e68eb9d820e9f0ac7490ec05f4bcd53060b9a5523aa511074ce4784adf40fc94",
+      "frequency": {
+        "481": [
+          0.00409583,
+          0.10582492
+        ],
+        "482": [
+          -0.0002176,
+          0.10582492
+        ]
+      },
+      "gds_sha": "c84072c7e5454cac05bca6d6f19fb8eb3daf7442a3de66af5df730b620d091d1",
+      "limits": "",
+      "mapped_sha": "fedc87a35ead2bf6fa5a8f5804b6a08b4a499315ec50e9bf5037a56140d74906"
+    },
+    "rand2039_2": {
+      "metrics": {
+        "name": "rand2039_2",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 1297.814,
+        "power": 0.61822799,
+        "test_power": 0.610595976,
+        "energy": 3.8271257,
+        "test_energy": 3.7798799,
+        "period": 2.215538,
+        "setup": 2.784462,
+        "hold": 0.089466,
+        "max_mhz": 451,
+        "fail_mhz": 452,
+        "wire": 5943,
+        "vias": 5078,
+        "dff": 61,
+        "start": "pixel[2]",
+        "end": "_1665_",
+        "max_fanout": 7,
+        "logic_depth": 20,
+        "mux_cells": 2,
+        "switching_frac": 0.4147,
+        "clk_frac": 0.0861,
+        "train_power_parts": [
+          0.332830939,
+          0.256399158,
+          0.028997889
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "a66b1de4e6bc7cba5ec39ebe1708c9c891dc9b79e318e6d16c00725098f85f5d",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "c4f640bf3f2a630f3f6468be761c623c7c750f22d7e3de66320fc93daa5bdf60",
+        "net_sha": "89f40f87eb0fc394f56d5b77d58433412fb530e15bb8b6368727149a8da78438",
+        "spef_sha": "12f204858fc00a0bd058e98aa11962ba5026fdf52727d73223e0c361571ca264",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": {
+        "genes": [
+          0,
+          0,
+          255,
+          0,
+          1,
+          1
+        ],
+        "reason": "uniform without replacement",
+        "knobs": [
+          0.56,
+          0.25
+        ]
+      },
+      "physical": [
+        0.56,
+        0.25
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "c4f640bf3f2a630f3f6468be761c623c7c750f22d7e3de66320fc93daa5bdf60"
+      },
+      "layout": {
+        "design": "rand2039_2",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 2341,
+        "nonfill": 917,
+        "via_instances": 5336,
+        "masters": 26,
+        "mos": 7680,
+        "terminals": 7671,
+        "nets": 991,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 938,
+        "connected_nets": 938,
+        "def_um": 5943.425,
+        "flex_um": 4322.61,
+        "fixed_um": 5170.545,
+        "def_sha256": "05b8d7628c936a78f7c0b94567ed0c9237d5e5ccd90d09c18a840d3dfccf8640"
+      },
+      "fingerprint": "7790c6a646fc2492a76dd8aa37ae239a6fae2656dd8774f7555c9e1cac995a37",
+      "frequency": {
+        "451": [
+          0.00175682,
+          0.08946645
+        ],
+        "452": [
+          -0.00314859,
+          0.08946645
+        ]
+      },
+      "gds_sha": "1a6180dd49b525057a9de8856691ad588a2adb1b4c8591d6afa7fb0e422a5a23",
+      "limits": "",
+      "mapped_sha": "bb50f65196e734c69dd812398ef90c37250d8e2402f793acaa2fe253183854ff"
+    },
+    "rand2039_3": {
+      "metrics": {
+        "name": "rand2039_3",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 1011.332,
+        "power": 0.573697209,
+        "test_power": 0.563158945,
+        "energy": 3.5514589,
+        "test_energy": 3.486222,
+        "period": 2.455041,
+        "setup": 2.544959,
+        "hold": 0.089678,
+        "max_mhz": 407,
+        "fail_mhz": 408,
+        "wire": 4322,
+        "vias": 3741,
+        "dff": 61,
+        "start": "pixel[1]",
+        "end": "_1181_",
+        "max_fanout": 6,
+        "logic_depth": 26,
+        "mux_cells": 1,
+        "switching_frac": 0.4126,
+        "clk_frac": 0.0984,
+        "train_power_parts": [
+          0.314647652,
+          0.236682987,
+          0.02236659
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "b08f9e155b156296f65917020192e86df3a11a90f7924e18c980952acd246aa5",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "9e971d62417b95ab62d6e2d6264648e917698b67ac4be661555dd1604c1c65ad",
+        "net_sha": "2c5975c7d1654ed253ce371904d1d3a7b9227e99b27f0b53c4923350e53a07be",
+        "spef_sha": "39956af850d1dee3560e509b9bbd42f02d3b849f0c7841b368035a39ccd61133",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": {
+        "genes": [
+          0,
+          80,
+          0,
+          47,
+          2,
+          2
+        ],
+        "reason": "uniform without replacement",
+        "knobs": [
+          0.6,
+          0.3
+        ]
+      },
+      "physical": [
+        0.6,
+        0.3
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "9e971d62417b95ab62d6e2d6264648e917698b67ac4be661555dd1604c1c65ad"
+      },
+      "layout": {
+        "design": "rand2039_3",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 1889,
+        "nonfill": 687,
+        "via_instances": 3999,
+        "masters": 24,
+        "mos": 5986,
+        "terminals": 6012,
+        "nets": 761,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 695,
+        "connected_nets": 695,
+        "def_um": 4322.73,
+        "flex_um": 3125.81,
+        "fixed_um": 3728.005,
+        "def_sha256": "f194bc8332641b9d3ce08173abb58f528dde755edc94669a0f1af937b5d4dbcb"
+      },
+      "fingerprint": "9e80dada121bc9036b4573cc08dbfc466967354955bc8496515dc4fabdbdfaed",
+      "frequency": {
+        "407": [
+          0.00196132,
+          0.08967815
+        ],
+        "408": [
+          -0.00406075,
+          0.08967815
+        ]
+      },
+      "gds_sha": "8154bc5c69508857a55489ae93cbe39b2c1c994b187593f27f880b0c06410930",
+      "limits": "",
+      "mapped_sha": "df745d7d688d1c2a838e3c22266b04683bf19e5d8c096df4c7e0210883343d64"
+    },
+    "rand2039_4": {
+      "metrics": {
+        "name": "rand2039_4",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 1364.846,
+        "power": 0.703902217,
+        "test_power": 0.693220703,
+        "energy": 4.3574899,
+        "test_energy": 4.2913663,
+        "period": 2.308692,
+        "setup": 2.691308,
+        "hold": 0.08983,
+        "max_mhz": 433,
+        "fail_mhz": 434,
+        "wire": 6473,
+        "vias": 5426,
+        "dff": 61,
+        "start": "pixel[1]",
+        "end": "_1830_",
+        "max_fanout": 6,
+        "logic_depth": 24,
+        "mux_cells": 1,
+        "switching_frac": 0.4304,
+        "clk_frac": 0.0716,
+        "train_power_parts": [
+          0.370279566,
+          0.302936009,
+          0.030686599
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "b33f112ec0b391e88a6491a76231c5908faee008eaad37b0a3567348bf827f5d",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "bc98109299315f5db70b5a9db116c5975c5264b0a02100cd0acf4aedb7e810e8",
+        "net_sha": "d406832edc5e75b0e06f639114ae6fa4ef1cbe33c4f4f24227aa1bb72184a2a3",
+        "spef_sha": "ea0aa1197fcd2387a8c4200b2d880a728974481d1ed9a0e7a5f3be8d068fc720",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": {
+        "genes": [
+          128,
+          0,
+          96,
+          0,
+          1,
+          0
+        ],
+        "reason": "uniform without replacement",
+        "knobs": [
+          0.56,
+          0.15
+        ]
+      },
+      "physical": [
+        0.56,
+        0.15
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "bc98109299315f5db70b5a9db116c5975c5264b0a02100cd0acf4aedb7e810e8"
+      },
+      "layout": {
+        "design": "rand2039_4",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 2526,
+        "nonfill": 991,
+        "via_instances": 5684,
+        "masters": 25,
+        "mos": 8036,
+        "terminals": 8250,
+        "nets": 1065,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 1026,
+        "connected_nets": 1026,
+        "def_um": 6473.32,
+        "flex_um": 4724.405,
+        "fixed_um": 5627.885,
+        "def_sha256": "9a329750524b335fe35bf4c8678f01890d5be64a4e6c8141e87e28629b8041b0"
+      },
+      "fingerprint": "284daa0db0819ca489b972e2f4f08e1c0969a9875d765f00034ea993c2ca2aef",
+      "frequency": {
+        "433": [
+          0.00077716,
+          0.08982968
+        ],
+        "434": [
+          -0.00454437,
+          0.08982968
+        ]
+      },
+      "gds_sha": "16019060ddea705a201e47f84d9574f347842fec606d2bd8c5e5a54a4b940ead",
+      "limits": "",
+      "mapped_sha": "da5e30c9e11b68937337991850d19689b92ef56a13b9e6cc1ba44c4619218f65"
+    },
+    "rand7027_1": {
+      "metrics": {
+        "name": "rand7027_1",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 1207.374,
+        "power": 0.683042104,
+        "test_power": 0.667740358,
+        "energy": 4.2283559,
+        "test_energy": 4.1336308,
+        "period": 2.479835,
+        "setup": 2.520165,
+        "hold": 0.089626,
+        "max_mhz": 403,
+        "fail_mhz": 404,
+        "wire": 5900,
+        "vias": 4961,
+        "dff": 61,
+        "start": "pixel[1]",
+        "end": "_1463_",
+        "max_fanout": 8,
+        "logic_depth": 23,
+        "mux_cells": 1,
+        "switching_frac": 0.4325,
+        "clk_frac": 0.0767,
+        "train_power_parts": [
+          0.360489619,
+          0.295382953,
+          0.027169552
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "318e095e95017dea3b976665a45304b985d7cb1dbdf79350ce921479aedad17a",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "a8eb8b0ca60ad2bf5c04d7061b6734690259b3bfb740821362e1df62418ef975",
+        "net_sha": "c518079d1ee20444b7150b1e717231559a0c1ee5a45adf8d3d7421451f5e1344",
+        "spef_sha": "49d8d44a82c91f6defa7c2fc47bd80ce1cb16e700d63221077dad139338c20a8",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": {
+        "genes": [
+          192,
+          255,
+          0,
+          223,
+          0,
+          1
+        ],
+        "reason": "uniform without replacement",
+        "knobs": [
+          0.51,
+          0.25
+        ]
+      },
+      "physical": [
+        0.51,
+        0.25
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "a8eb8b0ca60ad2bf5c04d7061b6734690259b3bfb740821362e1df62418ef975"
+      },
+      "layout": {
+        "design": "rand7027_1",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 2330,
+        "nonfill": 879,
+        "via_instances": 5219,
+        "masters": 30,
+        "mos": 7076,
+        "terminals": 7550,
+        "nets": 953,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 846,
+        "connected_nets": 846,
+        "def_um": 5900.835,
+        "flex_um": 4379.235,
+        "fixed_um": 5147.23,
+        "def_sha256": "29a3ed971db83be7433ccea78cac8a42b0f4f8120f585c1878f824f7030d76a6"
+      },
+      "fingerprint": "187a045333a3b5f077c6e2ea733c0b44aa470969d1e88aded95ba027ce438ebb",
+      "frequency": {
+        "403": [
+          0.00155476,
+          0.0896265
+        ],
+        "404": [
+          -0.00458722,
+          0.0896265
+        ]
+      },
+      "gds_sha": "dcd1ea624ee51f81c4cd21391ade870669454e5439d9a8760283b0dc059cbda3",
+      "limits": "",
+      "mapped_sha": "4048b5a727b58e003609ba9fe32d19ce3860636ac49fc8b890981d1a580a2839"
+    },
+    "rand7027_2": {
+      "metrics": {
+        "name": "rand7027_2",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 1241.422,
+        "power": 0.641459541,
+        "test_power": 0.630020862,
+        "energy": 3.97094,
+        "test_energy": 3.9001291,
+        "period": 2.226823,
+        "setup": 2.773177,
+        "hold": 0.09005,
+        "max_mhz": 449,
+        "fail_mhz": 450,
+        "wire": 5586,
+        "vias": 4995,
+        "dff": 61,
+        "start": "pixel[0]",
+        "end": "_1520_",
+        "max_fanout": 13,
+        "logic_depth": 22,
+        "mux_cells": 1,
+        "switching_frac": 0.4276,
+        "clk_frac": 0.0953,
+        "train_power_parts": [
+          0.339241698,
+          0.274273596,
+          0.027944297
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "b08f9e155b156296f65917020192e86df3a11a90f7924e18c980952acd246aa5",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "4ebf5bf6b8c17107ad5b469a0fb02aeef43b60ffbb9f3cc13c8b78b92161fb4e",
+        "net_sha": "4888913a7a921d2f3eed3d655f241b24614abc0e0f51dd00c7ad9ed518091bd0",
+        "spef_sha": "ce77fce900009b6603ac9b4f5bb2defcbd87c3f0f9c14f2e1395e158f3ed6cd6",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": {
+        "genes": [
+          192,
+          80,
+          176,
+          131,
+          2,
+          2
+        ],
+        "reason": "uniform without replacement",
+        "knobs": [
+          0.6,
+          0.3
+        ]
+      },
+      "physical": [
+        0.6,
+        0.3
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "4ebf5bf6b8c17107ad5b469a0fb02aeef43b60ffbb9f3cc13c8b78b92161fb4e"
+      },
+      "layout": {
+        "design": "rand7027_2",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 2285,
+        "nonfill": 892,
+        "via_instances": 5253,
+        "masters": 24,
+        "mos": 7306,
+        "terminals": 7463,
+        "nets": 966,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 885,
+        "connected_nets": 885,
+        "def_um": 5586.55,
+        "flex_um": 4078.49,
+        "fixed_um": 4881.64,
+        "def_sha256": "ce9371c209cce2c90e2626379623ee61a80a6cbd644c19e746a0ea4fb552e457"
+      },
+      "fingerprint": "b1bb54024003ac3ec58b5255d4f641d9ab934f5a1b1ff0ce3bbb9577da7f84e2",
+      "frequency": {
+        "449": [
+          0.00034861,
+          0.09004962
+        ],
+        "450": [
+          -0.00460054,
+          0.09004962
+        ]
+      },
+      "gds_sha": "ff0e1f3632a4998b74eb51dafda071861623be9841447a2e1a4e5edfa46315c0",
+      "limits": "",
+      "mapped_sha": "6c1daf9341645dfa349e3b49ab449e9b17b97473a783af36d221b0f256cf9e9c"
+    },
+    "rand7027_3": {
+      "metrics": {
+        "name": "rand7027_3",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 1212.694,
+        "power": 0.664997147,
+        "test_power": 0.655745447,
+        "energy": 4.116649,
+        "test_energy": 4.0593766,
+        "period": 2.494524,
+        "setup": 2.505476,
+        "hold": 0.089693,
+        "max_mhz": 400,
+        "fail_mhz": 401,
+        "wire": 5676,
+        "vias": 4809,
+        "dff": 61,
+        "start": "pixel[1]",
+        "end": "_1442_",
+        "max_fanout": 9,
+        "logic_depth": 25,
+        "mux_cells": 1,
+        "switching_frac": 0.4252,
+        "clk_frac": 0.0774,
+        "train_power_parts": [
+          0.35501839,
+          0.282768073,
+          0.027210714
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "b08f9e155b156296f65917020192e86df3a11a90f7924e18c980952acd246aa5",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "5824003070df5aeb3ac4c344ed3bded2521c4cc899428c2b14ea9485d85aa471",
+        "net_sha": "3ab027aedcd9738e0dea79a75a57da08b2a5160449da0bfa3f87e13a52e0aff0",
+        "spef_sha": "99aeb691516e910553fda45c9f34bd295024a86d49b3362490f53b2807b16217",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": {
+        "genes": [
+          192,
+          80,
+          0,
+          223,
+          2,
+          2
+        ],
+        "reason": "uniform without replacement",
+        "knobs": [
+          0.6,
+          0.3
+        ]
+      },
+      "physical": [
+        0.6,
+        0.3
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "5824003070df5aeb3ac4c344ed3bded2521c4cc899428c2b14ea9485d85aa471"
+      },
+      "layout": {
+        "design": "rand7027_3",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 2249,
+        "nonfill": 875,
+        "via_instances": 5067,
+        "masters": 28,
+        "mos": 7124,
+        "terminals": 7351,
+        "nets": 949,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 854,
+        "connected_nets": 854,
+        "def_um": 5676.615,
+        "flex_um": 4222.91,
+        "fixed_um": 4979.13,
+        "def_sha256": "c225de9fc90aff08ed7ee14c5f2f2d88c1b9c92e6be130045d9a1d3475dfa6fa"
+      },
+      "fingerprint": "3fb53098eea17339c0c8bc13e6f96ef41f28aeb9b49dca680f31a52098275def",
+      "frequency": {
+        "400": [
+          0.00547562,
+          0.08969301
+        ],
+        "401": [
+          -0.00075895,
+          0.08969301
+        ]
+      },
+      "gds_sha": "2f9fc3c834e80b30c2b5bb6ef7e33897d4021fc9c3219f951c28d2dfa643deb1",
+      "limits": "",
+      "mapped_sha": "9df4a211b55b84902b8bd14633b390efb3c1e07c8656f0eaacdfce0cde9639ab"
+    },
+    "rand7027_4": {
+      "metrics": {
+        "name": "rand7027_4",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 1180.508,
+        "power": 0.607653579,
+        "test_power": 0.594315643,
+        "energy": 3.761665,
+        "test_energy": 3.6790968,
+        "period": 2.264016,
+        "setup": 2.735984,
+        "hold": 0.089794,
+        "max_mhz": 441,
+        "fail_mhz": 442,
+        "wire": 5374,
+        "vias": 4618,
+        "dff": 61,
+        "start": "pixel[0]",
+        "end": "_1386_",
+        "max_fanout": 11,
+        "logic_depth": 23,
+        "mux_cells": 1,
+        "switching_frac": 0.4189,
+        "clk_frac": 0.0867,
+        "train_power_parts": [
+          0.326709967,
+          0.254520361,
+          0.026423273
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "9c275ab76c03132c6a7d8c9b37d023f3edc4094de05d663f34efcec8dc8917f0",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "bdba2705f92ac6db31f5a53cba87b78940d6ebc42ca028d499673f70e29b1730",
+        "net_sha": "37e56a882d0eaf5970713babd39c21601eb2d32fdfa506eaba415973f75917de",
+        "spef_sha": "bf6aa90e776d6733a4e272685a64ff36c37153b8b444342743e96857ce62b56f",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": {
+        "genes": [
+          128,
+          255,
+          176,
+          223,
+          2,
+          3
+        ],
+        "reason": "uniform without replacement",
+        "knobs": [
+          0.6,
+          0.4
+        ]
+      },
+      "physical": [
+        0.6,
+        0.4
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "bdba2705f92ac6db31f5a53cba87b78940d6ebc42ca028d499673f70e29b1730"
+      },
+      "layout": {
+        "design": "rand7027_4",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 2203,
+        "nonfill": 847,
+        "via_instances": 4876,
+        "masters": 27,
+        "mos": 6938,
+        "terminals": 7132,
+        "nets": 921,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 819,
+        "connected_nets": 819,
+        "def_um": 5374.735,
+        "flex_um": 3903.62,
+        "fixed_um": 4672.94,
+        "def_sha256": "6dc6f3ef444f1a2ee620895abce7aab102c16c7631907c344b939ab0b60f192d"
+      },
+      "fingerprint": "f6dfb86bbafe89aba95c8fa036c3aef951505c43409b00410d64b055b40846f7",
+      "frequency": {
+        "441": [
+          0.00355715,
+          0.08979425
+        ],
+        "442": [
+          -0.00157319,
+          0.08979425
+        ]
+      },
+      "gds_sha": "fac9cc9cbac5c670b9af70724a3c7f3038ffc5e01b8c5e01c1540d89e58201ae",
+      "limits": "",
+      "mapped_sha": "ef5a8870529e95ac8156867028d665316f6f70fc2a1c162a559b74c68de2ec20"
+    },
+    "rand10889_1": {
+      "metrics": {
+        "name": "rand10889_1",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 893.494,
+        "power": 0.479859998,
+        "test_power": 0.471919397,
+        "energy": 2.9705619,
+        "test_energy": 2.9214058,
+        "period": 2.199068,
+        "setup": 2.800932,
+        "hold": 0.089694,
+        "max_mhz": 454,
+        "fail_mhz": 455,
+        "wire": 3871,
+        "vias": 3189,
+        "dff": 61,
+        "start": "pixel[1]",
+        "end": "_949_",
+        "max_fanout": 5,
+        "logic_depth": 22,
+        "mux_cells": 1,
+        "switching_frac": 0.3938,
+        "clk_frac": 0.1059,
+        "train_power_parts": [
+          0.271289464,
+          0.188989827,
+          0.019580701
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "cc3140756a943c0f29fd1a7d9e8d60e65abef94e0cb0e63e06c832f48d6e4b5d",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "58a01fe9a96f8aeaddce61d622264d0a3fdf8f2e5405be834c8bb4cd8883669c",
+        "net_sha": "af2d4ecf07e30b6817c93322ca158230483f000c56cbedcb1f6ea85554feb079",
+        "spef_sha": "5f4e7b8520194f56fa7f5be5220a53c8f4aa36e1b37ae2affbc712533963d7f4",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": {
+        "genes": [
+          255,
+          168,
+          176,
+          47,
+          1,
+          3
+        ],
+        "reason": "uniform without replacement",
+        "knobs": [
+          0.56,
+          0.4
+        ]
+      },
+      "physical": [
+        0.56,
+        0.4
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "58a01fe9a96f8aeaddce61d622264d0a3fdf8f2e5405be834c8bb4cd8883669c"
+      },
+      "layout": {
+        "design": "rand10889_1",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 1799,
+        "nonfill": 589,
+        "via_instances": 3447,
+        "masters": 25,
+        "mos": 5296,
+        "terminals": 5517,
+        "nets": 663,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 591,
+        "connected_nets": 591,
+        "def_um": 3871.185,
+        "flex_um": 2846.195,
+        "fixed_um": 3354.735,
+        "def_sha256": "a9e1eb9be46d55f99e765675b5d921d5bee1510269b7841a86cb8052b4935f7a"
+      },
+      "fingerprint": "39a633aeca4d23102709cccbead00101764c7f420ed67312af3908f4633370fa",
+      "frequency": {
+        "454": [
+          0.00357447,
+          0.0896944
+        ],
+        "455": [
+          -0.00126654,
+          0.0896944
+        ]
+      },
+      "gds_sha": "e90cb12742b46f1921d826dcfa72a0316df1a9f00295c38696760ba21621ec02",
+      "limits": "",
+      "mapped_sha": "074c8eef6224ab0bf405654a4e7895bef3d6b1b380dc53d84f7c3c8085f1421d"
+    },
+    "rand10889_2": {
+      "metrics": {
+        "name": "rand10889_2",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 955.206,
+        "power": 0.516884553,
+        "test_power": 0.507209392,
+        "energy": 3.1997615,
+        "test_energy": 3.1398677,
+        "period": 2.339119,
+        "setup": 2.660881,
+        "hold": 0.089606,
+        "max_mhz": 427,
+        "fail_mhz": 428,
+        "wire": 3921,
+        "vias": 3399,
+        "dff": 61,
+        "start": "pixel[1]",
+        "end": "_1020_",
+        "max_fanout": 6,
+        "logic_depth": 24,
+        "mux_cells": 0,
+        "switching_frac": 0.3969,
+        "clk_frac": 0.0978,
+        "train_power_parts": [
+          0.290833297,
+          0.205161632,
+          0.02088962
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "9c275ab76c03132c6a7d8c9b37d023f3edc4094de05d663f34efcec8dc8917f0",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "6e92f294ebdddb2e6a01f18ddcdc0801e84bc2b099ca7d052565688121dede4f",
+        "net_sha": "06fc353db21e747d691586800275ce24d1035d2fed693146593f138e8b79300c",
+        "spef_sha": "0467a91f35eaf26d57c0df179b2150b553b1018d2c7f052ae683bbe5409ff338",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": {
+        "genes": [
+          0,
+          168,
+          0,
+          223,
+          2,
+          3
+        ],
+        "reason": "uniform without replacement",
+        "knobs": [
+          0.6,
+          0.4
+        ]
+      },
+      "physical": [
+        0.6,
+        0.4
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "6e92f294ebdddb2e6a01f18ddcdc0801e84bc2b099ca7d052565688121dede4f"
+      },
+      "layout": {
+        "design": "rand10889_2",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 1855,
+        "nonfill": 642,
+        "via_instances": 3657,
+        "masters": 27,
+        "mos": 5654,
+        "terminals": 5792,
+        "nets": 716,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 633,
+        "connected_nets": 633,
+        "def_um": 3921.365,
+        "flex_um": 2888.375,
+        "fixed_um": 3439.625,
+        "def_sha256": "89fef821e560956ebf8f27980fea8c64c5b06acf964873187820f09e8f559602"
+      },
+      "fingerprint": "18b058bc8bf0ee1e1152cbbb9a256c31f7985235caf7c3a5613d5711a0ed39db",
+      "frequency": {
+        "427": [
+          0.00280087,
+          0.08960615
+        ],
+        "428": [
+          -0.00267075,
+          0.08960615
+        ]
+      },
+      "gds_sha": "314358d8d7a0c88b8874b5d0d13dbb2810077da7e176faa821e283a920e5ec8f",
+      "limits": "",
+      "mapped_sha": "6edc060f0baf63e967c65f3c5a3395dd7add91c30787e79495e0a98bac314f75"
+    },
+    "rand10889_3": {
+      "metrics": {
+        "name": "rand10889_3",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 1062.404,
+        "power": 0.559399021,
+        "test_power": 0.549392484,
+        "energy": 3.4629463,
+        "test_energy": 3.4010011,
+        "period": 2.178908,
+        "setup": 2.821092,
+        "hold": 0.089671,
+        "max_mhz": 458,
+        "fail_mhz": 459,
+        "wire": 4923,
+        "vias": 4006,
+        "dff": 61,
+        "start": "pixel[3]",
+        "end": "_1288_",
+        "max_fanout": 7,
+        "logic_depth": 24,
+        "mux_cells": 0,
+        "switching_frac": 0.4116,
+        "clk_frac": 0.0941,
+        "train_power_parts": [
+          0.30552072,
+          0.230248363,
+          0.023629922
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "b33f112ec0b391e88a6491a76231c5908faee008eaad37b0a3567348bf827f5d",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "9bd60769ad913b09dd4573f508837dfae489e1eb8380c897c772ee7dc87cb34a",
+        "net_sha": "bd8c8a2695543e203825d2f4c2852ac27e68729b347754877009c33ee37a07b9",
+        "spef_sha": "d996d9846ba67e107e8c2453cceaffe931e3cb235993f6eb11a41281bce5b055",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": {
+        "genes": [
+          255,
+          80,
+          96,
+          47,
+          1,
+          0
+        ],
+        "reason": "uniform without replacement",
+        "knobs": [
+          0.56,
+          0.15
+        ]
+      },
+      "physical": [
+        0.56,
+        0.15
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "9bd60769ad913b09dd4573f508837dfae489e1eb8380c897c772ee7dc87cb34a"
+      },
+      "layout": {
+        "design": "rand10889_3",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 2046,
+        "nonfill": 736,
+        "via_instances": 4264,
+        "masters": 26,
+        "mos": 6272,
+        "terminals": 6466,
+        "nets": 810,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 744,
+        "connected_nets": 744,
+        "def_um": 4923.975,
+        "flex_um": 3576.77,
+        "fixed_um": 4264.985,
+        "def_sha256": "7ea85b092ce50f30c752865de2503dec1cf817a795a2bdc1845199db8b690099"
+      },
+      "fingerprint": "a1b56734157be35645a46b49bf5bbb3f6897f9437a542fdca78ddf8618525280",
+      "frequency": {
+        "458": [
+          0.00449818,
+          0.08967055
+        ],
+        "459": [
+          -0.00025868,
+          0.08967055
+        ]
+      },
+      "gds_sha": "c328c19bc42eb5e3616ba8349b1ce42710c48b557cbc098b25e3949168f104b4",
+      "limits": "",
+      "mapped_sha": "94f4607d5ac4d50dbba5615981a75adc9a5afa04161f7223d44b1e17c5bcc6d0"
+    },
+    "rand10889_4": {
+      "metrics": {
+        "name": "rand10889_4",
+        "cycles": 26,
+        "outputs": 21,
+        "area": 1437.73,
+        "power": 0.715896895,
+        "test_power": 0.705298968,
+        "energy": 4.4317427,
+        "test_energy": 4.3661365,
+        "period": 2.502944,
+        "setup": 2.497056,
+        "hold": 0.089991,
+        "max_mhz": 399,
+        "fail_mhz": 400,
+        "wire": 6335,
+        "vias": 5780,
+        "dff": 61,
+        "start": "pixel[3]",
+        "end": "_1907_",
+        "max_fanout": 8,
+        "logic_depth": 27,
+        "mux_cells": 0,
+        "switching_frac": 0.4302,
+        "clk_frac": 0.0786,
+        "train_power_parts": [
+          0.375395088,
+          0.307956914,
+          0.032544915
+        ],
+        "side": 77,
+        "gate_valid": 863,
+        "pin_sha": "0847961996d572b2e0f5478d5e320a5b5422d562f69a002e29da05f16158b49f",
+        "route_sha": "b3df65fd0834db5ed11db3299db39520b72a8ff315938af1e185bf09489f4950",
+        "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+        "rtl_sha": "2e4963ec34a74da5490bad7f6a39c051ce0d91ee5e23f52f9dcc067f23ca6f38",
+        "net_sha": "18fdc8501d39409d16a72d8845de81884c002738b83b2df14cd2339315ef36ba",
+        "spef_sha": "568bbda9363f28b87737413e2835c5dd3fc70e2e0d311fafc7641d3921b19e08",
+        "checks": {
+          "setup": true,
+          "hold": true,
+          "sta_complete": true,
+          "activity": true,
+          "parasitics": true,
+          "electrical": true,
+          "drt": true,
+          "pg": true,
+          "antenna": true,
+          "setup_constraints": true
+        },
+        "feasible": true
+      },
+      "proposal": {
+        "genes": [
+          192,
+          0,
+          176,
+          0,
+          3,
+          0
+        ],
+        "reason": "uniform without replacement",
+        "knobs": [
+          0.66,
+          0.15
+        ]
+      },
+      "physical": [
+        0.66,
+        0.15
+      ],
+      "proof": {
+        "checked_outputs": 21,
+        "sha256": "2e4963ec34a74da5490bad7f6a39c051ce0d91ee5e23f52f9dcc067f23ca6f38"
+      },
+      "layout": {
+        "design": "rand10889_4",
+        "drc": 0,
+        "connectivity": true,
+        "negative_controls": false,
+        "components": 2396,
+        "nonfill": 1039,
+        "via_instances": 6038,
+        "masters": 26,
+        "mos": 8488,
+        "terminals": 8151,
+        "nets": 1113,
+        "opens": 0,
+        "shorts": 0,
+        "missing": 0
+      },
+      "wire": {
+        "resolved": 1060,
+        "connected_nets": 1060,
+        "def_um": 6335.705,
+        "flex_um": 4511.14,
+        "fixed_um": 5483.135,
+        "def_sha256": "6b4579256d2a44d6d7c3bd782ad152b6f7957d1f563c1b8efd15e1b38ef3d86b"
+      },
+      "fingerprint": "88238a6160070a096506d1c9268ffd18c79e85dfe95c458d008ac9bca18587a2",
+      "frequency": {
+        "399": [
+          0.00332223,
+          0.08999131
+        ],
+        "400": [
+          -0.00294342,
+          0.08999131
+        ]
+      },
+      "gds_sha": "21e5ae598d65d9705e7fe8aeb5af27b81796d7d095c05686ec04b7e9509934a3",
+      "limits": "",
+      "mapped_sha": "c2057f0a4e5d5cda2e8503218b44a69b699fdf88af4882b05eecd2e4c4d09afc"
+    }
+  }
+}

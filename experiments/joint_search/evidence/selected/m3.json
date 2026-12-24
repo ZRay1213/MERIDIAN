@@ -1,0 +1,60 @@
+{
+  "name": "guided_3",
+  "certificate": {
+    "genes": [
+      0,
+      2,
+      3,
+      2
+    ],
+    "shape": [
+      3,
+      3,
+      4
+    ],
+    "rotate_a": false,
+    "rotate_b": false,
+    "shift_load": false,
+    "permutation": [
+      1,
+      2,
+      0
+    ],
+    "first_result": 22,
+    "accepted": 33,
+    "cut": "groups",
+    "group_size": 2,
+    "keep": false,
+    "sums": [
+      {
+        "node": "s0",
+        "left": "p1",
+        "right": "p2",
+        "bits": 17
+      },
+      {
+        "node": "s1",
+        "left": "r_s0",
+        "right": "r_p0",
+        "bits": 17
+      }
+    ],
+    "output": "s1",
+    "output_bits": 17
+  },
+  "proposal": {
+    "genes": [
+      0,
+      2,
+      3,
+      2,
+      0,
+      3
+    ],
+    "reason": "baseline pressure=repair start=_4198_ depth=31 fanout=23 switching=0.383 | detour=0.2035 density_index=0 reserve_index=3 | operand motion, register cut and product reassociation",
+    "knobs": [
+      0.51,
+      0.4
+    ]
+  }
+}

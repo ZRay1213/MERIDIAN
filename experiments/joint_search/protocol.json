@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "seed": 332811,
+  "random_seeds": [2039, 7027, 10889],
+  "trials_including_baseline": 5,
+  "attempt_charge": "one for each proposal, even on failure; common baseline once per arm; no cross-arm warm start",
+  "selection": "lowest feasible geometric mean of baseline-normalized area, train energy/output and postroute critical period; standard cycles fixed",
+  "evaluation": "rescore the chosen design using independent test energy; per-task compare to geometric mean of the 3 random-arm scores and the full eligible legacy set at default placement; geomean across tasks",
+  "fixed": "same seed, protocol, synthesis, die, pins, clock 5ns, pad delays, PDN, routing layers, rule deck, train and test vectors",
+  "physical_choices": {"density":[0.51,0.56,0.60,0.66],"low_layer_adjustment":[0.15,0.25,0.30,0.40]},
+  "baseline_physical":[2,2],
+  "fir_domain":[[0,128,192,255],[0,80,168,255],[0,96,176,255],[0,47,131,223]],
+  "mm_domain":[[0,1,2,3,4,5,6,7],[0,1,2,3],[0,1,2,3,4,5],[0,1,2,3,4,7]],
+  "scope":"8 new cases, structural equivalence checked using RTL polynomial interpreter + gate replay. Detect structural coincidences by comparing mapped cone hashes. No claiming significance on 8 cases."
+}

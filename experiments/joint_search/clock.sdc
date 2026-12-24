@@ -1,0 +1,8 @@
+create_clock -name core -period 5.000 [get_ports clk]
+set_clock_transition 0.02 [get_clocks core]
+set_input_transition 0.02 [all_inputs -no_clock]
+set_input_delay -clock core -max 1.25 [all_inputs -no_clock]
+set_input_delay -clock core -min 0.35 [all_inputs -no_clock]
+set_output_delay -clock core -max 1.0 [all_outputs]
+set_output_delay -clock core -min -0.05 [all_outputs]
+set_load 5 [all_outputs]

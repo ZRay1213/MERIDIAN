@@ -6,6 +6,12 @@ Meridian studies whether a workload, an executable memory model and a partial ha
 
 [实验报告](docs/Meridian-ASIC.pdf) · [测量表](docs/Meridian-ASIC-Results.csv) · [复现说明](docs/reproduction.md) · [实验记录](results/)
 
+## MatMul 与 FIR 联合搜索
+
+[生成器和八题对照](experiments/joint_search/README.md) · [逐题结果](experiments/joint_search/evidence/summary.csv) · [从已验证电路提取可复用规则](experiments/joint_search/RESEARCH.md)
+
+独立计算单元在相同接口和时序约束下联合搜索算术结构、寄存器调度、放置和布线参数。三组 FIR 超过各自旧库最优，四组 MatMul 没有超过。完整反馈相对同预算随机搜索的综合代价平均低 1.20%，尚未显示稳定优势。
+
 ## OpenLayout 布线对照 · 2026-12-21
 
 [整体框架图](docs/Meridian-framework-overview.svg) · [图文报告](docs/Meridian-OpenLayout.pdf) · [复现与边界](docs/openlayout.md) · [逐配置测量](results/openlayout/metrics.csv) · [证据压缩包](artifacts/openlayout/)
