@@ -12,6 +12,7 @@ def reference(p,cdl):
     ports=['clk','rstn','load','trap','done']+[f'{n}[{i}]' for n,w in [('index',7),('word',32),('result',32)] for i in range(w)]
     netlist=['.SUBCKT meridian_soc '+' '.join(ports+['VDD','VSS'])]
     missing=0
+    dummy_loads=0
     for m,i,body in re.findall(r'(?m)^\s*(\w+)\s+(\S+)\s*\(([^;]*)\)\s*;',v):
         if m=='module':continue
         pins=dict(re.findall(r'\.(\w+)\s*\(([^)]+)\)',body))
@@ -21,11 +22,20 @@ def reference(p,cdl):
             if pin in ('VDD','VSS'):nets.append(pin)
             elif pin in pins:nets.append(pins[pin].strip())
             else:
-                require(m.startswith('DFF') and pin in ('Q','QN'),m+'/'+pin)
+                # OpenROAD's clock-load instances deliberately leave their
+                # output floating. Give every physical output its own NC net.
+                unused_ff=m.startswith('DFF') and pin in ('Q','QN')
+                unused_load=(i.startswith('clkload') and
+                             ((m.startswith(('CLKBUF_','BUF_')) and pin=='Z') or
+                              (m.startswith('INV_') and pin=='ZN')))
+                require(unused_ff or unused_load,m+'/'+pin)
+                if unused_load:dummy_loads+=1
                 nets.append('NC_'+str(missing));missing+=1
         netlist.append('X'+i+' '+' '.join(nets)+' '+m)
     meta=js(p/'activity.json')
-    require(len(netlist)==1+meta['logic']+meta['regs'],'bad cell count')
+    require(len(netlist)==1+meta['logic']+meta['regs']+dummy_loads,'bad cell count')
+    if dummy_loads:
+        require(len(netlist)==1+js(p/'audit/mapped.json')['cells'],'mapped cell count')
     cdl.write_bytes(('\n'.join(netlist+['.ENDS meridian_soc',''])).encode())
 
 def check_deck(d):

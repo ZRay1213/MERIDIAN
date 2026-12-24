@@ -1,0 +1,48 @@
+OpenROAD e1af4a192d 
+Features included (+) or not (-): -GPU -GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+MERIDIAN LOAD 1798089895
+[INFO ODB-0227] LEF file: /work/tech.lef, created 22 layers, 27 vias
+[INFO ODB-0227] LEF file: /work/macro.mod.lef, created 135 library cells
+[INFO ODB-0127] Reading DEF file: /work/design.def
+[INFO ODB-0128] Design: meridian_soc
+[INFO ODB-0130]     Created 78 pins.
+[INFO ODB-0131]     Created 34269 components and 191271 component-terminals.
+[INFO ODB-0132]     Created 2 special nets and 68538 connections.
+[INFO ODB-0133]     Created 40567 nets and 122027 connections.
+[INFO ODB-0134] Finished DEF file: /work/design.def
+MERIDIAN GLOBAL_CONNECT 1798089944
+MERIDIAN CHECK_PLACEMENT} 1798089944
+ROUTED 1
+MERIDIAN FILL 1798089948
+MERIDIAN FILLER_PLACEMENT 1798089948
+[INFO DPL-0001] Placed 41003 filler instances.
+MERIDIAN GLOBAL_CONNECT 1798089949
+MERIDIAN CHECK_PLACEMENT} 1798089951
+MERIDIAN RCX 1798089954
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[WARNING RCX-0514] The ext_model_file option is deprecated. Use set_extraction_rules_file command instead.
+[INFO RCX-0435] Reading extraction model file /work/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation meridian_soc (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 171785 rc segments
+[INFO RCX-0439] Coupling Cap extraction meridian_soc ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 17% of 341605 wires extracted
+[INFO RCX-0442] 47% of 341605 wires extracted
+[INFO RCX-0442] 61% of 341605 wires extracted
+[INFO RCX-0442] 100% of 341605 wires extracted
+[INFO RCX-0045] Extract 40567 nets, 205538 rsegs, 205538 caps, 567563 ccs
+[INFO RCX-0443] 40567 nets finished
+MERIDIAN STA 1798090128
+Design area 66165 um^2 45% utilization.
+MERIDIAN CHECKS 1798090259
+worst slack min 0.085193
+tns min 0.000000
+worst slack max 1.941753
+tns max 0.000000
+Annotated 122103 pin activities.
+MERIDIAN EXPORT 1798090438
+MERIDIAN DONE 1798090445

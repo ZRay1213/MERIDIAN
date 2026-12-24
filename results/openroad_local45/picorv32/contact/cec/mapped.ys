@@ -1,0 +1,12 @@
+read_liberty -ignore_miss_func -ignore_miss_dir cells.lib
+read_verilog -sv mapped.v
+hierarchy -check -top soc
+proc
+flatten
+opt
+check -assert
+select -assert-none t:$*dff* t:$*latch* t:$mem*
+techmap
+opt
+aigmap
+write_aiger -symbols mapped.aig

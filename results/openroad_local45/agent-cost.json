@@ -1,0 +1,367 @@
+{
+  "source": "Command execution metadata from the 12 preceding Meridian session turn records, including 2 records without completion timestamps. Anonymous aggregates only. Durations overlap. Classes use command patterns plus manual review of long or failed calls. A repeat is identical command text in the same turn, not proof of waste.",
+  "turn_records": 12,
+  "without_completion": 2,
+  "all": {
+    "calls": 730,
+    "exec_ms": 98264578,
+    "failures": 40,
+    "failed_ms": 16478963,
+    "repeated": 21,
+    "repeated_ms": 418141,
+    "median_ms": 1947,
+    "p95_ms": 315498,
+    "max_ms": 13883212
+  },
+  "each": {
+    "status": {
+      "calls": 336,
+      "exec_ms": 1142137,
+      "failures": 13,
+      "failed_ms": 25334,
+      "repeated": 8,
+      "repeated_ms": 26746,
+      "median_ms": 1021,
+      "p95_ms": 6866,
+      "max_ms": 156946
+    },
+    "eda": {
+      "calls": 128,
+      "exec_ms": 49904764,
+      "failures": 2,
+      "failed_ms": 10071,
+      "repeated": 7,
+      "repeated_ms": 331959,
+      "median_ms": 7912,
+      "p95_ms": 1799035,
+      "max_ms": 12558713
+    },
+    "vcs": {
+      "calls": 23,
+      "exec_ms": 833955,
+      "failures": 1,
+      "failed_ms": 6211,
+      "repeated": 1,
+      "repeated_ms": 5730,
+      "median_ms": 7971,
+      "p95_ms": 222379,
+      "max_ms": 290057
+    },
+    "queued_eda": {
+      "calls": 8,
+      "exec_ms": 12122433,
+      "failures": 0,
+      "failed_ms": 0,
+      "repeated": 0,
+      "repeated_ms": 0,
+      "median_ms": 1151154,
+      "p95_ms": 2631070,
+      "max_ms": 2631070
+    },
+    "monitor": {
+      "calls": 12,
+      "exec_ms": 1647627,
+      "failures": 1,
+      "failed_ms": 243747,
+      "repeated": 0,
+      "repeated_ms": 0,
+      "median_ms": 79849,
+      "p95_ms": 315498,
+      "max_ms": 315498
+    },
+    "other": {
+      "calls": 213,
+      "exec_ms": 1447858,
+      "failures": 16,
+      "failed_ms": 61765,
+      "repeated": 5,
+      "repeated_ms": 53706,
+      "median_ms": 2155,
+      "p95_ms": 14140,
+      "max_ms": 335109
+    },
+    "invalid_guard": {
+      "calls": 1,
+      "exec_ms": 12704,
+      "failures": 1,
+      "failed_ms": 12704,
+      "repeated": 0,
+      "repeated_ms": 0,
+      "median_ms": 12704,
+      "p95_ms": 12704,
+      "max_ms": 12704
+    },
+    "route_reject": {
+      "calls": 1,
+      "exec_ms": 191819,
+      "failures": 1,
+      "failed_ms": 191819,
+      "repeated": 0,
+      "repeated_ms": 0,
+      "median_ms": 191819,
+      "p95_ms": 191819,
+      "max_ms": 191819
+    },
+    "layout_reject": {
+      "calls": 1,
+      "exec_ms": 15209,
+      "failures": 1,
+      "failed_ms": 15209,
+      "repeated": 0,
+      "repeated_ms": 0,
+      "median_ms": 15209,
+      "p95_ms": 15209,
+      "max_ms": 15209
+    },
+    "inventory": {
+      "calls": 1,
+      "exec_ms": 253407,
+      "failures": 1,
+      "failed_ms": 253407,
+      "repeated": 0,
+      "repeated_ms": 0,
+      "median_ms": 253407,
+      "p95_ms": 253407,
+      "max_ms": 253407
+    },
+    "install": {
+      "calls": 1,
+      "exec_ms": 1152713,
+      "failures": 1,
+      "failed_ms": 1152713,
+      "repeated": 0,
+      "repeated_ms": 0,
+      "median_ms": 1152713,
+      "p95_ms": 1152713,
+      "max_ms": 1152713
+    },
+    "formal_timeout": {
+      "calls": 1,
+      "exec_ms": 622771,
+      "failures": 1,
+      "failed_ms": 622771,
+      "repeated": 0,
+      "repeated_ms": 0,
+      "median_ms": 622771,
+      "p95_ms": 622771,
+      "max_ms": 622771
+    },
+    "keepawake": {
+      "calls": 3,
+      "exec_ms": 15033969,
+      "failures": 0,
+      "failed_ms": 0,
+      "repeated": 0,
+      "repeated_ms": 0,
+      "median_ms": 1560323,
+      "p95_ms": 12572762,
+      "max_ms": 12572762
+    },
+    "watch_then_post": {
+      "calls": 1,
+      "exec_ms": 13883212,
+      "failures": 1,
+      "failed_ms": 13883212,
+      "repeated": 0,
+      "repeated_ms": 0,
+      "median_ms": 13883212,
+      "p95_ms": 13883212,
+      "max_ms": 13883212
+    }
+  },
+  "v5_experiment_record": {
+    "all": {
+      "calls": 199,
+      "exec_ms": 32157855,
+      "failures": 10,
+      "failed_ms": 725809,
+      "repeated": 6,
+      "repeated_ms": 325903,
+      "median_ms": 2859,
+      "p95_ms": 1221943,
+      "max_ms": 2631070
+    },
+    "each": {
+      "queued_eda": {
+        "calls": 5,
+        "exec_ms": 9567956,
+        "failures": 0,
+        "failed_ms": 0,
+        "repeated": 0,
+        "repeated_ms": 0,
+        "median_ms": 2251281,
+        "p95_ms": 2631070,
+        "max_ms": 2631070
+      },
+      "eda": {
+        "calls": 47,
+        "exec_ms": 20091053,
+        "failures": 0,
+        "failed_ms": 0,
+        "repeated": 5,
+        "repeated_ms": 321888,
+        "median_ms": 70868,
+        "p95_ms": 1921936,
+        "max_ms": 2409514
+      },
+      "monitor": {
+        "calls": 11,
+        "exec_ms": 1567778,
+        "failures": 1,
+        "failed_ms": 243747,
+        "repeated": 0,
+        "repeated_ms": 0,
+        "median_ms": 110130,
+        "p95_ms": 315498,
+        "max_ms": 315498
+      },
+      "other": {
+        "calls": 49,
+        "exec_ms": 212729,
+        "failures": 2,
+        "failed_ms": 5350,
+        "repeated": 0,
+        "repeated_ms": 0,
+        "median_ms": 1810,
+        "p95_ms": 13801,
+        "max_ms": 61568
+      },
+      "status": {
+        "calls": 79,
+        "exec_ms": 196688,
+        "failures": 3,
+        "failed_ms": 3573,
+        "repeated": 1,
+        "repeated_ms": 4015,
+        "median_ms": 2193,
+        "p95_ms": 6866,
+        "max_ms": 11254
+      },
+      "vcs": {
+        "calls": 4,
+        "exec_ms": 48512,
+        "failures": 0,
+        "failed_ms": 0,
+        "repeated": 0,
+        "repeated_ms": 0,
+        "median_ms": 9698,
+        "p95_ms": 18500,
+        "max_ms": 18500
+      },
+      "invalid_guard": {
+        "calls": 1,
+        "exec_ms": 12704,
+        "failures": 1,
+        "failed_ms": 12704,
+        "repeated": 0,
+        "repeated_ms": 0,
+        "median_ms": 12704,
+        "p95_ms": 12704,
+        "max_ms": 12704
+      },
+      "route_reject": {
+        "calls": 1,
+        "exec_ms": 191819,
+        "failures": 1,
+        "failed_ms": 191819,
+        "repeated": 0,
+        "repeated_ms": 0,
+        "median_ms": 191819,
+        "p95_ms": 191819,
+        "max_ms": 191819
+      },
+      "layout_reject": {
+        "calls": 1,
+        "exec_ms": 15209,
+        "failures": 1,
+        "failed_ms": 15209,
+        "repeated": 0,
+        "repeated_ms": 0,
+        "median_ms": 15209,
+        "p95_ms": 15209,
+        "max_ms": 15209
+      },
+      "inventory": {
+        "calls": 1,
+        "exec_ms": 253407,
+        "failures": 1,
+        "failed_ms": 253407,
+        "repeated": 0,
+        "repeated_ms": 0,
+        "median_ms": 253407,
+        "p95_ms": 253407,
+        "max_ms": 253407
+      }
+    }
+  },
+  "closure_experiment_record": {
+    "all": {
+      "calls": 139,
+      "exec_ms": 7624761,
+      "failures": 8,
+      "failed_ms": 20482,
+      "repeated": 6,
+      "repeated_ms": 31590,
+      "median_ms": 2348,
+      "p95_ms": 214942,
+      "max_ms": 2075895
+    },
+    "each": {
+      "status": {
+        "calls": 64,
+        "exec_ms": 273941,
+        "failures": 3,
+        "failed_ms": 6490,
+        "repeated": 4,
+        "repeated_ms": 21519,
+        "median_ms": 1765,
+        "p95_ms": 9234,
+        "max_ms": 108061
+      },
+      "other": {
+        "calls": 39,
+        "exec_ms": 101422,
+        "failures": 3,
+        "failed_ms": 3921,
+        "repeated": 0,
+        "repeated_ms": 0,
+        "median_ms": 1324,
+        "p95_ms": 13169,
+        "max_ms": 15456
+      },
+      "eda": {
+        "calls": 33,
+        "exec_ms": 7075541,
+        "failures": 2,
+        "failed_ms": 10071,
+        "repeated": 2,
+        "repeated_ms": 10071,
+        "median_ms": 13381,
+        "p95_ms": 1556268,
+        "max_ms": 2075895
+      },
+      "vcs": {
+        "calls": 2,
+        "exec_ms": 94008,
+        "failures": 0,
+        "failed_ms": 0,
+        "repeated": 0,
+        "repeated_ms": 0,
+        "median_ms": 22165,
+        "p95_ms": 71843,
+        "max_ms": 71843
+      },
+      "monitor": {
+        "calls": 1,
+        "exec_ms": 79849,
+        "failures": 0,
+        "failed_ms": 0,
+        "repeated": 0,
+        "repeated_ms": 0,
+        "median_ms": 79849,
+        "p95_ms": 79849,
+        "max_ms": 79849
+      }
+    }
+  }
+}
