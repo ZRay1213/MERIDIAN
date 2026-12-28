@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "tasks": [
+    "tasks/train/tm1.json",
+    "tasks/train/tf1.json",
+    "tasks/holdout/m1.json",
+    "tasks/holdout/f1.json",
+    "tasks/holdout/c1.json",
+    "tasks/holdout/c2.json"
+  ],
+  "fixed_enumeration": {
+    "admitted": 18,
+    "total": 18
+  },
+  "split_proposal_and_audit": {
+    "admitted": 18,
+    "total": 18,
+    "audits": 6
+  },
+  "context_packet": {
+    "4096": {
+      "loaded_bytes": 4096,
+      "loaded_refs": 2
+    },
+    "8192": {
+      "loaded_bytes": 8192,
+      "loaded_refs": 2
+    },
+    "16384": {
+      "loaded_bytes": 16384,
+      "loaded_refs": 2
+    },
+    "24576": {
+      "loaded_bytes": 24576,
+      "loaded_refs": 4
+    }
+  },
+  "openroad_runs": 0,
+  "physical_ppa_claim": false,
+  "per_task": [
+    {
+      "task": "tasks/train/tm1.json",
+      "fixed_admitted": 3,
+      "split_admitted": 3,
+      "split_roles": [
+        "algorithm",
+        "schedule",
+        "backend"
+      ],
+      "audit_role": "critic"
+    },
+    {
+      "task": "tasks/train/tf1.json",
+      "fixed_admitted": 3,
+      "split_admitted": 3,
+      "split_roles": [
+        "algorithm",
+        "schedule",
+        "backend"
+      ],
+      "audit_role": "critic"
+    },
+    {
+      "task": "tasks/holdout/m1.json",
+      "fixed_admitted": 3,
+      "split_admitted": 3,
+      "split_roles": [
+        "algorithm",
+        "schedule",
+        "backend"
+      ],
+      "audit_role": "critic"
+    },
+    {
+      "task": "tasks/holdout/f1.json",
+      "fixed_admitted": 3,
+      "split_admitted": 3,
+      "split_roles": [
+        "algorithm",
+        "schedule",
+        "backend"
+      ],
+      "audit_role": "critic"
+    },
+    {
+      "task": "tasks/holdout/c1.json",
+      "fixed_admitted": 3,
+      "split_admitted": 3,
+      "split_roles": [
+        "algorithm",
+        "schedule",
+        "backend"
+      ],
+      "audit_role": "critic"
+    },
+    {
+      "task": "tasks/holdout/c2.json",
+      "fixed_admitted": 3,
+      "split_admitted": 3,
+      "split_roles": [
+        "algorithm",
+        "schedule",
+        "backend"
+      ],
+      "audit_role": "critic"
+    }
+  ]
+}

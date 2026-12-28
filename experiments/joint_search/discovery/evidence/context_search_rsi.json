@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "tasks": ["tm1", "tf1", "m1", "f1", "c1", "c2"],
+  "workloads": ["MatMul", "FIR", "Conv2D"],
+  "comparison": {
+    "fixed_enumeration": {
+      "candidate_slots_per_task": 4,
+      "admitted": 24,
+      "total": 24
+    },
+    "ucb_critic_as_candidate": {
+      "candidate_slots_per_task": 4,
+      "admitted": 18,
+      "total": 24,
+      "failure_reason": "critic consumed one proposal slot"
+    },
+    "ucb_split_proposal_and_audit": {
+      "candidate_slots_per_task": 3,
+      "admitted": 18,
+      "total": 18,
+      "audit_slots_per_task": 1,
+      "best_proxy_sum": 457.37,
+      "pareto_frontier_per_task": "1-2"
+    }
+  },
+  "proxy": {
+    "kind": "pre-P&R certificate proxy",
+    "components": ["node_count", "coefficient_terms", "depth", "output_width"],
+    "openroad_runs": 0,
+    "physical_ppa_claim": false
+  },
+  "conclusion": "Proposal and audit budgets must be separated. Critic reads existing candidates and evidence and does not generate a new spec."
+}
