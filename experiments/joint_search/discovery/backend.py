@@ -5,6 +5,8 @@ sys.path.insert(0,str(HERE.parent))
 from joint import *
 from fingerprint import fingerprint
 import bilinear,linear
+from typed_ir import TypedIR
+from bitvector import prove_bitvector
 CFG=read(HERE/'protocol.json')
 PDK=Path(os.environ.get('PDK',HERE.parent/'.runtime/platform')).resolve()
 def inputs(stage):return sorted((HERE/'tasks'/stage).glob('*.json'))
@@ -28,6 +30,9 @@ def run_one(base,key,spec):
     save(d/'spec.json',spec)
     try:
         rtl,manifest=generate(q,spec);save(d/'certificate.json',manifest)
+        TypedIR.from_task(q, spec).write(d/'typed_ir.json')
+        if isinstance(spec, dict):
+            save(d/'bitvector_proof.json', prove_bitvector(q, spec, manifest))
         (d/'dut.sv').write_text(rtl)
         pr=prove_rtl(q,rtl);save(d/'proof.json',pr)
         area=design(q,key,d,PDK,CFG['seed'],rtl)

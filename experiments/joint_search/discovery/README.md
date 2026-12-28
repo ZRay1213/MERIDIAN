@@ -80,3 +80,53 @@ python3 -B archive.py ../runs/live ../runs/live.zip
 ~~~
 
 最后的原语提取实验依赖本次 f1 和 c1 的共同获选程序，使用原始回复重放时可复核。新一轮模型若给出不同程序，提取会拒绝不满足条件的样例。
+
+## Typed IR and sequential equivalence
+
+The next validation layer is exposed through `seq_equiv.py`. It builds an explicit public-output
+Yosys miter from a reference `stencil` module and a candidate module. Both
+modules receive the same unconstrained `clk`, `rst`, `in_valid`, and signed
+`[7:0] pixel` streams. The miter compares `out_valid` and signed `result`
+while allowing internal state names and arithmetic graphs to differ.
+`sat -seq N -set-init-zero -set-def-inputs -prove ok 1 -verify` checks every
+input sequence of N steps from the reset state. A passing result is a bounded
+sequential proof. Unbounded equivalence still needs an inductive invariant for
+arbitrary frame lengths.
+
+```sh
+python3 -B test_seq_equiv.py
+./linux_smoke.sh
+python3 -B seq_equiv.py ref.sv candidate.sv --steps 12 --certificate seq.json
+```
+
+The smoke suite proves the baseline and folded FIR implementations equivalent,
+and rejects an arithmetic mutation and an `out_valid` timing mutation. The
+Linux entry point checks Python, Yosys, Icarus, VVP and Z3 before running the
+offline proofs and deployment replay. It does not run OpenROAD.
+
+## Typed IR and formal provenance
+
+`typed_ir.py` carries the numeric and stream contract with every new candidate. It records the workload shape, signed INT8 inputs, signed INT32 output, exact intermediate width bound, expression, schedule, protocol and preconditions. `backend.run_one` writes `typed_ir.json` before any synthesis attempt and runs `bitvector.py` for dictionary-based arithmetic candidates before OpenROAD.
+
+`bitvector.py` keeps the fast unbounded-integer identity proof and adds a fixed-width obligation. FIR and Conv2D node forms use exact signed interval bounds. MatMul transform and product certificates use their saved ranges, and the transformed coefficient matrix is checked against the identity matrix. A narrowed node, product or output is rejected before P&R. The range proof is complete for the declared linear and bilinear forms. It is separate from the sequential proof.
+
+`status.py` and `status_report.py` separate five stages
+
+- `raw-valid` means the model response satisfies the algebraic schema before compiler repair
+- `compiler-repaired` means the compiler found and replaced an invalid residual or completed a deterministic construction
+- `rtl-valid` means the generated RTL proof certificate is valid
+- `gate-valid` means gate-level regression and physical connectivity evidence are present
+- `ppa-win` means the feasible candidate beats its selected PPA reference
+
+The committed [status report](evidence/statuses.json) labels all 346 archived candidates. A single candidate can have both `compiler-repaired` and later `rtl-valid` or `gate-valid` set to true. The report therefore preserves model quality and implementation quality as separate facts.
+
+`seq_equiv.py` builds an explicit public-output miter for two `stencil` modules. Yosys SAT checks `out_valid` and the signed `result` for every unconstrained input sequence from a zero reset state. The default smoke depth is five cycles. The implementation is a bounded sequential proof. Unbounded equivalence still requires an inductive invariant for arbitrary frame lengths.
+
+```sh
+python3 -B -m unittest -v test_typed_ir_status.py test_bitvector.py
+python3 -B test_seq_equiv.py
+python3 -B status_report.py evidence evidence/statuses.json
+./linux_smoke.sh
+```
+
+`linux_smoke.sh` checks the Linux-available command names and runs the offline proof suite. The current successful run was executed on macOS with the same Python, Yosys, Icarus, VVP and Z3 command interfaces. `.github/workflows/formal-linux.yml` repeats it on an Ubuntu runner after the next push. A Linux kernel run remains to be performed by that runner. OpenROAD P&R is intentionally outside this offline smoke.
