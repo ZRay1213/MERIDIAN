@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "host": "macOS Darwin arm64",
+  "linux_claim": false,
+  "projects": [
+    {"name": "OpenROAD-flow-scripts", "commit": "2a86cf5bcbc6a0161dcda6ec0f0cb5d55ad8714c", "test": "make -n DESIGN_CONFIG=./designs/nangate45/gcd/config.mk synth", "status": "passed", "scope": "make graph and config parse"},
+    {"name": "OpenLane 2", "commit": "a7b0e6dba75ee7e891ff3d7824b29473d9cad289", "test": "python3 -m compileall -q openlane", "status": "passed", "scope": "Python source compile"},
+    {"name": "OpenTitan", "commit": "92acf52cc985417cec106a9d654bfb3d0deaffd2", "test": "python3 -m compileall -q util hw", "status": "passed", "scope": "Python utility and hardware script compile"},
+    {"name": "Chipyard", "commit": "a7946ede9bd625204435715dc40c750e2f8a251f", "test": "git diff --check", "status": "passed", "scope": "source integrity only"},
+    {"name": "CVA6", "commit": "bc70d82da186048a64b95060fb22f388895a2909", "test": "python3 -m compileall -q core util", "status": "passed", "scope": "Python flow source compile"},
+    {"name": "LiteX", "commit": "71ac211488fbd5edb8a544b5992269db70602b90", "test": "python3 -m compileall -q litex; python3 litex_setup.py --help", "status": "passed", "scope": "Python source and setup CLI"}
+  ],
+  "blocked_commands": [
+    {"project": "OpenLane 2", "command": "python3 -m openlane --version", "reason": "missing cloup in current environment"},
+    {"project": "OpenTitan", "command": "make_new_dif.py --help", "reason": "missing hjson in current environment"}
+  ],
+  "notes": [
+    "No complete OpenROAD or OpenLane run was executed on this macOS host.",
+    "Use the Ubuntu workflow for real Linux validation.",
+    "P&R candidates should be deduplicated and Pareto-filtered before backend execution."
+  ]
+}

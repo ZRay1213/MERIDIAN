@@ -127,3 +127,9 @@ class SearchScheduler:
 
     def snapshot(self) -> dict[str, list[float]]:
         return {role: list(values) for role, values in self.observations.items()}
+
+    def best_role(self) -> str | None:
+        observed = {role: values for role, values in self.observations.items() if values and role in CANDIDATE_ROLES}
+        if not observed:
+            return None
+        return max(observed, key=lambda role: (sum(observed[role]) / len(observed[role]), -CANDIDATE_ROLES.index(role)))

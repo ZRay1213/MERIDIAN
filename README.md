@@ -4,7 +4,7 @@ Meridian studies whether a workload, an executable memory model and a partial ha
 
 本实验从有符号 INT8 的 dot、matmul、conv2d 和 FIR 任务出发，生成程序镜像、内存契约、监视器及计算与存储联合 RTL。在同一批镜像上检查 PicoRV32、乘法器、AXI、两项 FIFO 和 512 B 存储的实际程序输出。物理实现使用原生 OpenROAD、Nangate45、OpenRCX、OpenSTA 和 KLayout。
 
-[实验报告](docs/Meridian-ASIC.pdf) · [测量表](docs/Meridian-ASIC-Results.csv) · [复现说明](docs/reproduction.md) · [端到端流程](docs/end-to-end.md) · [Signoff 状态](docs/signoff-status.md) · [实验记录](results/)
+[实验报告](docs/Meridian-ASIC.pdf) · [测量表](docs/Meridian-ASIC-Results.csv) · [复现说明](docs/reproduction.md) · [端到端流程](docs/end-to-end.md) · [开源芯片项目矩阵](docs/open-source-chip-design-matrix.md) · [Signoff 状态](docs/signoff-status.md) · [实验记录](results/)
 
 ## LLM 提案、形式验证和后端反馈
 

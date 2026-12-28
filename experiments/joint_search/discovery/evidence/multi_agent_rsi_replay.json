@@ -1,0 +1,1159 @@
+{
+  "schema": 1,
+  "scope": "chip-design pre-P&R admission and context/search orchestration",
+  "tasks": [
+    "tasks/train/tm1.json",
+    "tasks/train/tf1.json",
+    "tasks/holdout/m1.json",
+    "tasks/holdout/f1.json",
+    "tasks/holdout/c1.json",
+    "tasks/holdout/c2.json"
+  ],
+  "generations": 2,
+  "openroad_runs": 0,
+  "physical_ppa_claim": false,
+  "summary": {
+    "single-agent": {
+      "runs": 12,
+      "raw_valid": 36,
+      "candidates": 36,
+      "unique_rtl": 21,
+      "known_invalid_audits": 12,
+      "wall_seconds": 1.313322,
+      "context_bytes": 288000,
+      "max_agent_context_bytes": 24000,
+      "mean_proxy": 2.124556
+    },
+    "multi-agent": {
+      "runs": 12,
+      "raw_valid": 36,
+      "candidates": 36,
+      "unique_rtl": 21,
+      "known_invalid_audits": 12,
+      "wall_seconds": 1.922062,
+      "context_bytes": 288000,
+      "max_agent_context_bytes": 8000,
+      "mean_proxy": 2.124556
+    }
+  },
+  "rsi": {
+    "single_policy": "one context, serial proposals, independent critic call",
+    "multi_policy": "role-isolated contexts, parallel proposals, independent critic call",
+    "multi_policy_update": "generation 1 selects a role with the best measured structural proxy and changes that role's proposal seed",
+    "scheduler_state": {
+      "algorithm": [
+        0.0,
+        -3.0269999999999997,
+        0.0,
+        -3.0,
+        0.0,
+        -3.0269999999999997,
+        0.0,
+        -1.0,
+        0.0,
+        -1.0,
+        0.0,
+        -1.0,
+        0.0,
+        -3.0269999999999997,
+        0.0,
+        -3.0,
+        0.0,
+        -3.0269999999999997,
+        0.0,
+        -1.0,
+        0.0,
+        -1.0,
+        0.0,
+        -1.0
+      ],
+      "schedule": [
+        0.0,
+        -3.0469999999999997,
+        0.0,
+        -4.0,
+        0.0,
+        -3.0469999999999997,
+        0.0,
+        -1.0,
+        0.0,
+        -1.0,
+        0.0,
+        -1.0,
+        0.0,
+        -3.0469999999999997,
+        0.0,
+        -4.0,
+        0.0,
+        -3.0469999999999997,
+        0.0,
+        -1.0,
+        0.0,
+        -1.0,
+        0.0,
+        -1.0
+      ],
+      "backend": [
+        0.0,
+        -3.0469999999999997,
+        0.0,
+        -4.0,
+        0.0,
+        -3.0469999999999997,
+        0.0,
+        -1.0,
+        0.0,
+        -1.0,
+        0.0,
+        -1.0,
+        0.0,
+        -3.0469999999999997,
+        0.0,
+        -4.0,
+        0.0,
+        -3.0469999999999997,
+        0.0,
+        -1.0,
+        0.0,
+        -1.0,
+        0.0,
+        -1.0
+      ],
+      "critic": []
+    }
+  },
+  "runs": [
+    {
+      "mode": "single-agent",
+      "generation": 0,
+      "records": [
+        {
+          "role": "algorithm",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0269999999999997,
+          "rtl_sha256": "1ca5a07c9d9968a599934f76a15a88bd4d57f877dfa0adc8f532792a2e29f353",
+          "seconds": 0.07729,
+          "error": null
+        },
+        {
+          "role": "schedule",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0469999999999997,
+          "rtl_sha256": "f9867fb24cbc4e624f5e96a1a7127a2d63add4c45d9dcaa1f85f5f81540fcfd8",
+          "seconds": 0.030357,
+          "error": null
+        },
+        {
+          "role": "backend",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0469999999999997,
+          "rtl_sha256": "f530e9e5d8e07cae798558c521fc874c84113beb8cd725547cd6862bf9eca1a2",
+          "seconds": 0.032141,
+          "error": null
+        }
+      ],
+      "audit": {
+        "rejects_known_invalid": true,
+        "seconds": 5.7e-05
+      },
+      "context_bytes": 24000,
+      "max_agent_context_bytes": 24000,
+      "wall_seconds": 0.140158
+    },
+    {
+      "mode": "single-agent",
+      "generation": 0,
+      "records": [
+        {
+          "role": "algorithm",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0,
+          "rtl_sha256": "54ffa82c7a7e6145061d2342f2cd9dc314170454dbd8875605b66e96f6aaed58",
+          "seconds": 0.043872,
+          "error": null
+        },
+        {
+          "role": "schedule",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 4.0,
+          "rtl_sha256": "002fe4964524211d8216b1962fbd5967f9dcc9f459c4b01e640cf5ba482d7a9a",
+          "seconds": 0.044752,
+          "error": null
+        },
+        {
+          "role": "backend",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 4.0,
+          "rtl_sha256": "69f2b95518f8e29f9b06acfcafb2ed019820401b4deea1d57ff8cb8e454b4fcd",
+          "seconds": 0.046925,
+          "error": null
+        }
+      ],
+      "audit": {
+        "rejects_known_invalid": true,
+        "seconds": 8.9e-05
+      },
+      "context_bytes": 24000,
+      "max_agent_context_bytes": 24000,
+      "wall_seconds": 0.136137
+    },
+    {
+      "mode": "single-agent",
+      "generation": 0,
+      "records": [
+        {
+          "role": "algorithm",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0269999999999997,
+          "rtl_sha256": "5c9e16b13d41e8e0a7161ca5e80e6ba830cdc244776c630cacf184c91d7da968",
+          "seconds": 0.03327,
+          "error": null
+        },
+        {
+          "role": "schedule",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0469999999999997,
+          "rtl_sha256": "01af10eeb575ff14f4482d987bb8192c9aa8c110b0e75affc3583661a9b07d64",
+          "seconds": 0.037344,
+          "error": null
+        },
+        {
+          "role": "backend",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0469999999999997,
+          "rtl_sha256": "0e44b15607035429f3e8bf8f1a6644016dfca18295c705316d91bddef638448b",
+          "seconds": 0.035638,
+          "error": null
+        }
+      ],
+      "audit": {
+        "rejects_known_invalid": true,
+        "seconds": 5.1e-05
+      },
+      "context_bytes": 24000,
+      "max_agent_context_bytes": 24000,
+      "wall_seconds": 0.106576
+    },
+    {
+      "mode": "single-agent",
+      "generation": 0,
+      "records": [
+        {
+          "role": "algorithm",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "1d3d3ce3b137ecd3bfb6b1a3cb08d5d1b84b5f64cce89c6c9db1d5ace0c74e56",
+          "seconds": 0.02536,
+          "error": null
+        },
+        {
+          "role": "schedule",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "1d3d3ce3b137ecd3bfb6b1a3cb08d5d1b84b5f64cce89c6c9db1d5ace0c74e56",
+          "seconds": 0.026553,
+          "error": null
+        },
+        {
+          "role": "backend",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "4d0196a35cd7de6b77219ebd0aca98650caaef48a6ef6f3e0b2f822688a8befa",
+          "seconds": 0.026688,
+          "error": null
+        }
+      ],
+      "audit": {
+        "rejects_known_invalid": true,
+        "seconds": 8.6e-05
+      },
+      "context_bytes": 24000,
+      "max_agent_context_bytes": 24000,
+      "wall_seconds": 0.07913
+    },
+    {
+      "mode": "single-agent",
+      "generation": 0,
+      "records": [
+        {
+          "role": "algorithm",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "aa1d92e443bdf7aa2762cbdc530c04d2339ef36c453d546ff4806fa697c6bcc1",
+          "seconds": 0.028209,
+          "error": null
+        },
+        {
+          "role": "schedule",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "aa1d92e443bdf7aa2762cbdc530c04d2339ef36c453d546ff4806fa697c6bcc1",
+          "seconds": 0.027598,
+          "error": null
+        },
+        {
+          "role": "backend",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "c718bf9a0d3f8756a4b43bde9a5613374a79fdd0d54ef17b0f916854fee9cf16",
+          "seconds": 0.028205,
+          "error": null
+        }
+      ],
+      "audit": {
+        "rejects_known_invalid": true,
+        "seconds": 8e-05
+      },
+      "context_bytes": 24000,
+      "max_agent_context_bytes": 24000,
+      "wall_seconds": 0.084512
+    },
+    {
+      "mode": "single-agent",
+      "generation": 0,
+      "records": [
+        {
+          "role": "algorithm",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "85507037ae03513f93ea21bb32212b3bd36ee004f8a6ed83f8dd4b980b54fad7",
+          "seconds": 0.048966,
+          "error": null
+        },
+        {
+          "role": "schedule",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "85507037ae03513f93ea21bb32212b3bd36ee004f8a6ed83f8dd4b980b54fad7",
+          "seconds": 0.046698,
+          "error": null
+        },
+        {
+          "role": "backend",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "6928cf8137146b87047ab43be267be020f5e1cb0efade62f10d55867203e5418",
+          "seconds": 0.049651,
+          "error": null
+        }
+      ],
+      "audit": {
+        "rejects_known_invalid": true,
+        "seconds": 8e-05
+      },
+      "context_bytes": 24000,
+      "max_agent_context_bytes": 24000,
+      "wall_seconds": 0.145877
+    },
+    {
+      "mode": "single-agent",
+      "generation": 1,
+      "records": [
+        {
+          "role": "algorithm",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0269999999999997,
+          "rtl_sha256": "1ca5a07c9d9968a599934f76a15a88bd4d57f877dfa0adc8f532792a2e29f353",
+          "seconds": 0.026822,
+          "error": null
+        },
+        {
+          "role": "schedule",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0469999999999997,
+          "rtl_sha256": "13c2a2a3f4a69956309a566edbc2e9f6f5884523827bc12ada719ca1b90f0a5a",
+          "seconds": 0.029854,
+          "error": null
+        },
+        {
+          "role": "backend",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0469999999999997,
+          "rtl_sha256": "b3dbe05de8913023f8e07bd58e58b371c0b9e592faed4d65a7786c1797fc79f3",
+          "seconds": 0.030171,
+          "error": null
+        }
+      ],
+      "audit": {
+        "rejects_known_invalid": true,
+        "seconds": 5.5e-05
+      },
+      "context_bytes": 24000,
+      "max_agent_context_bytes": 24000,
+      "wall_seconds": 0.087189
+    },
+    {
+      "mode": "single-agent",
+      "generation": 1,
+      "records": [
+        {
+          "role": "algorithm",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0,
+          "rtl_sha256": "54ffa82c7a7e6145061d2342f2cd9dc314170454dbd8875605b66e96f6aaed58",
+          "seconds": 0.043369,
+          "error": null
+        },
+        {
+          "role": "schedule",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 4.0,
+          "rtl_sha256": "fe37601aa1d30179a236d1b697b2e444d1b9a40dd7f8c3970c6eb9b5baf8b5c8",
+          "seconds": 0.044327,
+          "error": null
+        },
+        {
+          "role": "backend",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 4.0,
+          "rtl_sha256": "aa0e78631d9700b8c4b757e6b744903fd8feec5069984e92e21cb4da031533ba",
+          "seconds": 0.045392,
+          "error": null
+        }
+      ],
+      "audit": {
+        "rejects_known_invalid": true,
+        "seconds": 8.9e-05
+      },
+      "context_bytes": 24000,
+      "max_agent_context_bytes": 24000,
+      "wall_seconds": 0.133668
+    },
+    {
+      "mode": "single-agent",
+      "generation": 1,
+      "records": [
+        {
+          "role": "algorithm",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0269999999999997,
+          "rtl_sha256": "5c9e16b13d41e8e0a7161ca5e80e6ba830cdc244776c630cacf184c91d7da968",
+          "seconds": 0.032956,
+          "error": null
+        },
+        {
+          "role": "schedule",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0469999999999997,
+          "rtl_sha256": "979de6ba5240c218b1a985d9c5112f4ef051a0235bec85a634a7e47cfee4b984",
+          "seconds": 0.033698,
+          "error": null
+        },
+        {
+          "role": "backend",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0469999999999997,
+          "rtl_sha256": "ef7171c2295888584c44919c66e1af172f931fa5fe88eb744d75025ebdfcab89",
+          "seconds": 0.035494,
+          "error": null
+        }
+      ],
+      "audit": {
+        "rejects_known_invalid": true,
+        "seconds": 5.3e-05
+      },
+      "context_bytes": 24000,
+      "max_agent_context_bytes": 24000,
+      "wall_seconds": 0.102498
+    },
+    {
+      "mode": "single-agent",
+      "generation": 1,
+      "records": [
+        {
+          "role": "algorithm",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "1d3d3ce3b137ecd3bfb6b1a3cb08d5d1b84b5f64cce89c6c9db1d5ace0c74e56",
+          "seconds": 0.025873,
+          "error": null
+        },
+        {
+          "role": "schedule",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "4d0196a35cd7de6b77219ebd0aca98650caaef48a6ef6f3e0b2f822688a8befa",
+          "seconds": 0.025946,
+          "error": null
+        },
+        {
+          "role": "backend",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "4d0196a35cd7de6b77219ebd0aca98650caaef48a6ef6f3e0b2f822688a8befa",
+          "seconds": 0.025802,
+          "error": null
+        }
+      ],
+      "audit": {
+        "rejects_known_invalid": true,
+        "seconds": 7.8e-05
+      },
+      "context_bytes": 24000,
+      "max_agent_context_bytes": 24000,
+      "wall_seconds": 0.078164
+    },
+    {
+      "mode": "single-agent",
+      "generation": 1,
+      "records": [
+        {
+          "role": "algorithm",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "aa1d92e443bdf7aa2762cbdc530c04d2339ef36c453d546ff4806fa697c6bcc1",
+          "seconds": 0.028099,
+          "error": null
+        },
+        {
+          "role": "schedule",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "c718bf9a0d3f8756a4b43bde9a5613374a79fdd0d54ef17b0f916854fee9cf16",
+          "seconds": 0.028659,
+          "error": null
+        },
+        {
+          "role": "backend",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "c718bf9a0d3f8756a4b43bde9a5613374a79fdd0d54ef17b0f916854fee9cf16",
+          "seconds": 0.027431,
+          "error": null
+        }
+      ],
+      "audit": {
+        "rejects_known_invalid": true,
+        "seconds": 8.7e-05
+      },
+      "context_bytes": 24000,
+      "max_agent_context_bytes": 24000,
+      "wall_seconds": 0.084737
+    },
+    {
+      "mode": "single-agent",
+      "generation": 1,
+      "records": [
+        {
+          "role": "algorithm",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "85507037ae03513f93ea21bb32212b3bd36ee004f8a6ed83f8dd4b980b54fad7",
+          "seconds": 0.042264,
+          "error": null
+        },
+        {
+          "role": "schedule",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "6928cf8137146b87047ab43be267be020f5e1cb0efade62f10d55867203e5418",
+          "seconds": 0.046043,
+          "error": null
+        },
+        {
+          "role": "backend",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "6928cf8137146b87047ab43be267be020f5e1cb0efade62f10d55867203e5418",
+          "seconds": 0.045676,
+          "error": null
+        }
+      ],
+      "audit": {
+        "rejects_known_invalid": true,
+        "seconds": 0.0001
+      },
+      "context_bytes": 24000,
+      "max_agent_context_bytes": 24000,
+      "wall_seconds": 0.134676
+    },
+    {
+      "mode": "multi-agent",
+      "generation": 0,
+      "records": [
+        {
+          "role": "algorithm",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0269999999999997,
+          "rtl_sha256": "1ca5a07c9d9968a599934f76a15a88bd4d57f877dfa0adc8f532792a2e29f353",
+          "seconds": 0.033271,
+          "error": null
+        },
+        {
+          "role": "schedule",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0469999999999997,
+          "rtl_sha256": "f9867fb24cbc4e624f5e96a1a7127a2d63add4c45d9dcaa1f85f5f81540fcfd8",
+          "seconds": 0.035914,
+          "error": null
+        },
+        {
+          "role": "backend",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0469999999999997,
+          "rtl_sha256": "f530e9e5d8e07cae798558c521fc874c84113beb8cd725547cd6862bf9eca1a2",
+          "seconds": 0.034061,
+          "error": null
+        }
+      ],
+      "audit": {
+        "rejects_known_invalid": true,
+        "seconds": 9.8e-05
+      },
+      "role_order": [
+        "algorithm",
+        "schedule",
+        "backend"
+      ],
+      "policy_focus": null,
+      "context_bytes": 24000,
+      "max_agent_context_bytes": 8000,
+      "wall_seconds": 0.161298
+    },
+    {
+      "mode": "multi-agent",
+      "generation": 0,
+      "records": [
+        {
+          "role": "algorithm",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0,
+          "rtl_sha256": "54ffa82c7a7e6145061d2342f2cd9dc314170454dbd8875605b66e96f6aaed58",
+          "seconds": 0.050523,
+          "error": null
+        },
+        {
+          "role": "schedule",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 4.0,
+          "rtl_sha256": "002fe4964524211d8216b1962fbd5967f9dcc9f459c4b01e640cf5ba482d7a9a",
+          "seconds": 0.050894,
+          "error": null
+        },
+        {
+          "role": "backend",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 4.0,
+          "rtl_sha256": "69f2b95518f8e29f9b06acfcafb2ed019820401b4deea1d57ff8cb8e454b4fcd",
+          "seconds": 0.053888,
+          "error": null
+        }
+      ],
+      "audit": {
+        "rejects_known_invalid": true,
+        "seconds": 0.000133
+      },
+      "role_order": [
+        "algorithm",
+        "schedule",
+        "backend"
+      ],
+      "policy_focus": null,
+      "context_bytes": 24000,
+      "max_agent_context_bytes": 8000,
+      "wall_seconds": 0.173512
+    },
+    {
+      "mode": "multi-agent",
+      "generation": 0,
+      "records": [
+        {
+          "role": "algorithm",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0269999999999997,
+          "rtl_sha256": "5c9e16b13d41e8e0a7161ca5e80e6ba830cdc244776c630cacf184c91d7da968",
+          "seconds": 0.039015,
+          "error": null
+        },
+        {
+          "role": "schedule",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0469999999999997,
+          "rtl_sha256": "01af10eeb575ff14f4482d987bb8192c9aa8c110b0e75affc3583661a9b07d64",
+          "seconds": 0.041931,
+          "error": null
+        },
+        {
+          "role": "backend",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0469999999999997,
+          "rtl_sha256": "0e44b15607035429f3e8bf8f1a6644016dfca18295c705316d91bddef638448b",
+          "seconds": 0.040226,
+          "error": null
+        }
+      ],
+      "audit": {
+        "rejects_known_invalid": true,
+        "seconds": 8.1e-05
+      },
+      "role_order": [
+        "algorithm",
+        "schedule",
+        "backend"
+      ],
+      "policy_focus": null,
+      "context_bytes": 24000,
+      "max_agent_context_bytes": 8000,
+      "wall_seconds": 0.156569
+    },
+    {
+      "mode": "multi-agent",
+      "generation": 0,
+      "records": [
+        {
+          "role": "algorithm",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "1d3d3ce3b137ecd3bfb6b1a3cb08d5d1b84b5f64cce89c6c9db1d5ace0c74e56",
+          "seconds": 0.032237,
+          "error": null
+        },
+        {
+          "role": "schedule",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "1d3d3ce3b137ecd3bfb6b1a3cb08d5d1b84b5f64cce89c6c9db1d5ace0c74e56",
+          "seconds": 0.032166,
+          "error": null
+        },
+        {
+          "role": "backend",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "4d0196a35cd7de6b77219ebd0aca98650caaef48a6ef6f3e0b2f822688a8befa",
+          "seconds": 0.032403,
+          "error": null
+        }
+      ],
+      "audit": {
+        "rejects_known_invalid": true,
+        "seconds": 0.000128
+      },
+      "role_order": [
+        "algorithm",
+        "schedule",
+        "backend"
+      ],
+      "policy_focus": null,
+      "context_bytes": 24000,
+      "max_agent_context_bytes": 8000,
+      "wall_seconds": 0.154115
+    },
+    {
+      "mode": "multi-agent",
+      "generation": 0,
+      "records": [
+        {
+          "role": "algorithm",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "aa1d92e443bdf7aa2762cbdc530c04d2339ef36c453d546ff4806fa697c6bcc1",
+          "seconds": 0.036435,
+          "error": null
+        },
+        {
+          "role": "schedule",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "aa1d92e443bdf7aa2762cbdc530c04d2339ef36c453d546ff4806fa697c6bcc1",
+          "seconds": 0.03655,
+          "error": null
+        },
+        {
+          "role": "backend",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "c718bf9a0d3f8756a4b43bde9a5613374a79fdd0d54ef17b0f916854fee9cf16",
+          "seconds": 0.036056,
+          "error": null
+        }
+      ],
+      "audit": {
+        "rejects_known_invalid": true,
+        "seconds": 0.000181
+      },
+      "role_order": [
+        "algorithm",
+        "schedule",
+        "backend"
+      ],
+      "policy_focus": null,
+      "context_bytes": 24000,
+      "max_agent_context_bytes": 8000,
+      "wall_seconds": 0.168541
+    },
+    {
+      "mode": "multi-agent",
+      "generation": 0,
+      "records": [
+        {
+          "role": "algorithm",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "85507037ae03513f93ea21bb32212b3bd36ee004f8a6ed83f8dd4b980b54fad7",
+          "seconds": 0.048711,
+          "error": null
+        },
+        {
+          "role": "schedule",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "85507037ae03513f93ea21bb32212b3bd36ee004f8a6ed83f8dd4b980b54fad7",
+          "seconds": 0.048517,
+          "error": null
+        },
+        {
+          "role": "backend",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "6928cf8137146b87047ab43be267be020f5e1cb0efade62f10d55867203e5418",
+          "seconds": 0.048891,
+          "error": null
+        }
+      ],
+      "audit": {
+        "rejects_known_invalid": true,
+        "seconds": 0.00013
+      },
+      "role_order": [
+        "algorithm",
+        "schedule",
+        "backend"
+      ],
+      "policy_focus": null,
+      "context_bytes": 24000,
+      "max_agent_context_bytes": 8000,
+      "wall_seconds": 0.166416
+    },
+    {
+      "mode": "multi-agent",
+      "generation": 1,
+      "records": [
+        {
+          "role": "algorithm",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0269999999999997,
+          "rtl_sha256": "1ca5a07c9d9968a599934f76a15a88bd4d57f877dfa0adc8f532792a2e29f353",
+          "seconds": 0.033749,
+          "error": null
+        },
+        {
+          "role": "schedule",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0469999999999997,
+          "rtl_sha256": "13c2a2a3f4a69956309a566edbc2e9f6f5884523827bc12ada719ca1b90f0a5a",
+          "seconds": 0.03514,
+          "error": null
+        },
+        {
+          "role": "backend",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0469999999999997,
+          "rtl_sha256": "b3dbe05de8913023f8e07bd58e58b371c0b9e592faed4d65a7786c1797fc79f3",
+          "seconds": 0.035137,
+          "error": null
+        }
+      ],
+      "audit": {
+        "rejects_known_invalid": true,
+        "seconds": 9.1e-05
+      },
+      "role_order": [
+        "algorithm",
+        "schedule",
+        "backend"
+      ],
+      "policy_focus": "algorithm",
+      "context_bytes": 24000,
+      "max_agent_context_bytes": 8000,
+      "wall_seconds": 0.151084
+    },
+    {
+      "mode": "multi-agent",
+      "generation": 1,
+      "records": [
+        {
+          "role": "algorithm",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0,
+          "rtl_sha256": "54ffa82c7a7e6145061d2342f2cd9dc314170454dbd8875605b66e96f6aaed58",
+          "seconds": 0.050857,
+          "error": null
+        },
+        {
+          "role": "schedule",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 4.0,
+          "rtl_sha256": "fe37601aa1d30179a236d1b697b2e444d1b9a40dd7f8c3970c6eb9b5baf8b5c8",
+          "seconds": 0.050726,
+          "error": null
+        },
+        {
+          "role": "backend",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 4.0,
+          "rtl_sha256": "aa0e78631d9700b8c4b757e6b744903fd8feec5069984e92e21cb4da031533ba",
+          "seconds": 0.05234,
+          "error": null
+        }
+      ],
+      "audit": {
+        "rejects_known_invalid": true,
+        "seconds": 0.000139
+      },
+      "role_order": [
+        "algorithm",
+        "schedule",
+        "backend"
+      ],
+      "policy_focus": "algorithm",
+      "context_bytes": 24000,
+      "max_agent_context_bytes": 8000,
+      "wall_seconds": 0.16808
+    },
+    {
+      "mode": "multi-agent",
+      "generation": 1,
+      "records": [
+        {
+          "role": "algorithm",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0269999999999997,
+          "rtl_sha256": "5c9e16b13d41e8e0a7161ca5e80e6ba830cdc244776c630cacf184c91d7da968",
+          "seconds": 0.038349,
+          "error": null
+        },
+        {
+          "role": "schedule",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0469999999999997,
+          "rtl_sha256": "979de6ba5240c218b1a985d9c5112f4ef051a0235bec85a634a7e47cfee4b984",
+          "seconds": 0.039223,
+          "error": null
+        },
+        {
+          "role": "backend",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 3.0469999999999997,
+          "rtl_sha256": "ef7171c2295888584c44919c66e1af172f931fa5fe88eb744d75025ebdfcab89",
+          "seconds": 0.038555,
+          "error": null
+        }
+      ],
+      "audit": {
+        "rejects_known_invalid": true,
+        "seconds": 0.000123
+      },
+      "role_order": [
+        "algorithm",
+        "schedule",
+        "backend"
+      ],
+      "policy_focus": "algorithm",
+      "context_bytes": 24000,
+      "max_agent_context_bytes": 8000,
+      "wall_seconds": 0.159492
+    },
+    {
+      "mode": "multi-agent",
+      "generation": 1,
+      "records": [
+        {
+          "role": "algorithm",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "1d3d3ce3b137ecd3bfb6b1a3cb08d5d1b84b5f64cce89c6c9db1d5ace0c74e56",
+          "seconds": 0.029719,
+          "error": null
+        },
+        {
+          "role": "schedule",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "4d0196a35cd7de6b77219ebd0aca98650caaef48a6ef6f3e0b2f822688a8befa",
+          "seconds": 0.030113,
+          "error": null
+        },
+        {
+          "role": "backend",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "4d0196a35cd7de6b77219ebd0aca98650caaef48a6ef6f3e0b2f822688a8befa",
+          "seconds": 0.029326,
+          "error": null
+        }
+      ],
+      "audit": {
+        "rejects_known_invalid": true,
+        "seconds": 0.000124
+      },
+      "role_order": [
+        "algorithm",
+        "schedule",
+        "backend"
+      ],
+      "policy_focus": "algorithm",
+      "context_bytes": 24000,
+      "max_agent_context_bytes": 8000,
+      "wall_seconds": 0.147983
+    },
+    {
+      "mode": "multi-agent",
+      "generation": 1,
+      "records": [
+        {
+          "role": "algorithm",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "aa1d92e443bdf7aa2762cbdc530c04d2339ef36c453d546ff4806fa697c6bcc1",
+          "seconds": 0.0328,
+          "error": null
+        },
+        {
+          "role": "schedule",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "c718bf9a0d3f8756a4b43bde9a5613374a79fdd0d54ef17b0f916854fee9cf16",
+          "seconds": 0.033342,
+          "error": null
+        },
+        {
+          "role": "backend",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "c718bf9a0d3f8756a4b43bde9a5613374a79fdd0d54ef17b0f916854fee9cf16",
+          "seconds": 0.032788,
+          "error": null
+        }
+      ],
+      "audit": {
+        "rejects_known_invalid": true,
+        "seconds": 0.00012
+      },
+      "role_order": [
+        "algorithm",
+        "schedule",
+        "backend"
+      ],
+      "policy_focus": "algorithm",
+      "context_bytes": 24000,
+      "max_agent_context_bytes": 8000,
+      "wall_seconds": 0.149443
+    },
+    {
+      "mode": "multi-agent",
+      "generation": 1,
+      "records": [
+        {
+          "role": "algorithm",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "85507037ae03513f93ea21bb32212b3bd36ee004f8a6ed83f8dd4b980b54fad7",
+          "seconds": 0.047798,
+          "error": null
+        },
+        {
+          "role": "schedule",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "6928cf8137146b87047ab43be267be020f5e1cb0efade62f10d55867203e5418",
+          "seconds": 0.049099,
+          "error": null
+        },
+        {
+          "role": "backend",
+          "raw_valid": true,
+          "compiler_repaired": false,
+          "proxy": 1.0,
+          "rtl_sha256": "6928cf8137146b87047ab43be267be020f5e1cb0efade62f10d55867203e5418",
+          "seconds": 0.047066,
+          "error": null
+        }
+      ],
+      "audit": {
+        "rejects_known_invalid": true,
+        "seconds": 0.000132
+      },
+      "role_order": [
+        "algorithm",
+        "schedule",
+        "backend"
+      ],
+      "policy_focus": "algorithm",
+      "context_bytes": 24000,
+      "max_agent_context_bytes": 8000,
+      "wall_seconds": 0.165529
+    }
+  ]
+}
