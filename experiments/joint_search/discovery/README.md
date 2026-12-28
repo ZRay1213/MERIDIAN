@@ -129,4 +129,4 @@ python3 -B status_report.py evidence evidence/statuses.json
 ./linux_smoke.sh
 ```
 
-`linux_smoke.sh` checks the Linux-available command names and runs the offline proof suite. The current successful run was executed on macOS with the same Python, Yosys, Icarus, VVP and Z3 command interfaces. `.github/workflows/formal-linux.yml` repeats it on an Ubuntu runner after the next push. A Linux kernel run remains to be performed by that runner. OpenROAD P&R is intentionally outside this offline smoke.
+`linux_smoke.sh` checks the Linux-available command names and runs the offline proof suite. It passes locally on macOS and on the Ubuntu runner in `.github/workflows/formal-linux.yml`, including the deployment replay with the bundled functional cell model. The exact historical PPA evidence audit remains available as `python3 -B test_discovery.py --z3`; its byte comparison of archived CSV output is kept separate from the portable Linux smoke. OpenROAD P&R is intentionally outside this offline smoke.
