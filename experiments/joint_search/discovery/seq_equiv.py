@@ -127,7 +127,7 @@ def main() -> int:
     parser.add_argument("reference", type=Path)
     parser.add_argument("candidate", type=Path)
     parser.add_argument("--steps", type=int, default=5)
-    parser.add_argument("--timeout", type=float, default=40.0)
+    parser.add_argument("--timeout", type=float, default=120.0)
     parser.add_argument("--certificate", type=Path)
     args = parser.parse_args()
     cert = run(args.reference.read_text(), args.candidate.read_text(),

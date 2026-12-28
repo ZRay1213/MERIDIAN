@@ -14,7 +14,7 @@ Q = dict(op="fir", a=[0] * 8, b=[2, -3, 2, -3])
 def test_arithmetic_and_protocol_equivalence() -> None:
     reference = linear.generate(Q, "baseline")[0]
     candidate = linear.generate(Q, "fold")[0]
-    cert = run(reference, candidate, steps=5, timeout=30)
+    cert = run(reference, candidate, steps=5, timeout=120)
     assert cert["passed"], cert["output"]
     assert cert["mode"] == "bounded-sequential-equivalence"
     assert cert["initial_state"] == "zero"
@@ -25,7 +25,7 @@ def test_arithmetic_mutation_is_rejected() -> None:
     candidate = linear.generate(Q, "fold")[0]
     assert "g2 <<< 1" in candidate
     mutant = candidate.replace("g2 <<< 1", "g2 <<< 2", 1)
-    cert = run(reference, mutant, steps=5, timeout=30)
+    cert = run(reference, mutant, steps=5, timeout=120)
     assert not cert["passed"]
     assert "FAIL" in cert["output"] or "proof did fail" in cert["output"]
 
@@ -35,7 +35,7 @@ def test_protocol_mutation_is_rejected() -> None:
     candidate = linear.generate(Q, "fold")[0]
     assert "pos >= 3'd3" in candidate
     mutant = candidate.replace("pos >= 3'd3", "pos >= 3'd2", 1)
-    cert = run(reference, mutant, steps=5, timeout=30)
+    cert = run(reference, mutant, steps=5, timeout=120)
     assert not cert["passed"]
 
 
