@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "repository_revision": "013d0577178f45fc5acdd7874d930803513115c8",
+  "overall": "blocked",
+  "counts": {
+    "passed": 6,
+    "partial": 3,
+    "missing": 3,
+    "blocked": 2
+  },
+  "records": [
+    {
+      "stage": "spec",
+      "status": "passed",
+      "summary": "Canonical signed-INT8 workload and memory contract are present.",
+      "evidence": [
+        "phys/examples/mixed.json",
+        "phys/discover.py",
+        "phys/frontend.py"
+      ],
+      "blockers": []
+    },
+    {
+      "stage": "rtl_functional",
+      "status": "passed",
+      "summary": "Recorded PicoRV32/Ibex program replays match every recorded output.",
+      "evidence": [
+        "results/ibex_compare/summary.json",
+        "results/ibex_repair/summary.json",
+        "verify.py"
+      ],
+      "blockers": []
+    },
+    {
+      "stage": "formal",
+      "status": "passed",
+      "summary": "Formal artifacts and negative controls are archived for the supported abstractions.",
+      "evidence": [
+        "results/meridian_audit/lean.log",
+        "results/meridian_audit/relations.csv",
+        "experiments/joint_search/discovery/test_bitvector.py",
+        "experiments/joint_search/discovery/test_seq_equiv.py"
+      ],
+      "blockers": []
+    },
+    {
+      "stage": "synthesis",
+      "status": "passed",
+      "summary": "Mapped netlists have area, gate replay and workload evidence.",
+      "evidence": [
+        "results/ibex_compare/summary.json",
+        "results/openlayout/metrics.json"
+      ],
+      "blockers": []
+    },
+    {
+      "stage": "sta_single_corner",
+      "status": "passed",
+      "summary": "Post-route single-corner setup and hold TNS are zero in the archived runs.",
+      "evidence": [
+        "results/ibex_compare/summary.json",
+        "results/openlayout/metrics.json"
+      ],
+      "blockers": []
+    },
+    {
+      "stage": "pvt_sta",
+      "status": "missing",
+      "summary": "No multi-corner or multi-voltage signoff record is present.",
+      "evidence": [
+        "docs/reproduction.md"
+      ],
+      "blockers": [
+        "Run setup and hold at the project-defined PVT corners with versioned libraries and SDC."
+      ]
+    },
+    {
+      "stage": "pdn_ir_em",
+      "status": "blocked",
+      "summary": "Power-grid connectivity is recorded, while IR-drop and EM signoff is not.",
+      "evidence": [
+        "results/ibex_compare/summary.json",
+        "docs/reproduction.md"
+      ],
+      "blockers": [
+        "Add vector-based and vectorless IR-drop plus EM reports with current extraction and activity."
+      ]
+    },
+    {
+      "stage": "drc",
+      "status": "partial",
+      "summary": "Independent GDS DRC totals are [6, 10] for the archived whole-chip runs.",
+      "evidence": [
+        "results/ibex_compare/summary.json",
+        "results/openlayout/metrics.json",
+        "verify_openlayout.py"
+      ],
+      "blockers": [
+        "Close all reported GDS rules under the declared rule deck before calling whole-chip signoff."
+      ]
+    },
+    {
+      "stage": "lvs",
+      "status": "passed",
+      "summary": "The archived whole-chip runs report passing extracted connectivity and CDL cross-checks.",
+      "evidence": [
+        "results/ibex_compare/summary.json",
+        "native/lvs.py"
+      ],
+      "blockers": []
+    },
+    {
+      "stage": "antenna",
+      "status": "partial",
+      "summary": "Independent antenna markers are [6, 10] in the archived runs.",
+      "evidence": [
+        "results/ibex_compare/summary.json",
+        "docs/openlayout.md"
+      ],
+      "blockers": [
+        "Resolve antenna markers under the same final rule deck and re-run extraction and LVS."
+      ]
+    },
+    {
+      "stage": "gate_level_sdf",
+      "status": "partial",
+      "summary": "Gate-level program replay is present, but a final SDF-annotated replay is not identified.",
+      "evidence": [
+        "results/ibex_compare/summary.json",
+        "verify.py"
+      ],
+      "blockers": [
+        "Add an SDF-annotated gate replay with timing checks and the exact SPEF/SDF hash."
+      ]
+    },
+    {
+      "stage": "dft",
+      "status": "missing",
+      "summary": "No scan insertion, ATPG, coverage or test-clock signoff evidence is present.",
+      "evidence": [],
+      "blockers": [
+        "Define scan architecture, insert scan, run ATPG and archive stuck-at and transition coverage."
+      ]
+    },
+    {
+      "stage": "package_io",
+      "status": "missing",
+      "summary": "No pad-ring, IO library, package, bond-wire or board-level signoff evidence is present.",
+      "evidence": [],
+      "blockers": [
+        "Select the IO and package stack and add pad, ESD, power-integrity and package constraints."
+      ]
+    },
+    {
+      "stage": "tapeout",
+      "status": "blocked",
+      "summary": "The repository contains research-layout evidence, not a tapeout release bundle.",
+      "evidence": [
+        "README.md",
+        "docs/reproduction.md",
+        "assets.lock.json"
+      ],
+      "blockers": [
+        "Complete the blocked stages, freeze sources and tools, run final checks, and produce a signed release manifest."
+      ]
+    }
+  ],
+  "scope": "MERIDIAN Nangate45 research flow and archived signed-INT8 workloads"
+}

@@ -4,7 +4,7 @@ Meridian studies whether a workload, an executable memory model and a partial ha
 
 本实验从有符号 INT8 的 dot、matmul、conv2d 和 FIR 任务出发，生成程序镜像、内存契约、监视器及计算与存储联合 RTL。在同一批镜像上检查 PicoRV32、乘法器、AXI、两项 FIFO 和 512 B 存储的实际程序输出。物理实现使用原生 OpenROAD、Nangate45、OpenRCX、OpenSTA 和 KLayout。
 
-[实验报告](docs/Meridian-ASIC.pdf) · [测量表](docs/Meridian-ASIC-Results.csv) · [复现说明](docs/reproduction.md) · [实验记录](results/)
+[实验报告](docs/Meridian-ASIC.pdf) · [测量表](docs/Meridian-ASIC-Results.csv) · [复现说明](docs/reproduction.md) · [端到端流程](docs/end-to-end.md) · [Signoff 状态](docs/signoff-status.md) · [实验记录](results/)
 
 ## LLM 提案、形式验证和后端反馈
 
@@ -72,6 +72,16 @@ Meridian studies whether a workload, an executable memory model and a partial ha
 ~~~bash
 python3 verify.py
 ~~~
+
+端到端证据审计可以在不重跑布局布线的情况下读取归档结果，并明确区分已通过、部分完成、缺失和阻塞阶段。
+
+~~~bash
+python3 verify.py
+python3 verify_openlayout.py
+python3 tools/signoff_audit.py
+~~~
+
+审计报告会写入 `results/signoff_audit.json` 和 `docs/signoff-status.md`。报告保留当前整机物理结果中的电气、天线和多角、IR/EM、DFT、封装缺口。
 
 上面的命令只检查入库证据的一致性。旧实验包中的重复库和 STA 二进制按校验清单另行恢复。重新运行需 Linux、Python 3.11、KLayout Python 0.30.14、Node 22、Yosys、ABC、Icarus、Bitwuzla、Lean 4.8 和 OpenROAD e1af4a192d。先恢复有 SHA-256 约束的外部工艺与库文件。前端映射阶段使用 WebAssembly 版 STA，物理阶段运行原生 OpenROAD。
 
