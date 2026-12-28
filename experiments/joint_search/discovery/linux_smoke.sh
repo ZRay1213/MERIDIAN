@@ -7,7 +7,7 @@ command -v iverilog >/dev/null || { echo "missing iverilog" >&2; exit 2; }
 command -v vvp >/dev/null || { echo "missing vvp" >&2; exit 2; }
 command -v z3 >/dev/null || { echo "missing z3" >&2; exit 2; }
 cd "$ROOT"
-PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v test_typed_ir_status.py test_bitvector.py
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v test_typed_ir_status.py test_bitvector.py test_auto_iterate.py
 PYTHONDONTWRITEBYTECODE=1 python3 -B test_seq_equiv.py
 PYTHONDONTWRITEBYTECODE=1 python3 -B - <<'PY'
 import test_discovery

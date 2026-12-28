@@ -41,6 +41,12 @@ class TypedIRTests(unittest.TestCase):
         self.assertFalse(repaired["raw-valid"])
         self.assertTrue(repaired["compiler-repaired"])
 
+    def test_auto_admission_preserves_raw_valid(self):
+        direct = classify_candidate(formal={"status": "raw-valid"}, spec={}, source="auto")
+        rejected = classify_candidate(formal={"status": "rejected"}, spec={}, source="auto")
+        self.assertTrue(direct["raw-valid"])
+        self.assertFalse(rejected["raw-valid"])
+
     def test_status_rtl_gate_and_ppa(self):
         with tempfile.TemporaryDirectory() as td:
             path = Path(td)

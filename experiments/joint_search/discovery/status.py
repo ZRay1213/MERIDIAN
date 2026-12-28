@@ -98,7 +98,11 @@ def classify_candidate(
     ref = reference_metrics or baseline_metrics
     ppa_cost = _ppa_cost(metrics, ref) if ref else None
     ppa_win = bool(metrics.get("feasible")) and ppa_cost is not None and ppa_cost < 1.0
-    if source != "llm":
+    # ``auto`` is a formalized compiler proposal.  It still carries an
+    # explicit raw admission result.  Historical template and random arms
+    # keep the old tri-state provenance because they did not have a model
+    # response to classify.
+    if source not in ("llm", "auto"):
         raw_valid = None
         repaired = False
     stage = "raw-valid" if raw_valid else "compiler-repaired" if repaired else "candidate"

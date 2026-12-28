@@ -8,7 +8,7 @@ Meridian studies whether a workload, an executable memory model and a partial ha
 
 ## LLM 提案、形式验证和后端反馈
 
-[单任务优化与复现](experiments/joint_search/discovery/README.md) · [Typed IR 和形式化入口](experiments/joint_search/discovery/TYPED_IR.md) · [14 题同预算对照](experiments/joint_search/discovery/RESULTS.md) · [独立矩阵分解探索](experiments/joint_search/discovery/explore/README.md) · [3584 维投影门级验证](experiments/joint_search/discovery/DEPLOYMENT.md)
+[单任务优化与复现](experiments/joint_search/discovery/README.md) · [Typed IR 和形式化入口](experiments/joint_search/discovery/TYPED_IR.md) · [自动迭代闭环](experiments/joint_search/discovery/AUTO_ITERATION.md) · [14 题同预算对照](experiments/joint_search/discovery/RESULTS.md) · [独立矩阵分解探索](experiments/joint_search/discovery/explore/README.md) · [3584 维投影门级验证](experiments/joint_search/discovery/DEPLOYMENT.md)
 
 本地 Qwen2.5-Coder 在 MatMul 和 FIR 上提案，再把冻结的规则迁移到新形状及首次加入的 Conv2D。全组没有显示稳定优势。事后从 FIR 和卷积中提取的等幅系数归约原语，在两个额外算例上较各自完整模板库降低 9.95% 和 9.48% 的综合代价。
 
