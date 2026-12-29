@@ -59,8 +59,15 @@
       "clock_port": "clk_i",
       "reset_port": "reset_i",
       "rtl_adapter_status": "rtl_valid",
-      "physical_status": "pending_full_top_level_flow",
-      "blocker": "Linux workload stalls on core 1 before boot completion, so the adapter run is not promoted to project-level PPA"
+      "physical_status": "completed_slice_setup_failed",
+      "blocker": "Linux workload stalls on core 1 before boot completion, so the adapter run is not promoted to project-level PPA",
+      "physical_slice": {
+        "evidence": "experiments/joint_search/discovery/evidence/blackparrot_cce_alu_slice_openlane.json",
+        "status": "completed_real_gate_sta_pnr_power",
+        "scope": "BlackParrot-derived CCE ALU WIDTH=8 slice, not the full 2-core top",
+        "timing_contract_pass": false,
+        "ppa_win": false
+      }
     }
   ],
   "calibration_run": {
