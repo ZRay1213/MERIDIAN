@@ -1,0 +1,37 @@
+Remote host: smu
+OS: Ubuntu 24.04.5 LTS
+Configuration: SmallBoomV3Config
+Simulator: simulator-chipyard.harness-SmallBoomV3Config
+
+=== control workload ===
+Command: simulator-chipyard.harness-SmallBoomV3Config generators/riscv-sodor/riscv-bmarks/dhrystone.riscv
+Observed: [UART] UART0 is here
+Observed: Verilog $finish
+Exit: 0
+Wall: 46.58 s
+Peak RSS: 24576 KB
+
+=== Linux payload with assertions ===
+Command: simulator-chipyard.harness-SmallBoomV3Config /home/zhangrui/meridian_linux_runs/blackparrot/black-parrot-sim/black-parrot-sdk/linux/work/buildroot/images/vmlinux +max-cycles=20000000
+Observed: TLMonitor_61.sv:298 assertion failed, A channel carries PutPartial type which is unexpected
+Observed: cycle 416045000
+Exit: 255
+Wall: 17.92 s
+Peak RSS: 40960 KB
+Boot pass: false
+
+=== Linux payload with monitor assertions suppressed ===
+Build: make -C sims/verilator CONFIG=SmallBoomV3Config VERILATOR_THREADS=2 PLATFORM_OPTS=--noassert EXTRA_SIM_PREPROC_DEFINES="+define+ASSERT_VERBOSE_COND=0 +define+STOP_COND=0"
+Command: simulator-chipyard.harness-SmallBoomV3Config /home/zhangrui/meridian_linux_runs/blackparrot/black-parrot-sim/black-parrot-sdk/linux/work/buildroot/images/vmlinux +max-cycles=20000000
+Observed: [UART] UART0 is here
+Observed: no OpenSBI marker
+Observed: no Linux marker
+Exit: 124 (timeout)
+Wall: 60.01 s
+Peak RSS: 34816 KB
+Boot pass: false
+
+Full remote logs:
+/home/zhangrui/meridian_linux_runs/chipyard/logs/smallboom_dhrystone_run.log
+/home/zhangrui/meridian_linux_runs/chipyard/logs/smallboom_blackparrot_vmlinux_run2.log
+/home/zhangrui/meridian_linux_runs/chipyard/logs/smallboom_blackparrot_vmlinux_suppressed.log

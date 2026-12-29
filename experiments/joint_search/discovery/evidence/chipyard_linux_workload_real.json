@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "scope": "Chipyard SmallBoomV3Config real Ubuntu Verilator workload runs",
+  "execution": {
+    "host": "smu",
+    "os": "Ubuntu 24.04.5 LTS",
+    "workdir": "/home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator",
+    "configuration": "SmallBoomV3Config",
+    "simulator": "/home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/simulator-chipyard.harness-SmallBoomV3Config",
+    "verilator": "5.020",
+    "riscv_runtime": "/home/zhangrui/meridian_linux_runs/chipyard/tools/riscv"
+  },
+  "workloads": [
+    {
+      "name": "riscv-sodor dhrystone",
+      "kind": "baremetal_riscv_control",
+      "program": "/home/zhangrui/meridian_linux_runs/chipyard/chipyard/generators/riscv-sodor/riscv-bmarks/dhrystone.riscv",
+      "command": "simulator-chipyard.harness-SmallBoomV3Config dhrystone.riscv",
+      "exit_code": 0,
+      "wall_seconds": 46.58,
+      "peak_rss_kb": 24576,
+      "observed": ["UART0 is here", "Verilog $finish"]
+    },
+    {
+      "name": "BlackParrot Buildroot vmlinux with assertion-enabled simulator",
+      "kind": "linux_payload_attempt",
+      "program": "/home/zhangrui/meridian_linux_runs/blackparrot/black-parrot-sim/black-parrot-sdk/linux/work/buildroot/images/vmlinux",
+      "command": "simulator-chipyard.harness-SmallBoomV3Config vmlinux +max-cycles=20000000",
+      "exit_code": 255,
+      "wall_seconds": 17.92,
+      "peak_rss_kb": 40960,
+      "boot_pass": false,
+      "observed": ["TLMonitor_61 PutPartial assertion at cycle 416045000"],
+      "blocker": "The BlackParrot Linux memory traffic violates the SmallBoom TSI TileLink monitor parameters before OpenSBI/Linux output."
+    },
+    {
+      "name": "BlackParrot Buildroot vmlinux with monitor assertions suppressed",
+      "kind": "linux_payload_attempt",
+      "program": "/home/zhangrui/meridian_linux_runs/blackparrot/black-parrot-sim/black-parrot-sdk/linux/work/buildroot/images/vmlinux",
+      "build_command": "make -C sims/verilator CONFIG=SmallBoomV3Config VERILATOR_THREADS=2 PLATFORM_OPTS=--noassert EXTRA_SIM_PREPROC_DEFINES=\"+define+ASSERT_VERBOSE_COND=0 +define+STOP_COND=0\"",
+      "run_command": "simulator-chipyard.harness-SmallBoomV3Config vmlinux +max-cycles=20000000",
+      "exit_code": 124,
+      "wall_seconds": 60.01,
+      "peak_rss_kb": 34816,
+      "boot_pass": false,
+      "observed": ["UART0 is here", "no OpenSBI marker", "no Linux marker"],
+      "blocker": "The payload made no observable Linux boot progress during the fixed 60 second budget after monitor assertions were suppressed."
+    }
+  ],
+  "status_taxonomy": {
+    "rtl_valid": true,
+    "gate_valid": false,
+    "timing_valid": false,
+    "linux_boot_valid": false,
+    "physical_ppa_claim": false
+  },
+  "notes": [
+    "The dhrystone run is a completed RTL simulator control workload.",
+    "The vmlinux runs are real Linux payload compatibility attempts and are recorded as failed boot attempts.",
+    "Suppressing monitor assertions is isolated experiment configuration and is not a correctness result."
+  ]
+}

@@ -80,10 +80,38 @@
           "binary_bytes": 13597208,
           "binary_sha256": "1fa144674d4e70f7fa1129004e59319a72c64875682bb71c7a4ea75df17bcc7c",
           "log": "/home/zhangrui/meridian_linux_runs/chipyard/logs/smallboom_v3_make7_riscv.log"
+        },
+        "linux_workload": {
+          "payload": "/home/zhangrui/meridian_linux_runs/blackparrot/black-parrot-sim/black-parrot-sdk/linux/work/buildroot/images/vmlinux",
+          "boot_pass": false,
+          "control_dhrystone": {
+            "exit_code": 0,
+            "wall_seconds": 46.58,
+            "peak_rss_kb": 24576,
+            "observed": [
+              "UART0 is here",
+              "Verilog $finish"
+            ]
+          },
+          "assert_enabled_attempt": {
+            "exit_code": 255,
+            "wall_seconds": 17.92,
+            "peak_rss_kb": 40960,
+            "failure": "TLMonitor_61 PutPartial assertion at cycle 416045000",
+            "log": "/home/zhangrui/meridian_linux_runs/chipyard/logs/smallboom_blackparrot_vmlinux_run2.log"
+          },
+          "monitor_suppressed_attempt": {
+            "exit_code": 124,
+            "wall_seconds": 60.01,
+            "peak_rss_kb": 34816,
+            "failure": "no OpenSBI/Linux marker before timeout",
+            "log": "/home/zhangrui/meridian_linux_runs/chipyard/logs/smallboom_blackparrot_vmlinux_suppressed.log"
+          }
         }
       },
       "blockers": [
-        "No Linux boot workload was run for this SmallBoom configuration",
+        "The BlackParrot Buildroot Linux payload violates the SmallBoom TSI TileLink monitor parameters with a PutPartial transaction",
+        "Suppressing monitor assertions produced no OpenSBI or Linux marker during the fixed 60 second budget",
         "No technology-library synthesis, STA or physical PPA flow was available"
       ]
     },
@@ -118,7 +146,7 @@
   "comparison": {
     "real_rtl_execution": {
       "opentitan": "lint_and_reset_smoke_pass",
-      "chipyard": "chisel_generation_verilator_lint_model_and_full_simulator_build_pass",
+      "chipyard": "chisel_generation_verilator_lint_model_full_simulator_build_pass; dhrystone_control_pass; linux_payload_boot_unfinished",
       "blackparrot": "2core_verilator_build_and_tethered_smoke_pass; linux_payload_built; boot_unfinished"
     },
     "gate_count": null,
