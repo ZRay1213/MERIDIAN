@@ -154,7 +154,7 @@
     "area": null,
     "power": null,
     "ppa_winner": null,
-    "reason": "The shared Sky130/OpenLane contract is now available and has been exercised on the MERIDIAN calibration slice. The three upstream top-level projects have not all reached a common synthesis-to-gates, placement/routing and STA signoff because their recorded RTL/toolchain blockers remain unresolved. Verilator wall time and RSS are backend execution metrics and are not physical PPA.",
+    "reason": "The shared Sky130/OpenLane contract has now been exercised on MERIDIAN plus Chipyard-derived and BlackParrot-derived physical slices. The full upstream top-level projects still have their recorded RTL/toolchain blockers, so the top-level comparison fields remain null. Slice PPA values are reported separately and are not promoted to full-project rankings.",
     "unified_contract": {
       "source": "experiments/joint_search/discovery/context_constraints.py",
       "pdk": "sky130A",
@@ -170,7 +170,7 @@
         "clock_tree_synthesis": true,
         "sdc": "experiments/joint_search/evidence/openlane_fixture_sdc/constraints.sdc"
       },
-      "status": "applied_to_calibration_slice; pending full top-level project runs",
+      "status": "applied_to_three_reproducible_slices; pending full top-level project runs",
       "project_manifest": "experiments/joint_search/discovery/evidence/unified_backend_constraints.json"
     }
   },
@@ -225,6 +225,54 @@
       "routing_violations": 0,
       "drc_violations": 0,
       "note": "Original OpenTitan RTL is archived with a documented Yosys-compatible copy. This physical slice is evidence for backend integration, not full OpenTitan signoff."
+    },
+    "chipyard_smallboom_alu": {
+      "evidence": "experiments/joint_search/discovery/evidence/chipyard_smallboom_alu_slice_openlane.json",
+      "status": "completed_on_sky130A",
+      "scope": "Chipyard-derived SmallBoom ALU WIDTH=8 slice, not a full top level",
+      "compiler_repaired": true,
+      "gate_valid": true,
+      "timing_valid": true,
+      "timing_contract_pass": false,
+      "ppa_valid": true,
+      "ppa_win": false,
+      "synthesis_cell_count": 245,
+      "die_area_mm2": 0.008556219425,
+      "wns_ns": -0.76,
+      "tns_ns": -5.17,
+      "critical_path_ns": 0.41,
+      "typical_power_uW": {
+        "internal": 0.000681,
+        "switching": 0.000314,
+        "leakage": 1.69e-09
+      },
+      "routing_violations": 0,
+      "drc_violations": 0,
+      "note": "Standalone 8-bit representative slice with generated source lineage and archived OpenLane artifacts."
+    },
+    "blackparrot_cce_alu": {
+      "evidence": "experiments/joint_search/discovery/evidence/blackparrot_cce_alu_slice_openlane.json",
+      "status": "completed_on_sky130A",
+      "scope": "BlackParrot-derived CCE ALU WIDTH=8 slice, not a full top level",
+      "compiler_repaired": true,
+      "gate_valid": true,
+      "timing_valid": true,
+      "timing_contract_pass": false,
+      "ppa_valid": true,
+      "ppa_win": false,
+      "synthesis_cell_count": 194,
+      "die_area_mm2": 0.00688353,
+      "wns_ns": -2.24,
+      "tns_ns": -16.91,
+      "critical_path_ns": 1.51,
+      "typical_power_uW": {
+        "internal": 0.000124,
+        "switching": 0.000163,
+        "leakage": 1.2e-09
+      },
+      "routing_violations": 0,
+      "drc_violations": 0,
+      "note": "Standalone 8-bit representative slice with an archived WIDTH=64 routing probe failure."
     }
   }
 }

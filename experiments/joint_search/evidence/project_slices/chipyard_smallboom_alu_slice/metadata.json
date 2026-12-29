@@ -13,15 +13,21 @@
     "input_delay_ns": 0.2,
     "output_delay_ns": 1.8,
     "core_utilization": 40,
-    "placement_density": 0.55
+    "placement_density": 0.55,
+    "successful_retry_core_utilization": 20,
+    "successful_retry_placement_density": 0.35
   },
   "physical_flow": {
-    "status": "prepared",
-    "gate_valid": false,
-    "sta_valid": false,
-    "pnr_valid": false,
-    "drc_valid": false,
-    "ppa_valid": false,
-    "note": "OpenLane run is pending on the shared Ubuntu Docker flow. This slice must not be interpreted as a full Chipyard top-level result."
+    "status": "completed_relaxed_floorplan_setup_failed",
+    "gate_valid": true,
+    "sta_valid": true,
+    "pnr_valid": true,
+    "drc_valid": true,
+    "ppa_valid": true,
+    "timing_contract_pass": false,
+    "ppa_win": false,
+    "openlane_tag": "chipyard_smallboom_alu_nq",
+    "metrics": "relaxed/metrics.csv",
+    "note": "The common 40 percent/0.55 floorplan attempt reached detailed routing but stopped with 1,404 route violations. A separate 20 percent/0.35 floorplan retry completed and is archived under relaxed/. This slice must not be interpreted as a full Chipyard top-level result."
   }
 }

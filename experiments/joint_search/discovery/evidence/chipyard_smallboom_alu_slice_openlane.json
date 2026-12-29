@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "scope": "Real Sky130 OpenLane physical slice from Chipyard SmallBoom generated ALU collateral",
+  "project_scope": {
+    "project": "Chipyard",
+    "subproject": "SmallBoomV3Config",
+    "is_top_level_project": false,
+    "design_name": "chipyard_smallboom_alu_slice",
+    "rtl_entry": "experiments/joint_search/evidence/project_slices/chipyard_smallboom_alu_slice/src/chipyard_smallboom_alu_slice.v",
+    "source_lineage": "Chipyard generated ALUUnit.sv at commit a7946ede9bd625204435715dc40c750e2f8a251f",
+    "meaning": "Standalone 8-bit representative ALU slice. It does not represent the full BOOM execution unit or Chipyard top level."
+  },
+  "environment": {
+    "host": "smu",
+    "os": "Ubuntu 24.04.5 LTS",
+    "docker_image": "efabless/openlane:latest",
+    "openlane": "1.1.1",
+    "yosys": "0.38",
+    "openroad": "OpenROAD b16bda7e82721d10566ff7e2b68f1ff0be9f9e38",
+    "opensta": "2.5.0",
+    "pdk": "sky130A",
+    "open_pdks_version": "bdc9412b3e468c102d01b7cf6337be06ec6e9c9a",
+    "standard_cell_library": "sky130_fd_sc_hd"
+  },
+  "constraints": {
+    "clock_period_ns": 2.0,
+    "input_delay_ns": 0.2,
+    "output_delay_ns": 1.8,
+    "sdc": "experiments/joint_search/evidence/project_slices/chipyard_smallboom_alu_slice/constraints.sdc",
+    "common_floorplan_core_util_percent": 40,
+    "common_placement_target_density": 0.55,
+    "successful_retry_floorplan_core_util_percent": 20,
+    "successful_retry_placement_target_density": 0.35
+  },
+  "command": "docker run --rm --user 1008:1008 -e PDK_ROOT=/root/.volare -e PDK=sky130A -e STD_CELL_LIBRARY=sky130_fd_sc_hd -v /home/zhangrui/.volare:/root/.volare:ro -v /home/zhangrui/meridian_linux_runs/openlane_docker:/work efabless/openlane:latest bash -lc '/root/.nix-profile/bin/flow.tcl -design /work/designs/chipyard_smallboom_alu_slice_relaxed -tag chipyard_smallboom_alu_nq'",
+  "compatibility_repair": {
+    "compiler_repaired": true,
+    "reason": "Generated Chipyard ALUUnit collateral was adapted to a closed standalone 8-bit interface. Source commit and generated path are retained in the fixture README and metadata."
+  },
+  "run": {
+    "status": "flow_completed_with_setup_violations",
+    "wall_seconds": 42.38,
+    "run_directory": "/home/zhangrui/meridian_linux_runs/openlane_docker/designs/chipyard_smallboom_alu_slice_relaxed/runs/chipyard_smallboom_alu_nq",
+    "gds_bytes": 1348352,
+    "def_bytes": 393571,
+    "spef_bytes": 278493,
+    "gds_sha256": "8eabe6aec25ef69c75b11ce8214a151402f8144f38ca7ecde638079e41bc1621",
+    "def_sha256": "222fb5deba71a4a283f8bf23fc776256970010cb94c3e79626ab39e8d68c4df9",
+    "spef_sha256": "c1ba6b958543658b6b1cfce4ad877e62076a053013f01fc6667ccca556431c7a"
+  },
+  "physical_results": {
+    "gate_valid": true,
+    "timing_valid": true,
+    "ppa_valid": true,
+    "physical_ppa_claim": true,
+    "synthesis_cell_count": 245,
+    "total_cells_including_physical": 1457,
+    "die_area_mm2": 0.015406847999999997,
+    "core_area_um2": 11418.4512,
+    "final_util_percent": 21.6524,
+    "wire_length": 7689,
+    "vias": 2069,
+    "routing_violations": 0,
+    "klayout_drc_violations": 0,
+    "magic_drc_violations": 0,
+    "antenna_violations": 0,
+    "lvs_total_errors": -1,
+    "sta": {
+      "wns_ns": -0.76,
+      "tns_ns": -5.17,
+      "critical_path_ns": 0.41,
+      "suggested_clock_period_ns": 5.07,
+      "suggested_clock_frequency_mhz": 197.2386587771203,
+      "setup_pass": false,
+      "hold_pass": true,
+      "timing_contract_pass": false,
+      "signoff_corners": [
+        "min",
+        "max",
+        "nom"
+      ]
+    },
+    "power_uW": {
+      "typical_internal": 0.000694,
+      "typical_switching": 0.00034,
+      "typical_leakage": 2.15e-09,
+      "slow_internal": 0.00056,
+      "slow_switching": 0.000265,
+      "slow_leakage": 1.43e-06,
+      "fast_internal": 0.000788,
+      "fast_switching": 0.000403,
+      "fast_leakage": 3.03e-09
+    }
+  },
+  "status_taxonomy": {
+    "raw_valid": true,
+    "compiler_repaired": true,
+    "rtl_valid": true,
+    "gate_valid": true,
+    "ppa_win": false
+  },
+  "metric_interpretation": {
+    "timing_valid": "Post-route STA completed and emitted reports. The 2 ns setup contract did not pass.",
+    "ppa_valid": "Area and power came from the routed Sky130 database. No same-flow baseline was run.",
+    "physical_ppa_claim": "True means these are physical OpenLane measurements, not proxy estimates. ppa_win remains false."
+  },
+  "artifacts": {
+    "fixture": "experiments/joint_search/evidence/project_slices/chipyard_smallboom_alu_slice",
+    "metrics_csv": "experiments/joint_search/evidence/project_slices/chipyard_smallboom_alu_slice/relaxed/metrics.csv",
+    "flow_log": "experiments/joint_search/evidence/project_slices/chipyard_smallboom_alu_slice/relaxed/openlane.log",
+    "command_log": "experiments/joint_search/evidence/project_slices/chipyard_smallboom_alu_slice/relaxed/cmds.log",
+    "signoff_reports": "experiments/joint_search/evidence/project_slices/chipyard_smallboom_alu_slice/relaxed/signoff",
+    "final_gds": "experiments/joint_search/evidence/project_slices/chipyard_smallboom_alu_slice/relaxed/final/chipyard_smallboom_alu_slice.gds",
+    "final_def": "experiments/joint_search/evidence/project_slices/chipyard_smallboom_alu_slice/relaxed/final/chipyard_smallboom_alu_slice.def",
+    "final_spef": "experiments/joint_search/evidence/project_slices/chipyard_smallboom_alu_slice/relaxed/final/chipyard_smallboom_alu_slice.spef",
+    "floorplan_blocker_log": "experiments/joint_search/evidence/project_slices/chipyard_smallboom_alu_slice/26-detailed.log"
+  }
+}
