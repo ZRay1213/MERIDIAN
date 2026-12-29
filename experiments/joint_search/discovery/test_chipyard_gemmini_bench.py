@@ -24,7 +24,9 @@ class ChipyardGemminiTests(unittest.TestCase):
         self.assertFalse(report["blind"]["cross_policy_results_visible"])
         for policy in report["reports"]:
             self.assertEqual(policy["candidate_budget_per_workload"], 3)
-            self.assertEqual(len(policy["records"]), 15)
+            self.assertEqual(len(policy["records"]), 9)
+            self.assertEqual(len(policy["holdout_records"]), 6)
+            self.assertTrue(report["blind_eval"]["holdout_hidden_from_proposers"])
 
 
 if __name__ == "__main__":

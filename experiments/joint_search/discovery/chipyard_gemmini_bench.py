@@ -217,28 +217,52 @@ def run_policy(policy: str, workloads: list[Contract], budget: int, seed: int) -
     for contract in workloads:
         for index, config in enumerate(candidates(policy, contract, budget, seed + len(records) * 13)):
             result = evaluate(contract, config)
-            records.append({"task_id": contract.task_id, "candidate": index, **result})
+            records.append({"task_id": contract.task_id, "op": contract.op, "candidate": index, **result})
     valid = [item for item in records if item.get("ppa_valid")]
     rtl_valid = [item for item in records if item.get("rtl_valid")]
     formal_valid = [item for item in records if item.get("formal_valid")]
     gate_valid = [item for item in records if item.get("gate_valid")]
     proxy_gate_valid = [item for item in records if item.get("proxy_gate_valid")]
-    holdout = [item for item in records if item.get("holdout") is True]
     best = min(valid, key=lambda item: item["metrics"]["proxy"]) if valid else None
     return {
         "policy": policy, "candidate_budget_per_workload": budget,
         "records": records, "raw_valid": sum(item["raw_valid"] for item in records),
         "formal_valid": len(formal_valid), "rtl_valid": len(rtl_valid), "gate_valid": len(gate_valid), "proxy_gate_valid": len(proxy_gate_valid),
-        "ppa_valid": len(valid), "holdout_passed": len(holdout),
+        "ppa_valid": len(valid), "holdout_passed": 0,
         "best_proxy": best["metrics"]["proxy"] if best else None,
         "best_by_workload": {task.task_id: min((item for item in records if item["task_id"] == task.task_id and item.get("ppa_valid")), key=lambda item: item["metrics"]["proxy"], default=None) for task in workloads},
         "wall_seconds": round(time.perf_counter() - started, 6),
     }
 
 
+def evaluate_frozen_holdout(report: dict[str, Any], workloads: list[Contract], budget: int) -> list[dict[str, Any]]:
+    """Apply train-derived configurations to hidden holdout contracts."""
+    train_records = [item for item in report["records"] if item.get("raw_valid")]
+    holdout_records: list[dict[str, Any]] = []
+    for contract in workloads:
+        if not contract.holdout:
+            continue
+        same_op = [item for item in train_records if item.get("op") == contract.op]
+        pool = same_op or train_records
+        ordered = sorted(pool, key=lambda item: (item.get("ppa_proxy") is None, item.get("ppa_proxy") or float("inf"), item.get("candidate", 0)))
+        for index, source in enumerate(ordered[:budget]):
+            config = Config(**source["config"])
+            result = evaluate(contract, config)
+            holdout_records.append({"task_id": contract.task_id, "candidate": index, "source_train_task": source["task_id"], "source_train_candidate": source["candidate"], **result})
+    return holdout_records
+
+
 def run(manifest: Path, budget: int = 12, seed: int = 20261229) -> dict[str, Any]:
     workloads = load_manifest(manifest)
-    reports = [run_policy(policy, workloads, budget, seed) for policy in POLICIES]
+    train_workloads = [item for item in workloads if not item.holdout]
+    holdout_workloads = [item for item in workloads if item.holdout]
+    reports = []
+    for policy in POLICIES:
+        report = run_policy(policy, train_workloads, budget, seed)
+        report["holdout_records"] = evaluate_frozen_holdout(report, holdout_workloads, budget)
+        report["holdout_passed"] = sum(bool(item.get("holdout")) for item in report["holdout_records"])
+        report["holdout_candidate_count"] = len(report["holdout_records"])
+        reports.append(report)
     return {
         "schema": 1,
         "benchmark": "chipyard-smallboom-gemmini-blind-search",
@@ -252,6 +276,9 @@ def run(manifest: Path, budget: int = 12, seed: int = 20261229) -> dict[str, Any
             "same_candidate_budget": all(report["candidate_budget_per_workload"] == budget for report in reports),
             "same_seed": True,
             "policy_outputs_hidden_during_search": True,
+            "holdout_hidden_from_proposers": True,
+            "proposal_source": "train_records_only",
+            "methods_read_other_results": False,
             "holdout_tasks": [item.task_id for item in workloads if item.holdout],
         },
         "policies": {report["policy"]: {key: value for key, value in report.items() if key != "records"} for report in reports},
