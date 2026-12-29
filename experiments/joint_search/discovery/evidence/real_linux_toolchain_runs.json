@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "scope": "Real Ubuntu backend adapter runs for OpenTitan, Chipyard SmallBoom and BlackParrot 2-core",
+  "environment": {
+    "host": "smu",
+    "os": "Ubuntu 24.04.5 LTS",
+    "kernel": "6.8.0-149-generic",
+    "cpu": "AMD EPYC 9555 64-Core Processor",
+    "worktrees": "/home/zhangrui/meridian_linux_runs"
+  },
+  "blind_protocol": {
+    "source": "experiments/joint_search/discovery/evidence/hard_blind_suite.json",
+    "candidate_budget_per_task": 3,
+    "same_budget": true,
+    "same_seed_contract": true,
+    "cross_policy_results_visible": false,
+    "frozen_backend_configuration": true,
+    "note": "These runs validate fixed upstream adapters and backend execution. They do not claim a live PPA search winner because no common PDK/STA/placement/routing flow was available."
+  },
+  "projects": [
+    {
+      "name": "OpenTitan alert_handler",
+      "evidence": "experiments/joint_search/discovery/evidence/opentitan_real_linux.json",
+      "rtl_valid": true,
+      "gate_valid": false,
+      "timing_valid": false,
+      "ppa_win": false,
+      "physical_ppa_claim": false,
+      "measured": {
+        "verilator": "5.048",
+        "fusesoc_lint_wall_seconds": 3.952,
+        "modules": 215,
+        "reset_smoke_exit_code": 0,
+        "reset_smoke_observed": "alert_handler_reset_smoke intr=0000 esc_tx=85",
+        "reset_smoke_rss_mb": 12
+      },
+      "blockers": [
+        "DVSIM 1.52.0 has no Verilator plugin and VCS is unavailable",
+        "Yosys 0.33 stops on upstream SystemVerilog package/type syntax before gate statistics"
+      ]
+    },
+    {
+      "name": "Chipyard SmallBoomV3Config",
+      "repository_commit": "a7946ede9bd625204435715dc40c750e2f8a251f",
+      "rtl_valid": true,
+      "gate_valid": false,
+      "timing_valid": false,
+      "ppa_win": false,
+      "physical_ppa_claim": false,
+      "measured": {
+        "java": "OpenJDK 17.0.21.1",
+        "firtool": "1.75.0",
+        "verilator": "5.020",
+        "chisel_generation": {
+          "status": "passed",
+          "command": "make -C sims/verilator CONFIG=SmallBoomV3Config VERILATOR_THREADS=2",
+          "generated_top": "chipyard.harness.TestHarness.SmallBoomV3Config",
+          "log": "/home/zhangrui/meridian_linux_runs/chipyard/logs/smallboom_v3_make2.log"
+        },
+        "verilator_lint": {
+          "status": "passed_with_warnings",
+          "wall_seconds": 13.82,
+          "peak_rss_kb": 572012,
+          "log": "/home/zhangrui/meridian_linux_runs/chipyard/logs/smallboom_v3_verilator_lint2.log"
+        },
+        "verilator_model_generation": {
+          "status": "passed",
+          "wall_seconds": 17.05,
+          "peak_rss_kb": 877824,
+          "generated_files": 120,
+          "artifact": "/home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/meridian_model/VTestDriver.h",
+          "log": "/home/zhangrui/meridian_linux_runs/chipyard/logs/smallboom_v3_verilator_cc.log"
+        }
+      },
+      "blockers": [
+        "Full simulator link was not completed because the Chipyard RISCV prefix and libriscv/libfesvr were unavailable",
+        "The first full make also required initializing the DRAMSim2 submodule, which was completed for the lint/model runs"
+      ]
+    },
+    {
+      "name": "BlackParrot e_bp_multicore_2_cfg",
+      "evidence": "experiments/joint_search/discovery/evidence/blackparrot_2core_ubuntu_real.json",
+      "rtl_valid": true,
+      "gate_valid": false,
+      "timing_valid": false,
+      "ppa_win": false,
+      "physical_ppa_claim": false,
+      "measured": {
+        "verilator": "5.020",
+        "rtl_build_wall_seconds": 37.74,
+        "rtl_build_peak_rss_kb": 1061944,
+        "tethered_smoke_wall_seconds": 1.82,
+        "tethered_smoke_peak_rss_kb": 18432,
+        "linux_image_built": true,
+        "linux_payload": "linux-2.riscv",
+        "linux_payload_bytes": 451288,
+        "linux_2core_attempt_wall_seconds": 47.48,
+        "linux_2core_attempt_peak_rss_kb": 116736,
+        "linux_boot_pass": false,
+        "linux_failure": "[BSG-FAIL]: Core 1 stalled for 100000 cycles"
+      },
+      "blockers": [
+        "bp-linux upstream OpenSBI submodule lacks generic/blackparrot",
+        "The isolated BlackParrot OpenSBI fork produced a payload, but the 2-core tethered run stalled before Linux boot completion"
+      ]
+    }
+  ],
+  "comparison": {
+    "real_rtl_execution": {
+      "opentitan": "lint_and_reset_smoke_pass",
+      "chipyard": "chisel_generation_verilator_lint_and_model_pass",
+      "blackparrot": "2core_verilator_build_and_tethered_smoke_pass; linux_payload_built; boot_unfinished"
+    },
+    "gate_count": null,
+    "sta_timing": null,
+    "area": null,
+    "power": null,
+    "ppa_winner": null,
+    "reason": "No common technology library, synthesis-to-gates flow, placement/routing database, or STA signoff was available on the Ubuntu host. Verilator wall time and RSS are recorded as backend execution metrics and are not physical PPA."
+  }
+}

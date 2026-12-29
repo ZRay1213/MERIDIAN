@@ -1,0 +1,1318 @@
+make: Entering directory '/home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator'
+mkdir -p /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config
+(set -o pipefail && 	cd /home/zhangrui/meridian_linux_runs/chipyard/chipyard && java -cp /home/zhangrui/meridian_linux_runs/chipyard/chipyard/.classpath_cache/chipyard.jar chipyard.Generator  --target-dir /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config --name chipyard.harness.TestHarness.SmallBoomV3Config --top-module chipyard.harness.TestHarness --legacy-configs chipyard:SmallBoomV3Config   | tee /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.chisel.log)
+Picked up JAVA_TOOL_OPTIONS: -Xmx8G -Xss8M -Djava.io.tmpdir=/home/zhangrui/meridian_linux_runs/chipyard/chipyard/.java_tmp -Djavax.net.ssl.trustStore=/home/zhangrui/meridian_linux_runs/chipyard/tools/jdk17/usr/lib/jvm/java-17-openjdk-amd64/lib/security/cacerts -Djavax.net.ssl.trustStorePassword=changeit -Djavax.net.ssl.trustStoreType=PKCS12
+L2 InclusiveCache Client Map:
+	0 <= debug
+	1 <= serial_tl_0_0
+	2 <= serial_tl_0_1
+	3 <= serial_tl_0_2
+	4 <= serial_tl_0_3
+	5 <= Core 0 DCache
+	6 <= Core 0 ICache
+
+[C0] ======BOOM Tile 0 Params======
+
+[C0] ====Overall Frontend Params====
+
+[C0] ==L1-ICache==
+[C0] Fetch bytes   : 8
+[C0] Block bytes   : 64
+[C0] Row bytes     : 8
+[C0] Word bits     : 64
+[C0] Sets          : 64
+[C0] Ways          : 4
+[C0] Refill cycles : 8
+[C0] RAMs          : (64 x 512) using 1 banks
+[C0] Single-banked
+[C0] I-TLB ways    : 32
+
+[C0] ==Branch Predictor Memory Sizes==
+
+[C0] bank0 tage_l2: 128 x 44 = 704
+[C0] bank0 tage_l4: 128 x 44 = 704
+[C0] bank0 tage_l8: 256 x 48 = 1536
+[C0] bank0 tage_l16: 256 x 48 = 1536
+[C0] bank0 tage_l32: 128 x 52 = 832
+[C0] bank0 tage_l64: 128 x 52 = 832
+[C0] bank0 btb_meta_way0: 128 x 124 = 1984
+[C0] bank0 btb_data_way0: 128 x 56 = 896
+[C0] bank0 btb_meta_way1: 128 x 124 = 1984
+[C0] bank0 btb_data_way1: 128 x 56 = 896
+[C0] bank0 ebtb: 128 x 40 = 640
+[C0] bank0 bim: 2048 x 8 = 2048
+[C0] Total bpd size: 14 KB
+
+[C0] ====Overall Core Params====
+
+[C0] ===ExecutionUnits===
+
+[C0] ==1-wide Machine==
+[C0] ==3 Issue==
+
+[C0] ==ExeUnit==
+[C0]  - Mem
+[C0] ==ExeUnit==
+[C0]  - ALU
+[C0]  - Mul
+[C0]  - Div
+[C0]  - IFPU
+
+[C0] ===FP Pipeline===
+
+[C0] ==Floating Point Regfile==
+[C0] Num RF Read Ports     : 3
+[C0] Num RF Write Ports    : 2
+[C0] RF Cost (R+W)*(R+2W)  : 35
+[C0] Bypassable Units      : List(false, false)
+[C0] Num Wakeup Ports      : 2
+[C0] Num Bypass Ports      : 0
+
+[C0] ==ROB==
+[C0] Machine Width      : 1
+[C0] Rob Entries        : 32
+[C0] Rob Rows           : 32
+[C0] Rob Row size       : 5
+[C0] log2Ceil(coreWidth): 0
+[C0] FPU FFlag Ports    : 2
+
+[C0] ===Other Core Params===
+[C0] Fetch Width           : 4
+[C0] Decode Width          : 1
+[C0] Issue Width           : 3
+[C0] ROB Size              : 32
+[C0] Issue Window Size     : List(8, 8, 8) (Age-based Priority)
+[C0] Load/Store Unit Size  : 8/8
+[C0] Num Int Phys Registers: 52
+[C0] Num FP  Phys Registers: 48
+[C0] Max Branch Count      : 8
+[C0] ==Integer Regfile==
+[C0] Num RF Read Ports     : 4
+[C0] Num RF Write Ports    : 2
+[C0] RF Cost (R+W)*(R+2W)  : 48
+[C0] Bypassable Units      : List(true, true)
+
+[C0] Num Slow Wakeup Ports : 2
+[C0] Num Fast Wakeup Ports : 1
+[C0] Num Bypass Ports      : 3
+
+[C0] DCache Ways           : 4
+[C0] DCache Sets           : 64
+[C0] DCache nMSHRs         : 2
+[C0] ICache Ways           : 4
+[C0] ICache Sets           : 64
+[C0] D-TLB Ways            : 8
+[C0] I-TLB Ways            : 32
+[C0] Paddr Bits            : 32
+[C0] Vaddr Bits            : 39
+
+[C0] Using FPU Unit?       : true
+[C0] Using FDivSqrt?       : true
+[C0] Using VM?             : true
+
+
+Interrupt map (2 harts 1 interrupts):
+  [1, 1] => uart_0
+
+<stdin>:82.18-87.5: Warning (simple_bus_reg): /soc/cbus_clock: missing or empty reg/ranges property
+<stdin>:109.18-114.5: Warning (simple_bus_reg): /soc/fbus_clock: missing or empty reg/ranges property
+<stdin>:125.18-130.5: Warning (simple_bus_reg): /soc/mbus_clock: missing or empty reg/ranges property
+<stdin>:131.18-136.5: Warning (simple_bus_reg): /soc/pbus_clock: missing or empty reg/ranges property
+<stdin>:142.18-147.5: Warning (simple_bus_reg): /soc/sbus_clock: missing or empty reg/ranges property
+[31m
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+WARNING: YOU ARE USING A DEADLOCKING DECOUPLED
+SERIAL PHY. THIS SHOULD ONLY BE USED IF YOU ARE
+CERTAIN THIS LINK WILL NOT BE HEAVILY LOADED.
+
+USE CreditedSourceSyncSerialPhyParams INSTEAD IF
+DEADLOCK-FREEDOM IS NECESSARY.
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+[0m
+Clock sbus_0: using diplomatically specified frequency of 500.0.
+Clock pbus_0: using diplomatically specified frequency of 500.0.
+Clock fbus_0: using diplomatically specified frequency of 500.0.
+Clock mbus_0: using diplomatically specified frequency of 500.0.
+Clock cbus_0: using diplomatically specified frequency of 500.0.
+Leaving clock group uncore with synchronous reset
+/dts-v1/;
+
+/ {
+	#address-cells = <1>;
+	#size-cells = <1>;
+	compatible = "ucb-bar,chipyard-dev";
+	model = "ucb-bar,chipyard";
+	L3: aliases {
+		serial0 = &L25;
+	};
+	L17: chosen {
+		stdout-path = &L25;
+	};
+	L2: cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		timebase-frequency = <500000>;
+		L12: cpu@0 {
+			clock-frequency = <0>;
+			compatible = "ucb-bar,boom0", "riscv";
+			d-cache-block-size = <64>;
+			d-cache-sets = <64>;
+			d-cache-size = <16384>;
+			d-tlb-sets = <1>;
+			d-tlb-size = <8>;
+			device_type = "cpu";
+			hardware-exec-breakpoint-count = <0>;
+			i-cache-block-size = <64>;
+			i-cache-sets = <64>;
+			i-cache-size = <16384>;
+			i-tlb-sets = <1>;
+			i-tlb-size = <32>;
+			mmu-type = "riscv,sv39";
+			next-level-cache = <&L10>;
+			reg = <0x0>;
+			riscv,isa = "rv64imafdczicsr_zifencei_zihpm";
+			riscv,pmpgranularity = <4>;
+			riscv,pmpregions = <8>;
+			status = "okay";
+			timebase-frequency = <500000>;
+			tlb-split;
+			L11: interrupt-controller {
+				#interrupt-cells = <1>;
+				compatible = "riscv,cpu-intc";
+				interrupt-controller;
+			};
+		};
+	};
+	L28: htif {
+		compatible = "ucb,htif0";
+	};
+	L23: memory@8000000 {
+		device_type = "memory";
+		reg = <0x8000000 0x10000>;
+		status = "disabled";
+	};
+	L20: memory@80000000 {
+		device_type = "memory";
+		reg = <0x80000000 0x10000000>;
+	};
+	L1: soc {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		compatible = "ucb-bar,chipyard-soc", "simple-bus";
+		ranges;
+		L24: boot-address-reg@1000 {
+			reg = <0x1000 0x1000>;
+			reg-names = "control";
+		};
+		L10: cache-controller@2010000 {
+			cache-block-size = <64>;
+			cache-level = <2>;
+			cache-sets = <1024>;
+			cache-size = <524288>;
+			cache-unified;
+			compatible = "sifive,inclusivecache0", "cache";
+			next-level-cache = <&L20 &L23>;
+			reg = <0x2010000 0x1000>;
+			reg-names = "control";
+			sifive,mshr-count = <7>;
+		};
+		L7: cbus_clock {
+			#clock-cells = <0>;
+			clock-frequency = <500000000>;
+			clock-output-names = "cbus_clock";
+			compatible = "fixed-clock";
+		};
+		L13: clint@2000000 {
+			compatible = "riscv,clint0";
+			interrupts-extended = <&L11 3 &L11 7>;
+			reg = <0x2000000 0x10000>;
+			reg-names = "control";
+		};
+		L26: clock-gater@100000 {
+			reg = <0x100000 0x1000>;
+			reg-names = "control";
+		};
+		L15: debug-controller@0 {
+			compatible = "sifive,debug-013", "riscv,debug-013";
+			debug-attach = "jtag";
+			interrupts-extended = <&L11 65535>;
+			reg = <0x0 0x1000>;
+			reg-names = "control";
+		};
+		L8: error-device@3000 {
+			compatible = "sifive,error0";
+			reg = <0x3000 0x1000>;
+		};
+		L6: fbus_clock {
+			#clock-cells = <0>;
+			clock-frequency = <500000000>;
+			clock-output-names = "fbus_clock";
+			compatible = "fixed-clock";
+		};
+		L14: interrupt-controller@c000000 {
+			#interrupt-cells = <1>;
+			compatible = "riscv,plic0";
+			interrupt-controller;
+			interrupts-extended = <&L11 11 &L11 9>;
+			reg = <0xc000000 0x4000000>;
+			reg-names = "control";
+			riscv,max-priority = <1>;
+			riscv,ndev = <1>;
+		};
+		L9: mbus_clock {
+			#clock-cells = <0>;
+			clock-frequency = <500000000>;
+			clock-output-names = "mbus_clock";
+			compatible = "fixed-clock";
+		};
+		L5: pbus_clock {
+			#clock-cells = <0>;
+			clock-frequency = <500000000>;
+			clock-output-names = "pbus_clock";
+			compatible = "fixed-clock";
+		};
+		L22: rom@10000 {
+			compatible = "sifive,rom0";
+			reg = <0x10000 0x10000>;
+			reg-names = "mem";
+		};
+		L4: sbus_clock {
+			#clock-cells = <0>;
+			clock-frequency = <500000000>;
+			clock-output-names = "sbus_clock";
+			compatible = "fixed-clock";
+		};
+		L25: serial@10020000 {
+			clocks = <&L5>;
+			compatible = "sifive,uart0";
+			interrupt-parent = <&L14>;
+			interrupts = <1>;
+			reg = <0x10020000 0x1000>;
+			reg-names = "control";
+		};
+		L27: tile-reset-setter@110000 {
+			reg = <0x110000 0x1000>;
+			reg-names = "control";
+		};
+	};
+};
+
+Generated Address Map
+	       0 -     1000 ARWX  debug-controller@0
+	    1000 -     2000 ARW   boot-address-reg@1000
+	    3000 -     4000 ARWX  error-device@3000
+	   10000 -    20000  R X  rom@10000
+	  100000 -   101000 ARW   clock-gater@100000
+	  110000 -   111000 ARW   tile-reset-setter@110000
+	 2000000 -  2010000 ARW   clint@2000000
+	 2010000 -  2011000 ARW   cache-controller@2010000
+	 8000000 -  8010000 ARWXC memory@8000000
+	 c000000 - 10000000 ARW   interrupt-controller@c000000
+	10020000 - 10021000 ARW   serial@10020000
+	80000000 - 90000000 ARWXC memory@80000000
+
+IOCells generated by IOBinders:
+  IOBinder for interface sifive.blocks.devices.uart.HasPeripheryUART generated:
+    1 X GenericDigitalInIOCell
+    1 X GenericDigitalOutIOCell
+  IOBinder for interface testchipip.boot.CanHavePeripheryCustomBootPin generated:
+    1 X GenericDigitalInIOCell
+  IOBinder for interface freechips.rocketchip.devices.debug.HasPeripheryDebug generated:
+    4 X GenericDigitalInIOCell
+    1 X GenericDigitalOutIOCell
+  IOBinder for interface chipyard.clocking.CanHaveClockTap generated:
+    1 X GenericDigitalOutIOCell
+  IOBinder for interface testchipip.serdes.CanHavePeripheryTLSerial generated:
+    35 X GenericDigitalInIOCell
+    34 X GenericDigitalOutIOCell
+
+  Total generated 78 IOCells:
+    41 X GenericDigitalInIOCell
+    37 X GenericDigitalOutIOCell
+[31m
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+WARNING: YOU ARE USING A DEADLOCKING DECOUPLED
+SERIAL PHY. THIS SHOULD ONLY BE USED IF YOU ARE
+CERTAIN THIS LINK WILL NOT BE HEAVILY LOADED.
+
+USE CreditedSourceSyncSerialPhyParams INSTEAD IF
+DEADLOCK-FREEDOM IS NECESSARY.
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+[0m
+Harness binder clock is 100.0
+[warn] generators/boom/src/main/scala/v3/lsu/dcache.scala 70:43: [W004] Dynamic index with width 4 is too wide for Vec of size 8 (expected index width 3).
+[warn]                           data = wb_buffer(data_req_cnt))
+[warn]                                           ^
+[warn] generators/boom/src/main/scala/v3/lsu/dcache.scala 77:43: [W004] Dynamic index with width 4 is too wide for Vec of size 8 (expected index width 3).
+[warn]                           data = wb_buffer(data_req_cnt))._2
+[warn]                                           ^
+[warn] generators/boom/src/main/scala/v3/lsu/dcache.scala 109:16: [W004] Dynamic index with width 4 is too wide for Vec of size 8 (expected index width 3).
+[warn]       wb_buffer(r2_data_req_cnt) := io.data_resp
+[warn]                ^
+[warn] generators/boom/src/main/scala/v3/ifu/icache.scala 175:25: [W003] Dynamic index with width 7 is too small for extractee of width 256
+[warn]     val s1_vb = vb_array(Cat(i.U, s1_idx))
+[warn]                         ^
+[warn] generators/boom/src/main/scala/v3/exu/rename/rename-maptable.scala 113:65: [W004] Dynamic index with width 6 is too wide for Vec of size 32 (expected index width 5).
+[warn]     io.map_resps(i).prs1       := (0 until i).foldLeft(map_table(io.map_reqs(i).lrs1)) ((p,k) =>
+[warn]                                                                 ^
+[warn] generators/boom/src/main/scala/v3/exu/rename/rename-maptable.scala 115:65: [W004] Dynamic index with width 6 is too wide for Vec of size 32 (expected index width 5).
+[warn]     io.map_resps(i).prs2       := (0 until i).foldLeft(map_table(io.map_reqs(i).lrs2)) ((p,k) =>
+[warn]                                                                 ^
+[warn] generators/boom/src/main/scala/v3/exu/rename/rename-maptable.scala 117:65: [W004] Dynamic index with width 6 is too wide for Vec of size 32 (expected index width 5).
+[warn]     io.map_resps(i).prs3       := (0 until i).foldLeft(map_table(io.map_reqs(i).lrs3)) ((p,k) =>
+[warn]                                                                 ^
+[warn] generators/boom/src/main/scala/v3/exu/rename/rename-maptable.scala 119:65: [W004] Dynamic index with width 6 is too wide for Vec of size 32 (expected index width 5).
+[warn]     io.map_resps(i).stale_pdst := (0 until i).foldLeft(map_table(io.map_reqs(i).ldst)) ((p,k) =>
+[warn]                                                                 ^
+[warn] generators/boom/src/main/scala/v3/exu/rename/rename-stage.scala 396:13: [W004] Dynamic index with width 6 is too wide for Vec of size 16 (expected index width 4).
+[warn]       unbusy(io.wakeups(w).bits.uop.pdst) := true.B
+[warn]             ^
+[warn] generators/boom/src/main/scala/v3/exu/core.scala 475:48: [W004] Dynamic index with width 1 is too wide for Vec of size 1 (expected index width 0).
+[warn]                              rob.io.commit.uops(youngest_com_idx).ftq_idx)
+[warn]                                                ^
+[warn] generators/boom/src/main/scala/v3/lsu/lsu.scala 1246:26: [W004] Dynamic index with width 4 is too wide for Vec of size 8 (expected index width 3).
+[warn]   val ld_xcpt_uop   = ldq(Mux(l_idx >= numLdqEntries.U, l_idx - numLdqEntries.U, l_idx)).bits.uop
+[warn]                          ^
+[warn] There were 11 warning(s) during hardware elaboration.
+echo "$mfc_extra_anno_contents" > /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.extrafirtool.anno.json
+jq -s '[.[][]]' /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.anno.json /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.extrafirtool.anno.json > /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.appended.anno.json
+mkdir -p /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/
+echo "emittedLineLength=2048,noAlwaysComb,disallowLocalVariables,verifLabels,disallowPortDeclSharing,locationInfoStyle=wrapInAtSquareBracket" > /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/.mfc_lowering_options
+rm -rf /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/gen-collateral
+(set -o pipefail && /home/zhangrui/meridian_linux_runs/chipyard/tools/circt/bin/firtool \
+		--format=fir \
+		--export-module-hierarchy \
+		--verify-each=true \
+		--warn-on-unprocessed-annotations \
+		--disable-annotation-classless \
+		--disable-annotation-unknown \
+		--mlir-timing \
+		--lowering-options=emittedLineLength=2048,noAlwaysComb,disallowLocalVariables,verifLabels,disallowPortDeclSharing,locationInfoStyle=wrapInAtSquareBracket \
+		--repl-seq-mem \
+		--repl-seq-mem-file=/home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.mems.conf \
+		--annotation-file=/home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.appended.anno.json \
+		--split-verilog \
+		 \
+		-o /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/gen-collateral \
+		/home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.fir |& tee /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.firtool.log)
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 210 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Xbar.scala:74:9: warning: module contains 12 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Arbiter.scala:22:12: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Xbar.scala:74:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 112 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Xbar.scala:74:9: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Arbiter.scala:22:12: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Xbar.scala:74:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/AtomicAutomata.scala:36:9: warning: module contains 2 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Arbiter.scala:77:13: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/AtomicAutomata.scala:36:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 112 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:92:9: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:214:16: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:92:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 112 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:92:9: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:214:16: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:92:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 112 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Xbar.scala:74:9: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Arbiter.scala:22:12: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Xbar.scala:74:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Xbar.scala:74:9: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Arbiter.scala:22:12: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Xbar.scala:74:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 112 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Xbar.scala:74:9: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Arbiter.scala:22:12: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Xbar.scala:74:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/AtomicAutomata.scala:36:9: warning: module contains 2 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Arbiter.scala:77:13: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/AtomicAutomata.scala:36:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/devices/tilelink/Error.scala:21:9: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/devices/tilelink/Error.scala:34:12: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/devices/tilelink/Error.scala:21:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 112 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:92:9: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:214:16: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:92:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:92:9: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:214:16: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:92:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 112 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:92:9: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:214:16: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:92:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 112 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:92:9: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:214:16: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:92:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Xbar.scala:74:9: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Arbiter.scala:22:12: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Xbar.scala:74:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/amba/axi4/UserYanker.scala:36:9: warning: module contains 2 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/amba/axi4/UserYanker.scala:69:14: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/amba/axi4/UserYanker.scala:36:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/ToAXI4.scala:103:9: warning: module contains 20 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/ToAXI4.scala:280:16: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/ToAXI4.scala:103:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 210 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/SourceA.scala:33:7: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/Parameters.scala:222:12: note: example printf here, will just be a printf in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/SourceA.scala:33:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/SourceB.scala:33:7: warning: module contains 4 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/SourceB.scala:59:12: note: example printf here, will just be a printf in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/SourceB.scala:33:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/SourceC.scala:35:7: warning: module contains 5 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/SourceC.scala:64:10: note: example printf here, will just be a printf in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/SourceC.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/SourceD.scala:48:7: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/SourceD.scala:123:10: note: example printf here, will just be a printf in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/SourceD.scala:48:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/ListBuffer.scala:36:7: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/ListBuffer.scala:86:10: note: example printf here, will just be a printf in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/ListBuffer.scala:36:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/ListBuffer.scala:36:7: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/ListBuffer.scala:86:10: note: example printf here, will just be a printf in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/ListBuffer.scala:36:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/SinkC.scala:41:7: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/SinkC.scala:90:12: note: example printf here, will just be a printf in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/SinkC.scala:41:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/SinkD.scala:34:7: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/SinkD.scala:82:10: note: example printf here, will just be a printf in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/SinkD.scala:34:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/Directory.scala:56:7: warning: module contains 5 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/Directory.scala:86:10: note: example printf here, will just be a printf in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/Directory.scala:56:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/ListBuffer.scala:36:7: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/ListBuffer.scala:86:10: note: example printf here, will just be a printf in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/ListBuffer.scala:36:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/MSHR.scala:84:7: warning: module contains 70 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/MSHR.scala:105:14: note: example printf here, will just be a printf in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/MSHR.scala:84:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/MSHR.scala:84:7: warning: module contains 70 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/MSHR.scala:105:14: note: example printf here, will just be a printf in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/MSHR.scala:84:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/MSHR.scala:84:7: warning: module contains 70 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/MSHR.scala:105:14: note: example printf here, will just be a printf in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/MSHR.scala:84:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/MSHR.scala:84:7: warning: module contains 70 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/MSHR.scala:105:14: note: example printf here, will just be a printf in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/MSHR.scala:84:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/MSHR.scala:84:7: warning: module contains 70 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/MSHR.scala:105:14: note: example printf here, will just be a printf in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/MSHR.scala:84:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/MSHR.scala:84:7: warning: module contains 70 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/MSHR.scala:105:14: note: example printf here, will just be a printf in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/MSHR.scala:84:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/MSHR.scala:84:7: warning: module contains 70 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/MSHR.scala:105:14: note: example printf here, will just be a printf in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/MSHR.scala:84:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/Scheduler.scala:27:7: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/Scheduler.scala:291:12: note: example printf here, will just be a printf in the future
+generators/rocket-chip-inclusive-cache/design/craft/inclusivecache/src/Scheduler.scala:27:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 210 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 210 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/util/IDPool.scala:8:7: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/util/IDPool.scala:44:10: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/util/IDPool.scala:8:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/CacheCork.scala:42:9: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/CacheCork.scala:116:16: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/CacheCork.scala:42:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:92:9: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:214:16: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:92:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 210 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Xbar.scala:74:9: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Arbiter.scala:22:12: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Xbar.scala:74:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/lsu/dcache.scala:145:7: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/lsu/dcache.scala:185:9: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/lsu/dcache.scala:145:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/lsu/mshrs.scala:37:7: warning: module contains 7 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/lsu/mshrs.scala:132:9: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/lsu/mshrs.scala:37:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/lsu/mshrs.scala:37:7: warning: module contains 7 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/lsu/mshrs.scala:132:9: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/lsu/mshrs.scala:37:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/lsu/mshrs.scala:403:7: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/lsu/mshrs.scala:455:9: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/lsu/mshrs.scala:403:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/lsu/mshrs.scala:514:7: warning: module contains 4 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Arbiter.scala:77:13: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/lsu/mshrs.scala:514:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/lsu/dcache.scala:413:7: warning: module contains 10 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/lsu/dcache.scala:548:9: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/lsu/dcache.scala:413:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/ifu/icache.scala:103:7: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/ifu/icache.scala:179:9: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/ifu/icache.scala:103:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/ifu/bpd/predictor.scala:194:7: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/ifu/bpd/predictor.scala:468:13: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/ifu/bpd/predictor.scala:194:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/rocket/TLB.scala:318:7: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/rocket/TLB.scala:719:13: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/rocket/TLB.scala:318:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/ifu/frontend.scala:323:7: warning: module contains 2 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/ifu/frontend.scala:778:11: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/ifu/frontend.scala:323:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/execution-units/functional-unit.scala:482:7: warning: module contains 4 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/execution-units/functional-unit.scala:504:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/execution-units/functional-unit.scala:482:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/execution-units/execution-unit.scala:204:7: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/execution-units/execution-unit.scala:425:10: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/execution-units/execution-unit.scala:204:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/execution-units/functional-unit.scala:591:7: warning: module contains 2 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/execution-units/functional-unit.scala:618:10: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/execution-units/functional-unit.scala:591:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/execution-units/execution-unit.scala:204:7: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/execution-units/execution-unit.scala:147:11: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/execution-units/execution-unit.scala:204:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/execution-units/fdiv.scala:84:7: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/execution-units/fdiv.scala:138:10: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/execution-units/fdiv.scala:84:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/execution-units/execution-unit.scala:437:7: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/execution-units/execution-unit.scala:160:11: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/execution-units/execution-unit.scala:437:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:156:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:156:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:156:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:156:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:156:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:156:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:156:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:156:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-unit-age-ordered.scala:29:7: warning: module contains 2 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-unit.scala:145:13: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-unit-age-ordered.scala:29:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/register-read/regfile.scala:106:7: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/register-read/regfile.scala:171:15: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/register-read/regfile.scala:106:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/fp-pipeline.scala:28:7: warning: module contains 8 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/fp-pipeline.scala:187:10: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/fp-pipeline.scala:28:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/rename/rename-maptable.scala:43:7: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/rename/rename-maptable.scala:128:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/rename/rename-maptable.scala:43:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/rename/rename-freelist.scala:20:7: warning: module contains 2 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/rename/rename-freelist.scala:94:10: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/rename/rename-freelist.scala:20:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/rename/rename-stage.scala:160:7: warning: module contains 4 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/rename/rename-stage.scala:300:10: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/rename/rename-stage.scala:160:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/rename/rename-maptable.scala:43:7: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/rename/rename-maptable.scala:128:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/rename/rename-maptable.scala:43:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/rename/rename-freelist.scala:20:7: warning: module contains 2 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/rename/rename-freelist.scala:94:10: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/rename/rename-freelist.scala:20:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/rename/rename-stage.scala:160:7: warning: module contains 4 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/rename/rename-stage.scala:300:10: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/rename/rename-stage.scala:160:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:156:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:156:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:156:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:156:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:156:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:156:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:156:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:156:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-unit-age-ordered.scala:29:7: warning: module contains 2 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-unit.scala:145:13: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-unit-age-ordered.scala:29:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:156:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:156:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:156:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:156:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:156:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:156:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:156:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:156:12: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-slot.scala:69:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/issue-units/issue-unit-age-ordered.scala:29:7: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-unit.scala:172:10: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/issue-units/issue-unit-age-ordered.scala:29:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/register-read/regfile.scala:106:7: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/register-read/regfile.scala:171:15: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/register-read/regfile.scala:106:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/rob.scala:212:7: warning: module contains 28 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/rob.scala:337:14: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/rob.scala:212:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/rocket/CSR.scala:378:7: warning: module contains 4 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/rocket/CSR.scala:1023:9: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/rocket/CSR.scala:378:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/exu/core.scala:53:7: warning: module contains 14 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/exu/core.scala:226:10: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/exu/core.scala:53:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/lsu/tlb.scala:18:7: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/lsu/tlb.scala:349:15: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/lsu/tlb.scala:18:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/boom/src/main/scala/v3/lsu/lsu.scala:202:7: warning: module contains 38 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/boom/src/main/scala/v3/lsu/lsu.scala:223:10: note: example printf here, will just be a printf in the future
+generators/boom/src/main/scala/v3/lsu/lsu.scala:202:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/rocket/PTW.scala:219:7: warning: module contains 6 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/rocket/PTW.scala:395:9: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/rocket/PTW.scala:219:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 210 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 112 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/devices/tilelink/Plic.scala:132:9: warning: module contains 4 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/devices/tilelink/Plic.scala:249:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/devices/tilelink/Plic.scala:132:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 112 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Xbar.scala:74:9: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Arbiter.scala:22:12: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Xbar.scala:74:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 112 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 112 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 112 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/devices/tilelink/Error.scala:21:9: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/devices/tilelink/Error.scala:34:12: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/devices/tilelink/Error.scala:21:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/devices/debug/SBA.scala:273:9: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/devices/debug/SBA.scala:373:12: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/devices/debug/SBA.scala:273:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 112 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 112 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/devices/debug/Debug.scala:790:9: warning: module contains 5 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/devices/debug/Debug.scala:1505:15: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/devices/debug/Debug.scala:790:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 112 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/SRAM.scala:63:9: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/SRAM.scala:231:12: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/SRAM.scala:63:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:92:9: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:214:16: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:92:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 112 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 112 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Xbar.scala:74:9: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Arbiter.scala:22:12: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Xbar.scala:74:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 112 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 112 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:92:9: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:214:16: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:92:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 112 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 112 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:92:9: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:214:16: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Fragmenter.scala:92:9: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/jtag/JtagShifter.scala:137:7: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/jtag/JtagShifter.scala:185:9: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/jtag/JtagShifter.scala:137:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/jtag/JtagShifter.scala:137:7: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/jtag/JtagShifter.scala:185:9: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/jtag/JtagShifter.scala:137:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/jtag/JtagShifter.scala:89:7: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/jtag/JtagShifter.scala:118:9: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/jtag/JtagShifter.scala:89:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/jtag/JtagShifter.scala:137:7: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/jtag/JtagShifter.scala:185:9: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/jtag/JtagShifter.scala:137:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/jtag/JtagShifter.scala:56:7: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/jtag/JtagShifter.scala:72:9: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/jtag/JtagShifter.scala:56:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/devices/debug/DebugTransport.scala:73:7: warning: module contains 3 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/devices/debug/DebugTransport.scala:203:9: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/devices/debug/DebugTransport.scala:73:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/testchipip/src/main/scala/uart/SimUART.scala:26:7: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/testchipip/src/main/scala/uart/SimUART.scala:48:35: note: example printf here, will just be a printf in the future
+generators/testchipip/src/main/scala/uart/SimUART.scala:26:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/testchipip/src/main/scala/tsi/TSIToTileLink.scala:36:7: warning: module contains 1 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/testchipip/src/main/scala/tsi/TSIToTileLink.scala:137:15: note: example printf here, will just be a printf in the future
+generators/testchipip/src/main/scala/tsi/TSIToTileLink.scala:36:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: warning: module contains 114 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:44:11: note: example printf here, will just be a printf in the future
+generators/rocket-chip/src/main/scala/tilelink/Monitor.scala:35:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+generators/chipyard/src/main/scala/harness/TestHarness.scala:19:7: warning: module contains 2 printf-encoded verification operation(s), which are deprecated and will be removed in the future
+generators/rocket-chip/src/main/scala/devices/debug/Periphery.scala:236:11: note: example printf here, will just be a printf in the future
+generators/chipyard/src/main/scala/harness/TestHarness.scala:19:7: note: For more information, see https://github.com/llvm/circt/issues/6970
+===-------------------------------------------------------------------------===
+                         ... Execution time report ...
+===-------------------------------------------------------------------------===
+  Total Execution Time: 7.4066 seconds
+
+  ----User Time----  ----Wall Time----  ----Name----
+    0.5400 (  2.1%)    0.5400 (  7.3%)  FIR Parser
+    0.0156 (  0.1%)    0.0156 (  0.2%)    Parse annotations
+    0.0000 (  0.0%)    0.0000 (  0.0%)    Parse OMIR
+    0.3853 (  1.5%)    0.3853 (  5.2%)    Parse modules
+    0.1160 (  0.5%)    0.1160 (  1.6%)    Verify circuit
+   17.9768 ( 70.3%)    4.4013 ( 59.4%)  'firrtl.circuit' Pipeline
+    0.0054 (  0.0%)    0.0054 (  0.1%)    LowerOpenAggs
+    0.1659 (  0.6%)    0.1659 (  2.2%)    ResolvePaths
+    0.0058 (  0.0%)    0.0058 (  0.1%)      (A) circt::firrtl::InstanceGraph
+    0.1165 (  0.5%)    0.1165 (  1.6%)    LowerFIRRTLAnnotations
+    0.0050 (  0.0%)    0.0050 (  0.1%)    LowerIntmodules
+    0.0050 (  0.0%)    0.0050 (  0.1%)      (A) circt::firrtl::InstanceGraph
+    0.4146 (  1.6%)    0.0096 (  0.1%)    'firrtl.module' Pipeline
+    0.1922 (  0.8%)    0.0087 (  0.1%)      LowerIntrinsics
+    0.1337 (  0.5%)    0.1337 (  1.8%)    LowerSignatures
+    0.0000 (  0.0%)    0.0000 (  0.0%)    InjectDUTHierarchy
+    4.8741 ( 19.1%)    0.2594 (  3.5%)    'firrtl.module' Pipeline
+    0.5771 (  2.3%)    0.0619 (  0.8%)      PassiveWires
+    3.1149 ( 12.2%)    0.0952 (  1.3%)      DropName
+    0.6214 (  2.4%)    0.0620 (  0.8%)      CSE
+    0.0195 (  0.1%)    0.0031 (  0.0%)        (A) DominanceInfo
+    0.0966 (  0.4%)    0.0054 (  0.1%)      LowerCHIRRTLPass
+    0.3505 (  1.4%)    0.0342 (  0.5%)      LowerMatches
+    0.3660 (  1.4%)    0.3660 (  4.9%)    InferWidths
+    0.0001 (  0.0%)    0.0001 (  0.0%)      (A) SymbolTable
+    0.0049 (  0.0%)    0.0049 (  0.1%)      (A) circt::hw::InnerSymbolTableCollection
+    0.1044 (  0.4%)    0.1044 (  1.4%)    MemToRegOfVec
+    0.1770 (  0.7%)    0.1770 (  2.4%)    InferResets
+    0.0055 (  0.0%)    0.0055 (  0.1%)      (A) circt::firrtl::InstanceGraph
+    0.1049 (  0.4%)    0.1049 (  1.4%)    DropConst
+    0.0013 (  0.0%)    0.0013 (  0.0%)    HoistPassthrough
+    0.2051 (  0.8%)    0.2051 (  2.8%)    Dedup
+    0.0001 (  0.0%)    0.0001 (  0.0%)      (A) circt::firrtl::NLATable
+    0.0001 (  0.0%)    0.0001 (  0.0%)      (A) SymbolTable
+    0.5511 (  2.2%)    0.0334 (  0.5%)    'firrtl.module' Pipeline
+    0.5095 (  2.0%)    0.0330 (  0.4%)      FlattenMemory
+    0.2548 (  1.0%)    0.2548 (  3.4%)    LowerFIRRTLTypes
+    0.0000 (  0.0%)    0.0000 (  0.0%)      (A) SymbolTable
+    0.8638 (  3.4%)    0.0486 (  0.7%)    'any' Pipeline
+    0.8488 (  3.3%)    0.0486 (  0.7%)      ExpandWhens
+    2.3407 (  9.2%)    0.1008 (  1.4%)    'firrtl.module' Pipeline
+    1.4649 (  5.7%)    0.0520 (  0.7%)      SFCCompat
+    0.4261 (  1.7%)    0.0259 (  0.3%)      LayerMerge
+    0.4107 (  1.6%)    0.0224 (  0.3%)      LayerSink
+    0.0082 (  0.0%)    0.0035 (  0.0%)        (A) DominanceInfo
+    0.2846 (  1.1%)    0.2846 (  3.8%)    LowerLayers
+    0.3229 (  1.3%)    0.3229 (  4.4%)    Inliner
+    0.0000 (  0.0%)    0.0000 (  0.0%)      (A) SymbolTable
+    0.8745 (  3.4%)    0.0460 (  0.6%)    'firrtl.module' Pipeline
+    0.8466 (  3.3%)    0.0456 (  0.6%)      RandomizeRegisterInit
+    0.2554 (  1.0%)    0.2554 (  3.4%)    CheckCombLoops
+    0.0044 (  0.0%)    0.0044 (  0.1%)      (A) circt::firrtl::InstanceGraph
+    3.6567 ( 14.3%)    0.1437 (  1.9%)    'firrtl.module' Pipeline
+    3.4056 ( 13.3%)    0.1384 (  1.9%)      Canonicalizer
+    0.2161 (  0.8%)    0.0117 (  0.2%)      InferReadWrite
+    0.1171 (  0.5%)    0.1171 (  1.6%)    LowerMemory
+    0.0030 (  0.0%)    0.0030 (  0.0%)      (A) circt::firrtl::InstanceGraph
+    0.0000 (  0.0%)    0.0000 (  0.0%)      (A) SymbolTable
+    0.0901 (  0.4%)    0.0901 (  1.2%)    PrefixModules
+    0.0031 (  0.0%)    0.0031 (  0.0%)      (A) circt::firrtl::InstanceGraph
+    0.0001 (  0.0%)    0.0001 (  0.0%)      (A) circt::firrtl::NLATable
+    0.5095 (  2.0%)    0.5095 (  6.9%)    IMConstProp
+    0.0063 (  0.0%)    0.0063 (  0.1%)    HoistPassthrough
+    0.0030 (  0.0%)    0.0030 (  0.0%)      (A) circt::firrtl::InstanceGraph
+    0.3515 (  1.4%)    0.3515 (  4.7%)  IMDeadCodeElim
+    0.0026 (  0.0%)    0.0026 (  0.0%)    (A) circt::firrtl::InstanceGraph
+    0.0001 (  0.0%)    0.0001 (  0.0%)    (A) SymbolTable
+    0.0030 (  0.0%)    0.0030 (  0.0%)    (A) circt::hw::InnerSymbolTableCollection
+    0.0025 (  0.0%)    0.0025 (  0.0%)  'firrtl.circuit' Pipeline
+    0.0025 (  0.0%)    0.0025 (  0.0%)    AddSeqMemPorts
+    0.0024 (  0.0%)    0.0024 (  0.0%)      (A) circt::firrtl::InstanceGraph
+    0.0528 (  0.2%)    0.0528 (  0.7%)  CreateSiFiveMetadata
+    0.0024 (  0.0%)    0.0024 (  0.0%)    (A) circt::firrtl::InstanceGraph
+    0.1978 (  0.8%)    0.1978 (  2.7%)  'firrtl.circuit' Pipeline
+    0.0202 (  0.1%)    0.0202 (  0.3%)    ExtractInstances
+    0.0020 (  0.0%)    0.0020 (  0.0%)      (A) circt::firrtl::InstanceGraph
+    0.0001 (  0.0%)    0.0001 (  0.0%)      (A) circt::firrtl::NLATable
+    0.0000 (  0.0%)    0.0000 (  0.0%)    GrandCentral
+    0.0434 (  0.2%)    0.0434 (  0.6%)    BlackBoxReader
+    0.1341 (  0.5%)    0.1341 (  1.8%)    SymbolDCE
+    0.0984 (  0.4%)    0.0984 (  1.3%)  InnerSymbolDCE
+    1.1001 (  4.3%)    0.3593 (  4.9%)  'firrtl.circuit' Pipeline
+    0.7408 (  2.9%)    0.0305 (  0.4%)    'firrtl.module' Pipeline
+    0.5094 (  2.0%)    0.0245 (  0.3%)      Canonicalizer
+    0.1782 (  0.7%)    0.0053 (  0.1%)      RegisterOptimizer
+    0.2935 (  1.1%)    0.2935 (  4.0%)    IMConstProp
+    0.0016 (  0.0%)    0.0016 (  0.0%)      (A) circt::firrtl::InstanceGraph
+    0.2357 (  0.9%)    0.2357 (  3.2%)  IMDeadCodeElim
+    0.0017 (  0.0%)    0.0017 (  0.0%)    (A) circt::firrtl::InstanceGraph
+    0.0000 (  0.0%)    0.0000 (  0.0%)    (A) SymbolTable
+    0.0020 (  0.0%)    0.0020 (  0.0%)    (A) circt::hw::InnerSymbolTableCollection
+    0.8958 (  3.5%)    0.2895 (  3.9%)  'firrtl.circuit' Pipeline
+    0.0000 (  0.0%)    0.0000 (  0.0%)    EmitOMIR
+    0.4654 (  1.8%)    0.0159 (  0.2%)    'firrtl.module' Pipeline
+    0.0544 (  0.2%)    0.0029 (  0.0%)      MergeConnections
+    0.3560 (  1.4%)    0.0129 (  0.2%)      Vectorization
+    0.0114 (  0.0%)    0.0114 (  0.2%)    ResolveTraces
+    0.0000 (  0.0%)    0.0000 (  0.0%)      (A) circt::firrtl::NLATable
+    0.0014 (  0.0%)    0.0014 (  0.0%)      (A) circt::hw::InnerSymbolTableCollection
+    0.0780 (  0.3%)    0.0780 (  1.1%)    LowerXMR
+    0.0023 (  0.0%)    0.0023 (  0.0%)      (A) circt::firrtl::InstanceGraph
+    0.1195 (  0.5%)    0.1195 (  1.6%)    LowerClasses
+    0.0016 (  0.0%)    0.0016 (  0.0%)      (A) circt::firrtl::InstanceGraph
+    0.0000 (  0.0%)    0.0000 (  0.0%)      (A) SymbolTable
+    0.0007 (  0.0%)    0.0007 (  0.0%)    VerifyObjectFields
+    0.0000 (  0.0%)    0.0000 (  0.0%)      (A) SymbolTable
+    0.1409 (  0.6%)    0.0022 (  0.0%)    'firrtl.module' Pipeline
+    0.0648 (  0.3%)    0.0016 (  0.0%)      Lint
+    0.1652 (  0.6%)    0.1652 (  2.2%)  LowerFIRRTLToHW
+    0.0016 (  0.0%)    0.0016 (  0.0%)    (A) circt::firrtl::InstanceGraph
+    0.0000 (  0.0%)    0.0000 (  0.0%)    (A) circt::firrtl::NLATable
+    1.1839 (  4.6%)    0.0304 (  0.4%)  'hw.module' Pipeline
+    0.2449 (  1.0%)    0.0103 (  0.1%)    CSE
+    0.0140 (  0.1%)    0.0007 (  0.0%)      (A) DominanceInfo
+    0.9098 (  3.6%)    0.0199 (  0.3%)    Canonicalizer
+    0.0030 (  0.0%)    0.0030 (  0.0%)  VerifyInnerRefNamespace
+    0.0010 (  0.0%)    0.0010 (  0.0%)  VerifyObjectFields
+    0.0001 (  0.0%)    0.0001 (  0.0%)    (A) SymbolTable
+    0.0086 (  0.0%)    0.0086 (  0.1%)  ExternalizeClockGate
+    0.0184 (  0.1%)    0.0184 (  0.2%)  LowerSimToSV
+    0.1321 (  0.5%)    0.1321 (  1.8%)  LowerSeqToSV
+    0.2168 (  0.8%)    0.0065 (  0.1%)  'hw.module' Pipeline
+    0.1741 (  0.7%)    0.0059 (  0.1%)    LowerVerifToSV
+    0.0337 (  0.1%)    0.0337 (  0.5%)  HWMemSimImpl
+    0.8335 (  3.3%)    0.0310 (  0.4%)  'hw.module' Pipeline
+    0.2835 (  1.1%)    0.0137 (  0.2%)    CSE
+    0.0235 (  0.1%)    0.0019 (  0.0%)      (A) DominanceInfo
+    0.2488 (  1.0%)    0.0096 (  0.1%)    Canonicalizer
+    0.1188 (  0.5%)    0.0036 (  0.0%)    CSE
+    0.0130 (  0.1%)    0.0011 (  0.0%)      (A) DominanceInfo
+    0.0824 (  0.3%)    0.0032 (  0.0%)    HWCleanup
+    0.0031 (  0.0%)    0.0031 (  0.0%)  VerifyInnerRefNamespace
+    0.0009 (  0.0%)    0.0009 (  0.0%)  VerifyObjectFields
+    0.0000 (  0.0%)    0.0000 (  0.0%)    (A) SymbolTable
+    0.2952 (  1.2%)    0.0085 (  0.1%)  'hw.module' Pipeline
+    0.0507 (  0.2%)    0.0013 (  0.0%)    HWLegalizeModules
+    0.1713 (  0.7%)    0.0070 (  0.1%)    PrettifyVerilog
+    0.0326 (  0.1%)    0.0326 (  0.4%)  StripDebugInfoWithPred
+    0.0250 (  0.1%)    0.0250 (  0.3%)  HWExportModuleHierarchy
+    0.0000 (  0.0%)    0.0000 (  0.0%)    (A) SymbolTable
+    0.0031 (  0.0%)    0.0031 (  0.0%)  VerifyInnerRefNamespace
+    0.0008 (  0.0%)    0.0008 (  0.0%)  VerifyObjectFields
+    0.2503 (  1.0%)    0.2503 (  3.4%)  ExportSplitVerilog
+    0.8062 (  3.2%)    0.1094 (  1.5%)  'builtin.module' Pipeline
+    0.0426 (  0.2%)    0.0426 (  0.6%)    HWLowerInstanceChoices
+    0.6968 (  2.7%)    0.0235 (  0.3%)    'hw.module' Pipeline
+    0.6677 (  2.6%)    0.0232 (  0.3%)      PrepareForEmission
+   -0.0907 ( -0.4%)   -0.0907 ( -1.2%)  Rest
+   25.5553 (100.0%)    7.4066 (100.0%)  Total
+sed -i 's/.*/& /' /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.mems.conf # need trailing space for SFC macrocompiler
+# If there are no BB's then the file might not be generated; ensure it exists
+touch /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/gen-collateral/firrtl_black_box_resource_files.f
+/home/zhangrui/meridian_linux_runs/chipyard/chipyard/scripts/uniquify-module-names.py \
+	--model-hier-json /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/model_module_hierarchy.json \
+	--top-hier-json /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/top_module_hierarchy.json \
+	--in-all-filelist /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/gen-collateral/filelist.f \
+	--in-bb-filelist /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/gen-collateral/firrtl_black_box_resource_files.f \
+	--dut ChipTop \
+	--model TestHarness \
+	--target-dir /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/gen-collateral \
+	--out-dut-filelist /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.top.f \
+	--out-model-filelist /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.model.f \
+	--out-model-hier-json /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/model_module_hierarchy.uniquified.json \
+	--gcpath /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/gen-collateral
+sed -e 's;^;/home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/gen-collateral/;' /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/gen-collateral/firrtl_black_box_resource_files.f > /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.bb.f
+sed -i 's/\.\///' /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.top.f
+sed -i 's/\.\///' /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.model.f
+sed -i 's/\.\///' /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.bb.f
+sort -u /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.top.f /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.model.f /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.bb.f > /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.all.f
+cp -f /home/zhangrui/meridian_linux_runs/chipyard/chipyard/generators/rocket-chip/src/main/resources/vsrc/TestDriver.v /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/gen-collateral
+echo "/home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/gen-collateral/TestDriver.v" >> /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/sim_files.f;
+mkdir -p /home/zhangrui/meridian_linux_runs/chipyard/chipyard/.classpath_cache/
+cd /home/zhangrui/meridian_linux_runs/chipyard/chipyard && /home/zhangrui/meridian_linux_runs/chipyard/tools/jdk17/usr/lib/jvm/java-17-openjdk-amd64/bin/java -jar /home/zhangrui/meridian_linux_runs/chipyard/chipyard/scripts/sbt-launch.jar ";project tapeout; set assembly / assemblyOutputPath := file(\"/home/zhangrui/meridian_linux_runs/chipyard/chipyard/.classpath_cache/tapeout.jar\"); assembly" && touch /home/zhangrui/meridian_linux_runs/chipyard/chipyard/.classpath_cache/tapeout.jar
+Picked up JAVA_TOOL_OPTIONS: -Xmx8G -Xss8M -Djava.io.tmpdir=/home/zhangrui/meridian_linux_runs/chipyard/chipyard/.java_tmp -Djavax.net.ssl.trustStore=/home/zhangrui/meridian_linux_runs/chipyard/tools/jdk17/usr/lib/jvm/java-17-openjdk-amd64/lib/security/cacerts -Djavax.net.ssl.trustStorePassword=changeit -Djavax.net.ssl.trustStoreType=PKCS12
+[info] welcome to sbt 1.8.2 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project chipyard-build from plugins.sbt ...
+[info] loading project definition from /home/zhangrui/meridian_linux_runs/chipyard/chipyard/project
+[info] loading settings for project chipyardRoot from build.sbt ...
+[info] loading settings for project barf from build.sbt ...
+[info] loading settings for project constellation from build.sbt ...
+[info] loading settings for project icenet from build.sbt ...
+[info] loading settings for project sodor from build.sbt ...
+[info] loading settings for project midas_target_utils from build.sbt ...
+[info] resolving key references (51934 settings) ...
+[info] set current project to chipyardRoot (in build file:/home/zhangrui/meridian_linux_runs/chipyard/chipyard/)
+[info] set current project to tapeout (in build file:/home/zhangrui/meridian_linux_runs/chipyard/chipyard/)
+[info] Defining assembly / assemblyOutputPath
+[info] The new value will be used by assembly
+[info] Reapplying settings...
+[info] set current project to tapeout (in build file:/home/zhangrui/meridian_linux_runs/chipyard/chipyard/)
+[info] compiling 11 Scala sources to /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/target/scala-2.13/classes ...
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macrolib/IOMacro.scala:47:73: Auto-application to `()` is deprecated. Supply the empty argument list `()` explicitly to invoke method toJSON,
+[warn] or remove the empty argument list from its definition (Java-defined methods are exempt).
+[warn] In Scala 3, an unapplied method like this will be eta-expanded into a function.
+[warn]     if (direction.isDefined) output.append("direction" -> direction.get.toJSON)
+[warn]                                                                         ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macrolib/IOMacro.scala:48:79: Auto-application to `()` is deprecated. Supply the empty argument list `()` explicitly to invoke method toJSON,
+[warn] or remove the empty argument list from its definition (Java-defined methods are exempt).
+[warn] In Scala 3, an unapplied method like this will be eta-expanded into a function.
+[warn]     if (termination.isDefined) output.append("termination" -> termination.get.toJSON)
+[warn]                                                                               ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macrolib/IOMacro.scala:49:91: Auto-application to `()` is deprecated. Supply the empty argument list `()` explicitly to invoke method toJSON,
+[warn] or remove the empty argument list from its definition (Java-defined methods are exempt).
+[warn] In Scala 3, an unapplied method like this will be eta-expanded into a function.
+[warn]     if (terminationType.isDefined) output.append("terminationType" -> terminationType.get.toJSON)
+[warn]                                                                                           ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macrolib/IOMacro.scala:115:36: Auto-application to `()` is deprecated. Supply the empty argument list `()` explicitly to invoke method toJSON,
+[warn] or remove the empty argument list from its definition (Java-defined methods are exempt).
+[warn] In Scala 3, an unapplied method like this will be eta-expanded into a function.
+[warn]         "ios" -> JsArray(ios.map(_.toJSON))
+[warn]                                    ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macrolib/SRAM.scala:28:42: Auto-application to `()` is deprecated. Supply the empty argument list `()` explicitly to invoke method toJSON,
+[warn] or remove the empty argument list from its definition (Java-defined methods are exempt).
+[warn] In Scala 3, an unapplied method like this will be eta-expanded into a function.
+[warn]         "ports" -> JsArray(ports.map { _.toJSON })
+[warn]                                          ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macrolib/SRAM.scala:38:72: Auto-application to `()` is deprecated. Supply the empty argument list `()` explicitly to invoke method toJSON,
+[warn] or remove the empty argument list from its definition (Java-defined methods are exempt).
+[warn] In Scala 3, an unapplied method like this will be eta-expanded into a function.
+[warn]       output.appendAll(Seq("extra ports" -> JsArray(extraPorts.map { _.toJSON })))
+[warn]                                                                        ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macrolib/SRAM.scala:132:42: Auto-application to `()` is deprecated. Supply the empty argument list `()` explicitly to invoke method toJSON,
+[warn] or remove the empty argument list from its definition (Java-defined methods are exempt).
+[warn] In Scala 3, an unapplied method like this will be eta-expanded into a function.
+[warn]         "ports" -> JsArray(ports.map { _.toJSON })
+[warn]                                          ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macrolib/SRAM.scala:139:72: Auto-application to `()` is deprecated. Supply the empty argument list `()` explicitly to invoke method toJSON,
+[warn] or remove the empty argument list from its definition (Java-defined methods are exempt).
+[warn] In Scala 3, an unapplied method like this will be eta-expanded into a function.
+[warn]       output.appendAll(Seq("extra ports" -> JsArray(extraPorts.map { _.toJSON })))
+[warn]                                                                        ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macrolib/Utils.scala:55:38: Auto-application to `()` is deprecated. Supply the empty argument list `()` explicitly to invoke method toJSON,
+[warn] or remove the empty argument list from its definition (Java-defined methods are exempt).
+[warn] In Scala 3, an unapplied method like this will be eta-expanded into a function.
+[warn]     Json.prettyPrint(JsArray(s.map(_.toJSON)))
+[warn]                                      ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macrolib/Utils.scala:77:24: Auto-application to `()` is deprecated. Supply the empty argument list `()` explicitly to invoke method toJSON,
+[warn] or remove the empty argument list from its definition (Java-defined methods are exempt).
+[warn] In Scala 3, an unapplied method like this will be eta-expanded into a function.
+[warn]     Json.prettyPrint(s.toJSON)
+[warn]                        ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macros/MacroCompiler.scala:11:8: Importing from firrtl is deprecated as of Chisel's 3.6.0 release.
+[warn] import firrtl.Utils.{one, zero, BoolType}
+[warn]        ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macros/MacroCompiler.scala:12:8: Importing from firrtl is deprecated as of Chisel's 3.6.0 release.
+[warn] import firrtl.annotations._
+[warn]        ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macros/MacroCompiler.scala:13:8: Importing from firrtl is deprecated as of Chisel's 3.6.0 release.
+[warn] import firrtl.ir._
+[warn]        ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macros/MacroCompiler.scala:14:8: Importing from firrtl is deprecated as of Chisel's 3.6.0 release.
+[warn] import firrtl.options.Dependency
+[warn]        ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macros/MacroCompiler.scala:15:8: Importing from firrtl is deprecated as of Chisel's 3.6.0 release.
+[warn] import firrtl.stage.TransformManager.TransformDependency
+[warn]        ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macros/MacroCompiler.scala:16:8: Importing from firrtl is deprecated as of Chisel's 3.6.0 release.
+[warn] import firrtl.stage.{FirrtlSourceAnnotation, FirrtlStage, Forms, OutputFileAnnotation, RunFirrtlTransformAnnotation}
+[warn]        ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macros/MacroCompiler.scala:17:8: Importing from firrtl is deprecated as of Chisel's 3.6.0 release.
+[warn] import firrtl.{PrimOps, _}
+[warn]        ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macros/SynFlopsPass.scala:6:8: Importing from firrtl is deprecated as of Chisel's 3.6.0 release.
+[warn] import firrtl.Utils.{one, zero}
+[warn]        ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macros/SynFlopsPass.scala:7:8: Importing from firrtl is deprecated as of Chisel's 3.6.0 release.
+[warn] import firrtl._
+[warn]        ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macros/SynFlopsPass.scala:8:8: Importing from firrtl is deprecated as of Chisel's 3.6.0 release.
+[warn] import firrtl.ir._
+[warn]        ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macros/SynFlopsPass.scala:9:8: Importing from firrtl is deprecated as of Chisel's 3.6.0 release.
+[warn] import firrtl.passes.MemPortUtils.memPortField
+[warn]        ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macros/Utils.scala:5:8: Importing from firrtl is deprecated as of Chisel's 3.6.0 release.
+[warn] import firrtl.Utils.BoolType
+[warn]        ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macros/Utils.scala:6:8: Importing from firrtl is deprecated as of Chisel's 3.6.0 release.
+[warn] import firrtl.ir._
+[warn]        ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macros/Utils.scala:7:8: Importing from firrtl is deprecated as of Chisel's 3.6.0 release.
+[warn] import firrtl.passes.memlib._
+[warn]        ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macros/Utils.scala:8:8: Importing from firrtl is deprecated as of Chisel's 3.6.0 release.
+[warn] import firrtl.{PrimOps, _}
+[warn]        ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macrolib/ConfReader.scala:61:52: method copyArrayToImmutableIndexedSeq in class LowPriorityImplicits2 is deprecated (since 2.13.0): Implicit conversions from Array to immutable.IndexedSeq are implemented by copying; Use the more efficient non-copying ArraySeq.unsafeWrapArray or an explicit toIndexedSeq call
+[warn]         val ports: Seq[String] = (m.group(4)).split(",")
+[warn]                                                    ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macrolib/ConfReader.scala:87:36: method get in class RightProjection is deprecated (since 2.13.0): Use `Either.toOption.get` instead
+[warn]     readSingleLineSafe(line).right.get
+[warn]                                    ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macrolib/ConfReader.scala:87:30: method right in class Either is deprecated (since 2.13.0): Either is now right-biased, use methods directly on Either
+[warn]     readSingleLineSafe(line).right.get
+[warn]                              ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macrolib/ConfReader.scala:93:57: method copyArrayToImmutableIndexedSeq in class LowPriorityImplicits2 is deprecated (since 2.13.0): Implicit conversions from Array to immutable.IndexedSeq are implemented by copying; Use the more efficient non-copying ArraySeq.unsafeWrapArray or an explicit toIndexedSeq call
+[warn]     contents.split("\n").map(_.trim).filter(_ != "").map(readSingleLine(_))
+[warn]                                                         ^
+[warn] /home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/tapeout/src/main/scala/macrolib/FlipChipMacro.scala:55:46: match may not be exhaustive.
+[warn] It would fail on the following inputs: Some(JsArray(_)), Some(JsFalse), Some(JsNull), Some(JsNumber(_)), Some(JsObject(_)), Some(JsString(_)), Some(JsTrue)
+[warn]     val bumpDimensions: (Int, Int) = json.get("bump_dimensions") match {
+[warn]                                              ^
+[warn] 30 warnings found
+[info] done compiling
+[info] 185 file(s) merged using strategy 'Rename (Custom)' (Run the task at debug level to see the details)
+[info] 4 file(s) merged using strategy 'Rename' (Run the task at debug level to see the details)
+[info] 331 file(s) merged using strategy 'Discard' (Run the task at debug level to see the details)
+[info] Built: /home/zhangrui/meridian_linux_runs/chipyard/chipyard/.classpath_cache/tapeout.jar
+[info] Jar hash: 42f6629929a0a6e83843c3287fa5f14e18dad606
+[success] Total time: 8 s, completed Dec 29, 2026, 9:04:26 AM
+/home/zhangrui/meridian_linux_runs/chipyard/chipyard/scripts/split-mems-conf.py \
+	--in-smems-conf /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.mems.conf \
+	--in-model-hrchy-json /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/model_module_hierarchy.uniquified.json \
+	--dut-module-name ChipTop \
+	--model-module-name TestHarness \
+	--out-dut-smems-conf /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.top.mems.conf \
+	--out-model-smems-conf /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.model.mems.conf
+[ -f /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/gen-collateral/custom.mems.conf ] && cat /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/gen-collateral/custom.mems.conf >> /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.top.mems.conf
+make: [/home/zhangrui/meridian_linux_runs/chipyard/chipyard/common.mk:290: /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.top.mems.conf] Error 1 (ignored)
+cd /home/zhangrui/meridian_linux_runs/chipyard/chipyard && java -cp /home/zhangrui/meridian_linux_runs/chipyard/chipyard/.classpath_cache/tapeout.jar tapeout.macros.MacroCompiler -n /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.top.mems.conf -v /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/gen-collateral/chipyard.harness.TestHarness.SmallBoomV3Config.top.mems.v -f /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.top.mems.fir --mode synflops
+Picked up JAVA_TOOL_OPTIONS: -Xmx8G -Xss8M -Djava.io.tmpdir=/home/zhangrui/meridian_linux_runs/chipyard/chipyard/.java_tmp -Djavax.net.ssl.trustStore=/home/zhangrui/meridian_linux_runs/chipyard/tools/jdk17/usr/lib/jvm/java-17-openjdk-amd64/lib/security/cacerts -Djavax.net.ssl.trustStorePassword=changeit -Djavax.net.ssl.trustStoreType=PKCS12
+touch /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/gen-collateral/chipyard.harness.TestHarness.SmallBoomV3Config.top.mems.v /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.top.mems.fir
+cd /home/zhangrui/meridian_linux_runs/chipyard/chipyard && java -cp /home/zhangrui/meridian_linux_runs/chipyard/chipyard/.classpath_cache/tapeout.jar tapeout.macros.MacroCompiler  -n /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.model.mems.conf -v /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/gen-collateral/chipyard.harness.TestHarness.SmallBoomV3Config.model.mems.v -f /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.model.mems.fir --mode synflops
+Picked up JAVA_TOOL_OPTIONS: -Xmx8G -Xss8M -Djava.io.tmpdir=/home/zhangrui/meridian_linux_runs/chipyard/chipyard/.java_tmp -Djavax.net.ssl.trustStore=/home/zhangrui/meridian_linux_runs/chipyard/tools/jdk17/usr/lib/jvm/java-17-openjdk-amd64/lib/security/cacerts -Djavax.net.ssl.trustStorePassword=changeit -Djavax.net.ssl.trustStoreType=PKCS12
+WARNING: Empty *.mems.conf file. No memories generated.
+touch /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/gen-collateral/chipyard.harness.TestHarness.SmallBoomV3Config.model.mems.v /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.model.mems.fir
+rm -f /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/sim_files.common.f
+sort -u /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/sim_files.f /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config.all.f | grep -v '.*\.\(svh\|h\|conf\)$' >> /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/sim_files.common.f
+echo "/home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/gen-collateral/chipyard.harness.TestHarness.SmallBoomV3Config.top.mems.v" >> /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/sim_files.common.f
+echo "/home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/gen-collateral/chipyard.harness.TestHarness.SmallBoomV3Config.model.mems.v" >> /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/sim_files.common.f
+rm -rf /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config
+mkdir -p /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config
+verilator --main --timing --cc --exe -CFLAGS " -O3 -std=c++17 -I/include -I/home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/DRAMSim2 -I/home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/gen-collateral   -DVERILATOR" -LDFLAGS " -L/lib -Wl,-rpath,/lib -L/home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator -L/home/zhangrui/meridian_linux_runs/chipyard/chipyard/tools/DRAMSim2 -lriscv -lfesvr -ldramsim "   --threads 2 --threads-dpi all -O3 --x-assign fast --x-initial fast --output-split 10000 --output-split-cfuncs 100 --assert -Wno-fatal --timescale 1ns/1ps --max-num-width 1048576 +define+CLOCK_PERIOD=1.0 +define+RESET_DELAY=777.7 +define+PRINTF_COND=TestDriver.printf_cond +define+STOP_COND=!TestDriver.reset +define+MODEL=TestHarness +define+RANDOMIZE_MEM_INIT +define+RANDOMIZE_REG_INIT +define+RANDOMIZE_GARBAGE_ASSIGN +define+RANDOMIZE_INVALID_ASSIGN  +define+VERILATOR --top-module TestDriver --vpi  -f /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/sim_files.common.f  -o /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/simulator-chipyard.harness-SmallBoomV3Config -Mdir /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config
+%Warning-REDEFMACRO: Redefining existing define: 'VERILATOR', with different value: ''
+                     ... Location of previous definition, with value: '1'
+                     ... For warning description see https://verilator.org/warn/REDEFMACRO?v=5.020
+                     ... Use "/* verilator lint_off REDEFMACRO */" and lint_on around source to disable this message.
+%Error: Cannot find verilated_std.sv containing built-in std:: definitions: /usr/share/verilator/include/verilated_std.sv
+%Error: This may be because there's no search path specified with -I<dir>.
+        ... Looked in:
+             /usr/share/verilator/include/verilated_std.sv
+             /usr/share/verilator/include/verilated_std.sv.v
+             /usr/share/verilator/include/verilated_std.sv.sv
+             /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config//usr/share/verilator/include/verilated_std.sv
+             /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config//usr/share/verilator/include/verilated_std.sv.v
+             /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config//usr/share/verilator/include/verilated_std.sv.sv
+%Error: Exiting due to 2 error(s)
+make: *** [Makefile:196: /home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/chipyard.harness.TestHarness.SmallBoomV3Config/VTestDriver.mk] Error 1
+make: Leaving directory '/home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator'
+Command exited with non-zero status 2
+	Command being timed: "timeout 1800s make -C sims/verilator CONFIG=SmallBoomV3Config VERILATOR_THREADS=2"
+	User time (seconds): 206.30
+	System time (seconds): 22.29
+	Percent of CPU this job got: 678%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:33.68
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3271344
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2807694
+	Voluntary context switches: 1733665
+	Involuntary context switches: 7689
+	Swaps: 0
+	File system inputs: 16
+	File system outputs: 408064
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 2

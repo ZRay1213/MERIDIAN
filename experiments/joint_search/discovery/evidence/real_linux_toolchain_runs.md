@@ -1,0 +1,16 @@
+# Real Ubuntu toolchain runs
+
+This evidence records fixed upstream adapter runs on Ubuntu 24.04.5 at `smu`.
+The hard-blind contract uses three candidates per task with the same seed contract and hidden cross-policy results. The real backend runs here use frozen project configurations so that adapter execution can be checked before connecting candidate search.
+
+| Project | Real result | Wall/RSS evidence | Gate, timing, physical PPA |
+| --- | --- | --- | --- |
+| OpenTitan `alert_handler` | Verilator 5.048 FuseSoC lint passed with two width warnings. C++ reset smoke passed with `intr=0000 esc_tx=85`. | 3.952 s lint, 215 modules, 12 MB smoke RSS | No gate or STA. DVSIM could not load Verilator and VCS is absent. |
+| Chipyard `SmallBoomV3Config` | Chisel generated the SmallBoom RTL. Verilator 5.020 lint passed and `--cc` generated the model. | 13.82 s and 572012 KB lint. 17.05 s and 877824 KB model generation. 120 generated model files. | Full simulator link stopped at missing RISCV `libriscv` and `libfesvr`. No gate or physical PPA. |
+| BlackParrot `e_bp_multicore_2_cfg` | 2-core Verilator build and tethered smoke passed. Buildroot/OpenSBI Linux payload was built. | 37.74 s and 1061944 KB build. 1.82 s and 18432 KB smoke. Linux attempt 47.48 s and 116736 KB. | Linux boot stopped at `[BSG-FAIL]: Core 1 stalled for 100000 cycles`. No gate or physical PPA. |
+
+## Interpretation
+
+All three adapters reached real RTL-level execution on the same Ubuntu host. BlackParrot reached the OpenSBI entry path in the one-core control run, while the requested 2-core Linux boot remains unfinished. Chipyard reached Chisel elaboration, Verilator lint and model generation, while the final simulator link still needs a RISCV toolchain prefix. OpenTitan reached the requested Verilator lint and reset smoke, while the DVSIM plugin and synthesis path are unavailable.
+
+The current data supports backend validity and resource accounting. It does not support a gate, timing or physical PPA ranking. The report therefore leaves those fields null instead of turning simulator compile time into a physical PPA claim.
