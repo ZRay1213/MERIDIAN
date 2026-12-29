@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "project": "BlackParrot",
+  "scope": "patched watchdog full bp_tethered Verilator lint",
+  "rtl_commit": "761eb4c99965dbc8d7d7e09892cc09e026561039",
+  "patch": "experiments/joint_search/discovery/evidence/blackparrot_watchdog_wait_fix.patch",
+  "tool": {
+    "name": "Verilator",
+    "version": "5.054",
+    "command": "BP_DIR=/private/tmp/bp-src verilator --lint-only --Wno-fatal --Wno-lint --Wno-style -Wno-UNOPTFLAT --timescale 1ps/1ps --top-module testbench -f flist.vcs -pvalue+stall_cycles_p=100000 +define+BP_CFG_FLOWVAR=e_bp_multicore_2_cfg +define+BSG_NO_TIMESCALE",
+    "top": "testbench",
+    "configuration": "e_bp_multicore_2_cfg",
+    "modules": 578,
+    "wall_seconds": 6.8,
+    "result": "pass_with_warnings",
+    "exit_code": 0
+  },
+  "filelist": "bp_top/verilator/results/bp_tethered.e_bp_multicore_2_cfg/flist.vcs",
+  "log": "experiments/joint_search/discovery/evidence/blackparrot_watchdog_lint.log",
+  "log_sha256": "aaaa3802c64fb4e06d5c099e2897d1d58e06d9b2c73aa9de932e8fd9d1f17d47",
+  "claim_boundary": {
+    "full_top_lint": true,
+    "full_top_build": false,
+    "linux_boot": false,
+    "gate_valid": false,
+    "sta_valid": false,
+    "pnr_valid": false,
+    "physical_ppa_claim": false
+  },
+  "notes": [
+    "The exact top-level file list elaborated successfully with the proposed watchdog patch.",
+    "The host Verilator was 5.054, while the Ubuntu Linux run used 5.020.",
+    "Warnings are retained in the log and no full build or Linux boot result is inferred from lint."
+  ]
+}

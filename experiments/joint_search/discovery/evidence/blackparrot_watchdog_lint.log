@@ -1,0 +1,923 @@
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/test/tb/bp_tethered/testbench.sv:24:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                       : ... note: In instance 'testbench'
+   24 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+                      ... For warning description see https://verilator.org/warn/WIDTHCONCAT?v=5.054
+                      ... Use "/* verilator lint_off WIDTHCONCAT */" and lint_on around source to disable this message.
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/test/tb/bp_tethered/testbench.sv:24:48: Unsized numbers/parameters not allowed in replications.
+                                                                                       : ... note: In instance 'testbench'
+   24 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/test/tb/bp_tethered/wrapper.sv:23:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                     : ... note: In instance 'testbench.wrapper'
+   23 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/test/tb/bp_tethered/wrapper.sv:23:48: Unsized numbers/parameters not allowed in replications.
+                                                                                     : ... note: In instance 'testbench.wrapper'
+   23 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/test/common/bp_nonsynth_cfg_loader.sv:11:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                            : ... note: In instance 'testbench.loader'
+   11 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/test/common/bp_nonsynth_cfg_loader.sv:11:48: Unsized numbers/parameters not allowed in replications.
+                                                                                            : ... note: In instance 'testbench.loader'
+   11 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/test/common/bp_nonsynth_host.sv:11:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                      : ... note: In instance 'testbench.host'
+   11 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/test/common/bp_nonsynth_host.sv:11:48: Unsized numbers/parameters not allowed in replications.
+                                                                                      : ... note: In instance 'testbench.host'
+   11 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/test/common/bp_nonsynth_if_verif.sv:13:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                          : ... note: In instance 'testbench.if_verif'
+   13 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/test/common/bp_nonsynth_if_verif.sv:13:48: Unsized numbers/parameters not allowed in replications.
+                                                                                          : ... note: In instance 'testbench.if_verif'
+   13 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_processor.sv:18:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                            : ... note: In instance 'testbench.wrapper.processor'
+   18 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_processor.sv:18:48: Unsized numbers/parameters not allowed in replications.
+                                                                            : ... note: In instance 'testbench.wrapper.processor'
+   18 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_multicore.sv:19:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                            : ... note: In instance 'testbench.wrapper.processor.m.multicore'
+   19 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_multicore.sv:19:48: Unsized numbers/parameters not allowed in replications.
+                                                                            : ... note: In instance 'testbench.wrapper.processor.m.multicore'
+   19 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_core_complex.sv:19:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc'
+   19 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_core_complex.sv:19:48: Unsized numbers/parameters not allowed in replications.
+                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc'
+   19 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_io_complex.sv:12:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                             : ... note: In instance 'testbench.wrapper.processor.m.multicore.ic'
+   12 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_io_complex.sv:12:48: Unsized numbers/parameters not allowed in replications.
+                                                                             : ... note: In instance 'testbench.wrapper.processor.m.multicore.ic'
+   12 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_mem_complex.sv:12:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                              : ... note: In instance 'testbench.wrapper.processor.m.multicore.mc'
+   12 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_mem_complex.sv:12:48: Unsized numbers/parameters not allowed in replications.
+                                                                              : ... note: In instance 'testbench.wrapper.processor.m.multicore.mc'
+   12 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_cacc_complex.sv:12:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.cac'
+   12 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_cacc_complex.sv:12:48: Unsized numbers/parameters not allowed in replications.
+                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.cac'
+   12 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_sacc_complex.sv:12:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.sac'
+   12 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_sacc_complex.sv:12:48: Unsized numbers/parameters not allowed in replications.
+                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.sac'
+   12 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_core_tile_node.sv:18:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                 : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node'
+   18 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_core_tile_node.sv:18:48: Unsized numbers/parameters not allowed in replications.
+                                                                                 : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node'
+   18 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_io_tile_node.sv:12:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.ic.node[1].io'
+   12 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_io_tile_node.sv:12:48: Unsized numbers/parameters not allowed in replications.
+                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.ic.node[1].io'
+   12 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_core_tile.sv:23:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                            : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile'
+   23 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_core_tile.sv:23:48: Unsized numbers/parameters not allowed in replications.
+                                                                            : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile'
+   23 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_io_tile.sv:10:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                          : ... note: In instance 'testbench.wrapper.processor.m.multicore.ic.node[1].io.io_tile'
+   10 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_io_tile.sv:10:48: Unsized numbers/parameters not allowed in replications.
+                                                                          : ... note: In instance 'testbench.wrapper.processor.m.multicore.ic.node[1].io.io_tile'
+   10 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_stream_to_wormhole.sv:42:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.ic.node[1].io.io_tile.mem_fwd_stream_to_wormhole'
+   42 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_stream_to_wormhole.sv:42:48: Unsized numbers/parameters not allowed in replications.
+                                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.ic.node[1].io.io_tile.mem_fwd_stream_to_wormhole'
+   42 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_wormhole_to_stream.sv:42:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.ic.node[1].io.io_tile.mem_fwd_wormhole_to_stream'
+   42 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_wormhole_to_stream.sv:42:48: Unsized numbers/parameters not allowed in replications.
+                                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.ic.node[1].io.io_tile.mem_fwd_wormhole_to_stream'
+   42 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_cce_id_to_cord.sv:18:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                           : ... note: In instance 'testbench.wrapper.processor.m.multicore.ic.node[1].io.io_tile.req_router_cord'
+   18 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_cce_id_to_cord.sv:18:48: Unsized numbers/parameters not allowed in replications.
+                                                                                           : ... note: In instance 'testbench.wrapper.processor.m.multicore.ic.node[1].io.io_tile.req_router_cord'
+   18 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_lce_id_to_cord.sv:16:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                           : ... note: In instance 'testbench.wrapper.processor.m.multicore.ic.node[1].io.io_tile.cmd_router_cord'
+   16 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_lce_id_to_cord.sv:16:48: Unsized numbers/parameters not allowed in replications.
+                                                                                           : ... note: In instance 'testbench.wrapper.processor.m.multicore.ic.node[1].io.io_tile.cmd_router_cord'
+   16 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_core.sv:24:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                       : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core'
+   24 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_core.sv:24:48: Unsized numbers/parameters not allowed in replications.
+                                                                       : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core'
+   24 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/cce/bp_cce_wrapper.sv:23:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                 : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.cce'
+   23 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/cce/bp_cce_wrapper.sv:23:48: Unsized numbers/parameters not allowed in replications.
+                                                                                 : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.cce'
+   23 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_io_link_to_lce.sv:22:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                 : ... note: In instance 'testbench.wrapper.processor.m.multicore.ic.node[1].io.io_tile.lce_link'
+   22 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_io_link_to_lce.sv:22:48: Unsized numbers/parameters not allowed in replications.
+                                                                                 : ... note: In instance 'testbench.wrapper.processor.m.multicore.ic.node[1].io.io_tile.lce_link'
+   22 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/cce/bp_io_cce.sv:21:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                            : ... note: In instance 'testbench.wrapper.processor.m.multicore.ic.node[1].io.io_tile.io_cce'
+   21 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/cce/bp_io_cce.sv:21:48: Unsized numbers/parameters not allowed in replications.
+                                                                            : ... note: In instance 'testbench.wrapper.processor.m.multicore.ic.node[1].io.io_tile.io_cce'
+   21 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_wormhole_header_encode.sv:17:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                                   : ... note: In instance 'testbench.wrapper.processor.m.multicore.ic.node[1].io.io_tile.mem_fwd_stream_to_wormhole.encode'
+   17 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_wormhole_header_encode.sv:17:48: Unsized numbers/parameters not allowed in replications.
+                                                                                                   : ... note: In instance 'testbench.wrapper.processor.m.multicore.ic.node[1].io.io_tile.mem_fwd_stream_to_wormhole.encode'
+   17 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_core_lite.sv:18:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                            : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite'
+   18 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_core_lite.sv:18:48: Unsized numbers/parameters not allowed in replications.
+                                                                            : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite'
+   18 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/dev/bp_me_cfg_slice.sv:17:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                  : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.cfgs'
+   17 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/dev/bp_me_cfg_slice.sv:17:48: Unsized numbers/parameters not allowed in replications.
+                                                                                  : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.cfgs'
+   17 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/dev/bp_me_clint_slice.sv:19:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                    : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.clints'
+   19 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/dev/bp_me_clint_slice.sv:19:48: Unsized numbers/parameters not allowed in replications.
+                                                                                    : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.clints'
+   19 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/dev/bp_me_cache_slice.sv:21:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                    : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.slices[1].l2s'
+   21 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/dev/bp_me_cache_slice.sv:21:48: Unsized numbers/parameters not allowed in replications.
+                                                                                    : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.slices[1].l2s'
+   21 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/dev/bp_me_loopback.sv:19:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                 : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.loopback'
+   19 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/dev/bp_me_loopback.sv:19:48: Unsized numbers/parameters not allowed in replications.
+                                                                                 : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.loopback'
+   19 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/cce/bp_cce_fsm.sv:28:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                             : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.cce..t.cce'
+   28 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/cce/bp_cce_fsm.sv:28:48: Unsized numbers/parameters not allowed in replications.
+                                                                             : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.cce..t.cce'
+   28 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/test/common/bp_me_nonsynth_cce_tracer.sv:18:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                              : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.cce.cce_tracer'
+   18 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/test/common/bp_me_nonsynth_cce_tracer.sv:18:48: Unsized numbers/parameters not allowed in replications.
+                                                                                              : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.cce.cce_tracer'
+   18 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/dev/bp_me_bedrock_register.sv:23:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                         : ... note: In instance 'testbench.host.register'
+   23 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/dev/bp_me_bedrock_register.sv:23:48: Unsized numbers/parameters not allowed in replications.
+                                                                                         : ... note: In instance 'testbench.host.register'
+   23 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_cord_to_id.sv:18:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                       : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.cfgs.id_map'
+   18 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_cord_to_id.sv:18:48: Unsized numbers/parameters not allowed in replications.
+                                                                                       : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.cfgs.id_map'
+   18 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_core_minimal.sv:16:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal'
+   16 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_top/src/v/bp_core_minimal.sv:16:48: Unsized numbers/parameters not allowed in replications.
+                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal'
+   16 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/lce/bp_lce.sv:17:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                         : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.fe_lce'
+   17 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/lce/bp_lce.sv:17:48: Unsized numbers/parameters not allowed in replications.
+                                                                         : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.fe_lce'
+   17 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/dev/bp_me_cache_controller.sv:25:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                         : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.slices[1].l2s.cache_controller'
+   25 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/dev/bp_me_cache_controller.sv:25:48: Unsized numbers/parameters not allowed in replications.
+                                                                                         : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.slices[1].l2s.cache_controller'
+   25 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/dev/bp_me_dram_hash_decode.sv:18:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                         : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.slices[1].l2s.bank[0].dma_addr_hash_decode'
+   18 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/dev/bp_me_dram_hash_decode.sv:18:48: Unsized numbers/parameters not allowed in replications.
+                                                                                         : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.slices[1].l2s.bank[0].dma_addr_hash_decode'
+   18 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/cce/bp_cce_dir.sv:22:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                             : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.cce..t.cce.directory'
+   22 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/cce/bp_cce_dir.sv:22:48: Unsized numbers/parameters not allowed in replications.
+                                                                             : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.cce..t.cce.directory'
+   22 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/cce/bp_cce_gad.sv:24:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                             : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.cce..t.cce.gad'
+   24 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/cce/bp_cce_gad.sv:24:48: Unsized numbers/parameters not allowed in replications.
+                                                                             : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.cce..t.cce.gad'
+   24 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/dev/bp_me_dram_hash_encode.sv:29:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                         : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.slices[1].l2s.cache_controller.bank_select'
+   29 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/dev/bp_me_dram_hash_encode.sv:29:48: Unsized numbers/parameters not allowed in replications.
+                                                                                         : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.slices[1].l2s.cache_controller.bank_select'
+   29 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_xbar_stream.sv:18:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.fwd_xbar'
+   18 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_xbar_stream.sv:18:48: Unsized numbers/parameters not allowed in replications.
+                                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.fwd_xbar'
+   18 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/cce/bp_cce_pma.sv:27:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                             : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.cce..t.cce.rev_pma'
+   27 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/cce/bp_cce_pma.sv:27:48: Unsized numbers/parameters not allowed in replications.
+                                                                             : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.cce..t.cce.rev_pma'
+   27 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/src/v/bp_fe_top.sv:13:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe'
+   13 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/src/v/bp_fe_top.sv:13:48: Unsized numbers/parameters not allowed in replications.
+                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe'
+   13 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_top.sv:15:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be'
+   15 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_top.sv:15:48: Unsized numbers/parameters not allowed in replications.
+                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be'
+   15 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/lce/bp_lce_req.sv:19:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                             : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.fe_lce.request'
+   19 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/lce/bp_lce_req.sv:19:48: Unsized numbers/parameters not allowed in replications.
+                                                                             : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.fe_lce.request'
+   19 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/lce/bp_lce_cmd.sv:18:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                             : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.be_lce.command'
+   18 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/lce/bp_lce_cmd.sv:18:48: Unsized numbers/parameters not allowed in replications.
+                                                                             : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.be_lce.command'
+   18 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/test/common/bp_me_nonsynth_lce_tracer.sv:14:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                              : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.be_lce.lce_tracer'
+   14 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/test/common/bp_me_nonsynth_lce_tracer.sv:14:48: Unsized numbers/parameters not allowed in replications.
+                                                                                              : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.be_lce.lce_tracer'
+   14 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_stream_pump.sv:9:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                       : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.slices[1].l2s.cache_controller.stream_pump'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_stream_pump.sv:9:48: Unsized numbers/parameters not allowed in replications.
+                                                                                       : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.slices[1].l2s.cache_controller.stream_pump'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_stream_pump_in.sv:19:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                           : ... note: In instance 'testbench.wrapper.processor.m.multicore.ic.node[1].io.io_tile.lce_link.fwd_pump_in'
+   19 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_stream_pump_in.sv:19:48: Unsized numbers/parameters not allowed in replications.
+                                                                                           : ... note: In instance 'testbench.wrapper.processor.m.multicore.ic.node[1].io.io_tile.lce_link.fwd_pump_in'
+   19 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_stream_pump_out.sv:20:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                            : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.be_lce.request.req_pump_out'
+   20 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_stream_pump_out.sv:20:48: Unsized numbers/parameters not allowed in replications.
+                                                                                            : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.be_lce.request.req_pump_out'
+   20 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_addr_to_cce_id.sv:17:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                           : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.be_lce.request.req_map'
+   17 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_addr_to_cce_id.sv:17:48: Unsized numbers/parameters not allowed in replications.
+                                                                                           : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.be_lce.request.req_map'
+   17 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/src/v/bp_fe_pc_gen.sv:16:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                           : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.pc_gen'
+   16 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/src/v/bp_fe_pc_gen.sv:16:48: Unsized numbers/parameters not allowed in replications.
+                                                                           : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.pc_gen'
+   16 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/src/v/bp_fe_icache.sv:38:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                           : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.icache'
+   38 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/src/v/bp_fe_icache.sv:38:48: Unsized numbers/parameters not allowed in replications.
+                                                                           : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.icache'
+   38 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/src/v/bp_fe_realigner.sv:14:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                              : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.realigner'
+   14 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/src/v/bp_fe_realigner.sv:14:48: Unsized numbers/parameters not allowed in replications.
+                                                                              : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.realigner'
+   14 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/src/v/bp_fe_scan.sv:15:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                         : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.scan'
+   15 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/src/v/bp_fe_scan.sv:15:48: Unsized numbers/parameters not allowed in replications.
+                                                                         : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.scan'
+   15 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/src/v/bp_fe_controller.sv:13:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.controller'
+   13 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/src/v/bp_fe_controller.sv:13:48: Unsized numbers/parameters not allowed in replications.
+                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.controller'
+   13 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_checker/bp_be_director.sv:21:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                           : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.director'
+   21 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_checker/bp_be_director.sv:21:48: Unsized numbers/parameters not allowed in replications.
+                                                                                           : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.director'
+   21 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_checker/bp_be_detector.sv:21:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                           : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.detector'
+   21 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_checker/bp_be_detector.sv:21:48: Unsized numbers/parameters not allowed in replications.
+                                                                                           : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.detector'
+   21 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_checker/bp_be_scheduler.sv:21:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                            : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.scheduler'
+   21 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_checker/bp_be_scheduler.sv:21:48: Unsized numbers/parameters not allowed in replications.
+                                                                                            : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.scheduler'
+   21 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_checker/bp_be_scheduler.sv:122:47: Unsized numbers/parameters not allowed in concatenations.
+                                                                                             : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.scheduler'
+  122 |   localparam op_ptr_width_lp = ($clog2({1'b0, entry_cinstr_gp}+1));
+      |                                               ^~~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_checker/bp_be_scheduler.sv:122:45: Unsized numbers/parameters not allowed in replications.
+                                                                                             : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.scheduler'
+  122 |   localparam op_ptr_width_lp = ($clog2({1'b0, entry_cinstr_gp}+1));
+      |                                             ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_calculator_top.sv:22:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                                    : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator'
+   22 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_calculator_top.sv:22:48: Unsized numbers/parameters not allowed in replications.
+                                                                                                    : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator'
+   22 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/test/common/bp_be_nonsynth_watchdog.sv:9:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                           : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.watchdog'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/test/common/bp_be_nonsynth_watchdog.sv:9:48: Unsized numbers/parameters not allowed in replications.
+                                                                                           : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.watchdog'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/test/common/bp_be_nonsynth_cosim.sv:10:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                         : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.cosim'
+   10 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/test/common/bp_be_nonsynth_cosim.sv:10:48: Unsized numbers/parameters not allowed in replications.
+                                                                                         : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.cosim'
+   10 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_stream_pump_control.sv:26:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                                : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.fwd_xbar.sink_comb[4].pump_control'
+   26 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_stream_pump_control.sv:26:48: Unsized numbers/parameters not allowed in replications.
+                                                                                                : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.fwd_xbar.sink_comb[4].pump_control'
+   26 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_stream_gearbox.sv:9:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                          : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.slices[1].l2s.cache_controller.stream_pump.in.gearbox'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_me/src/v/network/bp_me_stream_gearbox.sv:9:48: Unsized numbers/parameters not allowed in replications.
+                                                                                          : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.slices[1].l2s.cache_controller.stream_pump.in.gearbox'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/src/v/bp_fe_btb.sv:22:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.pc_gen.btb'
+   22 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/src/v/bp_fe_btb.sv:22:48: Unsized numbers/parameters not allowed in replications.
+                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.pc_gen.btb'
+   22 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/src/v/bp_fe_bht.sv:19:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.pc_gen.bht'
+   19 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/src/v/bp_fe_bht.sv:19:48: Unsized numbers/parameters not allowed in replications.
+                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.pc_gen.bht'
+   19 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/src/v/bp_fe_ras.sv:12:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.pc_gen.ras'
+   12 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/src/v/bp_fe_ras.sv:12:48: Unsized numbers/parameters not allowed in replications.
+                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.pc_gen.ras'
+   12 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/test/common/bp_fe_nonsynth_icache_tracer.sv:10:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                                 : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.icache.icache_tracer'
+   10 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/test/common/bp_fe_nonsynth_icache_tracer.sv:10:48: Unsized numbers/parameters not allowed in replications.
+                                                                                                 : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.icache.icache_tracer'
+   10 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_checker/bp_be_cmd_queue.sv:9:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                           : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.director.fe_cmd_fifo'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_checker/bp_be_cmd_queue.sv:9:48: Unsized numbers/parameters not allowed in replications.
+                                                                                           : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.director.fe_cmd_fifo'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_checker/bp_be_scoreboard.sv:9:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                            : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.detector.int_scoreboard'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_checker/bp_be_scoreboard.sv:9:48: Unsized numbers/parameters not allowed in replications.
+                                                                                            : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.detector.int_scoreboard'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_ptw.sv:9:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.scheduler.ptw'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_ptw.sv:9:48: Unsized numbers/parameters not allowed in replications.
+                                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.scheduler.ptw'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_checker/bp_be_issue_queue.sv:9:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                             : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.scheduler.issue_queue'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_checker/bp_be_issue_queue.sv:9:48: Unsized numbers/parameters not allowed in replications.
+                                                                                             : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.scheduler.issue_queue'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_checker/bp_be_issue_queue.sv:14:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                              : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.scheduler.issue_queue'
+   14 |    , localparam op_ptr_width_lp = ($clog2({1'b0, entry_cinstr_gp}+1))
+      |                                                  ^~~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_checker/bp_be_issue_queue.sv:14:48: Unsized numbers/parameters not allowed in replications.
+                                                                                              : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.scheduler.issue_queue'
+   14 |    , localparam op_ptr_width_lp = ($clog2({1'b0, entry_cinstr_gp}+1))
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_checker/bp_be_regfile.sv:23:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                          : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.scheduler.int_regfile'
+   23 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_checker/bp_be_regfile.sv:23:48: Unsized numbers/parameters not allowed in replications.
+                                                                                          : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.scheduler.int_regfile'
+   23 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_reservation.sv:9:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                                : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.reservation_reg'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_reservation.sv:9:48: Unsized numbers/parameters not allowed in replications.
+                                                                                                : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.reservation_reg'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_pipe_sys.sv:18:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                              : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_sys'
+   18 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_pipe_sys.sv:18:48: Unsized numbers/parameters not allowed in replications.
+                                                                                              : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_sys'
+   18 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_pipe_int.sv:19:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                              : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.catchup.pipe_int_catchup'
+   19 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_pipe_int.sv:19:48: Unsized numbers/parameters not allowed in replications.
+                                                                                              : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.catchup.pipe_int_catchup'
+   19 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_pipe_aux.sv:19:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                              : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_aux'
+   19 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_pipe_aux.sv:19:48: Unsized numbers/parameters not allowed in replications.
+                                                                                              : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_aux'
+   19 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_pipe_mem.sv:20:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                              : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_mem'
+   20 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_pipe_mem.sv:20:48: Unsized numbers/parameters not allowed in replications.
+                                                                                              : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_mem'
+   20 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_pipe_fma.sv:33:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                              : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_fma'
+   33 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_pipe_fma.sv:33:48: Unsized numbers/parameters not allowed in replications.
+                                                                                              : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_fma'
+   33 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_pipe_long.sv:9:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                              : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_long'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_pipe_long.sv:9:48: Unsized numbers/parameters not allowed in replications.
+                                                                                              : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_long'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_common/src/v/bp_mmu.sv:10:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                         : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.immu'
+   10 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_common/src/v/bp_mmu.sv:10:48: Unsized numbers/parameters not allowed in replications.
+                                                                         : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.immu'
+   10 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_int_unbox.sv:9:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                              : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.reservation_reg.irs2_unbox'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_int_unbox.sv:9:48: Unsized numbers/parameters not allowed in replications.
+                                                                                              : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.reservation_reg.irs2_unbox'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_fp_unbox.sv:9:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                             : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.reservation_reg.frs3_unbox'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_fp_unbox.sv:9:48: Unsized numbers/parameters not allowed in replications.
+                                                                                             : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.reservation_reg.frs3_unbox'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_checker/bp_be_instr_decoder.sv:22:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                                : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.scheduler.issue_queue.instr_decoder'
+   22 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_checker/bp_be_instr_decoder.sv:22:48: Unsized numbers/parameters not allowed in replications.
+                                                                                                : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.scheduler.issue_queue.instr_decoder'
+   22 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_csr.sv:9:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_sys.csr'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_csr.sv:9:48: Unsized numbers/parameters not allowed in replications.
+                                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_sys.csr'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_int_box.sv:9:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                            : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_long.ird_box'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_int_box.sv:9:48: Unsized numbers/parameters not allowed in replications.
+                                                                                            : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_long.ird_box'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_rec_to_raw.sv:9:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_aux.frs2_to_raw'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_rec_to_raw.sv:9:48: Unsized numbers/parameters not allowed in replications.
+                                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_aux.frs2_to_raw'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_fp_box.sv:9:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                           : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_mem.fp_box'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_fp_box.sv:9:48: Unsized numbers/parameters not allowed in replications.
+                                                                                           : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_mem.fp_box'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_fp_rebox.sv:9:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                             : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_long.rebox'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_fp_rebox.sv:9:48: Unsized numbers/parameters not allowed in replications.
+                                                                                             : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_long.rebox'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_dcache/bp_be_dcache.sv:81:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_mem.dcache'
+   81 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_dcache/bp_be_dcache.sv:81:48: Unsized numbers/parameters not allowed in replications.
+                                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_mem.dcache'
+   81 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_common/src/v/bp_tlb.sv:13:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                         : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_mem.dmmu.tlb'
+   13 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_common/src/v/bp_tlb.sv:13:48: Unsized numbers/parameters not allowed in replications.
+                                                                         : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_mem.dmmu.tlb'
+   13 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_common/src/v/bp_pma.sv:7:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_mem.dmmu.pma'
+    7 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_common/src/v/bp_pma.sv:7:48: Unsized numbers/parameters not allowed in replications.
+                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_mem.dmmu.pma'
+    7 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/test/common/bp_be_nonsynth_perf.sv:10:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_sys.csr.perf'
+   10 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/test/common/bp_be_nonsynth_perf.sv:10:48: Unsized numbers/parameters not allowed in replications.
+                                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_sys.csr.perf'
+   10 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_dcache/bp_be_dcache_decoder.sv:9:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_mem.dcache.pkt_decoder'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_dcache/bp_be_dcache_decoder.sv:9:48: Unsized numbers/parameters not allowed in replications.
+                                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_mem.dcache.pkt_decoder'
+    9 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_dcache/bp_be_dcache_wbuf.sv:16:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                             : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_mem.dcache.wbuf'
+   16 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_dcache/bp_be_dcache_wbuf.sv:16:48: Unsized numbers/parameters not allowed in replications.
+                                                                                             : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_mem.dcache.wbuf'
+   16 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/test/common/bp_be_nonsynth_dcache_tracer.sv:10:50: Unsized numbers/parameters not allowed in concatenations.
+                                                                                                 : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_mem.dcache.dcache_tracer'
+   10 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                  ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/test/common/bp_be_nonsynth_dcache_tracer.sv:10:48: Unsized numbers/parameters not allowed in replications.
+                                                                                                 : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_mem.dcache.dcache_tracer'
+   10 |     , localparam issue_ptr_p    = ($clog2({1'b0, issue_cinstr_p}+1))                                       
+      |                                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/external/basejump_stl/bsg_misc/bsg_counter_up_down.sv:32:56: Unsized numbers/parameters not allowed in concatenations.
+                                                                                                     : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.cce..t.cce.counter'
+   32 |                                         ($clog2({1'b0, max_step_p}+1))
+      |                                                        ^~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/external/basejump_stl/bsg_misc/bsg_counter_up_down.sv:32:54: Unsized numbers/parameters not allowed in replications.
+                                                                                                     : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.cce..t.cce.counter'
+   32 |                                         ($clog2({1'b0, max_step_p}+1))
+      |                                                      ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/external/basejump_stl/bsg_misc/bsg_counter_clear_up.sv:13:45: Unsized numbers/parameters not allowed in concatenations.
+                                                                                                      : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.pc_gen.bht.init_counter'
+   13 |                              ($clog2({1'b0, max_val_p}+1))
+      |                                             ^~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/external/basejump_stl/bsg_misc/bsg_counter_clear_up.sv:13:43: Unsized numbers/parameters not allowed in replications.
+                                                                                                      : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.pc_gen.bht.init_counter'
+   13 |                              ($clog2({1'b0, max_val_p}+1))
+      |                                           ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/external/basejump_stl/bsg_misc/bsg_counting_leading_zeros.sv:11:48: Unsized numbers/parameters not allowed in concatenations.
+                                                                                                            : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.catchup.pipe_int_catchup.bclzl'
+   11 |   , parameter num_zero_width_lp=($clog2({1'b0, width_p}+1))
+      |                                                ^~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/external/basejump_stl/bsg_misc/bsg_counting_leading_zeros.sv:11:46: Unsized numbers/parameters not allowed in replications.
+                                                                                                            : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.catchup.pipe_int_catchup.bclzl'
+   11 |   , parameter num_zero_width_lp=($clog2({1'b0, width_p}+1))
+      |                                              ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/external/basejump_stl/bsg_misc/bsg_counter_up_down.sv:34:56: Unsized numbers/parameters not allowed in concatenations.
+                                                                                                     : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_mem.dcache.wbuf.num_els_counter'
+   34 |                                         ($clog2({1'b0, max_val_p}+1)))
+      |                                                        ^~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/external/basejump_stl/bsg_misc/bsg_counter_up_down.sv:34:54: Unsized numbers/parameters not allowed in replications.
+                                                                                                     : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_mem.dcache.wbuf.num_els_counter'
+   34 |                                         ($clog2({1'b0, max_val_p}+1)))
+      |                                                      ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/external/basejump_stl/bsg_misc/bsg_idiv_iterative_controller.sv:70:32: Unsized numbers/parameters not allowed in concatenations.
+                                                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_long.idiv.control'
+   70 |   logic [($clog2({1'b0, width_p/bits_per_iter_p}+1))-1:0] calc_cnt;
+      |                                ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/external/basejump_stl/bsg_misc/bsg_idiv_iterative_controller.sv:70:23: Unsized numbers/parameters not allowed in replications.
+                                                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_long.idiv.control'
+   70 |   logic [($clog2({1'b0, width_p/bits_per_iter_p}+1))-1:0] calc_cnt;
+      |                       ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_dcache/bp_be_dcache.sv:1148:29: Unsized numbers/parameters not allowed in concatenations.
+                                                                                          : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_mem.dcache'
+ 1148 |       logic [($clog2({1'b0, lock_max_cnt_lp}+1))-1:0] lrsc_lock_cnt;
+      |                             ^~~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_dcache/bp_be_dcache.sv:1148:27: Unsized numbers/parameters not allowed in replications.
+                                                                                          : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.pipe_mem.dcache'
+ 1148 |       logic [($clog2({1'b0, lock_max_cnt_lp}+1))-1:0] lrsc_lock_cnt;
+      |                           ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_pipe_int.sv:123:25: Unsized numbers/parameters not allowed in concatenations.
+                                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.catchup.pipe_int_catchup'
+  123 |   logic [($clog2({1'b0, dword_width_gp}+1))-1:0] popcount;
+      |                         ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_pipe_int.sv:123:23: Unsized numbers/parameters not allowed in replications.
+                                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.catchup.pipe_int_catchup'
+  123 |   logic [($clog2({1'b0, dword_width_gp}+1))-1:0] popcount;
+      |                       ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_pipe_int.sv:129:25: Unsized numbers/parameters not allowed in concatenations.
+                                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.catchup.pipe_int_catchup'
+  129 |   logic [($clog2({1'b0, word_width_gp}+1))-1:0] clzh, clzl;
+      |                         ^~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_pipe_int.sv:129:23: Unsized numbers/parameters not allowed in replications.
+                                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.catchup.pipe_int_catchup'
+  129 |   logic [($clog2({1'b0, word_width_gp}+1))-1:0] clzh, clzl;
+      |                       ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_pipe_int.sv:130:24: Unsized numbers/parameters not allowed in concatenations.
+                                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.catchup.pipe_int_catchup'
+  130 |   wire [($clog2({1'b0, dword_width_gp}+1))-1:0] clz = !clzh[5] ? clzh : (!opw_v << 5) | clzl;
+      |                        ^~~~~~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_be/src/v/bp_be_calculator/bp_be_pipe_int.sv:130:22: Unsized numbers/parameters not allowed in replications.
+                                                                                               : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.be.calculator.catchup.pipe_int_catchup'
+  130 |   wire [($clog2({1'b0, dword_width_gp}+1))-1:0] clz = !clzh[5] ? clzh : (!opw_v << 5) | clzl;
+      |                      ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/src/v/bp_fe_ras.sv:43:25: Unsized numbers/parameters not allowed in concatenations.
+                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.pc_gen.ras'
+   43 |   logic [($clog2({1'b0, ras_els_lp}+1))-1:0] init_cnt;
+      |                         ^~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/src/v/bp_fe_ras.sv:43:23: Unsized numbers/parameters not allowed in replications.
+                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.pc_gen.ras'
+   43 |   logic [($clog2({1'b0, ras_els_lp}+1))-1:0] init_cnt;
+      |                       ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/src/v/bp_fe_bht.sv:59:25: Unsized numbers/parameters not allowed in concatenations.
+                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.pc_gen.bht'
+   59 |   logic [($clog2({1'b0, bht_els_lp}+1))-1:0] init_cnt;
+      |                         ^~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/src/v/bp_fe_bht.sv:59:23: Unsized numbers/parameters not allowed in replications.
+                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.pc_gen.bht'
+   59 |   logic [($clog2({1'b0, bht_els_lp}+1))-1:0] init_cnt;
+      |                       ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/src/v/bp_fe_btb.sv:62:25: Unsized numbers/parameters not allowed in concatenations.
+                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.pc_gen.btb'
+   62 |   logic [($clog2({1'b0, btb_els_lp}+1))-1:0] init_cnt;
+      |                         ^~~~~~~~~~
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/bp_fe/src/v/bp_fe_btb.sv:62:23: Unsized numbers/parameters not allowed in replications.
+                                                                        : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.core_lite.core_minimal.fe.pc_gen.btb'
+   62 |   logic [($clog2({1'b0, btb_els_lp}+1))-1:0] init_cnt;
+      |                       ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/external/basejump_stl/bsg_misc/bsg_reduce.sv:20:33: Unsized numbers/parameters not allowed in concatenations.
+                                                                                            : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.clints.ds.strobe.andr'
+   20 |       assert( $countones({xor_p & 1'b1, and_p & 1'b1, or_p & 1'b1}) == 1)
+      |                                 ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/external/basejump_stl/bsg_misc/bsg_reduce.sv:20:39: Unsized numbers/parameters not allowed in concatenations.
+                                                                                            : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.clints.ds.strobe.andr'
+   20 |       assert( $countones({xor_p & 1'b1, and_p & 1'b1, or_p & 1'b1}) == 1)
+      |                                       ^
+%Warning-WIDTHCONCAT: /private/tmp/bp-src/external/basejump_stl/bsg_misc/bsg_reduce.sv:20:53: Unsized numbers/parameters not allowed in replications.
+                                                                                            : ... note: In instance 'testbench.wrapper.processor.m.multicore.cc.y[0].x[1].tile_node.tile.core.clints.ds.strobe.andr'
+   20 |       assert( $countones({xor_p & 1'b1, and_p & 1'b1, or_p & 1'b1}) == 1)
+      |                                                     ^
+%Warning-MULTIDRIVEN: /private/tmp/bp-src/bp_top/test/common/bp_nonsynth_dram.sv:117:24: Variable written to in always_ff also written by other process (IEEE 1800-2023 9.2.2.4): 'mem'
+                                                                                       : ... note: In instance 'testbench.dram'
+                      /private/tmp/bp-src/bp_top/test/common/bp_nonsynth_dram.sv:117:24: 
+  117 |         if (mem_write) mem[mem_waddr+i] = mem_wdata[i];
+      |                        ^~~
+                      /private/tmp/bp-src/bp_top/test/common/bp_nonsynth_dram.sv:111:29: ... Location of other write
+  111 |         $readmemh(mem_file, mem);
+      |                             ^~~
+                      ... For warning description see https://verilator.org/warn/MULTIDRIVEN?v=5.054
+                      ... Use "/* verilator lint_off MULTIDRIVEN */" and lint_on around source to disable this message.
+%Warning-COMBDLY: /private/tmp/bp-src/external/basejump_stl/bsg_misc/bsg_dlatch.sv:18:16: Non-blocking assignment '<=' in combinational logic process
+                                                                                        : ... This will be executed as a blocking assignment '='!
+   18 |         data_r <= data_i;
+      |                ^~
+                  ... For warning description see https://verilator.org/warn/COMBDLY?v=5.054
+                  ... Use "/* verilator lint_off COMBDLY */" and lint_on around source to disable this message.
+                  *** See https://verilator.org/warn/COMBDLY?v=5.054 before disabling this,
+                  else you may end up with different sim results.
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101
+- Verilator: Built from 1964.779 MB sources in 578 modules, into 64.574 MB in 30 C++ files needing 0.000 MB
+- Verilator: Walltime 6.800 s (elab=1.187, cvt=4.674, bld=0.000); cpu 6.711 s on 1 threads; allocated 1446.203 MB
