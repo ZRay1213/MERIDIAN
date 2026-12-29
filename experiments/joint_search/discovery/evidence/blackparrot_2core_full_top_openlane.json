@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "scope": "BlackParrot e_bp_multicore_2_cfg full-top follow-up after Core 1 Linux stall",
+  "project_scope": {
+    "project": "BlackParrot",
+    "configuration": "e_bp_multicore_2_cfg",
+    "is_top_level_project": true,
+    "design_name": "bp_top",
+    "meaning": "Full two-core RTL is the intended target. No physical result is promoted until the Linux workload and the common backend flow both complete."
+  },
+  "observed_linux_run": {
+    "source": "experiments/joint_search/discovery/evidence/blackparrot_2core_ubuntu_real.json",
+    "rtl_build": "passed",
+    "tethered_smoke": "passed",
+    "linux_payload_built": true,
+    "linux_boot_pass": false,
+    "failure": "[BSG-FAIL]: Core 1 stalled for 100000 cycles"
+  },
+  "diagnosis": {
+    "watchdog_source": "bp_be/test/common/bp_be_nonsynth_watchdog.sv",
+    "root_cause_hypothesis": "The watchdog already snoops bp_be_top.director.is_wait as waiting but does not use it. A parked secondary hart can remain in the director wait state after WFI while instret and wfi are both low, so the monitor counts the parked interval as a core stall.",
+    "patch": "experiments/joint_search/discovery/evidence/blackparrot_watchdog_wait_fix.patch",
+    "patch_effect": "stall_cnt increments only when the PC is unchanged, no instruction retires, no WFI commit is observed, and the director is not in its wait state.",
+    "upstream_source_commit": "1cb8dd9"
+  },
+  "backend_contract": {
+    "pdk": "sky130A",
+    "standard_cell_library": "sky130_fd_sc_hd",
+    "clock_period_ns": 2.0,
+    "input_delay_ns": 0.2,
+    "output_delay_ns": 1.8,
+    "floorplan_core_util_percent": 40,
+    "placement_target_density": 0.55,
+    "flow": ["Yosys", "OpenROAD", "OpenSTA", "Magic/KLayout DRC", "antenna"]
+  },
+  "status": {
+    "watchdog_patch_prepared": true,
+    "watchdog_patch_compiled": false,
+    "linux_boot_retest": "pending_remote_mfa",
+    "gate_valid": false,
+    "timing_valid": false,
+    "ppa_valid": false,
+    "physical_ppa_claim": false,
+    "ppa_win": false
+  },
+  "blockers": [
+    "The Ubuntu host requires keyboard-interactive MFA after the SSH public key, so the patched two-core Linux run could not be re-executed in this turn.",
+    "A full bp_top gate/STA/P&R/PPA result must not be inferred from the existing CCE ALU slice."
+  ],
+  "artifacts": {
+    "watchdog_patch": "experiments/joint_search/discovery/evidence/blackparrot_watchdog_wait_fix.patch",
+    "existing_physical_slice": "experiments/joint_search/discovery/evidence/blackparrot_cce_alu_slice_openlane.json",
+    "existing_linux_evidence": "experiments/joint_search/discovery/evidence/blackparrot_2core_ubuntu_real.json"
+  }
+}

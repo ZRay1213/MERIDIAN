@@ -110,10 +110,10 @@
         }
       },
       "blockers": [
-        "The BlackParrot Buildroot Linux payload violates the SmallBoom TSI TileLink monitor parameters with a PutPartial transaction",
-        "Suppressing monitor assertions produced no OpenSBI or Linux marker during the fixed 60 second budget",
-        "No technology-library synthesis, STA or physical PPA flow was available"
-      ]
+        "Chipyard Atomics and generated packed-array/local-variable syntax was repaired with firtool disallowPackedArrays,disallowLocalVariables and Atomics randomized equivalence passed for 20000 vectors",
+        "The full ChipTop OpenLane run reached Yosys optimization, but final gate/STA/P&R/PPA artifacts could not be audited after the Ubuntu host requested keyboard-interactive MFA"
+      ],
+      "full_top_followup": "experiments/joint_search/discovery/evidence/chipyard_smallboom_full_top_openlane.json"
     },
     {
       "name": "BlackParrot e_bp_multicore_2_cfg",
@@ -138,9 +138,10 @@
         "linux_failure": "[BSG-FAIL]: Core 1 stalled for 100000 cycles"
       },
       "blockers": [
-        "bp-linux upstream OpenSBI submodule lacks generic/blackparrot",
-        "The isolated BlackParrot OpenSBI fork produced a payload, but the 2-core tethered run stalled before Linux boot completion"
-      ]
+        "Linux reached firmware/test payload and then the watchdog reported Core 1 stalled for 100000 cycles",
+        "A watchdog patch now excludes director.is_wait from the stall counter, but patched Linux boot and full bp_top backend rerun remain pending remote MFA"
+      ],
+      "full_top_followup": "experiments/joint_search/discovery/evidence/blackparrot_2core_full_top_openlane.json"
     }
   ],
   "comparison": {
@@ -154,7 +155,7 @@
     "area": null,
     "power": null,
     "ppa_winner": null,
-    "reason": "The shared Sky130/OpenLane contract has now been exercised on MERIDIAN plus Chipyard-derived and BlackParrot-derived physical slices. The full upstream top-level projects still have their recorded RTL/toolchain blockers, so the top-level comparison fields remain null. Slice PPA values are reported separately and are not promoted to full-project rankings.",
+    "reason": "Full-top comparison remains unranked. Chipyard has a repaired generated RTL source and an OpenLane run observed in Yosys synthesis, but no auditable gate/STA/P&R/PPA artifacts. BlackParrot has a precise watchdog patch candidate, but no patched Linux completion or full-top backend artifacts. Existing physical numbers are derived slices only.",
     "unified_contract": {
       "source": "experiments/joint_search/discovery/context_constraints.py",
       "pdk": "sky130A",
@@ -284,5 +285,11 @@
       "note": "Standalone 8-bit representative slice with an archived WIDTH=64 routing probe failure.",
       "run_tag": "blackparrot_cce_alu_real8_complete"
     }
+  },
+  "full_top_attempts": {
+    "chipyard_smallboom": "experiments/joint_search/discovery/evidence/chipyard_smallboom_full_top_openlane.json",
+    "blackparrot_2core": "experiments/joint_search/discovery/evidence/blackparrot_2core_full_top_openlane.json",
+    "comparison_status": "no full-top PPA ranking because Chipyard stopped at unverified Yosys synthesis and BlackParrot Linux retest/backend run are pending remote MFA",
+    "gate_sta_pnr_ppa_policy": "A project is promoted only when gate netlist, post-route STA, final layout artifacts and power metrics are all present under the common contract."
   }
 }

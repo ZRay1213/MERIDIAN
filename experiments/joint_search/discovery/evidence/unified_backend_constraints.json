@@ -51,8 +51,8 @@
       "clock_port": "clock_uncore",
       "reset_port": "reset",
       "rtl_adapter_status": "rtl_valid",
-      "physical_status": "blocked_at_yosys_json_header",
-      "blocker": "Generated Atomics.sv contains a packed-array OP_CAST initialization that the selected Yosys parser rejects",
+      "physical_status": "full_top_attempted_yosys_unverified",
+      "blocker": "firtool compatibility repair removed packed arrays and local variables, but remote MFA prevented auditing whether ChipTop synthesis completed",
       "physical_slice": {
         "evidence": "experiments/joint_search/discovery/evidence/chipyard_smallboom_alu_slice_openlane.json",
         "status": "completed_real_gate_sta_pnr_power",
@@ -74,8 +74,8 @@
       "clock_port": "clk_i",
       "reset_port": "reset_i",
       "rtl_adapter_status": "rtl_valid",
-      "physical_status": "completed_slice_setup_failed",
-      "blocker": "Linux workload stalls on core 1 before boot completion, so the adapter run is not promoted to project-level PPA",
+      "physical_status": "full_top_pending_watchdog_retest",
+      "blocker": "Core 1 watchdog stall diagnosed as likely WFI wait-state false positive and patched, but Linux retest and full top physical flow remain pending remote MFA",
       "physical_slice": {
         "evidence": "experiments/joint_search/discovery/evidence/blackparrot_cce_alu_slice_openlane.json",
         "status": "completed_real_gate_sta_pnr_power",
@@ -92,5 +92,10 @@
     "same_common_contract": true,
     "timing_contract_pass": false,
     "ppa_win": false
+  },
+  "full_top_followups": {
+    "chipyard": "experiments/joint_search/discovery/evidence/chipyard_smallboom_full_top_openlane.json",
+    "blackparrot": "experiments/joint_search/discovery/evidence/blackparrot_2core_full_top_openlane.json",
+    "promotion_rule": "full top gate, post-route STA, P&R artifacts and power must all be present before project PPA is reported"
   }
 }

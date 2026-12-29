@@ -30,3 +30,18 @@ A one-core control run reached `OpenSBI v0.7`, `Platform Name: BlackParrot`, and
 ## Claim boundary
 
 `linux_image_built=true` and `boot_pass=false`. No Linux userspace marker was observed. No gate-level, timing, placement, routing, power, or physical PPA result is claimed. Full hashes and timings are in [`blackparrot_2core_ubuntu_real.json`](blackparrot_2core_ubuntu_real.json).
+
+## Stall diagnosis and pending repair
+
+The upstream watchdog already snoops `bp_be_top.director.is_wait` through a
+`waiting` wire, but the original counter ignores it and increments whenever
+`!instret && !wfi`. A WFI instruction only asserts `wfi` for its commit cycle.
+The following parked cycles can therefore be counted as a stall even though
+the hart is intentionally waiting for an interrupt. This matches the observed
+sequence in both runs, where OpenSBI and the test payload were reached before
+the watchdog fired. The proposed instrumentation-only patch is recorded in
+[`blackparrot_watchdog_wait_fix.patch`](blackparrot_watchdog_wait_fix.patch).
+
+This is a diagnosis and a reproducible patch candidate. It is not marked as a
+fixed Linux boot until a fresh two-core Verilator run with the patched watchdog
+observes a completion marker and no `[BSG-FAIL]`.

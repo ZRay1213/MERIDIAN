@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "scope": "Attempted full Chipyard SmallBoomV3Config ChipTop Sky130/OpenLane flow",
+  "project_scope": {
+    "project": "Chipyard",
+    "subproject": "SmallBoomV3Config",
+    "is_top_level_project": true,
+    "design_name": "ChipTop",
+    "rtl_entry": "remote:/home/zhangrui/meridian_linux_runs/openlane_docker/designs/chipyard_smallboom_full_firtool2/ChipTop.sv",
+    "source_lineage": "Chipyard FIRRTL emitted by firtool 1.75.0 with disallowPackedArrays,disallowLocalVariables",
+    "meaning": "Full generated ChipTop hardware source set. Simulation-only ClockSourceAtFreqMHz and Sim*.v files were excluded from synthesis input."
+  },
+  "environment": {
+    "host": "smu",
+    "os": "Ubuntu 24.04.5 LTS",
+    "docker_image": "efabless/openlane:latest",
+    "openlane": "1.1.1",
+    "yosys": "0.38",
+    "pdk": "sky130A",
+    "standard_cell_library": "sky130_fd_sc_hd"
+  },
+  "constraints": {
+    "clock_period_ns": 2.0,
+    "input_delay_ns": 0.2,
+    "output_delay_ns": 1.8,
+    "clock_port": "clock_uncore",
+    "common_floorplan_core_util_percent": 40,
+    "common_placement_target_density": 0.55,
+    "sdc": "remote:/home/zhangrui/meridian_linux_runs/openlane_docker/designs/chipyard_smallboom_full_firtool2/constraints.sdc"
+  },
+  "compatibility_repair": {
+    "compiler_repaired": true,
+    "reason": "Original generated Atomics.sv and additional packed-array constructs blocked Yosys. The full FIRRTL was regenerated with firtool lowering options disallowPackedArrays,disallowLocalVariables. Original Atomics behavior was separately randomized against the lookup-function compatibility rewrite for 20000 vectors."
+  },
+  "command": "docker run --rm --user 1008:1008 -e PDK_ROOT=/root/.volare -e PDK=sky130A -e STD_CELL_LIBRARY=sky130_fd_sc_hd -v /home/zhangrui/.volare:/root/.volare:ro -v /home/zhangrui/meridian_linux_runs/openlane_docker:/work efabless/openlane:latest bash -lc '/root/.nix-profile/bin/flow.tcl -design /work/designs/chipyard_smallboom_full_firtool2 -tag chipyard_smallboom_full_firtool2_real3'",
+  "run": {
+    "status": "synthesis_started_metrics_not_available_at_audit",
+    "run_directory": "remote:/home/zhangrui/meridian_linux_runs/openlane_docker/designs/chipyard_smallboom_full_firtool2/runs/chipyard_smallboom_full_firtool2_real3",
+    "last_observed_stage": "Yosys synthesis optimization",
+    "last_observed_log": "557.69 OPT_DFF followed by 568 OPT/OPT_MUXTREE",
+    "metrics_csv_available": false,
+    "final_gds_available": false,
+    "final_def_available": false,
+    "final_spef_available": false
+  },
+  "physical_results": {
+    "gate_valid": false,
+    "timing_valid": false,
+    "ppa_valid": false,
+    "physical_ppa_claim": false,
+    "setup_pass": false,
+    "note": "No gate netlist, post-route STA, P&R database or PPA metrics were available at the audit. This record is an attempted full-top flow and must not be used as a PPA result."
+  },
+  "status_taxonomy": {
+    "raw_valid": true,
+    "compiler_repaired": true,
+    "rtl_valid": true,
+    "gate_valid": false,
+    "ppa_win": false
+  },
+  "blockers": [
+    "The remote host requires keyboard-interactive authentication after the public key, so the in-progress run could not be re-opened for final metrics during this audit.",
+    "The full top-level flow has no signoff evidence until metrics.csv, gate netlist, post-route STA and final GDS/DEF/SPEF are copied into the repository."
+  ],
+  "artifacts": {
+    "remote_config": "remote:/home/zhangrui/meridian_linux_runs/openlane_docker/designs/chipyard_smallboom_full_firtool2/config.json",
+    "remote_flow_log": "remote:/home/zhangrui/meridian_linux_runs/openlane_docker/designs/chipyard_smallboom_full_firtool2/runs/chipyard_smallboom_full_firtool2_real3/logs/openlane.log",
+    "atomics_equivalence": "ATOMICS_EQUIV_PASS 20000 (local temporary harness, not yet committed)"
+  }
+}
