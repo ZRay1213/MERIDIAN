@@ -63,6 +63,7 @@
       "suggested_clock_frequency_mhz": 137.7410468319559,
       "setup_pass": false,
       "hold_pass": true,
+      "timing_contract_pass": false,
       "signoff_corners": ["min", "max", "nom"]
     },
     "power_uW": {
@@ -83,6 +84,11 @@
     "rtl_valid": true,
     "gate_valid": true,
     "ppa_win": false
+  },
+  "metric_interpretation": {
+    "timing_valid": "A complete post-route STA report was generated. It does not mean the 2 ns setup contract passed.",
+    "ppa_valid": "Physical area and power were measured from the routed Sky130 database. No PPA win is claimed without a same-flow baseline.",
+    "physical_ppa_claim": "True means these are physical OpenLane measurements, not proxy estimates. ppa_win remains false."
   },
   "notes": [
     "This is the first complete real synthesis, STA, placement, routing, GDS and signoff run attached to MERIDIAN.",

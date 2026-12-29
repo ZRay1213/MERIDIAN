@@ -20,7 +20,14 @@ def test_sky130_fixture_exposes_timing_failure_instead_of_claiming_a_win():
     timing = report["physical_results"]["sta"]
     assert timing["wns_ns"] < 0
     assert timing["setup_pass"] is False
+    assert timing["timing_contract_pass"] is False
     assert report["status_taxonomy"]["ppa_win"] is False
+
+
+def test_sky130_fixture_keeps_reproduction_inputs_with_reports():
+    evidence_dir = EVIDENCE.parent.parent.parent / "evidence" / "openlane_fixture_sdc"
+    for name in ("config.json", "constraints.sdc", "meridian_core.v"):
+        assert (evidence_dir / name).is_file()
 
 
 def test_sky130_fixture_is_marked_as_a_calibration_slice():
