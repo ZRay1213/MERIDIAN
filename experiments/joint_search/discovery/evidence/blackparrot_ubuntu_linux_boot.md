@@ -45,3 +45,5 @@ the watchdog fired. The proposed instrumentation-only patch is recorded in
 This is a diagnosis and a reproducible patch candidate. It is not marked as a
 fixed Linux boot until a fresh two-core Verilator run with the patched watchdog
 observes a completion marker and no `[BSG-FAIL]`.
+
+The patched source was later elaborated against the complete `bp_tethered` two-core filelist with Verilator 5.054. The lint-only run passed for 578 modules. This checks syntax and elaboration of the patch. It does not replace the required Ubuntu Verilator 5.020 Linux rerun.
