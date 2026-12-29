@@ -1,0 +1,77 @@
+{
+  "provenance": {
+    "host": "UTM Vela-Ubuntu-ARM64",
+    "guest_os": "Ubuntu 24.04.4 LTS arm64",
+    "kernel": "6.8.0-163-generic",
+    "flow": "OpenROAD-flow-scripts Sky130HD",
+    "openroad": "26Q4-4490-g51b519df38",
+    "yosys": "0.68 bundled with OpenROAD flow",
+    "klayout_python": "0.30.14",
+    "liberty": "sky130_fd_sc_hd__tt_025C_1v80.lib",
+    "clock_period_ns": 10.0,
+    "core_utilization_percent": 35,
+    "place_density": 0.40,
+    "drc_deck": "platforms/sky130hd/drc/sky130hd_drc.py"
+  },
+  "chipyard_smallboom_alu_slice": {
+    "scope": "Chipyard SmallBoom-derived ALU semantic slice, sequential wrapper",
+    "rtl_validated": true,
+    "gate_flow": true,
+    "sta_post_route": true,
+    "pnr": true,
+    "ppa": true,
+    "drc_violations": 0,
+    "lvs_run": false,
+    "synth_gate_cells": 310,
+    "synth_cell_area_um2": 2275.9328,
+    "final_design_area_um2": 2773.0,
+    "final_utilization_percent": 44,
+    "critical_path_delay_ns": 3.5595,
+    "worst_slack_ns": 6.5609,
+    "minimum_period_ns": 3.44,
+    "fmax_mhz": 290.78,
+    "total_power_w": 0.000179,
+    "ir_drop_worst_v": 0.000072,
+    "artifacts": [
+      "sky130hd/chipyard_smallboom_alu_slice/6_final.v",
+      "sky130hd/chipyard_smallboom_alu_slice/6_final.def",
+      "sky130hd/chipyard_smallboom_alu_slice/6_final.gds",
+      "sky130hd/chipyard_smallboom_alu_slice/6_final.spef",
+      "sky130hd/chipyard_smallboom_alu_slice/reports/6_finish.rpt",
+      "sky130hd/chipyard_smallboom_alu_slice/reports/6_drc.lyrdb"
+    ]
+  },
+  "blackparrot_cce_alu_slice": {
+    "scope": "BlackParrot CCE ALU-derived combinational slice with clock/reset boundary",
+    "rtl_validated": true,
+    "gate_flow": true,
+    "sta_post_route": true,
+    "pnr": true,
+    "ppa": true,
+    "drc_violations": 0,
+    "lvs_run": false,
+    "synth_gate_cells": 234,
+    "synth_cell_area_um2": 1757.936,
+    "final_design_area_um2": 2251.0,
+    "final_utilization_percent": 47,
+    "critical_path_delay_ns": 3.5615,
+    "worst_slack_ns": 5.4385,
+    "minimum_period_ns": 4.56,
+    "fmax_mhz": 219.23,
+    "total_power_w": 0.0000934,
+    "ir_drop_worst_v": 0.000028,
+    "artifacts": [
+      "sky130hd/blackparrot_cce_alu_slice/6_final.v",
+      "sky130hd/blackparrot_cce_alu_slice/6_final.def",
+      "sky130hd/blackparrot_cce_alu_slice/6_final.gds",
+      "sky130hd/blackparrot_cce_alu_slice/6_final.spef",
+      "sky130hd/blackparrot_cce_alu_slice/reports/6_finish.rpt",
+      "sky130hd/blackparrot_cce_alu_slice/reports/6_drc.lyrdb"
+    ]
+  },
+  "full_top_status": {
+    "chipyard_smallboom": "not_run",
+    "blackparrot_2core": "not_run",
+    "reason": "This guest run used the repository's standalone slice RTL. Full Chipyard/BlackParrot source trees and Linux boot images were not present in the synced MERIDIAN workspace."
+  }
+}
