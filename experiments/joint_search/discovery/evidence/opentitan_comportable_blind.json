@@ -1,0 +1,1100 @@
+{
+  "schema": 1,
+  "scope": "OpenTitan Comportable-style alert_handler blind pre-P&R search",
+  "target": "alert_handler",
+  "physical_ppa_claim": false,
+  "formal_claim": "exhaustive two-cycle Python reference equivalence plus seeded trace",
+  "blind_eval": {
+    "train_contract": {
+      "name": "ot_alert_handler_train",
+      "alerts": 8,
+      "classes": 4,
+      "thresholds": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "cycles": 8,
+      "mask_policy": "fatal_only",
+      "seed": 9137
+    },
+    "holdout_contract_hidden_from_generators": {
+      "name": "ot_alert_handler_holdout",
+      "alerts": 12,
+      "classes": 4,
+      "thresholds": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "cycles": 10,
+      "mask_policy": "fatal_only",
+      "seed": 81731
+    },
+    "shared_seed": 24117,
+    "equal_budget": 4,
+    "candidate_generators_do_not_read_other_method_outputs": true
+  },
+  "summary": {
+    "single-agent": {
+      "candidates": 8,
+      "raw-valid": 8,
+      "formal-valid": 8,
+      "holdout-formal-valid": 8,
+      "gate-valid": 0,
+      "unique_rtl": 7,
+      "best_holdout_ppa_proxy": 0.997333,
+      "mean_holdout_ppa_proxy": 1.007489,
+      "wall_seconds": 1.950659
+    },
+    "multi-agent": {
+      "candidates": 8,
+      "raw-valid": 8,
+      "formal-valid": 8,
+      "holdout-formal-valid": 8,
+      "gate-valid": 0,
+      "unique_rtl": 5,
+      "best_holdout_ppa_proxy": 0.997333,
+      "mean_holdout_ppa_proxy": 1.00232,
+      "wall_seconds": 1.953452
+    },
+    "random-search": {
+      "candidates": 8,
+      "raw-valid": 0,
+      "formal-valid": 0,
+      "holdout-formal-valid": 0,
+      "gate-valid": 0,
+      "unique_rtl": 0,
+      "best_holdout_ppa_proxy": null,
+      "mean_holdout_ppa_proxy": null,
+      "wall_seconds": 4e-06
+    }
+  },
+  "methods": [
+    {
+      "method": "single-agent",
+      "budget_per_generation": 4,
+      "generations": 2,
+      "records": [
+        {
+          "method": "single-agent",
+          "source": "generation_0_candidate_0",
+          "candidate": {
+            "mask_policy": "fatal_only",
+            "counter_bits": 3,
+            "shared_counter": false,
+            "pipeline_bubble": false,
+            "scan_order": "natural",
+            "scan_offset": 0,
+            "tree_arity": 4
+          },
+          "raw-valid": true,
+          "formal-valid": true,
+          "gate-valid": false,
+          "formal": {
+            "status": "formal-valid",
+            "checked": 93320,
+            "error": null
+          },
+          "rtl_sha256": "fb228db3ff609eea936bd9e6867ebdb1eb6c9d13b1496847067b71f0e827c44e",
+          "seconds": 0.244081,
+          "metrics": {
+            "area": 14.16,
+            "period": 1.09,
+            "energy": 13.638912
+          },
+          "baseline": {
+            "area": 13.2,
+            "period": 1.18,
+            "energy": 12.71424
+          },
+          "ppa_proxy": 1.020566,
+          "generation": 0,
+          "candidate_index": 0,
+          "holdout": {
+            "raw-valid": true,
+            "formal-valid": true,
+            "gate-valid": false,
+            "ppa_proxy": 0.997333,
+            "formal_checked": 194698
+          }
+        },
+        {
+          "method": "single-agent",
+          "source": "generation_0_candidate_1",
+          "candidate": {
+            "mask_policy": "fatal_only",
+            "counter_bits": 4,
+            "shared_counter": false,
+            "pipeline_bubble": false,
+            "scan_order": "natural",
+            "scan_offset": 5,
+            "tree_arity": 2
+          },
+          "raw-valid": true,
+          "formal-valid": true,
+          "gate-valid": false,
+          "formal": {
+            "status": "formal-valid",
+            "checked": 93320,
+            "error": null
+          },
+          "rtl_sha256": "3f7512a7539c7984f0ad5be40dbe237b0ffbb89b3619cc5e9142cb3e866315f3",
+          "seconds": 0.237248,
+          "metrics": {
+            "area": 13.68,
+            "period": 1.18,
+            "energy": 13.647168
+          },
+          "baseline": {
+            "area": 13.2,
+            "period": 1.18,
+            "energy": 12.71424
+          },
+          "ppa_proxy": 1.036147,
+          "generation": 0,
+          "candidate_index": 1,
+          "holdout": {
+            "raw-valid": true,
+            "formal-valid": true,
+            "gate-valid": false,
+            "ppa_proxy": 1.038688,
+            "formal_checked": 194698
+          }
+        },
+        {
+          "method": "single-agent",
+          "source": "generation_0_candidate_2",
+          "candidate": {
+            "mask_policy": "fatal_only",
+            "counter_bits": 3,
+            "shared_counter": false,
+            "pipeline_bubble": false,
+            "scan_order": "reverse",
+            "scan_offset": 4,
+            "tree_arity": 4
+          },
+          "raw-valid": true,
+          "formal-valid": true,
+          "gate-valid": false,
+          "formal": {
+            "status": "formal-valid",
+            "checked": 93320,
+            "error": null
+          },
+          "rtl_sha256": "dafdb721b2fda33606407ebe69dc4c65cf9dbfed9d51dd2e7d7f75b8b62ec1e3",
+          "seconds": 0.246356,
+          "metrics": {
+            "area": 14.16,
+            "period": 1.09,
+            "energy": 13.638912
+          },
+          "baseline": {
+            "area": 13.2,
+            "period": 1.18,
+            "energy": 12.71424
+          },
+          "ppa_proxy": 1.020566,
+          "generation": 0,
+          "candidate_index": 2,
+          "holdout": {
+            "raw-valid": true,
+            "formal-valid": true,
+            "gate-valid": false,
+            "ppa_proxy": 0.997333,
+            "formal_checked": 194698
+          }
+        },
+        {
+          "method": "single-agent",
+          "source": "generation_0_candidate_3",
+          "candidate": {
+            "mask_policy": "fatal_only",
+            "counter_bits": 3,
+            "shared_counter": false,
+            "pipeline_bubble": false,
+            "scan_order": "reverse",
+            "scan_offset": 2,
+            "tree_arity": 4
+          },
+          "raw-valid": true,
+          "formal-valid": true,
+          "gate-valid": false,
+          "formal": {
+            "status": "formal-valid",
+            "checked": 93320,
+            "error": null
+          },
+          "rtl_sha256": "398a0e477d0242437b103a9eb75f3c770c527507128c4c4c5c00b11a310f10d1",
+          "seconds": 0.245387,
+          "metrics": {
+            "area": 14.16,
+            "period": 1.09,
+            "energy": 13.638912
+          },
+          "baseline": {
+            "area": 13.2,
+            "period": 1.18,
+            "energy": 12.71424
+          },
+          "ppa_proxy": 1.020566,
+          "generation": 0,
+          "candidate_index": 3,
+          "holdout": {
+            "raw-valid": true,
+            "formal-valid": true,
+            "gate-valid": false,
+            "ppa_proxy": 0.997333,
+            "formal_checked": 194698
+          }
+        },
+        {
+          "method": "single-agent",
+          "source": "generation_1_candidate_0",
+          "candidate": {
+            "mask_policy": "fatal_only",
+            "counter_bits": 3,
+            "shared_counter": false,
+            "pipeline_bubble": false,
+            "scan_order": "natural",
+            "scan_offset": 0,
+            "tree_arity": 4
+          },
+          "raw-valid": true,
+          "formal-valid": true,
+          "gate-valid": false,
+          "formal": {
+            "status": "formal-valid",
+            "checked": 93320,
+            "error": null
+          },
+          "rtl_sha256": "fb228db3ff609eea936bd9e6867ebdb1eb6c9d13b1496847067b71f0e827c44e",
+          "seconds": 0.236493,
+          "metrics": {
+            "area": 14.16,
+            "period": 1.09,
+            "energy": 13.638912
+          },
+          "baseline": {
+            "area": 13.2,
+            "period": 1.18,
+            "energy": 12.71424
+          },
+          "ppa_proxy": 1.020566,
+          "generation": 1,
+          "candidate_index": 0,
+          "holdout": {
+            "raw-valid": true,
+            "formal-valid": true,
+            "gate-valid": false,
+            "ppa_proxy": 0.997333,
+            "formal_checked": 194698
+          }
+        },
+        {
+          "method": "single-agent",
+          "source": "generation_1_candidate_1",
+          "candidate": {
+            "mask_policy": "fatal_only",
+            "counter_bits": 3,
+            "shared_counter": false,
+            "pipeline_bubble": false,
+            "scan_order": "rotate",
+            "scan_offset": 4,
+            "tree_arity": 4
+          },
+          "raw-valid": true,
+          "formal-valid": true,
+          "gate-valid": false,
+          "formal": {
+            "status": "formal-valid",
+            "checked": 93320,
+            "error": null
+          },
+          "rtl_sha256": "a6f2aeb732ef3d5db7f63ec26cef57b8a1daa3a2d200141bd2231c7f271fc728",
+          "seconds": 0.242716,
+          "metrics": {
+            "area": 14.16,
+            "period": 1.09,
+            "energy": 13.638912
+          },
+          "baseline": {
+            "area": 13.2,
+            "period": 1.18,
+            "energy": 12.71424
+          },
+          "ppa_proxy": 1.020566,
+          "generation": 1,
+          "candidate_index": 1,
+          "holdout": {
+            "raw-valid": true,
+            "formal-valid": true,
+            "gate-valid": false,
+            "ppa_proxy": 0.997333,
+            "formal_checked": 194698
+          }
+        },
+        {
+          "method": "single-agent",
+          "source": "generation_1_candidate_2",
+          "candidate": {
+            "mask_policy": "fatal_only",
+            "counter_bits": 3,
+            "shared_counter": false,
+            "pipeline_bubble": false,
+            "scan_order": "reverse",
+            "scan_offset": 0,
+            "tree_arity": 2
+          },
+          "raw-valid": true,
+          "formal-valid": true,
+          "gate-valid": false,
+          "formal": {
+            "status": "formal-valid",
+            "checked": 93320,
+            "error": null
+          },
+          "rtl_sha256": "85ef0bec1599aad6b3c03a5d0adf0c9d6a40ed2ffcd378fa36b7f9cceeb887c5",
+          "seconds": 0.248906,
+          "metrics": {
+            "area": 13.2,
+            "period": 1.18,
+            "energy": 12.71424
+          },
+          "baseline": {
+            "area": 13.2,
+            "period": 1.18,
+            "energy": 12.71424
+          },
+          "ppa_proxy": 1.0,
+          "generation": 1,
+          "candidate_index": 2,
+          "holdout": {
+            "raw-valid": true,
+            "formal-valid": true,
+            "gate-valid": false,
+            "ppa_proxy": 1.0,
+            "formal_checked": 194698
+          }
+        },
+        {
+          "method": "single-agent",
+          "source": "generation_1_candidate_3",
+          "candidate": {
+            "mask_policy": "fatal_only",
+            "counter_bits": 4,
+            "shared_counter": false,
+            "pipeline_bubble": false,
+            "scan_order": "reverse",
+            "scan_offset": 5,
+            "tree_arity": 4
+          },
+          "raw-valid": true,
+          "formal-valid": true,
+          "gate-valid": false,
+          "formal": {
+            "status": "formal-valid",
+            "checked": 93320,
+            "error": null
+          },
+          "rtl_sha256": "8ed984e17aaff033931a2146f54f9b08dab9b6f482f4e0cc67aae2e6e9017565",
+          "seconds": 0.249472,
+          "metrics": {
+            "area": 14.64,
+            "period": 1.09,
+            "energy": 14.604864
+          },
+          "baseline": {
+            "area": 13.2,
+            "period": 1.18,
+            "energy": 12.71424
+          },
+          "ppa_proxy": 1.055779,
+          "generation": 1,
+          "candidate_index": 3,
+          "holdout": {
+            "raw-valid": true,
+            "formal-valid": true,
+            "gate-valid": false,
+            "ppa_proxy": 1.034561,
+            "formal_checked": 194698
+          }
+        }
+      ],
+      "summary": {
+        "candidates": 8,
+        "raw-valid": 8,
+        "formal-valid": 8,
+        "holdout-formal-valid": 8,
+        "gate-valid": 0,
+        "unique_rtl": 7,
+        "best_holdout_ppa_proxy": 0.997333,
+        "mean_holdout_ppa_proxy": 1.007489,
+        "wall_seconds": 1.950659
+      }
+    },
+    {
+      "method": "multi-agent",
+      "budget_per_generation": 4,
+      "generations": 2,
+      "records": [
+        {
+          "method": "multi-agent",
+          "source": "generation_0_candidate_0",
+          "candidate": {
+            "mask_policy": "fatal_only",
+            "counter_bits": 3,
+            "shared_counter": false,
+            "pipeline_bubble": false,
+            "scan_order": "natural",
+            "scan_offset": 0,
+            "tree_arity": 4
+          },
+          "raw-valid": true,
+          "formal-valid": true,
+          "gate-valid": false,
+          "formal": {
+            "status": "formal-valid",
+            "checked": 93320,
+            "error": null
+          },
+          "rtl_sha256": "fb228db3ff609eea936bd9e6867ebdb1eb6c9d13b1496847067b71f0e827c44e",
+          "seconds": 0.243902,
+          "metrics": {
+            "area": 14.16,
+            "period": 1.09,
+            "energy": 13.638912
+          },
+          "baseline": {
+            "area": 13.2,
+            "period": 1.18,
+            "energy": 12.71424
+          },
+          "ppa_proxy": 1.020566,
+          "generation": 0,
+          "candidate_index": 0,
+          "holdout": {
+            "raw-valid": true,
+            "formal-valid": true,
+            "gate-valid": false,
+            "ppa_proxy": 0.997333,
+            "formal_checked": 194698
+          }
+        },
+        {
+          "method": "multi-agent",
+          "source": "generation_0_candidate_1",
+          "candidate": {
+            "mask_policy": "fatal_only",
+            "counter_bits": 3,
+            "shared_counter": false,
+            "pipeline_bubble": false,
+            "scan_order": "rotate",
+            "scan_offset": 2,
+            "tree_arity": 4
+          },
+          "raw-valid": true,
+          "formal-valid": true,
+          "gate-valid": false,
+          "formal": {
+            "status": "formal-valid",
+            "checked": 93320,
+            "error": null
+          },
+          "rtl_sha256": "919bbbf07e8286f74fc33abf45ee93fa92dfe37876614c72fd8c61dcd5fe7063",
+          "seconds": 0.257092,
+          "metrics": {
+            "area": 14.16,
+            "period": 1.09,
+            "energy": 13.638912
+          },
+          "baseline": {
+            "area": 13.2,
+            "period": 1.18,
+            "energy": 12.71424
+          },
+          "ppa_proxy": 1.020566,
+          "generation": 0,
+          "candidate_index": 1,
+          "holdout": {
+            "raw-valid": true,
+            "formal-valid": true,
+            "gate-valid": false,
+            "ppa_proxy": 0.997333,
+            "formal_checked": 194698
+          }
+        },
+        {
+          "method": "multi-agent",
+          "source": "generation_0_candidate_2",
+          "candidate": {
+            "mask_policy": "fatal_only",
+            "counter_bits": 3,
+            "shared_counter": false,
+            "pipeline_bubble": false,
+            "scan_order": "natural",
+            "scan_offset": 0,
+            "tree_arity": 4
+          },
+          "raw-valid": true,
+          "formal-valid": true,
+          "gate-valid": false,
+          "formal": {
+            "status": "formal-valid",
+            "checked": 93320,
+            "error": null
+          },
+          "rtl_sha256": "fb228db3ff609eea936bd9e6867ebdb1eb6c9d13b1496847067b71f0e827c44e",
+          "seconds": 0.238379,
+          "metrics": {
+            "area": 14.16,
+            "period": 1.09,
+            "energy": 13.638912
+          },
+          "baseline": {
+            "area": 13.2,
+            "period": 1.18,
+            "energy": 12.71424
+          },
+          "ppa_proxy": 1.020566,
+          "generation": 0,
+          "candidate_index": 2,
+          "holdout": {
+            "raw-valid": true,
+            "formal-valid": true,
+            "gate-valid": false,
+            "ppa_proxy": 0.997333,
+            "formal_checked": 194698
+          }
+        },
+        {
+          "method": "multi-agent",
+          "source": "generation_0_candidate_3",
+          "candidate": {
+            "mask_policy": "fatal_only",
+            "counter_bits": 3,
+            "shared_counter": false,
+            "pipeline_bubble": false,
+            "scan_order": "natural",
+            "scan_offset": 0,
+            "tree_arity": 4
+          },
+          "raw-valid": true,
+          "formal-valid": true,
+          "gate-valid": false,
+          "formal": {
+            "status": "formal-valid",
+            "checked": 93320,
+            "error": null
+          },
+          "rtl_sha256": "fb228db3ff609eea936bd9e6867ebdb1eb6c9d13b1496847067b71f0e827c44e",
+          "seconds": 0.238986,
+          "metrics": {
+            "area": 14.16,
+            "period": 1.09,
+            "energy": 13.638912
+          },
+          "baseline": {
+            "area": 13.2,
+            "period": 1.18,
+            "energy": 12.71424
+          },
+          "ppa_proxy": 1.020566,
+          "generation": 0,
+          "candidate_index": 3,
+          "holdout": {
+            "raw-valid": true,
+            "formal-valid": true,
+            "gate-valid": false,
+            "ppa_proxy": 0.997333,
+            "formal_checked": 194698
+          }
+        },
+        {
+          "method": "multi-agent",
+          "source": "generation_1_candidate_0",
+          "candidate": {
+            "mask_policy": "fatal_only",
+            "counter_bits": 3,
+            "shared_counter": false,
+            "pipeline_bubble": false,
+            "scan_order": "reverse",
+            "scan_offset": 0,
+            "tree_arity": 4
+          },
+          "raw-valid": true,
+          "formal-valid": true,
+          "gate-valid": false,
+          "formal": {
+            "status": "formal-valid",
+            "checked": 93320,
+            "error": null
+          },
+          "rtl_sha256": "2d3bf6e13e76355a43abb12c3ae06ddda118e05cbe09754987a7c3a3127d6ab2",
+          "seconds": 0.247969,
+          "metrics": {
+            "area": 14.16,
+            "period": 1.09,
+            "energy": 13.638912
+          },
+          "baseline": {
+            "area": 13.2,
+            "period": 1.18,
+            "energy": 12.71424
+          },
+          "ppa_proxy": 1.020566,
+          "generation": 1,
+          "candidate_index": 0,
+          "holdout": {
+            "raw-valid": true,
+            "formal-valid": true,
+            "gate-valid": false,
+            "ppa_proxy": 0.997333,
+            "formal_checked": 194698
+          }
+        },
+        {
+          "method": "multi-agent",
+          "source": "generation_1_candidate_1",
+          "candidate": {
+            "mask_policy": "fatal_only",
+            "counter_bits": 3,
+            "shared_counter": false,
+            "pipeline_bubble": false,
+            "scan_order": "rotate",
+            "scan_offset": 2,
+            "tree_arity": 2
+          },
+          "raw-valid": true,
+          "formal-valid": true,
+          "gate-valid": false,
+          "formal": {
+            "status": "formal-valid",
+            "checked": 93320,
+            "error": null
+          },
+          "rtl_sha256": "02fb1334efbb6baf2cd789e7e97bfb159593fb47171d3e23a419785ff4a3828b",
+          "seconds": 0.252817,
+          "metrics": {
+            "area": 13.2,
+            "period": 1.18,
+            "energy": 12.71424
+          },
+          "baseline": {
+            "area": 13.2,
+            "period": 1.18,
+            "energy": 12.71424
+          },
+          "ppa_proxy": 1.0,
+          "generation": 1,
+          "candidate_index": 1,
+          "holdout": {
+            "raw-valid": true,
+            "formal-valid": true,
+            "gate-valid": false,
+            "ppa_proxy": 1.0,
+            "formal_checked": 194698
+          }
+        },
+        {
+          "method": "multi-agent",
+          "source": "generation_1_candidate_2",
+          "candidate": {
+            "mask_policy": "fatal_only",
+            "counter_bits": 4,
+            "shared_counter": false,
+            "pipeline_bubble": false,
+            "scan_order": "natural",
+            "scan_offset": 0,
+            "tree_arity": 4
+          },
+          "raw-valid": true,
+          "formal-valid": true,
+          "gate-valid": false,
+          "formal": {
+            "status": "formal-valid",
+            "checked": 93320,
+            "error": null
+          },
+          "rtl_sha256": "0fab4d1af39a5be32f681588c5edfe14b47d8a10c84fca205c17b0964e45227d",
+          "seconds": 0.235624,
+          "metrics": {
+            "area": 14.64,
+            "period": 1.09,
+            "energy": 14.604864
+          },
+          "baseline": {
+            "area": 13.2,
+            "period": 1.18,
+            "energy": 12.71424
+          },
+          "ppa_proxy": 1.055779,
+          "generation": 1,
+          "candidate_index": 2,
+          "holdout": {
+            "raw-valid": true,
+            "formal-valid": true,
+            "gate-valid": false,
+            "ppa_proxy": 1.034561,
+            "formal_checked": 194698
+          }
+        },
+        {
+          "method": "multi-agent",
+          "source": "generation_1_candidate_3",
+          "candidate": {
+            "mask_policy": "fatal_only",
+            "counter_bits": 3,
+            "shared_counter": false,
+            "pipeline_bubble": false,
+            "scan_order": "reverse",
+            "scan_offset": 0,
+            "tree_arity": 4
+          },
+          "raw-valid": true,
+          "formal-valid": true,
+          "gate-valid": false,
+          "formal": {
+            "status": "formal-valid",
+            "checked": 93320,
+            "error": null
+          },
+          "rtl_sha256": "2d3bf6e13e76355a43abb12c3ae06ddda118e05cbe09754987a7c3a3127d6ab2",
+          "seconds": 0.238683,
+          "metrics": {
+            "area": 14.16,
+            "period": 1.09,
+            "energy": 13.638912
+          },
+          "baseline": {
+            "area": 13.2,
+            "period": 1.18,
+            "energy": 12.71424
+          },
+          "ppa_proxy": 1.020566,
+          "generation": 1,
+          "candidate_index": 3,
+          "holdout": {
+            "raw-valid": true,
+            "formal-valid": true,
+            "gate-valid": false,
+            "ppa_proxy": 0.997333,
+            "formal_checked": 194698
+          }
+        }
+      ],
+      "summary": {
+        "candidates": 8,
+        "raw-valid": 8,
+        "formal-valid": 8,
+        "holdout-formal-valid": 8,
+        "gate-valid": 0,
+        "unique_rtl": 5,
+        "best_holdout_ppa_proxy": 0.997333,
+        "mean_holdout_ppa_proxy": 1.00232,
+        "wall_seconds": 1.953452
+      }
+    },
+    {
+      "method": "random-search",
+      "budget_per_generation": 4,
+      "generations": 2,
+      "records": [
+        {
+          "method": "random-search",
+          "source": "generation_0_candidate_0",
+          "candidate": {
+            "mask_policy": "fatal_only",
+            "counter_bits": 3,
+            "shared_counter": false,
+            "pipeline_bubble": true,
+            "scan_order": "illegal",
+            "scan_offset": 4,
+            "tree_arity": 3
+          },
+          "raw-valid": false,
+          "formal-valid": false,
+          "gate-valid": false,
+          "formal": {
+            "status": "rejected",
+            "checked": 0,
+            "error": "semantic precondition"
+          },
+          "rtl_sha256": null,
+          "seconds": 1e-06,
+          "metrics": null,
+          "baseline": null,
+          "ppa_proxy": null,
+          "generation": 0,
+          "candidate_index": 0,
+          "holdout": {
+            "raw-valid": false,
+            "formal-valid": false,
+            "gate-valid": false,
+            "ppa_proxy": null,
+            "formal_checked": 0
+          }
+        },
+        {
+          "method": "random-search",
+          "source": "generation_0_candidate_1",
+          "candidate": {
+            "mask_policy": "fatal_only",
+            "counter_bits": 3,
+            "shared_counter": false,
+            "pipeline_bubble": true,
+            "scan_order": "natural",
+            "scan_offset": 1,
+            "tree_arity": 2
+          },
+          "raw-valid": false,
+          "formal-valid": false,
+          "gate-valid": false,
+          "formal": {
+            "status": "rejected",
+            "checked": 0,
+            "error": "semantic precondition"
+          },
+          "rtl_sha256": null,
+          "seconds": 1e-06,
+          "metrics": null,
+          "baseline": null,
+          "ppa_proxy": null,
+          "generation": 0,
+          "candidate_index": 1,
+          "holdout": {
+            "raw-valid": false,
+            "formal-valid": false,
+            "gate-valid": false,
+            "ppa_proxy": null,
+            "formal_checked": 0
+          }
+        },
+        {
+          "method": "random-search",
+          "source": "generation_0_candidate_2",
+          "candidate": {
+            "mask_policy": "mask_all",
+            "counter_bits": 5,
+            "shared_counter": false,
+            "pipeline_bubble": false,
+            "scan_order": "rotate",
+            "scan_offset": 5,
+            "tree_arity": 2
+          },
+          "raw-valid": false,
+          "formal-valid": false,
+          "gate-valid": false,
+          "formal": {
+            "status": "rejected",
+            "checked": 0,
+            "error": "semantic precondition"
+          },
+          "rtl_sha256": null,
+          "seconds": 0.0,
+          "metrics": null,
+          "baseline": null,
+          "ppa_proxy": null,
+          "generation": 0,
+          "candidate_index": 2,
+          "holdout": {
+            "raw-valid": false,
+            "formal-valid": false,
+            "gate-valid": false,
+            "ppa_proxy": null,
+            "formal_checked": 0
+          }
+        },
+        {
+          "method": "random-search",
+          "source": "generation_0_candidate_3",
+          "candidate": {
+            "mask_policy": "fatal_only",
+            "counter_bits": 3,
+            "shared_counter": true,
+            "pipeline_bubble": true,
+            "scan_order": "reverse",
+            "scan_offset": 7,
+            "tree_arity": 3
+          },
+          "raw-valid": false,
+          "formal-valid": false,
+          "gate-valid": false,
+          "formal": {
+            "status": "rejected",
+            "checked": 0,
+            "error": "semantic precondition"
+          },
+          "rtl_sha256": null,
+          "seconds": 1e-06,
+          "metrics": null,
+          "baseline": null,
+          "ppa_proxy": null,
+          "generation": 0,
+          "candidate_index": 3,
+          "holdout": {
+            "raw-valid": false,
+            "formal-valid": false,
+            "gate-valid": false,
+            "ppa_proxy": null,
+            "formal_checked": 0
+          }
+        },
+        {
+          "method": "random-search",
+          "source": "generation_1_candidate_0",
+          "candidate": {
+            "mask_policy": "mask_all",
+            "counter_bits": 3,
+            "shared_counter": false,
+            "pipeline_bubble": true,
+            "scan_order": "natural",
+            "scan_offset": 1,
+            "tree_arity": 2
+          },
+          "raw-valid": false,
+          "formal-valid": false,
+          "gate-valid": false,
+          "formal": {
+            "status": "rejected",
+            "checked": 0,
+            "error": "semantic precondition"
+          },
+          "rtl_sha256": null,
+          "seconds": 0.0,
+          "metrics": null,
+          "baseline": null,
+          "ppa_proxy": null,
+          "generation": 1,
+          "candidate_index": 0,
+          "holdout": {
+            "raw-valid": false,
+            "formal-valid": false,
+            "gate-valid": false,
+            "ppa_proxy": null,
+            "formal_checked": 0
+          }
+        },
+        {
+          "method": "random-search",
+          "source": "generation_1_candidate_1",
+          "candidate": {
+            "mask_policy": "mask_all",
+            "counter_bits": 3,
+            "shared_counter": true,
+            "pipeline_bubble": true,
+            "scan_order": "natural",
+            "scan_offset": 4,
+            "tree_arity": 2
+          },
+          "raw-valid": false,
+          "formal-valid": false,
+          "gate-valid": false,
+          "formal": {
+            "status": "rejected",
+            "checked": 0,
+            "error": "semantic precondition"
+          },
+          "rtl_sha256": null,
+          "seconds": 0.0,
+          "metrics": null,
+          "baseline": null,
+          "ppa_proxy": null,
+          "generation": 1,
+          "candidate_index": 1,
+          "holdout": {
+            "raw-valid": false,
+            "formal-valid": false,
+            "gate-valid": false,
+            "ppa_proxy": null,
+            "formal_checked": 0
+          }
+        },
+        {
+          "method": "random-search",
+          "source": "generation_1_candidate_2",
+          "candidate": {
+            "mask_policy": "mask_all",
+            "counter_bits": 2,
+            "shared_counter": true,
+            "pipeline_bubble": false,
+            "scan_order": "illegal",
+            "scan_offset": 1,
+            "tree_arity": 4
+          },
+          "raw-valid": false,
+          "formal-valid": false,
+          "gate-valid": false,
+          "formal": {
+            "status": "rejected",
+            "checked": 0,
+            "error": "semantic precondition"
+          },
+          "rtl_sha256": null,
+          "seconds": 0.0,
+          "metrics": null,
+          "baseline": null,
+          "ppa_proxy": null,
+          "generation": 1,
+          "candidate_index": 2,
+          "holdout": {
+            "raw-valid": false,
+            "formal-valid": false,
+            "gate-valid": false,
+            "ppa_proxy": null,
+            "formal_checked": 0
+          }
+        },
+        {
+          "method": "random-search",
+          "source": "generation_1_candidate_3",
+          "candidate": {
+            "mask_policy": "fatal_only",
+            "counter_bits": 3,
+            "shared_counter": true,
+            "pipeline_bubble": false,
+            "scan_order": "illegal",
+            "scan_offset": 0,
+            "tree_arity": 2
+          },
+          "raw-valid": false,
+          "formal-valid": false,
+          "gate-valid": false,
+          "formal": {
+            "status": "rejected",
+            "checked": 0,
+            "error": "semantic precondition"
+          },
+          "rtl_sha256": null,
+          "seconds": 1e-06,
+          "metrics": null,
+          "baseline": null,
+          "ppa_proxy": null,
+          "generation": 1,
+          "candidate_index": 3,
+          "holdout": {
+            "raw-valid": false,
+            "formal-valid": false,
+            "gate-valid": false,
+            "ppa_proxy": null,
+            "formal_checked": 0
+          }
+        }
+      ],
+      "summary": {
+        "candidates": 8,
+        "raw-valid": 0,
+        "formal-valid": 0,
+        "holdout-formal-valid": 0,
+        "gate-valid": 0,
+        "unique_rtl": 0,
+        "best_holdout_ppa_proxy": null,
+        "mean_holdout_ppa_proxy": null,
+        "wall_seconds": 4e-06
+      }
+    }
+  ],
+  "wall_seconds": 12.653767
+}
