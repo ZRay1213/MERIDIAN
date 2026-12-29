@@ -65,7 +65,11 @@
       "result": "passed",
       "exit_code": 0,
       "observed": "alert_handler_reset_smoke intr=0000 esc_tx=85",
-      "details": "A small C++ testbench drove reset and 16 post-reset clocks against the real generated alert_handler model."
+      "details": "A small C++ testbench drove reset and 16 post-reset clocks against the real generated alert_handler model.",
+      "resource_usage": {
+        "rss_mb": 12,
+        "measurement": "remote process RSS observed during smoke run"
+      }
     },
     {
       "name": "yosys_synthesis_attempt",
@@ -94,7 +98,11 @@
       "result": "passed",
       "exit_code": 0,
       "observed": "alert_handler_reset_smoke intr=0000 esc_tx=85",
-      "details": "The same reset smoke test linked and ran against the Verilator 5.048 generated model."
+      "details": "The same reset smoke test linked and ran against the Verilator 5.048 generated model.",
+      "resource_usage": {
+        "rss_mb": 12,
+        "measurement": "remote process RSS observed during smoke run"
+      }
     }
   ],
   "dvsim": {
