@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "project": "chipyard-smallboom-gemmini",
+  "configuration": "SmallBoomConfig + Gemmini-like systolic accelerator",
+  "workloads": [
+    {"task_id": "gemmini_mm16", "op": "matmul", "m": 16, "n": 16, "k": 16, "bits": 8},
+    {"task_id": "gemmini_mm32", "op": "matmul", "m": 32, "n": 32, "k": 16, "bits": 8},
+    {"task_id": "gemmini_mm64", "op": "matmul", "m": 64, "n": 32, "k": 32, "bits": 8, "holdout": true},
+    {"task_id": "gemmini_fir128", "op": "fir", "m": 1, "n": 128, "k": 16, "bits": 8},
+    {"task_id": "gemmini_conv16", "op": "conv2d", "m": 14, "n": 14, "k": 9, "bits": 8, "holdout": true}
+  ]
+}

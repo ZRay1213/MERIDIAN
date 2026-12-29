@@ -1,0 +1,5908 @@
+{
+  "schema": 1,
+  "benchmark": "chipyard-smallboom-gemmini-blind-search",
+  "scope": "Gemmini-like structural search with executable arithmetic gate before Chipyard P&R",
+  "chipyard_full_flow_executed": false,
+  "blind": {
+    "shared_contract": true,
+    "same_budget": true,
+    "same_seed": true,
+    "cross_policy_results_visible": false
+  },
+  "workloads": [
+    {
+      "task_id": "gemmini_mm16",
+      "op": "matmul",
+      "m": 16,
+      "n": 16,
+      "k": 16,
+      "bits": 8,
+      "holdout": false,
+      "budget_area": 1000.0,
+      "budget_period": 10.0,
+      "budget_energy": 10000.0
+    },
+    {
+      "task_id": "gemmini_mm32",
+      "op": "matmul",
+      "m": 32,
+      "n": 32,
+      "k": 16,
+      "bits": 8,
+      "holdout": false,
+      "budget_area": 1000.0,
+      "budget_period": 10.0,
+      "budget_energy": 10000.0
+    },
+    {
+      "task_id": "gemmini_mm64",
+      "op": "matmul",
+      "m": 64,
+      "n": 32,
+      "k": 32,
+      "bits": 8,
+      "holdout": true,
+      "budget_area": 1000.0,
+      "budget_period": 10.0,
+      "budget_energy": 10000.0
+    },
+    {
+      "task_id": "gemmini_fir128",
+      "op": "fir",
+      "m": 1,
+      "n": 128,
+      "k": 16,
+      "bits": 8,
+      "holdout": false,
+      "budget_area": 1000.0,
+      "budget_period": 10.0,
+      "budget_energy": 10000.0
+    },
+    {
+      "task_id": "gemmini_conv16",
+      "op": "conv2d",
+      "m": 14,
+      "n": 14,
+      "k": 9,
+      "bits": 8,
+      "holdout": true,
+      "budget_area": 1000.0,
+      "budget_period": 10.0,
+      "budget_energy": 10000.0
+    }
+  ],
+  "budget": 12,
+  "seed": 20261229,
+  "summary": {
+    "single-agent": {
+      "policy": "single-agent",
+      "candidate_budget_per_workload": 12,
+      "raw_valid": 44,
+      "formal_valid": 44,
+      "rtl_valid": 44,
+      "gate_valid": 44,
+      "ppa_valid": 32,
+      "holdout_passed": 6,
+      "best_proxy": 0.000142859,
+      "wall_seconds": 0.149099
+    },
+    "multi-agent": {
+      "policy": "multi-agent",
+      "candidate_budget_per_workload": 12,
+      "raw_valid": 51,
+      "formal_valid": 51,
+      "rtl_valid": 51,
+      "gate_valid": 51,
+      "ppa_valid": 41,
+      "holdout_passed": 11,
+      "best_proxy": 0.000131881,
+      "wall_seconds": 0.144598
+    },
+    "random-search": {
+      "policy": "random-search",
+      "candidate_budget_per_workload": 12,
+      "raw_valid": 42,
+      "formal_valid": 42,
+      "rtl_valid": 42,
+      "gate_valid": 42,
+      "ppa_valid": 36,
+      "holdout_passed": 14,
+      "best_proxy": 7.5856e-05,
+      "wall_seconds": 0.148884
+    }
+  },
+  "blind_eval": {
+    "same_workload_contract": true,
+    "same_candidate_budget": true,
+    "same_seed": true,
+    "policy_outputs_hidden_during_search": true,
+    "holdout_tasks": [
+      "gemmini_mm64",
+      "gemmini_conv16"
+    ]
+  },
+  "policies": {
+    "single-agent": {
+      "policy": "single-agent",
+      "candidate_budget_per_workload": 12,
+      "raw_valid": 44,
+      "formal_valid": 44,
+      "rtl_valid": 44,
+      "gate_valid": 44,
+      "ppa_valid": 32,
+      "holdout_passed": 6,
+      "best_proxy": 0.000142859,
+      "best_by_workload": {
+        "gemmini_mm16": {
+          "task_id": "gemmini_mm16",
+          "candidate": 1,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.00170826,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 32,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 137.76,
+            "period": 1.45625,
+            "energy": 851.52,
+            "proxy": 0.00170826,
+            "feasible": true
+          }
+        },
+        "gemmini_mm32": {
+          "task_id": "gemmini_mm32",
+          "candidate": 2,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.002479633,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 4,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 94.56,
+            "period": 0.97625,
+            "energy": 2686.08,
+            "proxy": 0.002479633,
+            "feasible": true
+          }
+        },
+        "gemmini_mm64": null,
+        "gemmini_fir128": {
+          "task_id": "gemmini_fir128",
+          "candidate": 7,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000142859,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 1,
+            "tile_k": 8,
+            "spad_kb": 32,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 26.16,
+            "period": 0.563125,
+            "energy": 969.76,
+            "proxy": 0.000142859,
+            "feasible": true
+          }
+        },
+        "gemmini_conv16": {
+          "task_id": "gemmini_conv16",
+          "candidate": 8,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.00016206,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 2,
+            "tile_k": 4,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 65.76,
+            "period": 0.813125,
+            "energy": 303.08,
+            "proxy": 0.00016206,
+            "feasible": true
+          }
+        }
+      },
+      "wall_seconds": 0.149099
+    },
+    "multi-agent": {
+      "policy": "multi-agent",
+      "candidate_budget_per_workload": 12,
+      "raw_valid": 51,
+      "formal_valid": 51,
+      "rtl_valid": 51,
+      "gate_valid": 51,
+      "ppa_valid": 41,
+      "holdout_passed": 11,
+      "best_proxy": 0.000131881,
+      "best_by_workload": {
+        "gemmini_mm16": {
+          "task_id": "gemmini_mm16",
+          "candidate": 3,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000270018,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 51.36,
+            "period": 0.61625,
+            "energy": 853.12,
+            "proxy": 0.000270018,
+            "feasible": true
+          }
+        },
+        "gemmini_mm32": {
+          "task_id": "gemmini_mm32",
+          "candidate": 0,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.00085016,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 51.36,
+            "period": 0.61625,
+            "energy": 2686.08,
+            "proxy": 0.00085016,
+            "feasible": true
+          }
+        },
+        "gemmini_mm64": {
+          "task_id": "gemmini_mm64",
+          "candidate": 11,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.019793816,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 32,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 32
+          },
+          "metrics": {
+            "area": 152.32,
+            "period": 1.453125,
+            "energy": 8942.72,
+            "proxy": 0.019793816,
+            "feasible": true
+          }
+        },
+        "gemmini_fir128": {
+          "task_id": "gemmini_fir128",
+          "candidate": 1,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000229922,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 2,
+            "spad_kb": 16,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 17.16,
+            "period": 0.79125,
+            "energy": 1693.36,
+            "proxy": 0.000229922,
+            "feasible": true
+          }
+        },
+        "gemmini_conv16": {
+          "task_id": "gemmini_conv16",
+          "candidate": 0,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000131881,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 8,
+            "tile_k": 8,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 51.36,
+            "period": 0.65625,
+            "energy": 391.28,
+            "proxy": 0.000131881,
+            "feasible": true
+          }
+        }
+      },
+      "wall_seconds": 0.144598
+    },
+    "random-search": {
+      "policy": "random-search",
+      "candidate_budget_per_workload": 12,
+      "raw_valid": 42,
+      "formal_valid": 42,
+      "rtl_valid": 42,
+      "gate_valid": 42,
+      "ppa_valid": 36,
+      "holdout_passed": 14,
+      "best_proxy": 7.5856e-05,
+      "best_by_workload": {
+        "gemmini_mm16": {
+          "task_id": "gemmini_mm16",
+          "candidate": 8,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000198367,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 4,
+            "mesh_cols": 2,
+            "tile_k": 16,
+            "spad_kb": 8,
+            "acc_banks": 4,
+            "dma_width": 64,
+            "dataflow": "weight_stationary",
+            "rob_depth": 32
+          },
+          "metrics": {
+            "area": 26.32,
+            "period": 0.6225,
+            "energy": 1210.72,
+            "proxy": 0.000198367,
+            "feasible": true
+          }
+        },
+        "gemmini_mm32": {
+          "task_id": "gemmini_mm32",
+          "candidate": 6,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000543276,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 32,
+            "acc_banks": 2,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 32.84,
+            "period": 0.61625,
+            "energy": 2684.48,
+            "proxy": 0.000543276,
+            "feasible": true
+          }
+        },
+        "gemmini_mm64": {
+          "task_id": "gemmini_mm64",
+          "candidate": 0,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.002642339,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 1,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 45.24,
+            "period": 0.653125,
+            "energy": 8942.72,
+            "proxy": 0.002642339,
+            "feasible": true
+          }
+        },
+        "gemmini_fir128": {
+          "task_id": "gemmini_fir128",
+          "candidate": 1,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000173296,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 2,
+            "tile_k": 16,
+            "spad_kb": 32,
+            "acc_banks": 8,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 34.16,
+            "period": 0.523125,
+            "energy": 969.76,
+            "proxy": 0.000173296,
+            "feasible": true
+          }
+        },
+        "gemmini_conv16": {
+          "task_id": "gemmini_conv16",
+          "candidate": 5,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 7.5856e-05,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 2,
+            "spad_kb": 8,
+            "acc_banks": 16,
+            "dma_width": 256,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 37.56,
+            "period": 0.668125,
+            "energy": 302.28,
+            "proxy": 7.5856e-05,
+            "feasible": true
+          }
+        }
+      },
+      "wall_seconds": 0.148884
+    }
+  },
+  "reports": [
+    {
+      "policy": "single-agent",
+      "candidate_budget_per_workload": 12,
+      "records": [
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 0,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.001890369,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 152.16,
+            "period": 1.45625,
+            "energy": 853.12,
+            "proxy": 0.001890369,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 1,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.00170826,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 32,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 137.76,
+            "period": 1.45625,
+            "energy": 851.52,
+            "proxy": 0.00170826,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 2,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 32,
+            "spad_kb": 32,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 3,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 32,
+            "spad_kb": 32,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 8
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 4,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 1,
+            "tile_k": 32,
+            "spad_kb": 32,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 8
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 5,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 1,
+            "tile_k": 32,
+            "spad_kb": 32,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 8
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 6,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 32,
+            "spad_kb": 32,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 8
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 7,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 32,
+            "spad_kb": 32,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 8
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 8,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 32,
+            "spad_kb": 32,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 8
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 9,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 32,
+            "spad_kb": 32,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "weight_stationary",
+            "rob_depth": 8
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 10,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 32,
+            "spad_kb": 32,
+            "acc_banks": 16,
+            "dma_width": 256,
+            "dataflow": "weight_stationary",
+            "rob_depth": 8
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 11,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 32,
+            "spad_kb": 32,
+            "acc_banks": 16,
+            "dma_width": 256,
+            "dataflow": "weight_stationary",
+            "rob_depth": 8
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 0,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.005951897,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 152.16,
+            "period": 1.45625,
+            "energy": 2686.08,
+            "proxy": 0.005951897,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 1,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.017352308,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 16,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 267.36,
+            "period": 2.41625,
+            "energy": 2686.08,
+            "proxy": 0.017352308,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 2,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.002479633,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 4,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 94.56,
+            "period": 0.97625,
+            "energy": 2686.08,
+            "proxy": 0.002479633,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 3,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.002479633,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 4,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 94.56,
+            "period": 0.97625,
+            "energy": 2686.08,
+            "proxy": 0.002479633,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 4,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.005951897,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 152.16,
+            "period": 1.45625,
+            "energy": 2686.08,
+            "proxy": 0.005951897,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 5,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.004960996,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 8,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 126.96,
+            "period": 1.45625,
+            "energy": 2683.28,
+            "proxy": 0.004960996,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 6,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.004960996,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 8,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 126.96,
+            "period": 1.45625,
+            "energy": 2683.28,
+            "proxy": 0.004960996,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 7,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.015700384,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 16,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 8,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 242.16,
+            "period": 2.41625,
+            "energy": 2683.28,
+            "proxy": 0.015700384,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 8,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.015712086,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 16,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 8,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 242.16,
+            "period": 2.41625,
+            "energy": 2685.28,
+            "proxy": 0.015712086,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 9,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.015712086,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 16,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 8,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 242.16,
+            "period": 2.41625,
+            "energy": 2685.28,
+            "proxy": 0.015712086,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 10,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.015972193,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 16,
+            "mesh_cols": 8,
+            "tile_k": 8,
+            "spad_kb": 8,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 242.16,
+            "period": 2.45625,
+            "energy": 2685.28,
+            "proxy": 0.015972193,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 11,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.015972193,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 16,
+            "mesh_cols": 8,
+            "tile_k": 8,
+            "spad_kb": 8,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 242.16,
+            "period": 2.45625,
+            "energy": 2685.28,
+            "proxy": 0.015972193,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 0,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.022198008,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 32,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 152.16,
+            "period": 1.45625,
+            "energy": 10017.92,
+            "proxy": 0.022198008,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 1,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.022198008,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 32,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 152.16,
+            "period": 1.45625,
+            "energy": 10017.92,
+            "proxy": 0.022198008,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 2,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.022180501,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 32,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 152.04,
+            "period": 1.45625,
+            "energy": 10017.92,
+            "proxy": 0.022180501,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 3,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.022180501,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 32,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 152.04,
+            "period": 1.45625,
+            "energy": 10017.92,
+            "proxy": 0.022180501,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 4,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.022180501,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 32,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 152.04,
+            "period": 1.45625,
+            "energy": 10017.92,
+            "proxy": 0.022180501,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 5,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.009236227,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 4,
+            "mesh_cols": 8,
+            "tile_k": 32,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 94.44,
+            "period": 0.97625,
+            "energy": 10017.92,
+            "proxy": 0.009236227,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 6,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.002454115,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 4,
+            "mesh_cols": 1,
+            "tile_k": 32,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 44.04,
+            "period": 0.55625,
+            "energy": 10017.92,
+            "proxy": 0.002454115,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 7,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.002454115,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 4,
+            "mesh_cols": 1,
+            "tile_k": 32,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 44.04,
+            "period": 0.55625,
+            "energy": 10017.92,
+            "proxy": 0.002454115,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 8,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.022180501,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 4,
+            "mesh_cols": 16,
+            "tile_k": 32,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 152.04,
+            "period": 1.45625,
+            "energy": 10017.92,
+            "proxy": 0.022180501,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 9,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.034818382,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 4,
+            "mesh_cols": 16,
+            "tile_k": 32,
+            "spad_kb": 256,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 238.44,
+            "period": 1.45625,
+            "energy": 10027.52,
+            "proxy": 0.034818382,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 10,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.034825327,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 4,
+            "mesh_cols": 16,
+            "tile_k": 32,
+            "spad_kb": 256,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "weight_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 238.44,
+            "period": 1.45625,
+            "energy": 10029.52,
+            "proxy": 0.034825327,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 11,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.018502697,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 4,
+            "mesh_cols": 16,
+            "tile_k": 32,
+            "spad_kb": 8,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "weight_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 126.84,
+            "period": 1.45625,
+            "energy": 10017.12,
+            "proxy": 0.018502697,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 0,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000335636,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 38.76,
+            "period": 0.51125,
+            "energy": 1693.76,
+            "proxy": 0.000335636,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 1,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000361896,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 8,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 38.76,
+            "period": 0.55125,
+            "energy": 1693.76,
+            "proxy": 0.000361896,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 2,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000678202,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 8,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 64,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 38.76,
+            "period": 0.5575,
+            "energy": 3138.56,
+            "proxy": 0.000678202,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 3,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000728792,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 1,
+            "tile_k": 8,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 64,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 40.56,
+            "period": 0.5725,
+            "energy": 3138.56,
+            "proxy": 0.000728792,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 4,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000221862,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 1,
+            "tile_k": 8,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 40.56,
+            "period": 0.563125,
+            "energy": 971.36,
+            "proxy": 0.000221862,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 5,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000221862,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 1,
+            "tile_k": 8,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 40.56,
+            "period": 0.563125,
+            "energy": 971.36,
+            "proxy": 0.000221862,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 6,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000221862,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 1,
+            "tile_k": 8,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 40.56,
+            "period": 0.563125,
+            "energy": 971.36,
+            "proxy": 0.000221862,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 7,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000142859,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 1,
+            "tile_k": 8,
+            "spad_kb": 32,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 26.16,
+            "period": 0.563125,
+            "energy": 969.76,
+            "proxy": 0.000142859,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 8,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000163154,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 1,
+            "tile_k": 4,
+            "spad_kb": 32,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 26.16,
+            "period": 0.643125,
+            "energy": 969.76,
+            "proxy": 0.000163154,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 9,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000213048,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 1,
+            "tile_k": 4,
+            "spad_kb": 32,
+            "acc_banks": 8,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 34.16,
+            "period": 0.643125,
+            "energy": 969.76,
+            "proxy": 0.000213048,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 10,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.001369017,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 1,
+            "tile_k": 4,
+            "spad_kb": 32,
+            "acc_banks": 8,
+            "dma_width": 32,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 34.16,
+            "period": 0.665,
+            "energy": 6026.56,
+            "proxy": 0.001369017,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 11,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.001369017,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 1,
+            "tile_k": 4,
+            "spad_kb": 32,
+            "acc_banks": 8,
+            "dma_width": 32,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 34.16,
+            "period": 0.665,
+            "energy": 6026.56,
+            "proxy": 0.001369017,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 0,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000890825,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 8,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 152.16,
+            "period": 1.49625,
+            "energy": 391.28,
+            "proxy": 0.000890825,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 1,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.001297832,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 8,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 64,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 152.16,
+            "period": 1.5025,
+            "energy": 567.68,
+            "proxy": 0.001297832,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 2,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": false,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 64,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 3,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": false,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 64,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 4,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": false,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 5,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": false,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 6,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": false,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 2,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 7,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": false,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 2,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 8,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.00016206,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 2,
+            "tile_k": 4,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 65.76,
+            "period": 0.813125,
+            "energy": 303.08,
+            "proxy": 0.00016206,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 9,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.00016313,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 2,
+            "tile_k": 4,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 65.76,
+            "period": 0.813125,
+            "energy": 305.08,
+            "proxy": 0.00016313,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 10,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.00016313,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 2,
+            "tile_k": 4,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 65.76,
+            "period": 0.813125,
+            "energy": 305.08,
+            "proxy": 0.00016313,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 11,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000308126,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 2,
+            "tile_k": 4,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 64,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 65.76,
+            "period": 0.8225,
+            "energy": 569.68,
+            "proxy": 0.000308126,
+            "feasible": true
+          }
+        }
+      ],
+      "raw_valid": 44,
+      "formal_valid": 44,
+      "rtl_valid": 44,
+      "gate_valid": 44,
+      "ppa_valid": 32,
+      "holdout_passed": 6,
+      "best_proxy": 0.000142859,
+      "best_by_workload": {
+        "gemmini_mm16": {
+          "task_id": "gemmini_mm16",
+          "candidate": 1,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.00170826,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 32,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 137.76,
+            "period": 1.45625,
+            "energy": 851.52,
+            "proxy": 0.00170826,
+            "feasible": true
+          }
+        },
+        "gemmini_mm32": {
+          "task_id": "gemmini_mm32",
+          "candidate": 2,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.002479633,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 4,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 94.56,
+            "period": 0.97625,
+            "energy": 2686.08,
+            "proxy": 0.002479633,
+            "feasible": true
+          }
+        },
+        "gemmini_mm64": null,
+        "gemmini_fir128": {
+          "task_id": "gemmini_fir128",
+          "candidate": 7,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000142859,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 1,
+            "tile_k": 8,
+            "spad_kb": 32,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 26.16,
+            "period": 0.563125,
+            "energy": 969.76,
+            "proxy": 0.000142859,
+            "feasible": true
+          }
+        },
+        "gemmini_conv16": {
+          "task_id": "gemmini_conv16",
+          "candidate": 8,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.00016206,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 2,
+            "tile_k": 4,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 65.76,
+            "period": 0.813125,
+            "energy": 303.08,
+            "proxy": 0.00016206,
+            "feasible": true
+          }
+        }
+      },
+      "wall_seconds": 0.149099
+    },
+    {
+      "policy": "multi-agent",
+      "candidate_budget_per_workload": 12,
+      "records": [
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 0,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.005511229,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 16,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 267.36,
+            "period": 2.41625,
+            "energy": 853.12,
+            "proxy": 0.005511229,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 1,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 64,
+            "spad_kb": 16,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 2,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.004161739,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 1,
+            "dma_width": 32,
+            "dataflow": "output_stationary",
+            "rob_depth": 32
+          },
+          "metrics": {
+            "area": 146.32,
+            "period": 1.475,
+            "energy": 1928.32,
+            "proxy": 0.004161739,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 3,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000270018,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 51.36,
+            "period": 0.61625,
+            "energy": 853.12,
+            "proxy": 0.000270018,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 4,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 32,
+            "spad_kb": 32,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 5,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.001494788,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 64
+          },
+          "metrics": {
+            "area": 152.64,
+            "period": 1.453125,
+            "energy": 673.92,
+            "proxy": 0.001494788,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 6,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000413045,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 65.76,
+            "period": 0.73625,
+            "energy": 853.12,
+            "proxy": 0.000413045,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 7,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.001665792,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 8,
+            "spad_kb": 16,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 130.56,
+            "period": 1.49625,
+            "energy": 852.72,
+            "proxy": 0.001665792,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 8,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.001567647,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 8,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 8
+          },
+          "metrics": {
+            "area": 160.08,
+            "period": 1.453125,
+            "energy": 673.92,
+            "proxy": 0.001567647,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 9,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000413045,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 65.76,
+            "period": 0.73625,
+            "energy": 853.12,
+            "proxy": 0.000413045,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 10,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.002259123,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 2,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 152.16,
+            "period": 1.73625,
+            "energy": 855.12,
+            "proxy": 0.002259123,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 11,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.002633675,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 2,
+            "dma_width": 64,
+            "dataflow": "output_stationary",
+            "rob_depth": 64
+          },
+          "metrics": {
+            "area": 148.64,
+            "period": 1.4625,
+            "energy": 1211.52,
+            "proxy": 0.002633675,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 0,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.00085016,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 51.36,
+            "period": 0.61625,
+            "energy": 2686.08,
+            "proxy": 0.00085016,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 1,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.00840418,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 1,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 152.16,
+            "period": 2.05625,
+            "energy": 2686.08,
+            "proxy": 0.00840418,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 2,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.005814208,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 2,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 64
+          },
+          "metrics": {
+            "area": 148.64,
+            "period": 1.45625,
+            "energy": 2686.08,
+            "proxy": 0.005814208,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 3,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.00085016,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 51.36,
+            "period": 0.61625,
+            "energy": 2686.08,
+            "proxy": 0.00085016,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 4,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 32,
+            "spad_kb": 32,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 5,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.010421067,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 1,
+            "dma_width": 32,
+            "dataflow": "output_stationary",
+            "rob_depth": 8
+          },
+          "metrics": {
+            "area": 146.08,
+            "period": 1.475,
+            "energy": 4836.48,
+            "proxy": 0.010421067,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 6,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.002479633,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 4,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 94.56,
+            "period": 0.97625,
+            "energy": 2686.08,
+            "proxy": 0.002479633,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 7,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 32,
+            "spad_kb": 128,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 8,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.010560889,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 2,
+            "dma_width": 32,
+            "dataflow": "output_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 148.04,
+            "period": 1.475,
+            "energy": 4836.48,
+            "proxy": 0.010560889,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 9,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.00085016,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 51.36,
+            "period": 0.61625,
+            "energy": 2686.08,
+            "proxy": 0.00085016,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 10,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.007281532,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 8,
+            "spad_kb": 128,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 180.96,
+            "period": 1.49625,
+            "energy": 2689.28,
+            "proxy": 0.007281532,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 11,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.0057172,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 1,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 146.16,
+            "period": 1.45625,
+            "energy": 2686.08,
+            "proxy": 0.0057172,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 0,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.003170732,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 8,
+            "tile_k": 32,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 51.36,
+            "period": 0.61625,
+            "energy": 10017.92,
+            "proxy": 0.003170732,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 1,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.037295929,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 2,
+            "spad_kb": 128,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 180.96,
+            "period": 2.05625,
+            "energy": 10023.12,
+            "proxy": 0.037295929,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 2,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.027078649,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 32,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 64,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 152.16,
+            "period": 1.4625,
+            "energy": 12168.32,
+            "proxy": 0.027078649,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 3,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.064716625,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 16,
+            "mesh_cols": 8,
+            "tile_k": 32,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 267.36,
+            "period": 2.41625,
+            "energy": 10017.92,
+            "proxy": 0.064716625,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 4,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.021749858,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 8,
+            "spad_kb": 32,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 137.76,
+            "period": 1.57625,
+            "energy": 10016.32,
+            "proxy": 0.021749858,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 5,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.025722612,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 32,
+            "spad_kb": 64,
+            "acc_banks": 16,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 32
+          },
+          "metrics": {
+            "area": 176.32,
+            "period": 1.45625,
+            "energy": 10017.92,
+            "proxy": 0.025722612,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 6,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.004850256,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 8,
+            "tile_k": 32,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 65.76,
+            "period": 0.73625,
+            "energy": 10017.92,
+            "proxy": 0.004850256,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 7,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.026407956,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 32,
+            "spad_kb": 128,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 180.96,
+            "period": 1.45625,
+            "energy": 10021.12,
+            "proxy": 0.026407956,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 8,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.037079236,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 32,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 32,
+            "dataflow": "output_stationary",
+            "rob_depth": 64
+          },
+          "metrics": {
+            "area": 152.64,
+            "period": 1.475,
+            "energy": 16469.12,
+            "proxy": 0.037079236,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 9,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.022198008,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 32,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 152.16,
+            "period": 1.45625,
+            "energy": 10017.92,
+            "proxy": 0.022198008,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 10,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": false,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 64,
+            "spad_kb": 128,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 11,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.019793816,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 32,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 32
+          },
+          "metrics": {
+            "area": 152.32,
+            "period": 1.453125,
+            "energy": 8942.72,
+            "proxy": 0.019793816,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 0,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000335636,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 38.76,
+            "period": 0.51125,
+            "energy": 1693.76,
+            "proxy": 0.000335636,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 1,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000229922,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 2,
+            "spad_kb": 16,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 17.16,
+            "period": 0.79125,
+            "energy": 1693.36,
+            "proxy": 0.000229922,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 2,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000312135,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 16,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 64
+          },
+          "metrics": {
+            "area": 63.24,
+            "period": 0.508125,
+            "energy": 971.36,
+            "proxy": 0.000312135,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 3,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000416055,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 4,
+            "mesh_cols": 1,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 44.16,
+            "period": 0.55625,
+            "energy": 1693.76,
+            "proxy": 0.000416055,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 4,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 32,
+            "spad_kb": 16,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 5,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000539886,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 1,
+            "dma_width": 64,
+            "dataflow": "output_stationary",
+            "rob_depth": 64
+          },
+          "metrics": {
+            "area": 33.24,
+            "period": 0.5175,
+            "energy": 3138.56,
+            "proxy": 0.000539886,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 6,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000416055,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 4,
+            "mesh_cols": 1,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 44.16,
+            "period": 0.55625,
+            "energy": 1693.76,
+            "proxy": 0.000416055,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 7,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 64,
+            "spad_kb": 32,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 8,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000300306,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 2,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 8
+          },
+          "metrics": {
+            "area": 34.68,
+            "period": 0.51125,
+            "energy": 1693.76,
+            "proxy": 0.000300306,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 9,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000335636,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 38.76,
+            "period": 0.51125,
+            "energy": 1693.76,
+            "proxy": 0.000335636,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 10,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000586131,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 16,
+            "spad_kb": 128,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 67.56,
+            "period": 0.51125,
+            "energy": 1696.96,
+            "proxy": 0.000586131,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 11,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000564574,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 2,
+            "dma_width": 64,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 34.76,
+            "period": 0.5175,
+            "energy": 3138.56,
+            "proxy": 0.000564574,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 0,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000131881,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 8,
+            "tile_k": 8,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 51.36,
+            "period": 0.65625,
+            "energy": 391.28,
+            "proxy": 0.000131881,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 1,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000967188,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 2,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 152.16,
+            "period": 1.61625,
+            "energy": 393.28,
+            "proxy": 0.000967188,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 2,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000660884,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 8,
+            "spad_kb": 64,
+            "acc_banks": 1,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 146.04,
+            "period": 1.493125,
+            "energy": 303.08,
+            "proxy": 0.000660884,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 3,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000131881,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 8,
+            "tile_k": 8,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 51.36,
+            "period": 0.65625,
+            "energy": 391.28,
+            "proxy": 0.000131881,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 4,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000803222,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 8,
+            "spad_kb": 32,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 137.76,
+            "period": 1.49625,
+            "energy": 389.68,
+            "proxy": 0.000803222,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 5,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.001030631,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 8,
+            "spad_kb": 64,
+            "acc_banks": 16,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 176.04,
+            "period": 1.49625,
+            "energy": 391.28,
+            "proxy": 0.001030631,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 6,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000131881,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 8,
+            "tile_k": 8,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 51.36,
+            "period": 0.65625,
+            "energy": 391.28,
+            "proxy": 0.000131881,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 7,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": false,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 64,
+            "spad_kb": 16,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 8,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000937193,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 8,
+            "spad_kb": 64,
+            "acc_banks": 8,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 8
+          },
+          "metrics": {
+            "area": 160.08,
+            "period": 1.49625,
+            "energy": 391.28,
+            "proxy": 0.000937193,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 9,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000376007,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 4,
+            "mesh_cols": 8,
+            "tile_k": 8,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 94.56,
+            "period": 1.01625,
+            "energy": 391.28,
+            "proxy": 0.000376007,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 10,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": false,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 64,
+            "spad_kb": 32,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 11,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000891762,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 8,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 32
+          },
+          "metrics": {
+            "area": 152.32,
+            "period": 1.49625,
+            "energy": 391.28,
+            "proxy": 0.000891762,
+            "feasible": true
+          }
+        }
+      ],
+      "raw_valid": 51,
+      "formal_valid": 51,
+      "rtl_valid": 51,
+      "gate_valid": 51,
+      "ppa_valid": 41,
+      "holdout_passed": 11,
+      "best_proxy": 0.000131881,
+      "best_by_workload": {
+        "gemmini_mm16": {
+          "task_id": "gemmini_mm16",
+          "candidate": 3,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000270018,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 51.36,
+            "period": 0.61625,
+            "energy": 853.12,
+            "proxy": 0.000270018,
+            "feasible": true
+          }
+        },
+        "gemmini_mm32": {
+          "task_id": "gemmini_mm32",
+          "candidate": 0,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.00085016,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 51.36,
+            "period": 0.61625,
+            "energy": 2686.08,
+            "proxy": 0.00085016,
+            "feasible": true
+          }
+        },
+        "gemmini_mm64": {
+          "task_id": "gemmini_mm64",
+          "candidate": 11,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.019793816,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 32,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 32
+          },
+          "metrics": {
+            "area": 152.32,
+            "period": 1.453125,
+            "energy": 8942.72,
+            "proxy": 0.019793816,
+            "feasible": true
+          }
+        },
+        "gemmini_fir128": {
+          "task_id": "gemmini_fir128",
+          "candidate": 1,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000229922,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 2,
+            "spad_kb": 16,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 17.16,
+            "period": 0.79125,
+            "energy": 1693.36,
+            "proxy": 0.000229922,
+            "feasible": true
+          }
+        },
+        "gemmini_conv16": {
+          "task_id": "gemmini_conv16",
+          "candidate": 0,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000131881,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 8,
+            "tile_k": 8,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 51.36,
+            "period": 0.65625,
+            "energy": 391.28,
+            "proxy": 0.000131881,
+            "feasible": true
+          }
+        }
+      },
+      "wall_seconds": 0.144598
+    },
+    {
+      "policy": "random-search",
+      "candidate_budget_per_workload": 12,
+      "records": [
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 0,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.001605041,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 4,
+            "tile_k": 2,
+            "spad_kb": 256,
+            "acc_banks": 8,
+            "dma_width": 64,
+            "dataflow": "output_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 145.64,
+            "period": 0.9025,
+            "energy": 1221.12,
+            "proxy": 0.001605041,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 1,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.015240368,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 16,
+            "mesh_cols": 8,
+            "tile_k": 2,
+            "spad_kb": 128,
+            "acc_banks": 1,
+            "dma_width": 32,
+            "dataflow": "weight_stationary",
+            "rob_depth": 32
+          },
+          "metrics": {
+            "area": 290.32,
+            "period": 2.715,
+            "energy": 1933.52,
+            "proxy": 0.015240368,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 2,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 8,
+            "tile_k": 64,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 32,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 3,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.014549719,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 16,
+            "mesh_cols": 8,
+            "tile_k": 8,
+            "spad_kb": 128,
+            "acc_banks": 8,
+            "dma_width": 32,
+            "dataflow": "weight_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 304.04,
+            "period": 2.475,
+            "energy": 1933.52,
+            "proxy": 0.014549719,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 4,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 16,
+            "tile_k": 32,
+            "spad_kb": 256,
+            "acc_banks": 4,
+            "dma_width": 32,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 5,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 16,
+            "mesh_cols": 8,
+            "tile_k": 64,
+            "spad_kb": 256,
+            "acc_banks": 16,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 32
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 6,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000427851,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 2,
+            "tile_k": 4,
+            "spad_kb": 8,
+            "acc_banks": 4,
+            "dma_width": 64,
+            "dataflow": "output_stationary",
+            "rob_depth": 64
+          },
+          "metrics": {
+            "area": 41.04,
+            "period": 0.8625,
+            "energy": 1208.72,
+            "proxy": 0.000427851,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 7,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000488615,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 2,
+            "spad_kb": 128,
+            "acc_banks": 16,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 91.56,
+            "period": 0.788125,
+            "energy": 677.12,
+            "proxy": 0.000488615,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 8,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000198367,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 4,
+            "mesh_cols": 2,
+            "tile_k": 16,
+            "spad_kb": 8,
+            "acc_banks": 4,
+            "dma_width": 64,
+            "dataflow": "weight_stationary",
+            "rob_depth": 32
+          },
+          "metrics": {
+            "area": 26.32,
+            "period": 0.6225,
+            "energy": 1210.72,
+            "proxy": 0.000198367,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 9,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.014378541,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 16,
+            "mesh_cols": 8,
+            "tile_k": 4,
+            "spad_kb": 64,
+            "acc_banks": 16,
+            "dma_width": 32,
+            "dataflow": "output_stationary",
+            "rob_depth": 64
+          },
+          "metrics": {
+            "area": 291.84,
+            "period": 2.555,
+            "energy": 1928.32,
+            "proxy": 0.014378541,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 10,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 16,
+            "tile_k": 64,
+            "spad_kb": 16,
+            "acc_banks": 1,
+            "dma_width": 64,
+            "dataflow": "output_stationary",
+            "rob_depth": 32
+          }
+        },
+        {
+          "task_id": "gemmini_mm16",
+          "candidate": 11,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 2,
+            "tile_k": 32,
+            "spad_kb": 32,
+            "acc_banks": 2,
+            "dma_width": 32,
+            "dataflow": "output_stationary",
+            "rob_depth": 4
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 0,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.004339772,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 16,
+            "mesh_cols": 1,
+            "tile_k": 16,
+            "spad_kb": 128,
+            "acc_banks": 16,
+            "dma_width": 32,
+            "dataflow": "weight_stationary",
+            "rob_depth": 32
+          },
+          "metrics": {
+            "area": 118.72,
+            "period": 0.755,
+            "energy": 4841.68,
+            "proxy": 0.004339772,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 1,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.00336002,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 8,
+            "spad_kb": 256,
+            "acc_banks": 2,
+            "dma_width": 32,
+            "dataflow": "output_stationary",
+            "rob_depth": 64
+          },
+          "metrics": {
+            "area": 121.64,
+            "period": 0.57,
+            "energy": 4846.08,
+            "proxy": 0.00336002,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 2,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.001533053,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 16,
+            "mesh_cols": 1,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 16,
+            "dma_width": 256,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 89.76,
+            "period": 0.733125,
+            "energy": 2329.68,
+            "proxy": 0.001533053,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 3,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.002689484,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 16,
+            "mesh_cols": 2,
+            "tile_k": 8,
+            "spad_kb": 8,
+            "acc_banks": 8,
+            "dma_width": 64,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 77.36,
+            "period": 1.0225,
+            "energy": 3400.08,
+            "proxy": 0.002689484,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 4,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.001552187,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 2,
+            "tile_k": 16,
+            "spad_kb": 256,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "weight_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 126.84,
+            "period": 0.523125,
+            "energy": 2339.28,
+            "proxy": 0.001552187,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 5,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 8,
+            "tile_k": 32,
+            "spad_kb": 8,
+            "acc_banks": 16,
+            "dma_width": 128,
+            "dataflow": "weight_stationary",
+            "rob_depth": 4
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 6,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000543276,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 32,
+            "acc_banks": 2,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 32.84,
+            "period": 0.61625,
+            "energy": 2684.48,
+            "proxy": 0.000543276,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 7,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 16,
+            "mesh_cols": 16,
+            "tile_k": 64,
+            "spad_kb": 16,
+            "acc_banks": 8,
+            "dma_width": 32,
+            "dataflow": "weight_stationary",
+            "rob_depth": 8
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 8,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 2,
+            "tile_k": 32,
+            "spad_kb": 256,
+            "acc_banks": 8,
+            "dma_width": 32,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 9,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.008450174,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 16,
+            "mesh_cols": 4,
+            "tile_k": 2,
+            "spad_kb": 128,
+            "acc_banks": 4,
+            "dma_width": 128,
+            "dataflow": "weight_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 180.84,
+            "period": 1.73625,
+            "energy": 2691.28,
+            "proxy": 0.008450174,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 10,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 16,
+            "tile_k": 64,
+            "spad_kb": 8,
+            "acc_banks": 1,
+            "dma_width": 128,
+            "dataflow": "weight_stationary",
+            "rob_depth": 32
+          }
+        },
+        {
+          "task_id": "gemmini_mm32",
+          "candidate": 11,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.001564411,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 16,
+            "mesh_cols": 1,
+            "tile_k": 4,
+            "spad_kb": 16,
+            "acc_banks": 16,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 8
+          },
+          "metrics": {
+            "area": 68.08,
+            "period": 0.85625,
+            "energy": 2683.68,
+            "proxy": 0.001564411,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 0,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.002642339,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 1,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 45.24,
+            "period": 0.653125,
+            "energy": 8942.72,
+            "proxy": 0.002642339,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 1,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": false,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 1,
+            "tile_k": 64,
+            "spad_kb": 256,
+            "acc_banks": 4,
+            "dma_width": 32,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 2,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": false,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 4,
+            "mesh_cols": 16,
+            "tile_k": 64,
+            "spad_kb": 8,
+            "acc_banks": 16,
+            "dma_width": 64,
+            "dataflow": "weight_stationary",
+            "rob_depth": 32
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 3,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.003210867,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 1,
+            "tile_k": 8,
+            "spad_kb": 64,
+            "acc_banks": 4,
+            "dma_width": 64,
+            "dataflow": "output_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 40.44,
+            "period": 0.6525,
+            "energy": 12168.32,
+            "proxy": 0.003210867,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 4,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.004055947,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 4,
+            "mesh_cols": 1,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 2,
+            "dma_width": 32,
+            "dataflow": "weight_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 40.04,
+            "period": 0.615,
+            "energy": 16471.12,
+            "proxy": 0.004055947,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 5,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.004243173,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 2,
+            "tile_k": 8,
+            "spad_kb": 128,
+            "acc_banks": 2,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 32
+          },
+          "metrics": {
+            "area": 65.52,
+            "period": 0.64625,
+            "energy": 10021.12,
+            "proxy": 0.004243173,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 6,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.120562987,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 16,
+            "tile_k": 4,
+            "spad_kb": 16,
+            "acc_banks": 16,
+            "dma_width": 32,
+            "dataflow": "weight_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 269.64,
+            "period": 2.715,
+            "energy": 16468.72,
+            "proxy": 0.120562987,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 7,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.01201408,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 4,
+            "mesh_cols": 8,
+            "tile_k": 2,
+            "spad_kb": 32,
+            "acc_banks": 2,
+            "dma_width": 128,
+            "dataflow": "weight_stationary",
+            "rob_depth": 8
+          },
+          "metrics": {
+            "area": 76.08,
+            "period": 1.57625,
+            "energy": 10018.32,
+            "proxy": 0.01201408,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 8,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": false,
+          "ppa_proxy": 0.043511276,
+          "holdout": false,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 1,
+            "spad_kb": 256,
+            "acc_banks": 16,
+            "dma_width": 32,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 149.16,
+            "period": 1.77,
+            "energy": 16480.72,
+            "proxy": 0.043511276,
+            "feasible": false
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 9,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.009488266,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 4,
+            "tile_k": 16,
+            "spad_kb": 256,
+            "acc_banks": 16,
+            "dma_width": 256,
+            "dataflow": "weight_stationary",
+            "rob_depth": 64
+          },
+          "metrics": {
+            "area": 162.24,
+            "period": 0.653125,
+            "energy": 8954.32,
+            "proxy": 0.009488266,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 10,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.037009606,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 4,
+            "spad_kb": 256,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "weight_stationary",
+            "rob_depth": 8
+          },
+          "metrics": {
+            "area": 238.48,
+            "period": 1.733125,
+            "energy": 8954.32,
+            "proxy": 0.037009606,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_mm64",
+          "candidate": 11,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.019838576,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 4,
+            "tile_k": 4,
+            "spad_kb": 256,
+            "acc_banks": 2,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 176.84,
+            "period": 1.253125,
+            "energy": 8952.32,
+            "proxy": 0.019838576,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 0,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.002549553,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 16,
+            "mesh_cols": 2,
+            "tile_k": 8,
+            "spad_kb": 128,
+            "acc_banks": 16,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 64
+          },
+          "metrics": {
+            "area": 147.84,
+            "period": 1.01625,
+            "energy": 1696.96,
+            "proxy": 0.002549553,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 1,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000173296,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 2,
+            "tile_k": 16,
+            "spad_kb": 32,
+            "acc_banks": 8,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 34.16,
+            "period": 0.523125,
+            "energy": 969.76,
+            "proxy": 0.000173296,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 2,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.001681461,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 4,
+            "mesh_cols": 2,
+            "tile_k": 4,
+            "spad_kb": 256,
+            "acc_banks": 2,
+            "dma_width": 128,
+            "dataflow": "weight_stationary",
+            "rob_depth": 32
+          },
+          "metrics": {
+            "area": 133.92,
+            "period": 0.73625,
+            "energy": 1705.36,
+            "proxy": 0.001681461,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 3,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 4,
+            "mesh_cols": 1,
+            "tile_k": 64,
+            "spad_kb": 32,
+            "acc_banks": 1,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 64
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 4,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.001000367,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 4,
+            "tile_k": 1,
+            "spad_kb": 8,
+            "acc_banks": 2,
+            "dma_width": 256,
+            "dataflow": "weight_stationary",
+            "rob_depth": 32
+          },
+          "metrics": {
+            "area": 65.52,
+            "period": 1.573125,
+            "energy": 970.56,
+            "proxy": 0.001000367,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 5,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.037824443,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 16,
+            "mesh_cols": 8,
+            "tile_k": 4,
+            "spad_kb": 16,
+            "acc_banks": 4,
+            "dma_width": 32,
+            "dataflow": "output_stationary",
+            "rob_depth": 8
+          },
+          "metrics": {
+            "area": 245.68,
+            "period": 2.555,
+            "energy": 6025.76,
+            "proxy": 0.037824443,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 6,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 16,
+            "mesh_cols": 8,
+            "tile_k": 64,
+            "spad_kb": 32,
+            "acc_banks": 16,
+            "dma_width": 64,
+            "dataflow": "output_stationary",
+            "rob_depth": 4
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 7,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.002325537,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 1,
+            "tile_k": 1,
+            "spad_kb": 128,
+            "acc_banks": 2,
+            "dma_width": 64,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 65.36,
+            "period": 1.1325,
+            "energy": 3141.76,
+            "proxy": 0.002325537,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 8,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 16,
+            "tile_k": 64,
+            "spad_kb": 32,
+            "acc_banks": 4,
+            "dma_width": 32,
+            "dataflow": "output_stationary",
+            "rob_depth": 4
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 9,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 32,
+            "spad_kb": 16,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 10,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.00271313,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 4,
+            "tile_k": 8,
+            "spad_kb": 128,
+            "acc_banks": 4,
+            "dma_width": 32,
+            "dataflow": "weight_stationary",
+            "rob_depth": 32
+          },
+          "metrics": {
+            "area": 73.12,
+            "period": 0.615,
+            "energy": 6033.36,
+            "proxy": 0.00271313,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_fir128",
+          "candidate": 11,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": null,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 16,
+            "mesh_cols": 16,
+            "tile_k": 64,
+            "spad_kb": 8,
+            "acc_banks": 1,
+            "dma_width": 128,
+            "dataflow": "weight_stationary",
+            "rob_depth": 4
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 0,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000754656,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 16,
+            "mesh_cols": 4,
+            "tile_k": 2,
+            "spad_kb": 16,
+            "acc_banks": 16,
+            "dma_width": 256,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 154.56,
+            "period": 1.613125,
+            "energy": 302.68,
+            "proxy": 0.000754656,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 1,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.001785802,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 8,
+            "mesh_cols": 8,
+            "tile_k": 1,
+            "spad_kb": 128,
+            "acc_banks": 1,
+            "dma_width": 64,
+            "dataflow": "weight_stationary",
+            "rob_depth": 8
+          },
+          "metrics": {
+            "area": 174.88,
+            "period": 1.7825,
+            "energy": 572.88,
+            "proxy": 0.001785802,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 2,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000500867,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 4,
+            "tile_k": 8,
+            "spad_kb": 128,
+            "acc_banks": 4,
+            "dma_width": 32,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 80.16,
+            "period": 0.675,
+            "energy": 925.68,
+            "proxy": 0.000500867,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 3,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000626739,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 16,
+            "mesh_cols": 2,
+            "tile_k": 4,
+            "spad_kb": 256,
+            "acc_banks": 8,
+            "dma_width": 256,
+            "dataflow": "weight_stationary",
+            "rob_depth": 32
+          },
+          "metrics": {
+            "area": 189.12,
+            "period": 1.053125,
+            "energy": 314.68,
+            "proxy": 0.000626739,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 4,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000103028,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 4,
+            "mesh_cols": 4,
+            "tile_k": 8,
+            "spad_kb": 16,
+            "acc_banks": 4,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 32
+          },
+          "metrics": {
+            "area": 44.32,
+            "period": 0.773125,
+            "energy": 300.68,
+            "proxy": 0.000103028,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 5,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 7.5856e-05,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 2,
+            "spad_kb": 8,
+            "acc_banks": 16,
+            "dma_width": 256,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 37.56,
+            "period": 0.668125,
+            "energy": 302.28,
+            "proxy": 7.5856e-05,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 6,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.00028413,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 4,
+            "mesh_cols": 4,
+            "tile_k": 1,
+            "spad_kb": 32,
+            "acc_banks": 2,
+            "dma_width": 64,
+            "dataflow": "output_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 47.24,
+            "period": 1.0625,
+            "energy": 566.08,
+            "proxy": 0.00028413,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 7,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": false,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 64,
+            "spad_kb": 16,
+            "acc_banks": 2,
+            "dma_width": 256,
+            "dataflow": "weight_stationary",
+            "rob_depth": 4
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 8,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.012787238,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 16,
+            "mesh_cols": 16,
+            "tile_k": 2,
+            "spad_kb": 16,
+            "acc_banks": 16,
+            "dma_width": 64,
+            "dataflow": "weight_stationary",
+            "rob_depth": 64
+          },
+          "metrics": {
+            "area": 500.64,
+            "period": 4.5025,
+            "energy": 567.28,
+            "proxy": 0.012787238,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 9,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000273,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 4,
+            "mesh_cols": 2,
+            "tile_k": 8,
+            "spad_kb": 256,
+            "acc_banks": 2,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 8
+          },
+          "metrics": {
+            "area": 133.68,
+            "period": 0.653125,
+            "energy": 312.68,
+            "proxy": 0.000273,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 10,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000296513,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 2,
+            "mesh_cols": 2,
+            "tile_k": 4,
+            "spad_kb": 128,
+            "acc_banks": 8,
+            "dma_width": 64,
+            "dataflow": "output_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 80.84,
+            "period": 0.6425,
+            "energy": 570.88,
+            "proxy": 0.000296513,
+            "feasible": true
+          }
+        },
+        {
+          "task_id": "gemmini_conv16",
+          "candidate": 11,
+          "raw_valid": false,
+          "formal_valid": false,
+          "gate_valid": false,
+          "ppa_valid": false,
+          "ppa_proxy": null,
+          "holdout": false,
+          "reason": "tile-k-does-not-fit",
+          "config": {
+            "mesh_rows": 4,
+            "mesh_cols": 16,
+            "tile_k": 16,
+            "spad_kb": 32,
+            "acc_banks": 16,
+            "dma_width": 128,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          }
+        }
+      ],
+      "raw_valid": 42,
+      "formal_valid": 42,
+      "rtl_valid": 42,
+      "gate_valid": 42,
+      "ppa_valid": 36,
+      "holdout_passed": 14,
+      "best_proxy": 7.5856e-05,
+      "best_by_workload": {
+        "gemmini_mm16": {
+          "task_id": "gemmini_mm16",
+          "candidate": 8,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000198367,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 4,
+            "mesh_cols": 2,
+            "tile_k": 16,
+            "spad_kb": 8,
+            "acc_banks": 4,
+            "dma_width": 64,
+            "dataflow": "weight_stationary",
+            "rob_depth": 32
+          },
+          "metrics": {
+            "area": 26.32,
+            "period": 0.6225,
+            "energy": 1210.72,
+            "proxy": 0.000198367,
+            "feasible": true
+          }
+        },
+        "gemmini_mm32": {
+          "task_id": "gemmini_mm32",
+          "candidate": 6,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000543276,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 32,
+            "acc_banks": 2,
+            "dma_width": 128,
+            "dataflow": "output_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 32.84,
+            "period": 0.61625,
+            "energy": 2684.48,
+            "proxy": 0.000543276,
+            "feasible": true
+          }
+        },
+        "gemmini_mm64": {
+          "task_id": "gemmini_mm64",
+          "candidate": 0,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.002642339,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 8,
+            "tile_k": 16,
+            "spad_kb": 64,
+            "acc_banks": 1,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 4
+          },
+          "metrics": {
+            "area": 45.24,
+            "period": 0.653125,
+            "energy": 8942.72,
+            "proxy": 0.002642339,
+            "feasible": true
+          }
+        },
+        "gemmini_fir128": {
+          "task_id": "gemmini_fir128",
+          "candidate": 1,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 0.000173296,
+          "holdout": null,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 2,
+            "tile_k": 16,
+            "spad_kb": 32,
+            "acc_banks": 8,
+            "dma_width": 256,
+            "dataflow": "output_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 34.16,
+            "period": 0.523125,
+            "energy": 969.76,
+            "proxy": 0.000173296,
+            "feasible": true
+          }
+        },
+        "gemmini_conv16": {
+          "task_id": "gemmini_conv16",
+          "candidate": 5,
+          "raw_valid": true,
+          "formal_valid": true,
+          "rtl_valid": true,
+          "gate_valid": true,
+          "ppa_valid": true,
+          "ppa_proxy": 7.5856e-05,
+          "holdout": true,
+          "reason": "ok",
+          "config": {
+            "mesh_rows": 1,
+            "mesh_cols": 1,
+            "tile_k": 2,
+            "spad_kb": 8,
+            "acc_banks": 16,
+            "dma_width": 256,
+            "dataflow": "weight_stationary",
+            "rob_depth": 16
+          },
+          "metrics": {
+            "area": 37.56,
+            "period": 0.668125,
+            "energy": 302.28,
+            "proxy": 7.5856e-05,
+            "feasible": true
+          }
+        }
+      },
+      "wall_seconds": 0.148884
+    }
+  ]
+}
