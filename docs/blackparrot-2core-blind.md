@@ -21,9 +21,11 @@ OpenROAD run.
 Run the portable replay with
 
 ```sh
-python3 -B experiments/joint_search/discovery/bench_blackparrot_2core.py \
+cd experiments/joint_search/discovery
+python3 -B bench_blackparrot_2core.py \
   --seed 260217 --budget 3 \
-  --output experiments/joint_search/discovery/evidence/blackparrot_2core_blind.json
+  --output evidence/blackparrot_2core_blind.json
+cd ../../..
 python3 -B -m unittest -v experiments/joint_search/discovery/test_blackparrot_2core.py
 ```
 
