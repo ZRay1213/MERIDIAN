@@ -18,7 +18,7 @@
     "successful_retry_placement_density": 0.35
   },
   "physical_flow": {
-    "status": "completed_relaxed_floorplan_setup_failed",
+    "status": "completed_common_contract_with_setup_violations",
     "gate_valid": true,
     "sta_valid": true,
     "pnr_valid": true,
@@ -26,8 +26,8 @@
     "ppa_valid": true,
     "timing_contract_pass": false,
     "ppa_win": false,
-    "openlane_tag": "chipyard_smallboom_alu_nq",
-    "metrics": "relaxed/metrics.csv",
-    "note": "The common 40 percent/0.55 floorplan attempt reached detailed routing but stopped with 1,404 route violations. A separate 20 percent/0.35 floorplan retry completed and is archived under relaxed/. This slice must not be interpreted as a full Chipyard top-level result."
+    "openlane_tag": "chipyard_smallboom_alu_real8_complete",
+    "metrics": "metrics.csv",
+    "note": "The 8-bit source was rerun under common FP_CORE_UTIL=40 and PL_TARGET_DENSITY=0.55. A separate relaxed 20/.35 sensitivity run is retained under relaxed/."
   }
 }

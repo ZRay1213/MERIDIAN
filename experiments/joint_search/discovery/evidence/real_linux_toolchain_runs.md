@@ -10,7 +10,7 @@ This evidence records fixed upstream adapter runs on Ubuntu 24.04.5 at `smu`. Th
 
 ## Shared physical backend contract
 
-The contract is emitted by `experiments/joint_search/discovery/context_constraints.py`, checked by `artifacts/Meridian-Context-Constraints.lean`, and mapped to all three adapters in `experiments/joint_search/discovery/evidence/unified_backend_constraints.json`. The calibration flow uses Sky130A and `sky130_fd_sc_hd`. The common timing target is a 2.0 ns clock with a 1.8 ns output-delay budget. The P&R settings use 40 percent core utilization, 0.50 placement target density and CTS enabled. The exact calibration SDC is retained at `experiments/joint_search/evidence/openlane_fixture_sdc/constraints.sdc`.
+The contract is emitted by `experiments/joint_search/discovery/context_constraints.py`, checked by `artifacts/Meridian-Context-Constraints.lean`, and mapped to all three adapters in `experiments/joint_search/discovery/evidence/unified_backend_constraints.json`. The calibration flow uses Sky130A and `sky130_fd_sc_hd`. The common timing target is a 2.0 ns clock with a 1.8 ns output-delay budget. The P&R settings use 40 percent core utilization, 0.55 placement target density and CTS enabled. The exact calibration SDC is retained at `experiments/joint_search/evidence/openlane_fixture_sdc/constraints.sdc`.
 
 The calibration slice completed Yosys synthesis, post-route multi-corner STA, floorplanning, placement, CTS, global and detailed routing, SPEF extraction, GDS streaming, Magic DRC, KLayout DRC and antenna checks. An OpenTitan `prim_count` slice completed the same stages with a documented Yosys compatibility copy. It measured 432 synthesized cells, 0.0144169065 mm² die area, 37.7076 percent final utilization, 8,814 wire-length units, 3,132 vias and typical-corner power of 0.00168 µW internal, 0.0011 µW switching and 2.95e-09 µW leakage. WNS was -2.07 ns, TNS -19.08 ns and critical path 2.39 ns. The physical reports are real. The 2 ns setup contract failed, so `ppa_win` remains false.
 
@@ -21,3 +21,15 @@ All three adapters reached real RTL-level execution on the same Ubuntu host. Chi
 ## Chipyard Linux compatibility
 
 The control workload `dhrystone.riscv` completed with exit 0. A real BlackParrot Buildroot `vmlinux` payload reached the SmallBoom simulator, then triggered a `TLMonitor_61` PutPartial assertion at cycle 416045000. Rebuilding with `--noassert` and setting `ASSERT_VERBOSE_COND=0` and `STOP_COND=0` allowed the payload to run for the fixed 60 second budget, with no OpenSBI or Linux marker. The payload is recorded as `linux_boot_pass=false` because the memory protocol and monitor parameters are incompatible.
+
+## Reproducible physical slices
+
+The full project rows remain blocked at their recorded integration points. To keep the physical loop executable, each adapter now has a standalone slice with the same Sky130A/OpenLane contract.
+
+| Slice | Cells | Die area mm² | WNS ns | Typical power internal/switching/leakage µW | DRC/routing/antenna |
+| --- | ---: | ---: | ---: | --- | --- |
+| OpenTitan `prim_count` | 319 | 0.0106194465 | -3.22 | 0.00111 / 0.000665 / 4.42e-08 | 0 / 0 / 0 |
+| Chipyard SmallBoom ALU, 8-bit | 245 | 0.008556219425 | -0.76 | 0.000681 / 0.000314 / 1.69e-09 | 0 / 0 / 0 |
+| BlackParrot CCE ALU, 8-bit | 194 | 0.00688353 | -2.24 | 0.000124 / 0.000163 / 1.20e-09 | 0 / 0 / 0 |
+
+Every slice completed synthesis, post-route STA, P&R, SPEF, GDS and physical checks under the same 2 ns clock contract. All three miss setup timing, so `ppa_win` remains false. The 8-bit widths are explicit representative-slice decisions. They support backend debugging and mathematical decomposition experiments and do not represent full top-level PPA.

@@ -1,6 +1,8 @@
 {
   "DESIGN_NAME": "blackparrot_cce_alu_slice",
-  "VERILOG_FILES": ["dir::src/bp_cce_alu_slice.sv"],
+  "VERILOG_FILES": [
+    "dir::src/bp_cce_alu_slice.sv"
+  ],
   "BASE_SDC_FILE": "dir::constraints.sdc",
   "PNR_SDC_FILE": "dir::constraints.sdc",
   "SIGNOFF_SDC_FILE": "dir::constraints.sdc",
@@ -11,5 +13,6 @@
   "RUN_LVS": false,
   "RUN_KLAYOUT_DRC": true,
   "RUN_MAGIC_DRC": true,
-  "RUN_ANTENNA_CHECK": true
+  "RUN_ANTENNA_CHECK": true,
+  "QUIT_ON_TIMING_VIOLATIONS": false
 }

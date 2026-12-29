@@ -25,9 +25,11 @@
     "clock_period_ns": 2.0,
     "input_delay_ns": 0.2,
     "output_delay_ns": 1.8,
-    "sdc": "experiments/joint_search/evidence/project_slices/opentitan_prim_count/constraints.sdc"
+    "sdc": "experiments/joint_search/evidence/project_slices/opentitan_prim_count/constraints.sdc",
+    "common_floorplan_core_util_percent": 40,
+    "common_placement_target_density": 0.55
   },
-  "command": "docker run --rm --user 1008:1008 -e PDK_ROOT=/root/.volare -e PDK=sky130A -e STD_CELL_LIBRARY=sky130_fd_sc_hd -v /home/zhangrui/.volare:/root/.volare:ro -v /home/zhangrui/meridian_linux_runs/openlane_docker:/work efabless/openlane:latest bash -lc '/root/.nix-profile/bin/flow.tcl -design /work/designs/opentitan_prim_count -tag opentitan_prim_count_real2'",
+  "command": "docker run --rm --user 1008:1008 -e PDK_ROOT=/root/.volare -e PDK=sky130A -e STD_CELL_LIBRARY=sky130_fd_sc_hd -v /home/zhangrui/.volare:/root/.volare:ro -v /home/zhangrui/meridian_linux_runs/openlane_docker:/work efabless/openlane:latest bash -lc '/root/.nix-profile/bin/flow.tcl -design /work/designs/opentitan_prim_count -tag opentitan_prim_count_real_common55b'",
   "compatibility_repair": {
     "compiler_repaired": true,
     "original_rtl": "src/prim_count.sv",
@@ -37,14 +39,14 @@
   },
   "run": {
     "status": "flow_completed_with_setup_violations",
-    "wall_seconds": 44.29,
-    "run_directory": "/home/zhangrui/meridian_linux_runs/openlane_docker/designs/opentitan_prim_count/runs/opentitan_prim_count_real2",
-    "gds_bytes": 1399236,
-    "def_bytes": 384860,
-    "spef_bytes": 332812,
-    "gds_sha256": "4a4a9ca817975796ec583210903546bb64aefb2144fe170c1d34c094ed3d117b",
-    "def_sha256": "2a9560f9a73c70b935bb1a064f1736f40fc7278ed81df50ec43f4eb576f1ca88",
-    "spef_sha256": "8cfcd19a3815870d4d229c99ae52e0e099501804dc0a328345f9d564b17eb8e5"
+    "wall_seconds": 51.0,
+    "run_directory": "/home/zhangrui/meridian_linux_runs/openlane_docker/designs/opentitan_prim_count/runs/opentitan_prim_count_real_common55b",
+    "gds_bytes": 1410934,
+    "def_bytes": 392007,
+    "spef_bytes": 335676,
+    "gds_sha256": "67cf103dc5f5f6d740117b591158bdff618f2516a1a2e3ac02add6a38facc247",
+    "def_sha256": "b59b39b07e6f670350b091e7184976190dcb86441c6c1a54ba87de24b93c0048",
+    "spef_sha256": "efcd85dd2e65a4f9a7d5041ba031b5bd2adcb044a78beb804cc147d094f50150"
   },
   "physical_results": {
     "gate_valid": true,
@@ -53,11 +55,11 @@
     "physical_ppa_claim": true,
     "synthesis_cell_count": 319,
     "total_cells_including_physical": 1051,
-    "die_area_mm2": 0.0106194465,
-    "core_area_um2": 7291.9936,
-    "final_util_percent": 40.9403,
-    "wire_length": 8306,
-    "vias": 2524,
+    "die_area_mm2": 0.010619446500000001,
+    "core_area_um2": 7291.993600000001,
+    "final_util_percent": 40.4942,
+    "wire_length": 7947,
+    "vias": 2541,
     "routing_violations": 0,
     "klayout_drc_violations": 0,
     "magic_drc_violations": 0,
@@ -79,9 +81,9 @@
       ]
     },
     "power_uW": {
-      "typical_internal": 0.00114,
-      "typical_switching": 0.000676,
-      "typical_leakage": 4.43e-08,
+      "typical_internal": 0.00111,
+      "typical_switching": 0.000665,
+      "typical_leakage": 4.42e-08,
       "slow_internal": 0.000915,
       "slow_switching": 0.000528,
       "slow_leakage": 1.95e-06,
@@ -98,7 +100,7 @@
     "ppa_win": false
   },
   "metric_interpretation": {
-    "timing_valid": "Post-route STA completed and emitted reports. The 2 ns setup contract did not pass.",
+    "timing_valid": "Post-route STA completed and emitted reports under the common 0.55 placement-density run. The 2 ns setup contract did not pass.",
     "ppa_valid": "Area and power came from the routed Sky130 database. No same-flow baseline was run.",
     "physical_ppa_claim": "True means these are physical OpenLane measurements, not proxy estimates. ppa_win remains false."
   },
@@ -107,6 +109,9 @@
     "metrics_csv": "experiments/joint_search/evidence/project_slices/opentitan_prim_count/metrics.csv",
     "flow_log": "experiments/joint_search/evidence/project_slices/opentitan_prim_count/openlane.log",
     "command_log": "experiments/joint_search/evidence/project_slices/opentitan_prim_count/cmds.log",
-    "signoff_reports": "experiments/joint_search/evidence/project_slices/opentitan_prim_count/signoff"
+    "signoff_reports": "experiments/joint_search/evidence/project_slices/opentitan_prim_count/signoff",
+    "final_gds": "experiments/joint_search/evidence/project_slices/opentitan_prim_count/final/opentitan_prim_count_top.gds",
+    "final_def": "experiments/joint_search/evidence/project_slices/opentitan_prim_count/final/opentitan_prim_count_top.def",
+    "final_spef": "experiments/joint_search/evidence/project_slices/opentitan_prim_count/final/opentitan_prim_count_top.spef"
   }
 }

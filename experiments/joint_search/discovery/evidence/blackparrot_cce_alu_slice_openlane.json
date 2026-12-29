@@ -33,16 +33,16 @@
     "width_reduction": "The first WIDTH=64 attempt reached detailed routing but was terminated with 687 to 1042 routing violations. The recorded complete flow uses WIDTH=8 so the slice can finish routing and signoff."
   },
   "run": {
-    "command": "docker run --rm --user 1008:1008 -e PDK_ROOT=/root/.volare -e PDK=sky130A -e STD_CELL_LIBRARY=sky130_fd_sc_hd -v /home/zhangrui/.volare:/root/.volare:ro -v /home/zhangrui/meridian_linux_runs/openlane_docker:/work efabless/openlane:latest bash -lc '/root/.nix-profile/bin/flow.tcl -design /work/designs/blackparrot_cce_alu_slice -tag blackparrot_cce_alu_slice_real8'",
+    "command": "docker run --rm --user 1008:1008 -e PDK_ROOT=/root/.volare -e PDK=sky130A -e STD_CELL_LIBRARY=sky130_fd_sc_hd -v /home/zhangrui/.volare:/root/.volare:ro -v /home/zhangrui/meridian_linux_runs/openlane_docker:/work efabless/openlane:latest bash -lc '/root/.nix-profile/bin/flow.tcl -design /work/designs/blackparrot_cce_alu_slice -tag blackparrot_cce_alu_real8_complete'",
     "status": "flow_completed_with_setup_violations",
-    "wall_seconds": 40.47,
-    "run_directory": "/home/zhangrui/meridian_linux_runs/openlane_docker/designs/blackparrot_cce_alu_slice/runs/blackparrot_cce_alu_slice_real8",
+    "wall_seconds": 38.0,
+    "run_directory": "/home/zhangrui/meridian_linux_runs/openlane_docker/designs/blackparrot_cce_alu_slice/runs/blackparrot_cce_alu_real8_complete",
     "gds_bytes": 1042758,
     "def_bytes": 267723,
     "spef_bytes": 220677,
-    "gds_sha256": "db370bd1023daba0718a75743386c8dc085e743607dcaa5d75177aefc3dda06b",
+    "gds_sha256": "94a57e9c8dadc340384cce678288eb591f460fb2418abd3f2ba3106f49e3fc24",
     "def_sha256": "2a6f29fcc663fb03de99aab1ed096c7d40a0e1f72b61ef043133441ad850727b",
-    "spef_sha256": "575a45e3ad2bdcf35d8774454381d054d34ca30582178e85082862cfe1042156"
+    "spef_sha256": "b80b16fe34389c8477c5c205fcb1d605b1e5381f4c192f0863bd3a445c834e2e"
   },
   "physical_results": {
     "gate_valid": true,
@@ -72,7 +72,11 @@
       "suggested_clock_frequency_mhz": 149.2537313432836,
       "setup_pass": false,
       "hold_pass": true,
-      "signoff_corners": ["min", "max", "nom"]
+      "signoff_corners": [
+        "min",
+        "max",
+        "nom"
+      ]
     },
     "power_uW": {
       "typical_internal": 0.000124,
@@ -95,12 +99,15 @@
   },
   "artifacts": {
     "fixture": "experiments/joint_search/evidence/project_slices/blackparrot_cce_alu_slice",
-    "metrics_csv": "experiments/joint_search/evidence/project_slices/blackparrot_cce_alu_slice/artifacts/reports/metrics.csv",
-    "manufacturability_report": "experiments/joint_search/evidence/project_slices/blackparrot_cce_alu_slice/artifacts/reports/manufacturability.rpt",
-    "gds": "experiments/joint_search/evidence/project_slices/blackparrot_cce_alu_slice/artifacts/final/gds/blackparrot_cce_alu_slice.gds",
-    "def": "experiments/joint_search/evidence/project_slices/blackparrot_cce_alu_slice/artifacts/final/def/blackparrot_cce_alu_slice.def",
-    "spef": "experiments/joint_search/evidence/project_slices/blackparrot_cce_alu_slice/artifacts/final/spef/blackparrot_cce_alu_slice.spef",
-    "sta_reports": "experiments/joint_search/evidence/project_slices/blackparrot_cce_alu_slice/artifacts/reports/signoff"
+    "metrics_csv": "experiments/joint_search/evidence/project_slices/blackparrot_cce_alu_slice/metrics.csv",
+    "manufacturability_report": "experiments/joint_search/evidence/project_slices/blackparrot_cce_alu_slice/manufacturability.rpt",
+    "flow_log": "experiments/joint_search/evidence/project_slices/blackparrot_cce_alu_slice/openlane.log",
+    "gds": "experiments/joint_search/evidence/project_slices/blackparrot_cce_alu_slice/final/blackparrot_cce_alu_slice.gds",
+    "def": "experiments/joint_search/evidence/project_slices/blackparrot_cce_alu_slice/final/blackparrot_cce_alu_slice.def",
+    "spef": "experiments/joint_search/evidence/project_slices/blackparrot_cce_alu_slice/final/blackparrot_cce_alu_slice.spef",
+    "sta_reports": "experiments/joint_search/evidence/project_slices/blackparrot_cce_alu_slice/signoff",
+    "command_log": "experiments/joint_search/evidence/project_slices/blackparrot_cce_alu_slice/cmds.log",
+    "warnings_log": "experiments/joint_search/evidence/project_slices/blackparrot_cce_alu_slice/warnings.log"
   },
   "notes": [
     "The physical measurements are real OpenLane Sky130 artifacts from synthesis, placement, routing, SPEF extraction, multi-corner STA and DRC.",

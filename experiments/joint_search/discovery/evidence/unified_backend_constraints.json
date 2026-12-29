@@ -11,7 +11,7 @@
     "area_budget_um2": 100000,
     "power_budget_uw": 50000,
     "floorplan_core_util_percent": 40,
-    "placement_target_density": 0.5,
+    "placement_target_density": 0.55,
     "clock_tree_synthesis": true,
     "units": {
       "time": "ps",
@@ -39,7 +39,9 @@
       "blocker": "Yosys 0.33 rejects upstream SystemVerilog package/type syntax after filtered retry",
       "physical_slice": {
         "evidence": "experiments/joint_search/discovery/evidence/opentitan_prim_count_openlane.json",
-        "status": "completed_slice_setup_failed"
+        "status": "completed_real_gate_sta_pnr_power",
+        "common_placement_target_density": 0.55,
+        "note": "Prim_count slice rerun under common FP_CORE_UTIL=40 and PL_TARGET_DENSITY=0.55. Full OpenTitan top remains blocked before gate statistics."
       }
     },
     {
@@ -53,15 +55,16 @@
       "blocker": "Generated Atomics.sv contains a packed-array OP_CAST initialization that the selected Yosys parser rejects",
       "physical_slice": {
         "evidence": "experiments/joint_search/discovery/evidence/chipyard_smallboom_alu_slice_openlane.json",
-        "status": "completed_relaxed_slice_setup_failed",
+        "status": "completed_real_gate_sta_pnr_power",
         "scope": "Chipyard-derived SmallBoom ALU WIDTH=8 slice, not the full top",
         "common_floorplan_core_util_percent": 40,
         "common_placement_target_density": 0.55,
         "successful_retry_floorplan_core_util_percent": 20,
         "successful_retry_placement_target_density": 0.35,
-        "common_floorplan_blocker": "Detailed routing stopped with 1,404 violations under the common 40 percent/0.55 floorplan",
+        "common_floorplan_blocker": "None in the canonical 8-bit common run. A separate 20/.35 sensitivity run is archived and excluded.",
         "timing_contract_pass": false,
-        "ppa_win": false
+        "ppa_win": false,
+        "sensitivity": "A separate 20/.35 floorplan run is archived under relaxed/ and excluded from common comparison."
       }
     },
     {
@@ -78,7 +81,8 @@
         "status": "completed_real_gate_sta_pnr_power",
         "scope": "BlackParrot-derived CCE ALU WIDTH=8 slice, not the full 2-core top",
         "timing_contract_pass": false,
-        "ppa_win": false
+        "ppa_win": false,
+        "common_placement_target_density": 0.55
       }
     }
   ],

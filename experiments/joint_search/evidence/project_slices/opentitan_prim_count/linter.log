@@ -1,0 +1,26 @@
+%Warning-UNUSEDPARAM: /work/designs/opentitan_prim_count/src/prim_count_pkg_yosys.sv:6:28: Parameter is not used: 'Clr'
+                                                                                         : ... note: In instance 'opentitan_prim_count_top'
+    6 |   localparam action_mask_t Clr  = 4'h1;
+      |                            ^~~
+                      ... For warning description see https://verilator.org/warn/UNUSEDPARAM?v=5.018
+                      ... Use "/* verilator lint_off UNUSEDPARAM */" and lint_on around source to disable this message.
+%Warning-UNUSEDPARAM: /work/designs/opentitan_prim_count/src/prim_count_pkg_yosys.sv:7:28: Parameter is not used: 'Set'
+                                                                                         : ... note: In instance 'opentitan_prim_count_top'
+    7 |   localparam action_mask_t Set  = 4'h2;
+      |                            ^~~
+%Warning-UNUSEDPARAM: /work/designs/opentitan_prim_count/src/prim_count_pkg_yosys.sv:8:28: Parameter is not used: 'Incr'
+                                                                                         : ... note: In instance 'opentitan_prim_count_top'
+    8 |   localparam action_mask_t Incr = 4'h4;
+      |                            ^~~~
+%Warning-UNUSEDPARAM: /work/designs/opentitan_prim_count/src/prim_count_pkg_yosys.sv:9:28: Parameter is not used: 'Decr'
+                                                                                         : ... note: In instance 'opentitan_prim_count_top'
+    9 |   localparam action_mask_t Decr = 4'h8;
+      |                            ^~~~
+%Warning-UNUSEDPARAM: /work/designs/opentitan_prim_count/src/prim_count_yosys.sv:36:31: Parameter is not used: 'EnableAlertTriggerSVA'
+                                                                                      : ... note: In instance 'opentitan_prim_count_top.u_prim_count'
+   36 |   parameter bit               EnableAlertTriggerSVA = 1,
+      |                               ^~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: /work/designs/opentitan_prim_count/src/prim_count_yosys.sv:48:30: Parameter is not used: 'PossibleActions'
+                                                                                      : ... note: In instance 'opentitan_prim_count_top.u_prim_count'
+   48 |   parameter logic [3:0]      PossibleActions = 4'hf
+      |                              ^~~~~~~~~~~~~~~

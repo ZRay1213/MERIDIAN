@@ -1,0 +1,26 @@
+%Warning-WIDTHTRUNC: /work/designs/blackparrot_cce_alu_slice/src/bp_cce_alu_slice.sv:47:27: Logical operator LOGNOT expects 1 bit on the LHS, but LHS's VARREF 'opd_a_i' generates 8 bits.
+                                                                                          : ... note: In instance 'blackparrot_cce_alu_slice'
+   47 |       E_ALU_NOT:  res_o = !opd_a_i;
+      |                           ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.018
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: /work/designs/blackparrot_cce_alu_slice/src/bp_cce_alu_slice.sv:47:25: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's LOGNOT generates 1 bits.
+                                                                                           : ... note: In instance 'blackparrot_cce_alu_slice'
+   47 |       E_ALU_NOT:  res_o = !opd_a_i;
+      |                         ^
+%Warning-WIDTHTRUNC: /work/designs/blackparrot_cce_alu_slice/src/bp_cce_alu_slice.sv:48:27: Logical operator LOGNOT expects 1 bit on the LHS, but LHS's AND generates 8 bits.
+                                                                                          : ... note: In instance 'blackparrot_cce_alu_slice'
+   48 |       E_ALU_NAND: res_o = !(opd_a_i & opd_b_i);
+      |                           ^
+%Warning-WIDTHEXPAND: /work/designs/blackparrot_cce_alu_slice/src/bp_cce_alu_slice.sv:48:25: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's LOGNOT generates 1 bits.
+                                                                                           : ... note: In instance 'blackparrot_cce_alu_slice'
+   48 |       E_ALU_NAND: res_o = !(opd_a_i & opd_b_i);
+      |                         ^
+%Warning-WIDTHTRUNC: /work/designs/blackparrot_cce_alu_slice/src/bp_cce_alu_slice.sv:49:27: Logical operator LOGNOT expects 1 bit on the LHS, but LHS's OR generates 8 bits.
+                                                                                          : ... note: In instance 'blackparrot_cce_alu_slice'
+   49 |       E_ALU_NOR:  res_o = !(opd_a_i | opd_b_i);
+      |                           ^
+%Warning-WIDTHEXPAND: /work/designs/blackparrot_cce_alu_slice/src/bp_cce_alu_slice.sv:49:25: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's LOGNOT generates 1 bits.
+                                                                                           : ... note: In instance 'blackparrot_cce_alu_slice'
+   49 |       E_ALU_NOR:  res_o = !(opd_a_i | opd_b_i);
+      |                         ^

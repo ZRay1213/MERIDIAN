@@ -1,0 +1,18 @@
+%Warning-WIDTHEXPAND: /work/designs/chipyard_smallboom_alu_slice/src/chipyard_smallboom_alu_slice.v:27:53: Operator COND expects 64 bits on the Conditional True, but Conditional True's CONST '8'h1' generates 8 bits.
+                                                                                                         : ... note: In instance 'chipyard_smallboom_alu_slice'
+   27 |       4'd5: next_result = ($signed(a) < $signed(b)) ? 8'd1 : 64'd0;
+      |                                                     ^
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.018
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: /work/designs/chipyard_smallboom_alu_slice/src/chipyard_smallboom_alu_slice.v:27:25: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's COND generates 64 bits.
+                                                                                                        : ... note: In instance 'chipyard_smallboom_alu_slice'
+   27 |       4'd5: next_result = ($signed(a) < $signed(b)) ? 8'd1 : 64'd0;
+      |                         ^
+%Warning-WIDTHTRUNC: /work/designs/chipyard_smallboom_alu_slice/src/chipyard_smallboom_alu_slice.v:31:28: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's CONST '64'h0' generates 64 bits.
+                                                                                                        : ... note: In instance 'chipyard_smallboom_alu_slice'
+   31 |       default: next_result = 64'd0;
+      |                            ^
+%Warning-WIDTHTRUNC: /work/designs/chipyard_smallboom_alu_slice/src/chipyard_smallboom_alu_slice.v:38:14: Operator ASSIGNDLY expects 8 bits on the Assign RHS, but Assign RHS's CONST '64'h0' generates 64 bits.
+                                                                                                        : ... note: In instance 'chipyard_smallboom_alu_slice'
+   38 |       result <= 64'd0;
+      |              ^~
