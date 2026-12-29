@@ -40,3 +40,12 @@ jobs:
 
       - name: Run single-agent and multi-agent RSI replay
         run: python3 -B bench_multi_agent_rsi.py --generations 1 --output /tmp/multi_agent_rsi.json
+
+      - name: Run hard-case blind adapter suite
+        run: |
+          python3 -B -m unittest -v \
+            test_opentitan_comportable.py \
+            test_chipyard_gemmini_bench.py \
+            test_blackparrot_2core.py \
+            test_hard_blind_suite.py
+          python3 -B bench_hard_blind_suite.py --seed 20261229 --budget 3 --generations 1 --output /tmp/hard_blind_suite.json

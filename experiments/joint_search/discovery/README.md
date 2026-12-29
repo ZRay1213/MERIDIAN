@@ -1,6 +1,6 @@
 # 从模型提案到可复用的硬件规则
 
-[逐题结果与分析](RESULTS.md) · [全部 PPA](evidence/trials.csv) · [四种对照与消融](evidence/summary.csv) · [训练规则库](evidence/library.json) · [完整对话与物理证据](evidence/cases/) · [部署样例](DEPLOYMENT.md) · [Context/Search/RSI 设计](../../../docs/context-search-rsi.md) · [Context/Search 回放](evidence/context_search_rsi_replay.json) · [single-agent / multi-agent RSI](evidence/multi_agent_rsi_replay.json)
+[逐题结果与分析](RESULTS.md) · [全部 PPA](evidence/trials.csv) · [四种对照与消融](evidence/summary.csv) · [训练规则库](evidence/library.json) · [完整对话与物理证据](evidence/cases/) · [部署样例](DEPLOYMENT.md) · [Context/Search/RSI 设计](../../../docs/context-search-rsi.md) · [Context/Search 回放](evidence/context_search_rsi_replay.json) · [single-agent / multi-agent RSI](evidence/multi_agent_rsi_replay.json) · [OpenTitan / Chipyard / BlackParrot 高难盲测](../../../docs/hard-blind-suite.md)
 
 本地 Qwen2.5-Coder 7B 实际参与了数学分解、寄存与数据移动调度的提案。每个通过检查的程序会生成 RTL，进入综合、布局布线、门级验证和寄生提取。下一次请求带回反例及物理指标。发现阶段结束后冻结原语库，再以相同的后端尝试次数比较留出任务。**在这一组测试上，完整反馈没有显示稳定优势。**
 
