@@ -1,0 +1,2588 @@
+{
+  "schema": 1,
+  "project": "BlackParrot",
+  "target": "2-core coherent tile adapter",
+  "scope": "portable protocol/cache proxy before full Verilator/Linux/OpenROAD",
+  "blind": true,
+  "seed": 260217,
+  "cores": 2,
+  "budget": {
+    "train_tasks": 3,
+    "candidates_per_task": 3,
+    "holdout_tasks": 3
+  },
+  "openroad_runs": 0,
+  "physical_ppa_claim": false,
+  "formal_claim": "deterministic adapter-level coherence invariant, not full BlackParrot RTL proof",
+  "train_tasks": [
+    "bp_coherence_store_buffer",
+    "bp_matmul_tile_8",
+    "bp_fir_stream_64"
+  ],
+  "holdout_tasks": [
+    "bp_false_share_stride",
+    "bp_matmul_tile_13",
+    "bp_fir_stride_miss"
+  ],
+  "summary": {
+    "single-agent": {
+      "train_candidates": 9,
+      "train_raw_valid": 9,
+      "train_formal_valid": 9,
+      "holdout_tasks": 3,
+      "holdout_formal_valid": 9,
+      "holdout_candidate_count": 9,
+      "holdout_mean_best_ppa_proxy": 1.02544093,
+      "holdout_wins": 1
+    },
+    "multi-agent": {
+      "train_candidates": 9,
+      "train_raw_valid": 9,
+      "train_formal_valid": 9,
+      "holdout_tasks": 3,
+      "holdout_formal_valid": 9,
+      "holdout_candidate_count": 9,
+      "holdout_mean_best_ppa_proxy": 1.04823022,
+      "holdout_wins": 0
+    },
+    "random-search": {
+      "train_candidates": 9,
+      "train_raw_valid": 8,
+      "train_formal_valid": 6,
+      "holdout_tasks": 3,
+      "holdout_formal_valid": 6,
+      "holdout_candidate_count": 9,
+      "holdout_mean_best_ppa_proxy": 1.04702166,
+      "holdout_wins": 0
+    }
+  },
+  "methods": {
+    "single-agent": {
+      "method": "single-agent",
+      "records": [
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": true,
+          "rtl-valid": true,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "proved",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": true,
+            "protocol_slack": 15.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 4,
+            "assoc": 2,
+            "line_bytes": 32,
+            "mshrs": 8,
+            "queue_depth": 8,
+            "arbiter": 2,
+            "prefetch": 0,
+            "bank_count": 2
+          },
+          "metrics": {
+            "area": 10352.0,
+            "cycles": 273.4972,
+            "energy": 217.611407,
+            "period_ps": 950.0,
+            "fingerprint": "65a6b604e016458f7ada"
+          },
+          "task": "bp_coherence_store_buffer",
+          "task_kind": "coherence",
+          "method": "single-agent",
+          "candidate": "protocol_fair",
+          "seed": 260217,
+          "ppa_proxy": 1.06294034
+        },
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": true,
+          "rtl-valid": true,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "proved",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": true,
+            "protocol_slack": 7.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 4,
+            "assoc": 2,
+            "line_bytes": 32,
+            "mshrs": 4,
+            "queue_depth": 4,
+            "arbiter": 1,
+            "prefetch": 0,
+            "bank_count": 2
+          },
+          "metrics": {
+            "area": 9302.0,
+            "cycles": 278.0341,
+            "energy": 209.740299,
+            "period_ps": 918.0,
+            "fingerprint": "2c4a171027770977ef1a"
+          },
+          "task": "bp_coherence_store_buffer",
+          "task_kind": "coherence",
+          "method": "single-agent",
+          "candidate": "protocol_compact",
+          "seed": 260217,
+          "ppa_proxy": 1.00168848
+        },
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": true,
+          "rtl-valid": true,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "proved",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": true,
+            "protocol_slack": 15.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 8,
+            "assoc": 4,
+            "line_bytes": 32,
+            "mshrs": 8,
+            "queue_depth": 8,
+            "arbiter": 1,
+            "prefetch": 0,
+            "bank_count": 4
+          },
+          "metrics": {
+            "area": 11274.0,
+            "cycles": 250.7292,
+            "energy": 208.587106,
+            "period_ps": 966.0,
+            "fingerprint": "42be8977b99117f21105"
+          },
+          "task": "bp_coherence_store_buffer",
+          "task_kind": "coherence",
+          "method": "single-agent",
+          "candidate": "cache_pressure",
+          "seed": 260217,
+          "ppa_proxy": 1.08429283
+        },
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": true,
+          "rtl-valid": true,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "proved",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": true,
+            "protocol_slack": 14.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 16,
+            "assoc": 4,
+            "line_bytes": 64,
+            "mshrs": 8,
+            "queue_depth": 8,
+            "arbiter": 1,
+            "prefetch": 1,
+            "bank_count": 4
+          },
+          "metrics": {
+            "area": 12398.0,
+            "cycles": 627.2632,
+            "energy": 540.827216,
+            "period_ps": 982.0,
+            "fingerprint": "219b03cedce73cc4cf97"
+          },
+          "task": "bp_matmul_tile_8",
+          "task_kind": "matmul",
+          "method": "single-agent",
+          "candidate": "compute_cache",
+          "seed": 260218,
+          "ppa_proxy": 1.15536967
+        },
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": true,
+          "rtl-valid": true,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "proved",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": true,
+            "protocol_slack": 10.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 8,
+            "assoc": 2,
+            "line_bytes": 64,
+            "mshrs": 4,
+            "queue_depth": 8,
+            "arbiter": 1,
+            "prefetch": 1,
+            "bank_count": 2
+          },
+          "metrics": {
+            "area": 10314.0,
+            "cycles": 674.901,
+            "energy": 527.466569,
+            "period_ps": 946.0,
+            "fingerprint": "9c718308ee7fed8565e8"
+          },
+          "task": "bp_matmul_tile_8",
+          "task_kind": "matmul",
+          "method": "single-agent",
+          "candidate": "balanced",
+          "seed": 260218,
+          "ppa_proxy": 1.06426916
+        },
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": true,
+          "rtl-valid": true,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "proved",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": true,
+            "protocol_slack": 14.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 8,
+            "assoc": 4,
+            "line_bytes": 32,
+            "mshrs": 8,
+            "queue_depth": 8,
+            "arbiter": 1,
+            "prefetch": 0,
+            "bank_count": 4
+          },
+          "metrics": {
+            "area": 11274.0,
+            "cycles": 636.5805,
+            "energy": 521.168723,
+            "period_ps": 966.0,
+            "fingerprint": "a1bf02465cfafc8a3eec"
+          },
+          "task": "bp_matmul_tile_8",
+          "task_kind": "matmul",
+          "method": "single-agent",
+          "candidate": "small_line",
+          "seed": 260218,
+          "ppa_proxy": 1.09957514
+        },
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": true,
+          "rtl-valid": true,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "proved",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": true,
+            "protocol_slack": 15.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 8,
+            "assoc": 2,
+            "line_bytes": 64,
+            "mshrs": 8,
+            "queue_depth": 8,
+            "arbiter": 1,
+            "prefetch": 1,
+            "bank_count": 4
+          },
+          "metrics": {
+            "area": 11154.0,
+            "cycles": 406.0817,
+            "energy": 329.752048,
+            "period_ps": 966.0,
+            "fingerprint": "75d335deb0c780dd1b5c"
+          },
+          "task": "bp_fir_stream_64",
+          "task_kind": "fir",
+          "method": "single-agent",
+          "candidate": "stream_prefetch",
+          "seed": 260219,
+          "ppa_proxy": 1.1097972
+        },
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": true,
+          "rtl-valid": true,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "proved",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": true,
+            "protocol_slack": 7.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 4,
+            "assoc": 2,
+            "line_bytes": 32,
+            "mshrs": 4,
+            "queue_depth": 4,
+            "arbiter": 1,
+            "prefetch": 0,
+            "bank_count": 2
+          },
+          "metrics": {
+            "area": 9302.0,
+            "cycles": 428.3286,
+            "energy": 317.192702,
+            "period_ps": 918.0,
+            "fingerprint": "2ae8ed79e7ef7d49ea72"
+          },
+          "task": "bp_fir_stream_64",
+          "task_kind": "fir",
+          "method": "single-agent",
+          "candidate": "stream_small",
+          "seed": 260219,
+          "ppa_proxy": 1.0138163
+        },
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": true,
+          "rtl-valid": true,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "proved",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": true,
+            "protocol_slack": 15.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 8,
+            "assoc": 4,
+            "line_bytes": 64,
+            "mshrs": 8,
+            "queue_depth": 8,
+            "arbiter": 1,
+            "prefetch": 1,
+            "bank_count": 4
+          },
+          "metrics": {
+            "area": 11534.0,
+            "cycles": 385.8343,
+            "energy": 318.970767,
+            "period_ps": 982.0,
+            "fingerprint": "83039ffbe121ad67cb15"
+          },
+          "task": "bp_fir_stream_64",
+          "task_kind": "fir",
+          "method": "single-agent",
+          "candidate": "stream_banked",
+          "seed": 260219,
+          "ppa_proxy": 1.11598744
+        }
+      ],
+      "tasks": {
+        "bp_coherence_store_buffer": {
+          "baseline": {
+            "raw-valid": true,
+            "compiler-repaired": false,
+            "formal-valid": false,
+            "rtl-valid": false,
+            "gate-valid": false,
+            "ppa-win": false,
+            "formal": {
+              "status": "counterexample",
+              "protocol": "MESI-like two-core BedRock contract",
+              "coherence_obligation": false,
+              "protocol_slack": 7.0
+            },
+            "config": {
+              "cores": 2,
+              "l1_kb": 4,
+              "assoc": 2,
+              "line_bytes": 64,
+              "mshrs": 4,
+              "queue_depth": 4,
+              "arbiter": 0,
+              "prefetch": 0,
+              "bank_count": 2
+            },
+            "metrics": {
+              "area": 9172.0,
+              "cycles": 282.4656,
+              "energy": 211.63921,
+              "period_ps": 918.0,
+              "fingerprint": "cc124a9b3225d17785fb"
+            }
+          },
+          "candidates": [
+            "protocol_fair",
+            "protocol_compact",
+            "cache_pressure"
+          ],
+          "raw_valid": 3,
+          "formal_valid": 3,
+          "best_candidate": "protocol_compact",
+          "best_ppa_proxy": 1.00168848
+        },
+        "bp_matmul_tile_8": {
+          "baseline": {
+            "raw-valid": true,
+            "compiler-repaired": false,
+            "formal-valid": true,
+            "rtl-valid": true,
+            "gate-valid": false,
+            "ppa-win": false,
+            "formal": {
+              "status": "proved",
+              "protocol": "MESI-like two-core BedRock contract",
+              "coherence_obligation": true,
+              "protocol_slack": 6.0
+            },
+            "config": {
+              "cores": 2,
+              "l1_kb": 4,
+              "assoc": 2,
+              "line_bytes": 64,
+              "mshrs": 4,
+              "queue_depth": 4,
+              "arbiter": 0,
+              "prefetch": 0,
+              "bank_count": 2
+            },
+            "metrics": {
+              "area": 9172.0,
+              "cycles": 687.6682,
+              "energy": 507.051462,
+              "period_ps": 918.0,
+              "fingerprint": "453e177d4ba4dc22457f"
+            }
+          },
+          "candidates": [
+            "compute_cache",
+            "balanced",
+            "small_line"
+          ],
+          "raw_valid": 3,
+          "formal_valid": 3,
+          "best_candidate": "balanced",
+          "best_ppa_proxy": 1.06426916
+        },
+        "bp_fir_stream_64": {
+          "baseline": {
+            "raw-valid": true,
+            "compiler-repaired": false,
+            "formal-valid": true,
+            "rtl-valid": true,
+            "gate-valid": false,
+            "ppa-win": false,
+            "formal": {
+              "status": "proved",
+              "protocol": "MESI-like two-core BedRock contract",
+              "coherence_obligation": true,
+              "protocol_slack": 7.0
+            },
+            "config": {
+              "cores": 2,
+              "l1_kb": 4,
+              "assoc": 2,
+              "line_bytes": 64,
+              "mshrs": 4,
+              "queue_depth": 4,
+              "arbiter": 0,
+              "prefetch": 0,
+              "bank_count": 2
+            },
+            "metrics": {
+              "area": 9172.0,
+              "cycles": 419.725,
+              "energy": 308.714953,
+              "period_ps": 918.0,
+              "fingerprint": "ddc99892b13abf0b4090"
+            }
+          },
+          "candidates": [
+            "stream_prefetch",
+            "stream_small",
+            "stream_banked"
+          ],
+          "raw_valid": 3,
+          "formal_valid": 3,
+          "best_candidate": "stream_small",
+          "best_ppa_proxy": 1.0138163
+        }
+      },
+      "holdout": {
+        "bp_false_share_stride": {
+          "baseline_ppa_proxy": 1.0,
+          "candidate_count": 3,
+          "raw_valid": 3,
+          "formal_valid": 3,
+          "best_candidate": "frozen_0",
+          "best_ppa_proxy": 0.9991419,
+          "candidates": [
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": true,
+              "rtl-valid": true,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "proved",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": true,
+                "protocol_slack": 4.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 4,
+                "assoc": 2,
+                "line_bytes": 32,
+                "mshrs": 4,
+                "queue_depth": 4,
+                "arbiter": 1,
+                "prefetch": 0,
+                "bank_count": 2
+              },
+              "metrics": {
+                "area": 9302.0,
+                "cycles": 440.3771,
+                "energy": 332.856614,
+                "period_ps": 918.0,
+                "fingerprint": "2c4a171027770977ef1a"
+              },
+              "task": "bp_false_share_stride",
+              "task_kind": "coherence",
+              "method": "single-agent",
+              "candidate": "frozen_0",
+              "ppa_proxy": 0.9991419
+            },
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": true,
+              "rtl-valid": true,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "proved",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": true,
+                "protocol_slack": 12.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 4,
+                "assoc": 2,
+                "line_bytes": 32,
+                "mshrs": 8,
+                "queue_depth": 8,
+                "arbiter": 2,
+                "prefetch": 0,
+                "bank_count": 2
+              },
+              "metrics": {
+                "area": 10352.0,
+                "cycles": 424.6453,
+                "energy": 338.535135,
+                "period_ps": 950.0,
+                "fingerprint": "65a6b604e016458f7ada"
+              },
+              "task": "bp_false_share_stride",
+              "task_kind": "coherence",
+              "method": "single-agent",
+              "candidate": "frozen_1",
+              "ppa_proxy": 1.05321971
+            },
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": true,
+              "rtl-valid": true,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "proved",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": true,
+                "protocol_slack": 12.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 8,
+                "assoc": 4,
+                "line_bytes": 32,
+                "mshrs": 8,
+                "queue_depth": 8,
+                "arbiter": 1,
+                "prefetch": 0,
+                "bank_count": 4
+              },
+              "metrics": {
+                "area": 11274.0,
+                "cycles": 387.3671,
+                "energy": 322.889446,
+                "period_ps": 966.0,
+                "fingerprint": "42be8977b99117f21105"
+              },
+              "task": "bp_false_share_stride",
+              "task_kind": "coherence",
+              "method": "single-agent",
+              "candidate": "frozen_2",
+              "ppa_proxy": 1.07260078
+            }
+          ],
+          "frozen_from_train_only": true
+        },
+        "bp_matmul_tile_13": {
+          "baseline_ppa_proxy": 1.0,
+          "candidate_count": 3,
+          "raw_valid": 3,
+          "formal_valid": 3,
+          "best_candidate": "frozen_0",
+          "best_ppa_proxy": 1.06425357,
+          "candidates": [
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": true,
+              "rtl-valid": true,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "proved",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": true,
+                "protocol_slack": 8.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 8,
+                "assoc": 2,
+                "line_bytes": 64,
+                "mshrs": 4,
+                "queue_depth": 8,
+                "arbiter": 1,
+                "prefetch": 1,
+                "bank_count": 2
+              },
+              "metrics": {
+                "area": 10314.0,
+                "cycles": 1274.0073,
+                "energy": 997.427748,
+                "period_ps": 946.0,
+                "fingerprint": "9c718308ee7fed8565e8"
+              },
+              "task": "bp_matmul_tile_13",
+              "task_kind": "matmul",
+              "method": "single-agent",
+              "candidate": "frozen_0",
+              "ppa_proxy": 1.06425357
+            },
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": true,
+              "rtl-valid": true,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "proved",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": true,
+                "protocol_slack": 12.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 8,
+                "assoc": 4,
+                "line_bytes": 32,
+                "mshrs": 8,
+                "queue_depth": 8,
+                "arbiter": 1,
+                "prefetch": 0,
+                "bank_count": 4
+              },
+              "metrics": {
+                "area": 11274.0,
+                "cycles": 1196.4837,
+                "energy": 981.265344,
+                "period_ps": 966.0,
+                "fingerprint": "a1bf02465cfafc8a3eec"
+              },
+              "task": "bp_matmul_tile_13",
+              "task_kind": "matmul",
+              "method": "single-agent",
+              "candidate": "frozen_1",
+              "ppa_proxy": 1.09797491
+            },
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": true,
+              "rtl-valid": true,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "proved",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": true,
+                "protocol_slack": 12.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 16,
+                "assoc": 4,
+                "line_bytes": 64,
+                "mshrs": 8,
+                "queue_depth": 8,
+                "arbiter": 1,
+                "prefetch": 1,
+                "bank_count": 4
+              },
+              "metrics": {
+                "area": 12398.0,
+                "cycles": 1181.7093,
+                "energy": 1020.64339,
+                "period_ps": 982.0,
+                "fingerprint": "219b03cedce73cc4cf97"
+              },
+              "task": "bp_matmul_tile_13",
+              "task_kind": "matmul",
+              "method": "single-agent",
+              "candidate": "frozen_2",
+              "ppa_proxy": 1.15458061
+            }
+          ],
+          "frozen_from_train_only": true
+        },
+        "bp_fir_stride_miss": {
+          "baseline_ppa_proxy": 1.0,
+          "candidate_count": 3,
+          "raw_valid": 3,
+          "formal_valid": 3,
+          "best_candidate": "frozen_0",
+          "best_ppa_proxy": 1.01292732,
+          "candidates": [
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": true,
+              "rtl-valid": true,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "proved",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": true,
+                "protocol_slack": 6.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 4,
+                "assoc": 2,
+                "line_bytes": 32,
+                "mshrs": 4,
+                "queue_depth": 4,
+                "arbiter": 1,
+                "prefetch": 0,
+                "bank_count": 2
+              },
+              "metrics": {
+                "area": 9302.0,
+                "cycles": 650.8468,
+                "energy": 482.815678,
+                "period_ps": 918.0,
+                "fingerprint": "2ae8ed79e7ef7d49ea72"
+              },
+              "task": "bp_fir_stride_miss",
+              "task_kind": "fir",
+              "method": "single-agent",
+              "candidate": "frozen_0",
+              "ppa_proxy": 1.01292732
+            },
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": true,
+              "rtl-valid": true,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "proved",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": true,
+                "protocol_slack": 14.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 8,
+                "assoc": 2,
+                "line_bytes": 64,
+                "mshrs": 8,
+                "queue_depth": 8,
+                "arbiter": 1,
+                "prefetch": 1,
+                "bank_count": 4
+              },
+              "metrics": {
+                "area": 11154.0,
+                "cycles": 626.5092,
+                "energy": 509.633632,
+                "period_ps": 966.0,
+                "fingerprint": "75d335deb0c780dd1b5c"
+              },
+              "task": "bp_fir_stride_miss",
+              "task_kind": "fir",
+              "method": "single-agent",
+              "candidate": "frozen_1",
+              "ppa_proxy": 1.11446587
+            },
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": true,
+              "rtl-valid": true,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "proved",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": true,
+                "protocol_slack": 14.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 8,
+                "assoc": 4,
+                "line_bytes": 64,
+                "mshrs": 8,
+                "queue_depth": 8,
+                "arbiter": 1,
+                "prefetch": 1,
+                "bank_count": 4
+              },
+              "metrics": {
+                "area": 11534.0,
+                "cycles": 595.2361,
+                "energy": 492.941986,
+                "period_ps": 982.0,
+                "fingerprint": "83039ffbe121ad67cb15"
+              },
+              "task": "bp_fir_stride_miss",
+              "task_kind": "fir",
+              "method": "single-agent",
+              "candidate": "frozen_2",
+              "ppa_proxy": 1.12066009
+            }
+          ],
+          "frozen_from_train_only": true
+        }
+      }
+    },
+    "multi-agent": {
+      "method": "multi-agent",
+      "records": [
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": true,
+          "rtl-valid": true,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "proved",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": true,
+            "protocol_slack": 11.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 4,
+            "assoc": 2,
+            "line_bytes": 32,
+            "mshrs": 4,
+            "queue_depth": 8,
+            "arbiter": 1,
+            "prefetch": 0,
+            "bank_count": 2
+          },
+          "metrics": {
+            "area": 9622.0,
+            "cycles": 270.6056,
+            "energy": 207.541961,
+            "period_ps": 930.0,
+            "fingerprint": "46ec060ac9e17a6bb04d"
+          },
+          "task": "bp_coherence_store_buffer",
+          "task_kind": "coherence",
+          "method": "multi-agent",
+          "candidate": "algorithm",
+          "seed": 260217,
+          "ppa_proxy": 1.01387353
+        },
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": true,
+          "rtl-valid": true,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "proved",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": true,
+            "protocol_slack": 15.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 4,
+            "assoc": 2,
+            "line_bytes": 32,
+            "mshrs": 8,
+            "queue_depth": 8,
+            "arbiter": 2,
+            "prefetch": 0,
+            "bank_count": 2
+          },
+          "metrics": {
+            "area": 10352.0,
+            "cycles": 273.4972,
+            "energy": 217.611407,
+            "period_ps": 950.0,
+            "fingerprint": "65a6b604e016458f7ada"
+          },
+          "task": "bp_coherence_store_buffer",
+          "task_kind": "coherence",
+          "method": "multi-agent",
+          "candidate": "protocol",
+          "seed": 260217,
+          "ppa_proxy": 1.06294034
+        },
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": true,
+          "rtl-valid": true,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "proved",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": true,
+            "protocol_slack": 15.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 8,
+            "assoc": 4,
+            "line_bytes": 32,
+            "mshrs": 8,
+            "queue_depth": 8,
+            "arbiter": 1,
+            "prefetch": 0,
+            "bank_count": 4
+          },
+          "metrics": {
+            "area": 11274.0,
+            "cycles": 250.7292,
+            "energy": 208.587106,
+            "period_ps": 966.0,
+            "fingerprint": "42be8977b99117f21105"
+          },
+          "task": "bp_coherence_store_buffer",
+          "task_kind": "coherence",
+          "method": "multi-agent",
+          "candidate": "backend",
+          "seed": 260217,
+          "ppa_proxy": 1.08429283
+        },
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": true,
+          "rtl-valid": true,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "proved",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": true,
+            "protocol_slack": 10.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 8,
+            "assoc": 2,
+            "line_bytes": 64,
+            "mshrs": 4,
+            "queue_depth": 8,
+            "arbiter": 1,
+            "prefetch": 1,
+            "bank_count": 2
+          },
+          "metrics": {
+            "area": 10314.0,
+            "cycles": 674.901,
+            "energy": 527.466569,
+            "period_ps": 946.0,
+            "fingerprint": "9c718308ee7fed8565e8"
+          },
+          "task": "bp_matmul_tile_8",
+          "task_kind": "matmul",
+          "method": "multi-agent",
+          "candidate": "algorithm",
+          "seed": 260218,
+          "ppa_proxy": 1.06426916
+        },
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": true,
+          "rtl-valid": true,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "proved",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": true,
+            "protocol_slack": 10.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 8,
+            "assoc": 2,
+            "line_bytes": 64,
+            "mshrs": 4,
+            "queue_depth": 8,
+            "arbiter": 1,
+            "prefetch": 1,
+            "bank_count": 2
+          },
+          "metrics": {
+            "area": 10314.0,
+            "cycles": 674.901,
+            "energy": 527.466569,
+            "period_ps": 946.0,
+            "fingerprint": "9c718308ee7fed8565e8"
+          },
+          "task": "bp_matmul_tile_8",
+          "task_kind": "matmul",
+          "method": "multi-agent",
+          "candidate": "protocol",
+          "seed": 260218,
+          "ppa_proxy": 1.06426916
+        },
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": true,
+          "rtl-valid": true,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "proved",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": true,
+            "protocol_slack": 14.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 8,
+            "assoc": 4,
+            "line_bytes": 32,
+            "mshrs": 8,
+            "queue_depth": 8,
+            "arbiter": 1,
+            "prefetch": 0,
+            "bank_count": 4
+          },
+          "metrics": {
+            "area": 11274.0,
+            "cycles": 636.5805,
+            "energy": 521.168723,
+            "period_ps": 966.0,
+            "fingerprint": "a1bf02465cfafc8a3eec"
+          },
+          "task": "bp_matmul_tile_8",
+          "task_kind": "matmul",
+          "method": "multi-agent",
+          "candidate": "backend",
+          "seed": 260218,
+          "ppa_proxy": 1.09957514
+        },
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": true,
+          "rtl-valid": true,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "proved",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": true,
+            "protocol_slack": 15.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 8,
+            "assoc": 2,
+            "line_bytes": 64,
+            "mshrs": 8,
+            "queue_depth": 8,
+            "arbiter": 1,
+            "prefetch": 1,
+            "bank_count": 4
+          },
+          "metrics": {
+            "area": 11154.0,
+            "cycles": 406.0817,
+            "energy": 329.752048,
+            "period_ps": 966.0,
+            "fingerprint": "75d335deb0c780dd1b5c"
+          },
+          "task": "bp_fir_stream_64",
+          "task_kind": "fir",
+          "method": "multi-agent",
+          "candidate": "algorithm",
+          "seed": 260219,
+          "ppa_proxy": 1.1097972
+        },
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": true,
+          "rtl-valid": true,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "proved",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": true,
+            "protocol_slack": 15.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 4,
+            "assoc": 2,
+            "line_bytes": 32,
+            "mshrs": 8,
+            "queue_depth": 8,
+            "arbiter": 2,
+            "prefetch": 0,
+            "bank_count": 2
+          },
+          "metrics": {
+            "area": 10352.0,
+            "cycles": 424.0074,
+            "energy": 331.180286,
+            "period_ps": 950.0,
+            "fingerprint": "9b39038a27a1f56e0c82"
+          },
+          "task": "bp_fir_stream_64",
+          "task_kind": "fir",
+          "method": "multi-agent",
+          "candidate": "protocol",
+          "seed": 260219,
+          "ppa_proxy": 1.07807585
+        },
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": true,
+          "rtl-valid": true,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "proved",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": true,
+            "protocol_slack": 15.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 8,
+            "assoc": 4,
+            "line_bytes": 32,
+            "mshrs": 8,
+            "queue_depth": 8,
+            "arbiter": 1,
+            "prefetch": 0,
+            "bank_count": 4
+          },
+          "metrics": {
+            "area": 11274.0,
+            "cycles": 391.8743,
+            "energy": 320.030587,
+            "period_ps": 966.0,
+            "fingerprint": "0c0accaf3f486767fcda"
+          },
+          "task": "bp_fir_stream_64",
+          "task_kind": "fir",
+          "method": "multi-agent",
+          "candidate": "backend",
+          "seed": 260219,
+          "ppa_proxy": 1.10270857
+        }
+      ],
+      "tasks": {
+        "bp_coherence_store_buffer": {
+          "baseline": {
+            "raw-valid": true,
+            "compiler-repaired": false,
+            "formal-valid": false,
+            "rtl-valid": false,
+            "gate-valid": false,
+            "ppa-win": false,
+            "formal": {
+              "status": "counterexample",
+              "protocol": "MESI-like two-core BedRock contract",
+              "coherence_obligation": false,
+              "protocol_slack": 7.0
+            },
+            "config": {
+              "cores": 2,
+              "l1_kb": 4,
+              "assoc": 2,
+              "line_bytes": 64,
+              "mshrs": 4,
+              "queue_depth": 4,
+              "arbiter": 0,
+              "prefetch": 0,
+              "bank_count": 2
+            },
+            "metrics": {
+              "area": 9172.0,
+              "cycles": 282.4656,
+              "energy": 211.63921,
+              "period_ps": 918.0,
+              "fingerprint": "cc124a9b3225d17785fb"
+            }
+          },
+          "candidates": [
+            "algorithm",
+            "protocol",
+            "backend"
+          ],
+          "raw_valid": 3,
+          "formal_valid": 3,
+          "best_candidate": "algorithm",
+          "best_ppa_proxy": 1.01387353
+        },
+        "bp_matmul_tile_8": {
+          "baseline": {
+            "raw-valid": true,
+            "compiler-repaired": false,
+            "formal-valid": true,
+            "rtl-valid": true,
+            "gate-valid": false,
+            "ppa-win": false,
+            "formal": {
+              "status": "proved",
+              "protocol": "MESI-like two-core BedRock contract",
+              "coherence_obligation": true,
+              "protocol_slack": 6.0
+            },
+            "config": {
+              "cores": 2,
+              "l1_kb": 4,
+              "assoc": 2,
+              "line_bytes": 64,
+              "mshrs": 4,
+              "queue_depth": 4,
+              "arbiter": 0,
+              "prefetch": 0,
+              "bank_count": 2
+            },
+            "metrics": {
+              "area": 9172.0,
+              "cycles": 687.6682,
+              "energy": 507.051462,
+              "period_ps": 918.0,
+              "fingerprint": "453e177d4ba4dc22457f"
+            }
+          },
+          "candidates": [
+            "algorithm",
+            "protocol",
+            "backend"
+          ],
+          "raw_valid": 3,
+          "formal_valid": 3,
+          "best_candidate": "algorithm",
+          "best_ppa_proxy": 1.06426916
+        },
+        "bp_fir_stream_64": {
+          "baseline": {
+            "raw-valid": true,
+            "compiler-repaired": false,
+            "formal-valid": true,
+            "rtl-valid": true,
+            "gate-valid": false,
+            "ppa-win": false,
+            "formal": {
+              "status": "proved",
+              "protocol": "MESI-like two-core BedRock contract",
+              "coherence_obligation": true,
+              "protocol_slack": 7.0
+            },
+            "config": {
+              "cores": 2,
+              "l1_kb": 4,
+              "assoc": 2,
+              "line_bytes": 64,
+              "mshrs": 4,
+              "queue_depth": 4,
+              "arbiter": 0,
+              "prefetch": 0,
+              "bank_count": 2
+            },
+            "metrics": {
+              "area": 9172.0,
+              "cycles": 419.725,
+              "energy": 308.714953,
+              "period_ps": 918.0,
+              "fingerprint": "ddc99892b13abf0b4090"
+            }
+          },
+          "candidates": [
+            "algorithm",
+            "protocol",
+            "backend"
+          ],
+          "raw_valid": 3,
+          "formal_valid": 3,
+          "best_candidate": "protocol",
+          "best_ppa_proxy": 1.07807585
+        }
+      },
+      "holdout": {
+        "bp_false_share_stride": {
+          "baseline_ppa_proxy": 1.0,
+          "candidate_count": 3,
+          "raw_valid": 3,
+          "formal_valid": 3,
+          "best_candidate": "frozen_0",
+          "best_ppa_proxy": 1.00433073,
+          "candidates": [
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": true,
+              "rtl-valid": true,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "proved",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": true,
+                "protocol_slack": 8.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 4,
+                "assoc": 2,
+                "line_bytes": 32,
+                "mshrs": 4,
+                "queue_depth": 8,
+                "arbiter": 1,
+                "prefetch": 0,
+                "bank_count": 2
+              },
+              "metrics": {
+                "area": 9622.0,
+                "cycles": 419.8159,
+                "energy": 322.609116,
+                "period_ps": 930.0,
+                "fingerprint": "46ec060ac9e17a6bb04d"
+              },
+              "task": "bp_false_share_stride",
+              "task_kind": "coherence",
+              "method": "multi-agent",
+              "candidate": "frozen_0",
+              "ppa_proxy": 1.00433073
+            },
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": true,
+              "rtl-valid": true,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "proved",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": true,
+                "protocol_slack": 12.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 4,
+                "assoc": 2,
+                "line_bytes": 32,
+                "mshrs": 8,
+                "queue_depth": 8,
+                "arbiter": 2,
+                "prefetch": 0,
+                "bank_count": 2
+              },
+              "metrics": {
+                "area": 10352.0,
+                "cycles": 424.6453,
+                "energy": 338.535135,
+                "period_ps": 950.0,
+                "fingerprint": "65a6b604e016458f7ada"
+              },
+              "task": "bp_false_share_stride",
+              "task_kind": "coherence",
+              "method": "multi-agent",
+              "candidate": "frozen_1",
+              "ppa_proxy": 1.05321971
+            },
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": true,
+              "rtl-valid": true,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "proved",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": true,
+                "protocol_slack": 12.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 8,
+                "assoc": 4,
+                "line_bytes": 32,
+                "mshrs": 8,
+                "queue_depth": 8,
+                "arbiter": 1,
+                "prefetch": 0,
+                "bank_count": 4
+              },
+              "metrics": {
+                "area": 11274.0,
+                "cycles": 387.3671,
+                "energy": 322.889446,
+                "period_ps": 966.0,
+                "fingerprint": "42be8977b99117f21105"
+              },
+              "task": "bp_false_share_stride",
+              "task_kind": "coherence",
+              "method": "multi-agent",
+              "candidate": "frozen_2",
+              "ppa_proxy": 1.07260078
+            }
+          ],
+          "frozen_from_train_only": true
+        },
+        "bp_matmul_tile_13": {
+          "baseline_ppa_proxy": 1.0,
+          "candidate_count": 3,
+          "raw_valid": 3,
+          "formal_valid": 3,
+          "best_candidate": "frozen_0",
+          "best_ppa_proxy": 1.06425357,
+          "candidates": [
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": true,
+              "rtl-valid": true,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "proved",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": true,
+                "protocol_slack": 8.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 8,
+                "assoc": 2,
+                "line_bytes": 64,
+                "mshrs": 4,
+                "queue_depth": 8,
+                "arbiter": 1,
+                "prefetch": 1,
+                "bank_count": 2
+              },
+              "metrics": {
+                "area": 10314.0,
+                "cycles": 1274.0073,
+                "energy": 997.427748,
+                "period_ps": 946.0,
+                "fingerprint": "9c718308ee7fed8565e8"
+              },
+              "task": "bp_matmul_tile_13",
+              "task_kind": "matmul",
+              "method": "multi-agent",
+              "candidate": "frozen_0",
+              "ppa_proxy": 1.06425357
+            },
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": true,
+              "rtl-valid": true,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "proved",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": true,
+                "protocol_slack": 8.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 8,
+                "assoc": 2,
+                "line_bytes": 64,
+                "mshrs": 4,
+                "queue_depth": 8,
+                "arbiter": 1,
+                "prefetch": 1,
+                "bank_count": 2
+              },
+              "metrics": {
+                "area": 10314.0,
+                "cycles": 1274.0073,
+                "energy": 997.427748,
+                "period_ps": 946.0,
+                "fingerprint": "9c718308ee7fed8565e8"
+              },
+              "task": "bp_matmul_tile_13",
+              "task_kind": "matmul",
+              "method": "multi-agent",
+              "candidate": "frozen_1",
+              "ppa_proxy": 1.06425357
+            },
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": true,
+              "rtl-valid": true,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "proved",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": true,
+                "protocol_slack": 12.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 8,
+                "assoc": 4,
+                "line_bytes": 32,
+                "mshrs": 8,
+                "queue_depth": 8,
+                "arbiter": 1,
+                "prefetch": 0,
+                "bank_count": 4
+              },
+              "metrics": {
+                "area": 11274.0,
+                "cycles": 1196.4837,
+                "energy": 981.265344,
+                "period_ps": 966.0,
+                "fingerprint": "a1bf02465cfafc8a3eec"
+              },
+              "task": "bp_matmul_tile_13",
+              "task_kind": "matmul",
+              "method": "multi-agent",
+              "candidate": "frozen_2",
+              "ppa_proxy": 1.09797491
+            }
+          ],
+          "frozen_from_train_only": true
+        },
+        "bp_fir_stride_miss": {
+          "baseline_ppa_proxy": 1.0,
+          "candidate_count": 3,
+          "raw_valid": 3,
+          "formal_valid": 3,
+          "best_candidate": "frozen_0",
+          "best_ppa_proxy": 1.07610635,
+          "candidates": [
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": true,
+              "rtl-valid": true,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "proved",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": true,
+                "protocol_slack": 14.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 4,
+                "assoc": 2,
+                "line_bytes": 32,
+                "mshrs": 8,
+                "queue_depth": 8,
+                "arbiter": 2,
+                "prefetch": 0,
+                "bank_count": 2
+              },
+              "metrics": {
+                "area": 10352.0,
+                "cycles": 642.4446,
+                "energy": 502.670326,
+                "period_ps": 950.0,
+                "fingerprint": "9b39038a27a1f56e0c82"
+              },
+              "task": "bp_fir_stride_miss",
+              "task_kind": "fir",
+              "method": "multi-agent",
+              "candidate": "frozen_0",
+              "ppa_proxy": 1.07610635
+            },
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": true,
+              "rtl-valid": true,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "proved",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": true,
+                "protocol_slack": 14.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 8,
+                "assoc": 4,
+                "line_bytes": 32,
+                "mshrs": 8,
+                "queue_depth": 8,
+                "arbiter": 1,
+                "prefetch": 0,
+                "bank_count": 4
+              },
+              "metrics": {
+                "area": 11274.0,
+                "cycles": 591.2269,
+                "energy": 483.676997,
+                "period_ps": 966.0,
+                "fingerprint": "0c0accaf3f486767fcda"
+              },
+              "task": "bp_fir_stride_miss",
+              "task_kind": "fir",
+              "method": "multi-agent",
+              "candidate": "frozen_1",
+              "ppa_proxy": 1.09912821
+            },
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": true,
+              "rtl-valid": true,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "proved",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": true,
+                "protocol_slack": 14.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 8,
+                "assoc": 2,
+                "line_bytes": 64,
+                "mshrs": 8,
+                "queue_depth": 8,
+                "arbiter": 1,
+                "prefetch": 1,
+                "bank_count": 4
+              },
+              "metrics": {
+                "area": 11154.0,
+                "cycles": 626.5092,
+                "energy": 509.633632,
+                "period_ps": 966.0,
+                "fingerprint": "75d335deb0c780dd1b5c"
+              },
+              "task": "bp_fir_stride_miss",
+              "task_kind": "fir",
+              "method": "multi-agent",
+              "candidate": "frozen_2",
+              "ppa_proxy": 1.11446587
+            }
+          ],
+          "frozen_from_train_only": true
+        }
+      }
+    },
+    "random-search": {
+      "method": "random-search",
+      "records": [
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": false,
+          "rtl-valid": false,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "counterexample",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": false,
+            "protocol_slack": 4.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 8,
+            "assoc": 1,
+            "line_bytes": 128,
+            "mshrs": 1,
+            "queue_depth": 4,
+            "arbiter": 0,
+            "prefetch": 1,
+            "bank_count": 2
+          },
+          "metrics": {
+            "area": 9224.0,
+            "cycles": 326.0073,
+            "energy": 244.929769,
+            "period_ps": 911.0,
+            "fingerprint": "f3e10671e142f0f61ba6"
+          },
+          "task": "bp_coherence_store_buffer",
+          "task_kind": "coherence",
+          "method": "random-search",
+          "candidate": "random_0",
+          "seed": 260217,
+          "ppa_proxy": null
+        },
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": false,
+          "rtl-valid": false,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "counterexample",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": false,
+            "protocol_slack": 16.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 16,
+            "assoc": 2,
+            "line_bytes": 16,
+            "mshrs": 1,
+            "queue_depth": 16,
+            "arbiter": 0,
+            "prefetch": 0,
+            "bank_count": 2
+          },
+          "metrics": {
+            "area": 10978.0,
+            "cycles": 254.506,
+            "energy": 208.766427,
+            "period_ps": 939.0,
+            "fingerprint": "1a27dbbf722bbdb862f1"
+          },
+          "task": "bp_coherence_store_buffer",
+          "task_kind": "coherence",
+          "method": "random-search",
+          "candidate": "random_1",
+          "seed": 260217,
+          "ppa_proxy": null
+        },
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": true,
+          "rtl-valid": true,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "proved",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": true,
+            "protocol_slack": 9.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 4,
+            "assoc": 2,
+            "line_bytes": 64,
+            "mshrs": 8,
+            "queue_depth": 2,
+            "arbiter": 1,
+            "prefetch": 0,
+            "bank_count": 2
+          },
+          "metrics": {
+            "area": 9742.0,
+            "cycles": 301.9493,
+            "energy": 233.006086,
+            "period_ps": 932.0,
+            "fingerprint": "ece087594ee7bf59edde"
+          },
+          "task": "bp_coherence_store_buffer",
+          "task_kind": "coherence",
+          "method": "random-search",
+          "candidate": "random_2",
+          "seed": 260217,
+          "ppa_proxy": 1.05887042
+        },
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": true,
+          "rtl-valid": true,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "proved",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": true,
+            "protocol_slack": 14.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 2,
+            "assoc": 4,
+            "line_bytes": 64,
+            "mshrs": 8,
+            "queue_depth": 8,
+            "arbiter": 0,
+            "prefetch": 1,
+            "bank_count": 4
+          },
+          "metrics": {
+            "area": 10756.0,
+            "cycles": 630.543,
+            "energy": 503.585009,
+            "period_ps": 982.0,
+            "fingerprint": "6bc8bf05567b370f6b88"
+          },
+          "task": "bp_matmul_tile_8",
+          "task_kind": "matmul",
+          "method": "random-search",
+          "candidate": "random_0",
+          "seed": 260218,
+          "ppa_proxy": 1.07603262
+        },
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": true,
+          "rtl-valid": true,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "proved",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": true,
+            "protocol_slack": 18.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 8,
+            "assoc": 2,
+            "line_bytes": 64,
+            "mshrs": 4,
+            "queue_depth": 16,
+            "arbiter": 1,
+            "prefetch": 1,
+            "bank_count": 4
+          },
+          "metrics": {
+            "area": 11194.0,
+            "cycles": 666.1276,
+            "energy": 543.296521,
+            "period_ps": 970.0,
+            "fingerprint": "e098d2ee03f06bf5a34a"
+          },
+          "task": "bp_matmul_tile_8",
+          "task_kind": "matmul",
+          "method": "random-search",
+          "candidate": "random_1",
+          "seed": 260218,
+          "ppa_proxy": 1.11381159
+        },
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": true,
+          "rtl-valid": true,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "proved",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": true,
+            "protocol_slack": 10.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 4,
+            "assoc": 4,
+            "line_bytes": 32,
+            "mshrs": 8,
+            "queue_depth": 4,
+            "arbiter": 0,
+            "prefetch": 1,
+            "bank_count": 1
+          },
+          "metrics": {
+            "area": 10292.0,
+            "cycles": 638.7955,
+            "energy": 498.704609,
+            "period_ps": 970.0,
+            "fingerprint": "84c088552c418c38700c"
+          },
+          "task": "bp_matmul_tile_8",
+          "task_kind": "matmul",
+          "method": "random-search",
+          "candidate": "random_2",
+          "seed": 260218,
+          "ppa_proxy": 1.05257256
+        },
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": true,
+          "rtl-valid": true,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "proved",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": true,
+            "protocol_slack": 8.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 2,
+            "assoc": 4,
+            "line_bytes": 16,
+            "mshrs": 1,
+            "queue_depth": 8,
+            "arbiter": 1,
+            "prefetch": 0,
+            "bank_count": 4
+          },
+          "metrics": {
+            "area": 9576.0,
+            "cycles": 411.2155,
+            "energy": 308.869647,
+            "period_ps": 931.0,
+            "fingerprint": "93b047a9e3d793a00702"
+          },
+          "task": "bp_fir_stream_64",
+          "task_kind": "fir",
+          "method": "random-search",
+          "candidate": "random_0",
+          "seed": 260219,
+          "ppa_proxy": 1.01940843
+        },
+        {
+          "raw-valid": false,
+          "compiler-repaired": false,
+          "formal-valid": false,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "rejected",
+            "errors": [
+              "fair arbiter requires a four-entry queue"
+            ]
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 2,
+            "assoc": 8,
+            "line_bytes": 32,
+            "mshrs": 1,
+            "queue_depth": 2,
+            "arbiter": 2,
+            "prefetch": 0,
+            "bank_count": 4
+          },
+          "task": "bp_fir_stream_64",
+          "task_kind": "fir",
+          "method": "random-search",
+          "candidate": "random_1",
+          "seed": 260219,
+          "ppa_proxy": null
+        },
+        {
+          "raw-valid": true,
+          "compiler-repaired": false,
+          "formal-valid": true,
+          "rtl-valid": true,
+          "gate-valid": false,
+          "ppa-win": false,
+          "formal": {
+            "status": "proved",
+            "protocol": "MESI-like two-core BedRock contract",
+            "coherence_obligation": true,
+            "protocol_slack": 11.0
+          },
+          "config": {
+            "cores": 2,
+            "l1_kb": 4,
+            "assoc": 8,
+            "line_bytes": 128,
+            "mshrs": 8,
+            "queue_depth": 4,
+            "arbiter": 2,
+            "prefetch": 0,
+            "bank_count": 1
+          },
+          "metrics": {
+            "area": 11052.0,
+            "cycles": 382.3047,
+            "energy": 308.938889,
+            "period_ps": 986.0,
+            "fingerprint": "50907ad1678f07fe032d"
+          },
+          "task": "bp_fir_stream_64",
+          "task_kind": "fir",
+          "method": "random-search",
+          "candidate": "random_2",
+          "seed": 260219,
+          "ppa_proxy": 1.09003889
+        }
+      ],
+      "tasks": {
+        "bp_coherence_store_buffer": {
+          "baseline": {
+            "raw-valid": true,
+            "compiler-repaired": false,
+            "formal-valid": false,
+            "rtl-valid": false,
+            "gate-valid": false,
+            "ppa-win": false,
+            "formal": {
+              "status": "counterexample",
+              "protocol": "MESI-like two-core BedRock contract",
+              "coherence_obligation": false,
+              "protocol_slack": 7.0
+            },
+            "config": {
+              "cores": 2,
+              "l1_kb": 4,
+              "assoc": 2,
+              "line_bytes": 64,
+              "mshrs": 4,
+              "queue_depth": 4,
+              "arbiter": 0,
+              "prefetch": 0,
+              "bank_count": 2
+            },
+            "metrics": {
+              "area": 9172.0,
+              "cycles": 282.4656,
+              "energy": 211.63921,
+              "period_ps": 918.0,
+              "fingerprint": "cc124a9b3225d17785fb"
+            }
+          },
+          "candidates": [
+            "random_0",
+            "random_1",
+            "random_2"
+          ],
+          "raw_valid": 3,
+          "formal_valid": 1,
+          "best_candidate": "random_2",
+          "best_ppa_proxy": 1.05887042
+        },
+        "bp_matmul_tile_8": {
+          "baseline": {
+            "raw-valid": true,
+            "compiler-repaired": false,
+            "formal-valid": true,
+            "rtl-valid": true,
+            "gate-valid": false,
+            "ppa-win": false,
+            "formal": {
+              "status": "proved",
+              "protocol": "MESI-like two-core BedRock contract",
+              "coherence_obligation": true,
+              "protocol_slack": 6.0
+            },
+            "config": {
+              "cores": 2,
+              "l1_kb": 4,
+              "assoc": 2,
+              "line_bytes": 64,
+              "mshrs": 4,
+              "queue_depth": 4,
+              "arbiter": 0,
+              "prefetch": 0,
+              "bank_count": 2
+            },
+            "metrics": {
+              "area": 9172.0,
+              "cycles": 687.6682,
+              "energy": 507.051462,
+              "period_ps": 918.0,
+              "fingerprint": "453e177d4ba4dc22457f"
+            }
+          },
+          "candidates": [
+            "random_0",
+            "random_1",
+            "random_2"
+          ],
+          "raw_valid": 3,
+          "formal_valid": 3,
+          "best_candidate": "random_2",
+          "best_ppa_proxy": 1.05257256
+        },
+        "bp_fir_stream_64": {
+          "baseline": {
+            "raw-valid": true,
+            "compiler-repaired": false,
+            "formal-valid": true,
+            "rtl-valid": true,
+            "gate-valid": false,
+            "ppa-win": false,
+            "formal": {
+              "status": "proved",
+              "protocol": "MESI-like two-core BedRock contract",
+              "coherence_obligation": true,
+              "protocol_slack": 7.0
+            },
+            "config": {
+              "cores": 2,
+              "l1_kb": 4,
+              "assoc": 2,
+              "line_bytes": 64,
+              "mshrs": 4,
+              "queue_depth": 4,
+              "arbiter": 0,
+              "prefetch": 0,
+              "bank_count": 2
+            },
+            "metrics": {
+              "area": 9172.0,
+              "cycles": 419.725,
+              "energy": 308.714953,
+              "period_ps": 918.0,
+              "fingerprint": "ddc99892b13abf0b4090"
+            }
+          },
+          "candidates": [
+            "random_0",
+            "random_1",
+            "random_2"
+          ],
+          "raw_valid": 2,
+          "formal_valid": 2,
+          "best_candidate": "random_0",
+          "best_ppa_proxy": 1.01940843
+        }
+      },
+      "holdout": {
+        "bp_false_share_stride": {
+          "baseline_ppa_proxy": 1.0,
+          "candidate_count": 3,
+          "raw_valid": 3,
+          "formal_valid": 1,
+          "best_candidate": "frozen_0",
+          "best_ppa_proxy": 1.07187668,
+          "candidates": [
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": true,
+              "rtl-valid": true,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "proved",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": true,
+                "protocol_slack": 6.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 4,
+                "assoc": 2,
+                "line_bytes": 64,
+                "mshrs": 8,
+                "queue_depth": 2,
+                "arbiter": 1,
+                "prefetch": 0,
+                "bank_count": 2
+              },
+              "metrics": {
+                "area": 9742.0,
+                "cycles": 499.9001,
+                "energy": 386.513904,
+                "period_ps": 932.0,
+                "fingerprint": "ece087594ee7bf59edde"
+              },
+              "task": "bp_false_share_stride",
+              "task_kind": "coherence",
+              "method": "random-search",
+              "candidate": "frozen_0",
+              "ppa_proxy": 1.07187668
+            },
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": false,
+              "rtl-valid": false,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "counterexample",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": false,
+                "protocol_slack": 1.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 8,
+                "assoc": 1,
+                "line_bytes": 128,
+                "mshrs": 1,
+                "queue_depth": 4,
+                "arbiter": 0,
+                "prefetch": 1,
+                "bank_count": 2
+              },
+              "metrics": {
+                "area": 9224.0,
+                "cycles": 529.9716,
+                "energy": 398.947281,
+                "period_ps": 911.0,
+                "fingerprint": "f3e10671e142f0f61ba6"
+              },
+              "task": "bp_false_share_stride",
+              "task_kind": "coherence",
+              "method": "random-search",
+              "candidate": "frozen_1",
+              "ppa_proxy": null
+            },
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": false,
+              "rtl-valid": false,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "counterexample",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": false,
+                "protocol_slack": 13.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 16,
+                "assoc": 2,
+                "line_bytes": 16,
+                "mshrs": 1,
+                "queue_depth": 16,
+                "arbiter": 0,
+                "prefetch": 0,
+                "bank_count": 2
+              },
+              "metrics": {
+                "area": 10978.0,
+                "cycles": 385.6738,
+                "energy": 316.979653,
+                "period_ps": 939.0,
+                "fingerprint": "1a27dbbf722bbdb862f1"
+              },
+              "task": "bp_false_share_stride",
+              "task_kind": "coherence",
+              "method": "random-search",
+              "candidate": "frozen_2",
+              "ppa_proxy": null
+            }
+          ],
+          "frozen_from_train_only": true
+        },
+        "bp_matmul_tile_13": {
+          "baseline_ppa_proxy": 1.0,
+          "candidate_count": 3,
+          "raw_valid": 3,
+          "formal_valid": 3,
+          "best_candidate": "frozen_0",
+          "best_ppa_proxy": 1.05146958,
+          "candidates": [
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": true,
+              "rtl-valid": true,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "proved",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": true,
+                "protocol_slack": 8.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 4,
+                "assoc": 4,
+                "line_bytes": 32,
+                "mshrs": 8,
+                "queue_depth": 4,
+                "arbiter": 0,
+                "prefetch": 1,
+                "bank_count": 1
+              },
+              "metrics": {
+                "area": 10292.0,
+                "cycles": 1202.1173,
+                "energy": 940.119342,
+                "period_ps": 970.0,
+                "fingerprint": "84c088552c418c38700c"
+              },
+              "task": "bp_matmul_tile_13",
+              "task_kind": "matmul",
+              "method": "random-search",
+              "candidate": "frozen_0",
+              "ppa_proxy": 1.05146958
+            },
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": true,
+              "rtl-valid": true,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "proved",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": true,
+                "protocol_slack": 12.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 2,
+                "assoc": 4,
+                "line_bytes": 64,
+                "mshrs": 8,
+                "queue_depth": 8,
+                "arbiter": 0,
+                "prefetch": 1,
+                "bank_count": 4
+              },
+              "metrics": {
+                "area": 10756.0,
+                "cycles": 1187.486,
+                "energy": 950.038499,
+                "period_ps": 982.0,
+                "fingerprint": "6bc8bf05567b370f6b88"
+              },
+              "task": "bp_matmul_tile_13",
+              "task_kind": "matmul",
+              "method": "random-search",
+              "candidate": "frozen_1",
+              "ppa_proxy": 1.07517636
+            },
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": true,
+              "rtl-valid": true,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "proved",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": true,
+                "protocol_slack": 16.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 8,
+                "assoc": 2,
+                "line_bytes": 64,
+                "mshrs": 4,
+                "queue_depth": 16,
+                "arbiter": 1,
+                "prefetch": 1,
+                "bank_count": 4
+              },
+              "metrics": {
+                "area": 11194.0,
+                "cycles": 1257.7194,
+                "energy": 1027.585355,
+                "period_ps": 970.0,
+                "fingerprint": "e098d2ee03f06bf5a34a"
+              },
+              "task": "bp_matmul_tile_13",
+              "task_kind": "matmul",
+              "method": "random-search",
+              "candidate": "frozen_2",
+              "ppa_proxy": 1.11387603
+            }
+          ],
+          "frozen_from_train_only": true
+        },
+        "bp_fir_stride_miss": {
+          "baseline_ppa_proxy": 1.0,
+          "candidate_count": 3,
+          "raw_valid": 2,
+          "formal_valid": 2,
+          "best_candidate": "frozen_0",
+          "best_ppa_proxy": 1.01771872,
+          "candidates": [
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": true,
+              "rtl-valid": true,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "proved",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": true,
+                "protocol_slack": 7.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 2,
+                "assoc": 4,
+                "line_bytes": 16,
+                "mshrs": 1,
+                "queue_depth": 8,
+                "arbiter": 1,
+                "prefetch": 0,
+                "bank_count": 4
+              },
+              "metrics": {
+                "area": 9576.0,
+                "cycles": 623.3798,
+                "energy": 469.045526,
+                "period_ps": 931.0,
+                "fingerprint": "93b047a9e3d793a00702"
+              },
+              "task": "bp_fir_stride_miss",
+              "task_kind": "fir",
+              "method": "random-search",
+              "candidate": "frozen_0",
+              "ppa_proxy": 1.01771872
+            },
+            {
+              "raw-valid": true,
+              "compiler-repaired": false,
+              "formal-valid": true,
+              "rtl-valid": true,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "proved",
+                "protocol": "MESI-like two-core BedRock contract",
+                "coherence_obligation": true,
+                "protocol_slack": 10.0
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 4,
+                "assoc": 8,
+                "line_bytes": 128,
+                "mshrs": 8,
+                "queue_depth": 4,
+                "arbiter": 2,
+                "prefetch": 0,
+                "bank_count": 1
+              },
+              "metrics": {
+                "area": 11052.0,
+                "cycles": 592.2678,
+                "energy": 479.443646,
+                "period_ps": 986.0,
+                "fingerprint": "50907ad1678f07fe032d"
+              },
+              "task": "bp_fir_stride_miss",
+              "task_kind": "fir",
+              "method": "random-search",
+              "candidate": "frozen_1",
+              "ppa_proxy": 1.09613306
+            },
+            {
+              "raw-valid": false,
+              "compiler-repaired": false,
+              "formal-valid": false,
+              "gate-valid": false,
+              "ppa-win": false,
+              "formal": {
+                "status": "rejected",
+                "errors": [
+                  "fair arbiter requires a four-entry queue"
+                ]
+              },
+              "config": {
+                "cores": 2,
+                "l1_kb": 2,
+                "assoc": 8,
+                "line_bytes": 32,
+                "mshrs": 1,
+                "queue_depth": 2,
+                "arbiter": 2,
+                "prefetch": 0,
+                "bank_count": 4
+              },
+              "task": "bp_fir_stride_miss",
+              "task_kind": "fir",
+              "method": "random-search",
+              "candidate": "frozen_2",
+              "ppa_proxy": null
+            }
+          ],
+          "frozen_from_train_only": true
+        }
+      }
+    }
+  },
+  "blind_eval": {
+    "holdout_hidden_from_proposers": true,
+    "proposal_source": "train_records_only",
+    "methods_read_other_results": false
+  }
+}
