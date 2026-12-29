@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "scope": "BlackParrot 2-core real Ubuntu Verilator build and tethered smoke simulation",
+  "execution": {
+    "host": "smu",
+    "os": "Ubuntu 24.04.5 LTS",
+    "kernel": "6.8.0-149-generic",
+    "cpu": "2x AMD EPYC 9555 64-Core Processor, 256 logical CPUs",
+    "workdir": "/home/zhangrui/meridian_linux_runs/blackparrot/black-parrot-sim",
+    "repositories": {
+      "black-parrot-sim": "6dddc75f5982dd734651b82c350ee10d4c7af6e1",
+      "black-parrot": "761eb4c99965dbc8d7d7e09892cc09e026561039",
+      "black-parrot-sdk": "f6876cd1c50cb9a2a095c41261985499bd883080",
+      "bp-linux": "1f6984827521f612102ac62836c8b9748807dd17",
+      "buildroot": "8526e60a1f09854b96016b03a2439fcb61200ee4",
+      "opensbi": "7830e987856eb1319c82664702892b6d50a93e7a"
+    },
+    "toolchain": {
+      "verilator": "5.020 2024-01-01 rev (Debian 5.020-1)",
+      "host_gxx": "13.3.0",
+      "riscv64_linux_gcc": "13.3.0",
+      "iverilog": "12.0"
+    }
+  },
+  "configuration": {
+    "cfg": "e_bp_multicore_2_cfg",
+    "target": "bp_top/verilator tethered testbench",
+    "command_build": "make -C black-parrot/bp_top/verilator CFG=e_bp_multicore_2_cfg build.verilator",
+    "command_sim": "make -C black-parrot/bp_top/verilator CFG=e_bp_multicore_2_cfg sim.verilator",
+    "verilator_jobs": 4,
+    "sim_clock_period_ps": 10,
+    "sim_reset_cycles_hi": 20,
+    "max_instr": 10000000,
+    "max_cycle": 10000000
+  },
+  "results": {
+    "build": {
+      "exit_code": 0,
+      "wall_seconds": 37.74,
+      "peak_rss_kb": 1061944,
+      "log": "/home/zhangrui/meridian_linux_runs/blackparrot/black-parrot-sim/bp_build_2core.log",
+      "log_sha256": "2d4a83e4cbb86a35a04970bd42c980266e66de2e68de574041b857451d86a225"
+    },
+    "simulation": {
+      "exit_code": 0,
+      "wall_seconds": 1.82,
+      "peak_rss_kb": 18432,
+      "observed_markers": [
+        "Hello World!",
+        "[CORE FSH] PASS",
+        "[BSG-PASS]"
+      ],
+      "log": "/home/zhangrui/meridian_linux_runs/blackparrot/black-parrot-sim/bp_sim_2core.log",
+      "log_sha256": "54f0ba7dc8a05ccf90e10585b234931306669687322b344fcc029b17fc2f0098"
+    },
+    "verilator_stats": {
+      "file": "/home/zhangrui/meridian_linux_runs/blackparrot/black-parrot-sim/black-parrot/bp_top/verilator/results/bp_tethered.e_bp_multicore_2_cfg/obj_dir/Vtestbench__stats.txt",
+      "sha256": "4476930b205dfba25d835a4fd045d5fcb06f32678db4ea821ccd3dd36d4de323",
+      "bytes": 3403794,
+      "global": {
+        "assert_immediate": 224,
+        "assert_non_immediate": 0,
+        "full_parallel_cases": 58,
+        "constants_emitted": 19,
+        "tables_emitted": 25,
+        "combined_cfuncs": 5925,
+        "dfg_pre_inline_representable": 20990,
+        "dfg_pre_inline_nonrepresentable_unknown": 130,
+        "removed_vars_pre_inline": 4170,
+        "removed_vars_post_inline": 433
+      },
+      "verilator_stage_total_seconds": 15.920337,
+      "verilator_peak_stage_memory_mb": 622.144531
+    },
+    "binary": {
+      "path": "/home/zhangrui/meridian_linux_runs/blackparrot/black-parrot-sim/black-parrot/bp_top/verilator/results/bp_tethered.e_bp_multicore_2_cfg/simsc",
+      "bytes": 6057016,
+      "sha256": "eb93ac6faa0ed98a548767b898307e512bdd6e8936ef7a89edfd66d0d5e32b95"
+    }
+  },
+  "linux_boot": {
+    "attempted": true,
+    "command": "make linux.riscv OPENSBI_NCPUS=2 MEM_SIZE=64 BR2_PRIMARY_SITE=https://sources.buildroot.net",
+    "status": "in_progress_at_evidence_cut",
+    "details": "bp-linux and its Buildroot/OpenSBI submodules were fetched. Buildroot host tools and the external RISC-V Linux toolchain were being built. A first attempt stopped on missing unzip, which was installed by extracting the Ubuntu package without root. A later source download was redirected to an unreachable Savannah mirror and was resumed using sources.buildroot.net. Linux image and Linux boot simulation are not claimed until the build and target interface complete.",
+    "log": "/home/zhangrui/meridian_linux_runs/blackparrot/blackparrot_linux_build3.log"
+  },
+  "status_taxonomy": {
+    "raw_valid": "not applicable to upstream BlackParrot RTL",
+    "compiler_repaired": true,
+    "rtl_valid": true,
+    "gate_valid": false,
+    "ppa_win": false
+  },
+  "physical_ppa_claim": false,
+  "ppa": {
+    "area": null,
+    "timing": null,
+    "power": null,
+    "note": "Verilator compile and simulation measurements are recorded as backend evidence. No synthesis, STA, placement, routing, or physical PPA result was produced."
+  },
+  "notes": [
+    "Creating empty bsg_cadenv/cadenv.mk files was required to bypass an unavailable CADENV remote checkout. This does not constitute a physical backend run.",
+    "The two-core target is an actual upstream RTL Verilator build and tethered simulation. The observed PASS markers are retained in the remote logs above.",
+    "The recorded Linux status is intentionally incomplete until the Buildroot image and a supported BlackParrot boot interface have both been exercised."
+  ]
+}
