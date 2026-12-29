@@ -1,0 +1,25 @@
+{
+  "DESIGN_NAME": "opentitan_prim_count_top",
+  "VERILOG_FILES": [
+    "dir::src/prim_count_pkg_yosys.sv",
+    "dir::src/prim_assert.sv",
+    "dir::src/prim_assert_sec_cm.svh",
+    "dir::src/prim_flop_macros.sv",
+    "dir::src/prim_flop.sv",
+    "dir::src/opentitan_prim_count_top.sv",
+    "dir::src/prim_count_yosys.sv"
+  ],
+  "BASE_SDC_FILE": "dir::constraints.sdc",
+  "PNR_SDC_FILE": "dir::constraints.sdc",
+  "SIGNOFF_SDC_FILE": "dir::constraints.sdc",
+  "CLOCK_PORT": "clk_i",
+  "CLOCK_PERIOD": 2.0,
+  "FP_CORE_UTIL": 40,
+  "PL_TARGET_DENSITY": 0.5,
+  "RUN_CVC": false,
+  "RUN_LVS": false,
+  "RUN_KLAYOUT_XOR": false,
+  "QUIT_ON_TIMING_VIOLATIONS": false,
+  "QUIT_ON_MAGIC_DRC": false,
+  "QUIT_ON_LVS_ERROR": false
+}
