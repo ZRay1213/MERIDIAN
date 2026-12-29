@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "scope": "Context to backend constraint projection",
+  "python_emitter": "experiments/joint_search/discovery/context_constraints.py",
+  "lean_artifact": "artifacts/Meridian-Context-Constraints.lean",
+  "lean_status": "checked",
+  "lean_toolchain": "Lean 4.33.1",
+  "lean_command": "lean artifacts/Meridian-Context-Constraints.lean",
+  "theorems_checked": [
+    "projection_preserves_clock",
+    "projection_preserves_delay",
+    "projection_is_valid",
+    "invalid_delay_rejected"
+  ],
+  "contract_example": "experiments/joint_search/discovery/evidence/context_constraint_chipyard_smallboom.json",
+  "contract_sha256": "a31d3b264c02c8ef01a9a95a49cd41d6fb54f1195d7bc536d89af23a463f252e",
+  "units": {
+    "time": "ps",
+    "area": "um2",
+    "power": "uW"
+  },
+  "physical_ppa_claim": false,
+  "note": "Lean checks the projection and structural feasibility predicates. It does not prove a synthesis, placement, routing or power result."
+}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "context": {
+    "project": "chipyard",
+    "task_id": "smallboom_mm16",
+    "op": "matmul",
+    "shape": [
+      16,
+      16,
+      16
+    ],
+    "top": "TestDriver",
+    "clock_name": "clk",
+    "reset_name": "rst",
+    "input_width": 8,
+    "output_width": 32,
+    "clock_period_ps": 2000,
+    "max_delay_ps": 1800,
+    "area_budget_um2": 100000,
+    "power_budget_uw": 50000,
+    "pdk": "sky130A"
+  },
+  "clock_period_ps": 2000,
+  "max_delay_ps": 1800,
+  "area_budget_um2": 100000,
+  "power_budget_uw": 50000,
+  "equivalence": {
+    "mode": "sequential",
+    "reset": "rst",
+    "latency": "contracted",
+    "arithmetic": "bit-vector exact modulo declared widths"
+  },
+  "synthesis": {
+    "top": "TestDriver",
+    "pdk": "sky130A",
+    "clock_name": "clk",
+    "reset_name": "rst",
+    "units": {
+      "time": "ps",
+      "area": "um2",
+      "power": "uW"
+    }
+  },
+  "sdc": "create_clock -name clk -period 2 [get_ports clk]\nset_input_delay 0 -clock clk [all_inputs]\nset_output_delay 1.8 -clock clk [all_outputs]",
+  "contract_sha256": "a31d3b264c02c8ef01a9a95a49cd41d6fb54f1195d7bc536d89af23a463f252e"
+}
