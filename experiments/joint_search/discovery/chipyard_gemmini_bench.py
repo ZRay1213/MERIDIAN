@@ -114,6 +114,7 @@ def evaluate(contract: Contract, config: Config) -> dict[str, Any]:
             "raw_valid": False,
             "formal_valid": False,
             "gate_valid": False,
+            "proxy_gate_valid": False,
             "ppa_valid": False,
             "ppa_proxy": None,
             "holdout": False if contract.holdout else None,
@@ -139,7 +140,12 @@ def evaluate(contract: Contract, config: Config) -> dict[str, Any]:
         "raw_valid": True,
         "formal_valid": rtl_valid,
         "rtl_valid": rtl_valid,
-        "gate_valid": rtl_valid,
+        # A true gate-valid result requires generated RTL, gate simulation and
+        # physical connectivity evidence from Chipyard/OpenROAD.  The offline
+        # adapter exposes the blocked-reference check separately so this field
+        # cannot be mistaken for a gate-level result.
+        "gate_valid": False,
+        "proxy_gate_valid": rtl_valid,
         "ppa_valid": feasible,
         "ppa_proxy": round(proxy, 9),
         "holdout": bool(rtl_valid and feasible) if contract.holdout else None,
@@ -216,12 +222,13 @@ def run_policy(policy: str, workloads: list[Contract], budget: int, seed: int) -
     rtl_valid = [item for item in records if item.get("rtl_valid")]
     formal_valid = [item for item in records if item.get("formal_valid")]
     gate_valid = [item for item in records if item.get("gate_valid")]
+    proxy_gate_valid = [item for item in records if item.get("proxy_gate_valid")]
     holdout = [item for item in records if item.get("holdout") is True]
     best = min(valid, key=lambda item: item["metrics"]["proxy"]) if valid else None
     return {
         "policy": policy, "candidate_budget_per_workload": budget,
         "records": records, "raw_valid": sum(item["raw_valid"] for item in records),
-        "formal_valid": len(formal_valid), "rtl_valid": len(rtl_valid), "gate_valid": len(gate_valid),
+        "formal_valid": len(formal_valid), "rtl_valid": len(rtl_valid), "gate_valid": len(gate_valid), "proxy_gate_valid": len(proxy_gate_valid),
         "ppa_valid": len(valid), "holdout_passed": len(holdout),
         "best_proxy": best["metrics"]["proxy"] if best else None,
         "best_by_workload": {task.task_id: min((item for item in records if item["task_id"] == task.task_id and item.get("ppa_valid")), key=lambda item: item["metrics"]["proxy"], default=None) for task in workloads},

@@ -18,8 +18,10 @@ python3 experiments/joint_search/discovery/chipyard_gemmini_bench.py \
 ```
 
 The result records `raw_valid`, `formal_valid`, `gate_valid`, `ppa_proxy` and
-`holdout`. `formal_valid` is the executable integer equivalence gate in this
-fallback runner. `gate_valid` means the same reference remains valid after the
-blocked schedule. A future Linux job can replace the fallback evaluator with
-Chisel/FIRRTL, Verilator, Yosys and OpenROAD while preserving the manifest and
-blind policy interface. The runner does not read other policy results.
+`holdout`. `formal_valid` and `proxy_gate_valid` are the executable integer
+equivalence checks in this fallback runner. `gate_valid` remains false until
+generated RTL, gate simulation and physical connectivity evidence are
+available from Chipyard/OpenROAD. A future Linux job can replace the fallback
+evaluator with Chisel/FIRRTL, Verilator, Yosys and OpenROAD while preserving
+the manifest and blind policy interface. The runner does not read other
+policy results.

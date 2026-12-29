@@ -13,7 +13,8 @@ class ChipyardGemminiTests(unittest.TestCase):
         result = evaluate(contract, Config(2, 2, 2, 16, 2, 128, "output_stationary", 8))
         self.assertTrue(result["raw_valid"])
         self.assertTrue(result["formal_valid"])
-        self.assertTrue(result["gate_valid"])
+        self.assertTrue(result["proxy_gate_valid"])
+        self.assertFalse(result["gate_valid"])
         self.assertIn("ppa_proxy", result)
 
     def test_policies_have_equal_budget_and_are_blind(self):
