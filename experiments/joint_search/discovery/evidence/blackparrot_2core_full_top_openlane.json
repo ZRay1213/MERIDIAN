@@ -31,11 +31,17 @@
     "output_delay_ns": 1.8,
     "floorplan_core_util_percent": 40,
     "placement_target_density": 0.55,
-    "flow": ["Yosys", "OpenROAD", "OpenSTA", "Magic/KLayout DRC", "antenna"]
+    "flow": [
+      "Yosys",
+      "OpenROAD",
+      "OpenSTA",
+      "Magic/KLayout DRC",
+      "antenna"
+    ]
   },
   "status": {
     "watchdog_patch_prepared": true,
-    "watchdog_patch_compiled": false,
+    "watchdog_patch_compiled": "full_top_verilator_lint_only",
     "linux_boot_retest": "pending_remote_mfa",
     "gate_valid": false,
     "timing_valid": false,
@@ -51,5 +57,12 @@
     "watchdog_patch": "experiments/joint_search/discovery/evidence/blackparrot_watchdog_wait_fix.patch",
     "existing_physical_slice": "experiments/joint_search/discovery/evidence/blackparrot_cce_alu_slice_openlane.json",
     "existing_linux_evidence": "experiments/joint_search/discovery/evidence/blackparrot_2core_ubuntu_real.json"
+  },
+  "verification": {
+    "patched_full_top_verilator_lint": "passed",
+    "verilator_version": "5.054",
+    "modules": 578,
+    "status": "syntax_and_elaboration_only",
+    "note": "The exact patch was applied at the pinned BlackParrot source and the bp_tethered two-core filelist passed --lint-only. A full build was not claimed because this local Verilator version hit an internal fault; the Ubuntu target uses Verilator 5.020 and still needs the actual rerun."
   }
 }
