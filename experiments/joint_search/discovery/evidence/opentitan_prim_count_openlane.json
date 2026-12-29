@@ -18,7 +18,7 @@
     "openroad": "OpenROAD b16bda7e82721d10566ff7e2b68f1ff0be9f9e38",
     "opensta": "2.5.0",
     "pdk": "sky130A",
-    "open_pdks_version": "bdc9412b3e468c102d01b7cf6337be06ec6c9a",
+    "open_pdks_version": "bdc9412b3e468c102d01b7cf6337be06ec6e9c9a",
     "standard_cell_library": "sky130_fd_sc_hd"
   },
   "constraints": {
@@ -27,7 +27,7 @@
     "output_delay_ns": 1.8,
     "sdc": "experiments/joint_search/evidence/project_slices/opentitan_prim_count/constraints.sdc"
   },
-  "command": "docker run --rm --user 1008:1008 -e PDK_ROOT=/root/.volare -e PDK=sky130A -e STD_CELL_LIBRARY=sky130_fd_sc_hd -v /home/zhangrui/.volare:/root/.volare:ro -v /home/zhangrui/meridian_linux_runs/openlane_docker:/work efabless/openlane:latest bash -lc '/root/.nix-profile/bin/flow.tcl -design /work/designs/opentitan_prim_count -tag opentitan_prim_count_real'",
+  "command": "docker run --rm --user 1008:1008 -e PDK_ROOT=/root/.volare -e PDK=sky130A -e STD_CELL_LIBRARY=sky130_fd_sc_hd -v /home/zhangrui/.volare:/root/.volare:ro -v /home/zhangrui/meridian_linux_runs/openlane_docker:/work efabless/openlane:latest bash -lc '/root/.nix-profile/bin/flow.tcl -design /work/designs/opentitan_prim_count -tag opentitan_prim_count_real2'",
   "compatibility_repair": {
     "compiler_repaired": true,
     "original_rtl": "src/prim_count.sv",
@@ -38,7 +38,7 @@
   "run": {
     "status": "flow_completed_with_setup_violations",
     "wall_seconds": 44.29,
-    "run_directory": "/home/zhangrui/meridian_linux_runs/openlane_docker/designs/opentitan_prim_count/runs/opentitan_prim_count_real",
+    "run_directory": "/home/zhangrui/meridian_linux_runs/openlane_docker/designs/opentitan_prim_count/runs/opentitan_prim_count_real2",
     "gds_bytes": 1399236,
     "def_bytes": 384860,
     "spef_bytes": 332812,
@@ -72,7 +72,11 @@
       "setup_pass": false,
       "hold_pass": true,
       "timing_contract_pass": false,
-      "signoff_corners": ["min", "max", "nom"]
+      "signoff_corners": [
+        "min",
+        "max",
+        "nom"
+      ]
     },
     "power_uW": {
       "typical_internal": 0.00114,

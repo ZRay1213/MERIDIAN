@@ -19,7 +19,13 @@
       "power": "uW"
     },
     "sdc_template": "create_clock + input/output delay + reset path policy from context_constraints.py",
-    "physical_flow": ["Yosys", "OpenROAD placement/routing", "OpenSTA post-route multi-corner STA", "Magic/KLayout DRC", "antenna"]
+    "physical_flow": [
+      "Yosys",
+      "OpenROAD placement/routing",
+      "OpenSTA post-route multi-corner STA",
+      "Magic/KLayout DRC",
+      "antenna"
+    ]
   },
   "projects": [
     {
@@ -30,7 +36,11 @@
       "reset_port": "rst_ni",
       "rtl_adapter_status": "rtl_valid",
       "physical_status": "blocked_before_gate_statistics",
-      "blocker": "Yosys 0.33 rejects upstream SystemVerilog package/type syntax after filtered retry"
+      "blocker": "Yosys 0.33 rejects upstream SystemVerilog package/type syntax after filtered retry",
+      "physical_slice": {
+        "evidence": "experiments/joint_search/discovery/evidence/opentitan_prim_count_openlane.json",
+        "status": "completed_slice_setup_failed"
+      }
     },
     {
       "name": "Chipyard SmallBoomV3Config",
