@@ -21,7 +21,7 @@
     "root_cause_hypothesis": "The watchdog already snoops bp_be_top.director.is_wait as waiting but does not use it. A parked secondary hart can remain in the director wait state after WFI while instret and wfi are both low, so the monitor counts the parked interval as a core stall.",
     "patch": "experiments/joint_search/discovery/evidence/blackparrot_watchdog_wait_fix.patch",
     "patch_effect": "stall_cnt increments only when the PC is unchanged, no instruction retires, no WFI commit is observed, and the director is not in its wait state.",
-    "upstream_source_commit": "1cb8dd9"
+    "upstream_source_commit": "761eb4c99965dbc8d7d7e09892cc09e026561039"
   },
   "backend_contract": {
     "pdk": "sky130A",
