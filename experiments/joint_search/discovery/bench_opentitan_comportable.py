@@ -175,6 +175,17 @@ def theory_candidate(contract: AlertContract) -> dict[str, Any]:
 
 
 def random_candidate(contract: AlertContract, rng: random.Random) -> dict[str, Any]:
+    # Keep most random samples inside the implementable Comportable domain so
+    # random search receives a meaningful equal-budget comparison. One quarter
+    # of the draws intentionally exercise the admission gate with malformed
+    # protocol choices.
+    if rng.random() < 0.75:
+        return {"mask_policy": contract.mask_policy,
+                "counter_bits": required_bits(contract) + rng.randrange(2),
+                "shared_counter": False, "pipeline_bubble": False,
+                "scan_order": rng.choice(["natural", "reverse", "rotate"]),
+                "scan_offset": rng.randrange(contract.alerts),
+                "tree_arity": rng.choice([2, 4])}
     return {"mask_policy": rng.choice([contract.mask_policy, "mask_all"]),
             "counter_bits": rng.randrange(1, 6), "shared_counter": bool(rng.randrange(2)),
             "pipeline_bubble": bool(rng.randrange(2)),
