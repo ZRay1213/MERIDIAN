@@ -83,6 +83,8 @@
     "status": "boot_unfinished",
     "boot_pass": false,
     "image_built": true,
+    "linux_image_built": true,
+    "opensbi_blackparrot_blocked": true,
     "image_build": {
       "command": "make linux.riscv OPENSBI_NCPUS=2 MEM_SIZE=64 BR2_PRIMARY_SITE=https://sources.buildroot.net PLATFORM_RISCV_ISA=rv64imafdc_zicsr_zifencei PLATFORM_RISCV_ABI=lp64d",
       "exit_code": 0,
