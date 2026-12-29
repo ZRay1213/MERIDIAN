@@ -1,0 +1,67 @@
+{
+  "schema": "meridian.local_host_smoke.v1",
+  "generated_at_utc": "2026-12-29T04:30:14.666052+00:00",
+  "host": {
+    "os": "macOS-27.3-arm64-arm-64bit",
+    "machine": "arm64",
+    "uname": "Darwin RayMacBook-Pro.local 27.3.0 Darwin Kernel Version 27.3.0: Sat Nov 14 16:59:30 PST 2026; root:xnu-13432.61.2~6/RELEASE_ARM64_T6050 arm64"
+  },
+  "tools": {
+    "yosys": "Yosys 0.72+post (git sha1 ce77108c5df1b0fb4cbe2edbc2953d702f792bff, Release, AppleClang clang++ 21.0.0.21000401)",
+    "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+    "openroad": false,
+    "klayout": false,
+    "docker_daemon": false
+  },
+  "runs": [
+    {
+      "project": "Chipyard SmallBoom ALU slice",
+      "rtl_lint": "PASS",
+      "rtl_simulation": "PASS",
+      "yosys": "PASS",
+      "yosys_stat": {
+        "top": "chipyard_smallboom_alu_slice",
+        "wires": 28,
+        "wire_bits": 178,
+        "cells": 22
+      },
+      "simulation_log": "/private/tmp/meridian_local_linux_smoke_20261229122600/chipyard_tb_run.log"
+    },
+    {
+      "project": "BlackParrot CCE ALU slice",
+      "rtl_lint": "PASS",
+      "rtl_simulation": "NOT_RUN_NO_TB",
+      "yosys": "PASS",
+      "yosys_stat": {
+        "top": "blackparrot_cce_alu_slice",
+        "wires": 28,
+        "wire_bits": 129,
+        "cells": 23
+      }
+    },
+    {
+      "project": "OpenTitan prim_count slice",
+      "rtl_lint": "PASS",
+      "rtl_simulation": "FAIL",
+      "simulation_failure": "set operation observed cnt_o=255, expected 5",
+      "yosys": "PASS",
+      "yosys_stat": {
+        "top": "$paramod$1a70182cc045db3bebc70c0f1138ec47b85520d9\\prim_flop",
+        "wires": 4,
+        "wire_bits": 18,
+        "cells": 1
+      },
+      "simulation_log": "/private/tmp/meridian_local_linux_smoke_20261229122600/opentitan_tb_run.log"
+    }
+  ],
+  "backend": {
+    "gate": "NOT_RUN",
+    "sta": "NOT_RUN",
+    "pandr": "NOT_RUN",
+    "ppa": "NOT_RUN",
+    "reason": "This host has Yosys/Verilator only. OpenROAD/KLayout are absent and Docker daemon is unavailable. UTM guest-agent is not responding and SSH still needs recovery."
+  },
+  "provenance": {
+    "raw_logs_dir": "/private/tmp/meridian_local_linux_smoke_20261229122600"
+  }
+}
