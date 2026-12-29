@@ -9,10 +9,11 @@
     "toolchain": {
       "python": "3.11.18 (uv-managed)",
       "fusesoc": "2.4.5",
-      "verilator": "5.020 2024-01-01 rev (Debian 5.020-1)",
+      "verilator": "5.048 2026-04-26 rev v5.048 (built from source on smu)",
       "yosys": "0.33 (git sha1 2584903a060)",
       "iverilog": "12.0",
-      "z3": "4.8.12"
+      "z3": "4.8.12",
+      "verilator_initial_probe": "5.020 2024-01-01 rev (Debian 5.020-1)"
     }
   },
   "status_taxonomy": {
@@ -35,9 +36,9 @@
     },
     {
       "path": "hw/tool_requirements.py",
-      "action": "isolated compatibility patch for this run only",
-      "change": "verilator minimum 5.048 -> 5.020",
-      "reason": "Ubuntu host has Verilator 5.020 and no root privileges"
+      "action": "initial compatibility probe only, then restored for final 5.048 run",
+      "change": "temporary 5.048 -> 5.020 probe, restored to 5.048 before final evidence",
+      "reason": "The final run used a locally built Verilator 5.048 and the original OpenTitan requirement"
     }
   ],
   "runs": [
@@ -72,6 +73,28 @@
       "result": "blocked",
       "exit_code": 1,
       "details": "Yosys 0.33 parsed the generated RTL until prim_cipher_pkg.sv:23, then rejected an upstream SystemVerilog package construct. No area or gate count is reported."
+    },
+    {
+      "name": "fusesoc_alert_handler_lint_verilator_5048",
+      "command": "uv run fusesoc --cores-root hw run --mapping=lowrisc:prim_generic:all:0.1 --target=lint --tool=verilator --build-root=/home/zhangrui/meridian_linux_runs/opentitan/build-alert-lint-5048 --setup --build lowrisc:earlgrey_ip:alert_handler:0.1",
+      "result": "tool_check_passed_then_warning_fatal",
+      "exit_code": 1,
+      "details": "OpenTitan pre-build accepted the locally built Verilator 5.048 against its original minimum. FuseSoC setup completed and generated the lint project. The default lint target treats two upstream width warnings as fatal."
+    },
+    {
+      "name": "fusesoc_alert_handler_lint_verilator_5048_wnofatal",
+      "command": "make lint-only VERILATOR_OPTIONS=\"-DDISABLE_PRIM_CDC_RAND_DELAY -Wall -Wno-fatal\"",
+      "result": "passed_with_warnings",
+      "exit_code": 0,
+      "details": "Real Verilator 5.048 lint completed in 3.952 s wall time, elaborating 215 modules and generating the lint report. The two warnings are WIDTHEXPAND and WIDTHTRUNC."
+    },
+    {
+      "name": "alert_handler_reset_smoke_verilator_5048",
+      "command": "g++ smoke_tb.cpp verilated.o verilated_threads.o Valert_handler__ALL.a -pthread -latomic -o alert_handler_smoke && ./alert_handler_smoke",
+      "result": "passed",
+      "exit_code": 0,
+      "observed": "alert_handler_reset_smoke intr=0000 esc_tx=85",
+      "details": "The same reset smoke test linked and ran against the Verilator 5.048 generated model."
     }
   ],
   "dvsim": {
@@ -80,6 +103,7 @@
   },
   "physical_ppa_claim": false,
   "notes": [
+    "The final FuseSoC and smoke run used locally built Verilator 5.048, satisfying the original OpenTitan tool requirement.",
     "No timing, placement, routing, area, power or PPA win is claimed.",
     "The two copied prim_asap7 lint files and the tool requirement edit are isolated-run repairs and are not upstream OpenTitan changes.",
     "Remote logs are retained under /home/zhangrui/meridian_linux_runs/opentitan/*.log."
