@@ -50,7 +50,19 @@
       "reset_port": "reset",
       "rtl_adapter_status": "rtl_valid",
       "physical_status": "blocked_at_yosys_json_header",
-      "blocker": "Generated Atomics.sv contains a packed-array OP_CAST initialization that the selected Yosys parser rejects"
+      "blocker": "Generated Atomics.sv contains a packed-array OP_CAST initialization that the selected Yosys parser rejects",
+      "physical_slice": {
+        "evidence": "experiments/joint_search/discovery/evidence/chipyard_smallboom_alu_slice_openlane.json",
+        "status": "completed_relaxed_slice_setup_failed",
+        "scope": "Chipyard-derived SmallBoom ALU WIDTH=8 slice, not the full top",
+        "common_floorplan_core_util_percent": 40,
+        "common_placement_target_density": 0.55,
+        "successful_retry_floorplan_core_util_percent": 20,
+        "successful_retry_placement_target_density": 0.35,
+        "common_floorplan_blocker": "Detailed routing stopped with 1,404 violations under the common 40 percent/0.55 floorplan",
+        "timing_contract_pass": false,
+        "ppa_win": false
+      }
     },
     {
       "name": "BlackParrot e_bp_multicore_2_cfg",
