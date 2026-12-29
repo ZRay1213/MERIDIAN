@@ -80,10 +80,64 @@
   },
   "linux_boot": {
     "attempted": true,
-    "command": "make linux.riscv OPENSBI_NCPUS=2 MEM_SIZE=64 BR2_PRIMARY_SITE=https://sources.buildroot.net",
-    "status": "in_progress_at_evidence_cut",
-    "details": "bp-linux and its Buildroot/OpenSBI submodules were fetched. Buildroot host tools and the external RISC-V Linux toolchain were being built. A first attempt stopped on missing unzip, which was installed by extracting the Ubuntu package without root. A later source download was redirected to an unreachable Savannah mirror and was resumed using sources.buildroot.net. Linux image and Linux boot simulation are not claimed until the build and target interface complete.",
-    "log": "/home/zhangrui/meridian_linux_runs/blackparrot/blackparrot_linux_build3.log"
+    "status": "boot_unfinished",
+    "boot_pass": false,
+    "image_built": true,
+    "image_build": {
+      "command": "make linux.riscv OPENSBI_NCPUS=2 MEM_SIZE=64 BR2_PRIMARY_SITE=https://sources.buildroot.net PLATFORM_RISCV_ISA=rv64imafdc_zicsr_zifencei PLATFORM_RISCV_ABI=lp64d",
+      "exit_code": 0,
+      "wall_seconds": 3.51,
+      "peak_rss_kb": 32768,
+      "artifact": "/home/zhangrui/meridian_linux_runs/blackparrot/black-parrot-sim/black-parrot-sdk/linux/linux-2.riscv",
+      "artifact_bytes": 451288,
+      "artifact_sha256": "90fd6c9e8f12747043f08f62dedc1798eda13cccf87172aa7c536648d4a13b4c",
+      "buildroot_vmlinux_bytes": 21771984,
+      "buildroot_vmlinux_sha256": "4503bfd9d25bf9e0c66ad01a243ca64c0a5b0a8468d86f1b0e5d2ba17a64c5f5",
+      "details": "The first complete Buildroot/kernel pass took 3:38.85 and produced vmlinux, but the initial strip step needed the extracted binutils runtime library path. After setting LD_LIBRARY_PATH, OpenSBI payload assembly completed with the BlackParrot fork platform.",
+      "initial_build_log": "/home/zhangrui/meridian_linux_runs/blackparrot/blackparrot_linux_build3.log",
+      "final_payload_log": "/home/zhangrui/meridian_linux_runs/blackparrot/blackparrot_linux_build9_clean.log"
+    },
+    "opensbi_route": {
+      "upstream_submodule": "riscv-software-src/opensbi@7830e987856eb1319c82664702892b6d50a93e7a",
+      "upstream_result": "blocked",
+      "upstream_blocker": "bp-linux Makefile requests PLATFORM=generic/blackparrot, but that directory is absent from the upstream OpenSBI submodule",
+      "isolated_workaround": "black-parrot/opensbi branch multicore, platform/blackparrot, plus an isolated Makefile path change to PLATFORM=blackparrot",
+      "workaround_result": "fw_payload.elf generated",
+      "payload": "/home/zhangrui/meridian_linux_runs/blackparrot/black-parrot-sim/black-parrot-sdk/linux/work/opensbi/platform/blackparrot/firmware/fw_payload.elf",
+      "payload_sha256": "85d29dfe9cdaaae9fd27469ebd4b25578cd2edab6eb875ca85654330bea7267d"
+    },
+    "simulation_attempts": [
+      {
+        "name": "linux_2core_tethered",
+        "command": "timeout 240s make -C bp_top/verilator CFG=e_bp_multicore_2_cfg SUITE=linux PROG=linux-2 MAX_CYCLE_P=2000000 MAX_INSTR_P=1000000 sim.verilator",
+        "process_exit_code": 0,
+        "make_semantic_pass": false,
+        "wall_seconds": 47.48,
+        "peak_rss_kb": 116736,
+        "observed_failure": "[BSG-FAIL]: Core 1 stalled for 100000 cycles",
+        "log": "/home/zhangrui/meridian_linux_runs/blackparrot/blackparrot_linux_sim.log",
+        "log_sha256": "650cbcb5dce735255f131e9bdbe3fc697ca617b268732226bd711f8bfb0ab3c0"
+      },
+      {
+        "name": "linux_1core_tethered_control",
+        "command": "timeout 240s make -C bp_top/verilator CFG=e_bp_multicore_1_cfg SUITE=linux PROG=linux-1 MAX_CYCLE_P=3000000 MAX_INSTR_P=2000000 sim.verilator",
+        "process_exit_code": 0,
+        "make_semantic_pass": false,
+        "wall_seconds": 73.73,
+        "peak_rss_kb": 112640,
+        "observed_markers": [
+          "OpenSBI v0.7",
+          "Platform Name: BlackParrot",
+          "Platform HART Count: 2",
+          "Test payload running"
+        ],
+        "observed_failure": "[BSG-FAIL]: Core 00000000 stalled for 100000 cycles",
+        "log": "/home/zhangrui/meridian_linux_runs/blackparrot/blackparrot_linux_sim_1core.log",
+        "log_sha256": "13f30a7cc9190c54e9be73cc4201cd5e019ee8e2e10d1cc3be75a22921810553"
+      }
+    ],
+    "details": "A real Linux payload was built and loaded into the tethered Verilator testbench. OpenSBI firmware entry was observed in the one-core control run, but Linux userspace and a boot completion marker were not reached. The two-core run stalled on core 1 before a successful Linux boot.",
+    "log": "/home/zhangrui/meridian_linux_runs/blackparrot/blackparrot_linux_build9_clean.log"
   },
   "status_taxonomy": {
     "raw_valid": "not applicable to upstream BlackParrot RTL",
