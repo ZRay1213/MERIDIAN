@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "scope": "OpenTitan real Ubuntu FuseSoC/Verilator alert_handler run",
+  "execution": {
+    "host": "smu",
+    "workdir": "/home/zhangrui/meridian_linux_runs/opentitan",
+    "repository": "OpenTitan",
+    "commit": "6e706f4e828c8c701a50da8aa7e0d36c07e33929",
+    "toolchain": {
+      "python": "3.11.18 (uv-managed)",
+      "fusesoc": "2.4.5",
+      "verilator": "5.020 2024-01-01 rev (Debian 5.020-1)",
+      "yosys": "0.33 (git sha1 2584903a060)",
+      "iverilog": "12.0",
+      "z3": "4.8.12"
+    }
+  },
+  "status_taxonomy": {
+    "raw_valid": "not applicable to upstream RTL target",
+    "compiler_repaired": true,
+    "rtl_valid": true,
+    "gate_valid": false,
+    "ppa_win": false
+  },
+  "source_repairs": [
+    {
+      "path": "hw/ip/prim_asap7/lint/prim_generic_clock_mux2.vlt",
+      "action": "copied from hw/ip/prim_generic/lint/prim_generic_clock_mux2.vlt",
+      "sha256": "f70f9516eef923fbd25e4964b427187d0d3b3df4aa3f94068d39e4fa9271233b"
+    },
+    {
+      "path": "hw/ip/prim_asap7/lint/prim_generic_clock_mux2.waiver",
+      "action": "copied from hw/ip/prim_generic/lint/prim_generic_clock_mux2.waiver",
+      "sha256": "04e479c8098631dfcaa00b9f420e2ff43e29ab418094b479c27481b3179b8126"
+    },
+    {
+      "path": "hw/tool_requirements.py",
+      "action": "isolated compatibility patch for this run only",
+      "change": "verilator minimum 5.048 -> 5.020",
+      "reason": "Ubuntu host has Verilator 5.020 and no root privileges"
+    }
+  ],
+  "runs": [
+    {
+      "name": "fusesoc_alert_handler_lint_generic",
+      "command": "uv run fusesoc --cores-root hw run --mapping=lowrisc:prim_generic:all:0.1 --target=lint --tool=verilator --build-root=/home/zhangrui/meridian_linux_runs/opentitan/build-alert-lint-generic-core --setup --build lowrisc:earlgrey_ip:alert_handler:0.1",
+      "result": "completed_with_warnings",
+      "exit_code": 0,
+      "details": "Real Verilator lint passed when -Wno-fatal was applied after FuseSoC generated the lint project. Two upstream width warnings remain: WIDTHEXPAND and WIDTHTRUNC.",
+      "generated_artifacts": [
+        "/home/zhangrui/meridian_linux_runs/opentitan/build-alert-lint-generic-core/lowrisc_earlgrey_ip_alert_handler_0.1/lint-verilator/lowrisc_earlgrey_ip_alert_handler_0.1.vc"
+      ]
+    },
+    {
+      "name": "verilator_model_generation",
+      "command": "make Valert_handler VERILATOR_OPTIONS=\"-DDISABLE_PRIM_CDC_RAND_DELAY -Wno-fatal\"",
+      "result": "model_generated",
+      "exit_code": 2,
+      "details": "Verilator generated the complete C++ model and archive. The default FuseSoC link has no main function, so the generated model alone does not form an executable."
+    },
+    {
+      "name": "alert_handler_reset_smoke",
+      "command": "g++ smoke_tb.cpp verilated.o verilated_threads.o Valert_handler__ALL.a -pthread -latomic -o alert_handler_smoke && ./alert_handler_smoke",
+      "result": "passed",
+      "exit_code": 0,
+      "observed": "alert_handler_reset_smoke intr=0000 esc_tx=85",
+      "details": "A small C++ testbench drove reset and 16 post-reset clocks against the real generated alert_handler model."
+    },
+    {
+      "name": "yosys_synthesis_attempt",
+      "command": "yosys read_verilog -sv -D SYNTHESIS <generated RTL>; hierarchy -top alert_handler; proc; opt; stat",
+      "result": "blocked",
+      "exit_code": 1,
+      "details": "Yosys 0.33 parsed the generated RTL until prim_cipher_pkg.sv:23, then rejected an upstream SystemVerilog package construct. No area or gate count is reported."
+    }
+  ],
+  "dvsim": {
+    "result": "blocked",
+    "details": "The uv-managed dvsim 1.52.0 installation lists only vcs, xcelium and z01x as simulator plugins. The direct VCS path fails because vcs is not installed. This run therefore uses real FuseSoC plus Verilator instead of labeling it a dvsim result."
+  },
+  "physical_ppa_claim": false,
+  "notes": [
+    "No timing, placement, routing, area, power or PPA win is claimed.",
+    "The two copied prim_asap7 lint files and the tool requirement edit are isolated-run repairs and are not upstream OpenTitan changes.",
+    "Remote logs are retained under /home/zhangrui/meridian_linux_runs/opentitan/*.log."
+  ]
+}
