@@ -35,3 +35,15 @@ def test_blackparrot_linux_boot_status_is_explicitly_unfinished():
     )
     assert blackparrot["measured"]["linux_image_built"] is True
     assert blackparrot["measured"]["linux_boot_pass"] is False
+
+
+def test_chipyard_full_verilator_link_is_recorded_as_passed():
+    chipyard = next(
+        project
+        for project in json.loads(EVIDENCE.read_text())["projects"]
+        if project["name"].startswith("Chipyard")
+    )
+    build = chipyard["measured"]["full_simulator_build"]
+    assert build["status"] == "passed"
+    assert build["binary_bytes"] > 10_000_000
+    assert len(build["binary_sha256"]) == 64

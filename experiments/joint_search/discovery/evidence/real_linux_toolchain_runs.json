@@ -70,11 +70,21 @@
           "generated_files": 120,
           "artifact": "/home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.SmallBoomV3Config/meridian_model/VTestDriver.h",
           "log": "/home/zhangrui/meridian_linux_runs/chipyard/logs/smallboom_v3_verilator_cc.log"
+        },
+        "full_simulator_build": {
+          "status": "passed",
+          "command": "make -C sims/verilator CONFIG=SmallBoomV3Config VERILATOR_THREADS=2",
+          "wall_seconds": 144.26,
+          "peak_rss_kb": 875960,
+          "binary": "/home/zhangrui/meridian_linux_runs/chipyard/chipyard/sims/verilator/simulator-chipyard.harness-SmallBoomV3Config",
+          "binary_bytes": 13597208,
+          "binary_sha256": "1fa144674d4e70f7fa1129004e59319a72c64875682bb71c7a4ea75df17bcc7c",
+          "log": "/home/zhangrui/meridian_linux_runs/chipyard/logs/smallboom_v3_make7_riscv.log"
         }
       },
       "blockers": [
-        "Full simulator link was not completed because the Chipyard RISCV prefix and libriscv/libfesvr were unavailable",
-        "The first full make also required initializing the DRAMSim2 submodule, which was completed for the lint/model runs"
+        "No Linux boot workload was run for this SmallBoom configuration",
+        "No technology-library synthesis, STA or physical PPA flow was available"
       ]
     },
     {
@@ -108,7 +118,7 @@
   "comparison": {
     "real_rtl_execution": {
       "opentitan": "lint_and_reset_smoke_pass",
-      "chipyard": "chisel_generation_verilator_lint_and_model_pass",
+      "chipyard": "chisel_generation_verilator_lint_model_and_full_simulator_build_pass",
       "blackparrot": "2core_verilator_build_and_tethered_smoke_pass; linux_payload_built; boot_unfinished"
     },
     "gate_count": null,
