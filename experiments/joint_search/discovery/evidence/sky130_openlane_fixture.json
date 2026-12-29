@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "scope": "Real Sky130 OpenLane calibration slice for MERIDIAN backend constraints",
+  "project_scope": {
+    "is_top_level_project": false,
+    "design_name": "meridian_core",
+    "rtl": "single registered 8-bit multiply/add kernel used to calibrate the shared backend contract",
+    "meaning": "This is a physical-flow calibration slice. It does not represent the full OpenTitan, Chipyard or BlackParrot top level."
+  },
+  "environment": {
+    "host": "smu",
+    "os": "Ubuntu 24.04.5 LTS",
+    "docker_image": "efabless/openlane:latest",
+    "openlane": "1.1.1",
+    "yosys": "0.38",
+    "openroad": "OpenROAD b16bda7e82721d10566ff7e2b68f1ff0be9f9e38",
+    "opensta": "2.5.0",
+    "pdk": "sky130A",
+    "open_pdks_version": "bdc9412b3e468c102d01b7cf6337be06ec6e9c9a",
+    "standard_cell_library": "sky130_fd_sc_hd"
+  },
+  "constraints": {
+    "clock_period_ns": 2.0,
+    "input_delay_ns": 0.2,
+    "output_delay_ns": 1.8,
+    "sdc": "experiments/joint_search/evidence/openlane_fixture_sdc/constraints.sdc",
+    "source": "same backend contract used for the MERIDIAN calibration run"
+  },
+  "command": "docker run --rm --user 1008:1008 -e PDK_ROOT=/root/.volare -e PDK=sky130A -e STD_CELL_LIBRARY=sky130_fd_sc_hd -v /home/zhangrui/.volare:/root/.volare:ro -v /home/zhangrui/meridian_linux_runs/openlane_docker:/work efabless/openlane:latest bash -lc '/root/.nix-profile/bin/flow.tcl -design /work/designs/meridian_core -tag meridian_core_real_sdc'",
+  "run": {
+    "status": "flow_completed_with_setup_violations",
+    "wall_seconds": 46.37,
+    "run_directory": "/home/zhangrui/meridian_linux_runs/openlane_docker/designs/meridian_core/runs/meridian_core_real_sdc",
+    "gds_bytes": 1762378,
+    "def_bytes": 487762,
+    "spef_bytes": 393231,
+    "gds_sha256": "203ecf989f1e4c9aa37da2033cbe6f541fa44263d6d85c6d4d8fb67faa288f26",
+    "def_sha256": "5dac409bed567291ffc76ef392ddb8dfea6310d9f4581255901ab5e02b4c1e02",
+    "spef_sha256": "cf5bcca2733b5b56f2391a915b4ae28f032ab29b756d724e2cedf56b9f18d5d7"
+  },
+  "physical_results": {
+    "gate_valid": true,
+    "timing_valid": true,
+    "ppa_valid": true,
+    "physical_ppa_claim": true,
+    "synthesis_cell_count": 432,
+    "total_cells_including_physical": 10697,
+    "die_area_mm2": 0.0144169065,
+    "core_area_um2": 10697.76,
+    "final_util_percent": 37.7076,
+    "wire_length": 8814,
+    "vias": 3132,
+    "routing_violations": 0,
+    "klayout_drc_violations": 0,
+    "magic_drc_violations": 0,
+    "antenna_violations": 0,
+    "lvs_total_errors": -1,
+    "sta": {
+      "wns_ns": -2.07,
+      "tns_ns": -19.08,
+      "critical_path_ns": 2.39,
+      "suggested_clock_period_ns": 7.26,
+      "suggested_clock_frequency_mhz": 137.7410468319559,
+      "setup_pass": false,
+      "hold_pass": true,
+      "signoff_corners": ["min", "max", "nom"]
+    },
+    "power_uW": {
+      "typical_internal": 0.00168,
+      "typical_switching": 0.0011,
+      "typical_leakage": 2.95e-09,
+      "slow_internal": 0.00136,
+      "slow_switching": 0.000862,
+      "slow_leakage": 2.51e-06,
+      "fast_internal": 0.0019,
+      "fast_switching": 0.00131,
+      "fast_leakage": 4.61e-09
+    }
+  },
+  "status_taxonomy": {
+    "raw_valid": true,
+    "compiler_repaired": false,
+    "rtl_valid": true,
+    "gate_valid": true,
+    "ppa_win": false
+  },
+  "notes": [
+    "This is the first complete real synthesis, STA, placement, routing, GDS and signoff run attached to MERIDIAN.",
+    "The 2 ns clock contract is intentionally violated by this unoptimized calibration kernel. The result is useful as a real feedback signal for the optimization loop.",
+    "The zero DRC and zero routing-violation values come from the OpenLane reports. LVS is not claimed because RUN_LVS was disabled for this calibration run.",
+    "Full top-level OpenTitan, Chipyard and BlackParrot physical runs remain separate integration tasks. Their current RTL/toolchain blockers are recorded in real_linux_toolchain_runs.json."
+  ]
+}

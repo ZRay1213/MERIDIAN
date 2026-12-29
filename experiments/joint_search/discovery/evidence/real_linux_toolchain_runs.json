@@ -155,5 +155,31 @@
     "power": null,
     "ppa_winner": null,
     "reason": "No common technology library, synthesis-to-gates flow, placement/routing database, or STA signoff was available on the Ubuntu host. Verilator wall time and RSS are recorded as backend execution metrics and are not physical PPA."
+  },
+  "physical_calibration": {
+    "evidence": "experiments/joint_search/discovery/evidence/sky130_openlane_fixture.json",
+    "status": "completed_on_sky130A",
+    "scope": "small registered MERIDIAN multiply/add calibration kernel, not a full project top level",
+    "gate_valid": true,
+    "timing_valid": true,
+    "ppa_valid": true,
+    "physical_ppa_claim": true,
+    "clock_period_ns": 2.0,
+    "input_delay_ns": 0.2,
+    "output_delay_ns": 1.8,
+    "synthesis_cell_count": 432,
+    "die_area_mm2": 0.0144169065,
+    "wns_ns": -2.07,
+    "tns_ns": -19.08,
+    "critical_path_ns": 2.39,
+    "typical_power_uW": {
+      "internal": 0.00168,
+      "switching": 0.0011,
+      "leakage": 2.95e-09
+    },
+    "routing_violations": 0,
+    "drc_violations": 0,
+    "ppa_win": false,
+    "note": "The backend is physically real and produces GDS, STA and power reports. The timing budget is missed, so this is a feedback point rather than a winning candidate."
   }
 }
