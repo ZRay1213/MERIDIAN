@@ -10,12 +10,12 @@ module chipyard_smallboom_alu_slice (
   input  wire        reset,
   input  wire        valid,
   input  wire [3:0]  op,
-  input  wire [63:0] a,
-  input  wire [63:0] b,
+  input  wire [7:0]  a,
+  input  wire [7:0]  b,
   output reg         result_valid,
-  output reg  [63:0] result
+  output reg  [7:0] result
 );
-  reg [63:0] next_result;
+  reg [7:0] next_result;
 
   always @(*) begin
     case (op)
@@ -24,7 +24,7 @@ module chipyard_smallboom_alu_slice (
       4'd2: next_result = a & b;
       4'd3: next_result = a | b;
       4'd4: next_result = a ^ b;
-      4'd5: next_result = ($signed(a) < $signed(b)) ? 64'd1 : 64'd0;
+      4'd5: next_result = ($signed(a) < $signed(b)) ? 8'd1 : 64'd0;
       4'd6: next_result = a << b[5:0];
       4'd7: next_result = a >> b[5:0];
       4'd8: next_result = $signed(a) >>> b[5:0];
