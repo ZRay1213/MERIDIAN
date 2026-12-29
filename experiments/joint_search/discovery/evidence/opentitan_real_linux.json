@@ -103,6 +103,13 @@
         "rss_mb": 12,
         "measurement": "remote process RSS observed during smoke run"
       }
+    },
+    {
+      "name": "yosys_synthesis_filtered_attempt",
+      "command": "yosys read_verilog -sv -D SYNTHESIS <generated RTL excluding unused cipher files>; hierarchy -top alert_handler; proc; opt; stat",
+      "result": "blocked",
+      "exit_code": 1,
+      "details": "After excluding unused cipher sources, Yosys reached prim_pad_wrapper_pkg.sv:47 and rejected a user-defined SystemVerilog type. The OpenTitan RTL was therefore not converted into a trustworthy gate/area report."
     }
   ],
   "dvsim": {
