@@ -1,0 +1,278 @@
+
+===========================================================================
+report_checks -path_delay min (Hold)
+============================================================================
+======================= Typical Corner ===================================
+
+Startpoint: alu_op_i[1] (input port clocked by clk)
+Endpoint: res_o[5] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.20    0.20 ^ input external delay
+     9    0.02    0.00    0.00    0.20 ^ alu_op_i[1] (in)
+                                         alu_op_i[1] (net)
+                  0.00    0.00    0.20 ^ _255_/A (sky130_fd_sc_hd__or2_2)
+     3    0.01    0.09    0.12    0.32 ^ _255_/X (sky130_fd_sc_hd__or2_2)
+                                         _184_ (net)
+                  0.09    0.00    0.32 ^ _349_/A1 (sky130_fd_sc_hd__o21ai_4)
+     1    0.00    0.02    0.05    0.38 v _349_/Y (sky130_fd_sc_hd__o21ai_4)
+                                         res_o[5] (net)
+                  0.02    0.00    0.38 v res_o[5] (out)
+                                  0.38   data arrival time
+
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.00    0.00   clock reconvergence pessimism
+                         -1.80   -1.80   output external delay
+                                 -1.80   data required time
+-----------------------------------------------------------------------------
+                                 -1.80   data required time
+                                 -0.38   data arrival time
+-----------------------------------------------------------------------------
+                                  2.18   slack (MET)
+
+
+Startpoint: alu_op_i[1] (input port clocked by clk)
+Endpoint: res_o[2] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.20    0.20 ^ input external delay
+     9    0.02    0.00    0.00    0.20 ^ alu_op_i[1] (in)
+                                         alu_op_i[1] (net)
+                  0.00    0.00    0.20 ^ _222_/A (sky130_fd_sc_hd__nor2_2)
+     5    0.01    0.04    0.04    0.24 v _222_/Y (sky130_fd_sc_hd__nor2_2)
+                                         _152_ (net)
+                  0.04    0.00    0.24 v _293_/A1 (sky130_fd_sc_hd__a31o_2)
+     1    0.00    0.02    0.18    0.41 v _293_/X (sky130_fd_sc_hd__a31o_2)
+                                         res_o[2] (net)
+                  0.02    0.00    0.41 v res_o[2] (out)
+                                  0.41   data arrival time
+
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.00    0.00   clock reconvergence pessimism
+                         -1.80   -1.80   output external delay
+                                 -1.80   data required time
+-----------------------------------------------------------------------------
+                                 -1.80   data required time
+                                 -0.41   data arrival time
+-----------------------------------------------------------------------------
+                                  2.21   slack (MET)
+
+
+Startpoint: alu_op_i[1] (input port clocked by clk)
+Endpoint: res_o[4] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.20    0.20 ^ input external delay
+     9    0.02    0.00    0.00    0.20 ^ alu_op_i[1] (in)
+                                         alu_op_i[1] (net)
+                  0.00    0.00    0.20 ^ _222_/A (sky130_fd_sc_hd__nor2_2)
+     5    0.01    0.04    0.04    0.24 v _222_/Y (sky130_fd_sc_hd__nor2_2)
+                                         _152_ (net)
+                  0.04    0.00    0.24 v _332_/A1 (sky130_fd_sc_hd__a31o_2)
+     1    0.00    0.02    0.18    0.41 v _332_/X (sky130_fd_sc_hd__a31o_2)
+                                         res_o[4] (net)
+                  0.02    0.00    0.41 v res_o[4] (out)
+                                  0.41   data arrival time
+
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.00    0.00   clock reconvergence pessimism
+                         -1.80   -1.80   output external delay
+                                 -1.80   data required time
+-----------------------------------------------------------------------------
+                                 -1.80   data required time
+                                 -0.41   data arrival time
+-----------------------------------------------------------------------------
+                                  2.21   slack (MET)
+
+
+Startpoint: alu_op_i[1] (input port clocked by clk)
+Endpoint: res_o[6] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.20    0.20 ^ input external delay
+     9    0.02    0.00    0.00    0.20 ^ alu_op_i[1] (in)
+                                         alu_op_i[1] (net)
+                  0.00    0.00    0.20 ^ _222_/A (sky130_fd_sc_hd__nor2_2)
+     5    0.01    0.04    0.04    0.24 v _222_/Y (sky130_fd_sc_hd__nor2_2)
+                                         _152_ (net)
+                  0.04    0.00    0.24 v _367_/A1 (sky130_fd_sc_hd__a31o_2)
+     1    0.00    0.02    0.18    0.41 v _367_/X (sky130_fd_sc_hd__a31o_2)
+                                         res_o[6] (net)
+                  0.02    0.00    0.41 v res_o[6] (out)
+                                  0.41   data arrival time
+
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.00    0.00   clock reconvergence pessimism
+                         -1.80   -1.80   output external delay
+                                 -1.80   data required time
+-----------------------------------------------------------------------------
+                                 -1.80   data required time
+                                 -0.41   data arrival time
+-----------------------------------------------------------------------------
+                                  2.21   slack (MET)
+
+
+Startpoint: opd_a_i[0] (input port clocked by clk)
+Endpoint: res_o[0] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.20    0.20 ^ input external delay
+     8    0.03    0.00    0.00    0.20 ^ opd_a_i[0] (in)
+                                         opd_a_i[0] (net)
+                  0.00    0.00    0.20 ^ _195_/A1 (sky130_fd_sc_hd__a221o_2)
+     1    0.00    0.04    0.13    0.33 ^ _195_/X (sky130_fd_sc_hd__a221o_2)
+                                         _125_ (net)
+                  0.04    0.00    0.33 ^ _247_/A1 (sky130_fd_sc_hd__a21bo_4)
+     1    0.00    0.02    0.09    0.42 ^ _247_/X (sky130_fd_sc_hd__a21bo_4)
+                                         res_o[0] (net)
+                  0.02    0.00    0.42 ^ res_o[0] (out)
+                                  0.42   data arrival time
+
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.00    0.00   clock reconvergence pessimism
+                         -1.80   -1.80   output external delay
+                                 -1.80   data required time
+-----------------------------------------------------------------------------
+                                 -1.80   data required time
+                                 -0.42   data arrival time
+-----------------------------------------------------------------------------
+                                  2.22   slack (MET)
+
+
+Startpoint: alu_op_i[1] (input port clocked by clk)
+Endpoint: res_o[7] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.20    0.20 ^ input external delay
+     9    0.02    0.00    0.00    0.20 ^ alu_op_i[1] (in)
+                                         alu_op_i[1] (net)
+                  0.00    0.00    0.20 ^ _222_/A (sky130_fd_sc_hd__nor2_2)
+     5    0.01    0.04    0.04    0.24 v _222_/Y (sky130_fd_sc_hd__nor2_2)
+                                         _152_ (net)
+                  0.04    0.00    0.24 v _379_/A1 (sky130_fd_sc_hd__a31o_4)
+     1    0.00    0.03    0.19    0.43 v _379_/X (sky130_fd_sc_hd__a31o_4)
+                                         res_o[7] (net)
+                  0.03    0.00    0.43 v res_o[7] (out)
+                                  0.43   data arrival time
+
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.00    0.00   clock reconvergence pessimism
+                         -1.80   -1.80   output external delay
+                                 -1.80   data required time
+-----------------------------------------------------------------------------
+                                 -1.80   data required time
+                                 -0.43   data arrival time
+-----------------------------------------------------------------------------
+                                  2.23   slack (MET)
+
+
+Startpoint: alu_op_i[1] (input port clocked by clk)
+Endpoint: res_o[3] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.20    0.20 v input external delay
+     9    0.02    0.00    0.00    0.20 v alu_op_i[1] (in)
+                                         alu_op_i[1] (net)
+                  0.00    0.00    0.20 v _203_/A (sky130_fd_sc_hd__nand2_2)
+     3    0.00    0.04    0.04    0.24 ^ _203_/Y (sky130_fd_sc_hd__nand2_2)
+                                         _133_ (net)
+                  0.04    0.00    0.24 ^ _204_/D (sky130_fd_sc_hd__or4_2)
+     7    0.02    0.12    0.16    0.40 ^ _204_/X (sky130_fd_sc_hd__or4_2)
+                                         _134_ (net)
+                  0.12    0.00    0.40 ^ _313_/A1 (sky130_fd_sc_hd__o21ai_2)
+     1    0.00    0.01    0.06    0.46 v _313_/Y (sky130_fd_sc_hd__o21ai_2)
+                                         res_o[3] (net)
+                  0.01    0.00    0.46 v res_o[3] (out)
+                                  0.46   data arrival time
+
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.00    0.00   clock reconvergence pessimism
+                         -1.80   -1.80   output external delay
+                                 -1.80   data required time
+-----------------------------------------------------------------------------
+                                 -1.80   data required time
+                                 -0.46   data arrival time
+-----------------------------------------------------------------------------
+                                  2.26   slack (MET)
+
+
+Startpoint: alu_op_i[1] (input port clocked by clk)
+Endpoint: res_o[1] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.20    0.20 ^ input external delay
+     9    0.02    0.00    0.00    0.20 ^ alu_op_i[1] (in)
+                                         alu_op_i[1] (net)
+                  0.00    0.00    0.20 ^ _255_/A (sky130_fd_sc_hd__or2_2)
+     3    0.01    0.09    0.12    0.32 ^ _255_/X (sky130_fd_sc_hd__or2_2)
+                                         _184_ (net)
+                  0.09    0.00    0.32 ^ _275_/A1 (sky130_fd_sc_hd__o21a_2)
+     1    0.00    0.04    0.14    0.46 ^ _275_/X (sky130_fd_sc_hd__o21a_2)
+                                         _018_ (net)
+                  0.04    0.00    0.46 ^ _276_/B (sky130_fd_sc_hd__nand2_2)
+     1    0.00    0.01    0.03    0.49 v _276_/Y (sky130_fd_sc_hd__nand2_2)
+                                         res_o[1] (net)
+                  0.01    0.00    0.49 v res_o[1] (out)
+                                  0.49   data arrival time
+
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.00    0.00   clock reconvergence pessimism
+                         -1.80   -1.80   output external delay
+                                 -1.80   data required time
+-----------------------------------------------------------------------------
+                                 -1.80   data required time
+                                 -0.49   data arrival time
+-----------------------------------------------------------------------------
+                                  2.29   slack (MET)
+
+
+
+worst slack corner Typical: 2.1754

@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "scope": "Real Sky130 OpenLane physical flow for a BlackParrot-derived CCE ALU slice",
+  "project_scope": {
+    "project": "BlackParrot",
+    "is_top_level_project": false,
+    "design_name": "blackparrot_cce_alu_slice",
+    "source_lineage": "black-parrot/bp_me/src/v/cce/bp_cce_alu.sv",
+    "source_commit": "761eb4c99965dbc8d7d7e09892cc09e026561039",
+    "slice_width": 8,
+    "meaning": "Standalone ALU slice for physical calibration. It is not the complete BlackParrot core or 2-core top level."
+  },
+  "environment": {
+    "host": "smu",
+    "os": "Ubuntu 24.04.5 LTS",
+    "docker_image": "efabless/openlane:latest",
+    "openlane": "1.1.1",
+    "yosys": "0.38",
+    "openroad": "OpenROAD b16bda7e82721d10566ff7e2b68f1ff0be9f9e38",
+    "opensta": "2.5.0",
+    "pdk": "sky130A",
+    "standard_cell_library": "sky130_fd_sc_hd"
+  },
+  "constraints": {
+    "clock_period_ns": 2.0,
+    "input_delay_ns": 0.2,
+    "output_delay_ns": 1.8,
+    "sdc": "experiments/joint_search/evidence/project_slices/blackparrot_cce_alu_slice/constraints.sdc"
+  },
+  "compatibility_repair": {
+    "compiler_repaired": true,
+    "repair": "Removed bp_me_pkg import dependency by making the upstream ALU enum explicit in a standalone wrapper. The ALU operation cases and parameterized datapath are preserved.",
+    "width_reduction": "The first WIDTH=64 attempt reached detailed routing but was terminated with 687 to 1042 routing violations. The recorded complete flow uses WIDTH=8 so the slice can finish routing and signoff."
+  },
+  "run": {
+    "command": "docker run --rm --user 1008:1008 -e PDK_ROOT=/root/.volare -e PDK=sky130A -e STD_CELL_LIBRARY=sky130_fd_sc_hd -v /home/zhangrui/.volare:/root/.volare:ro -v /home/zhangrui/meridian_linux_runs/openlane_docker:/work efabless/openlane:latest bash -lc '/root/.nix-profile/bin/flow.tcl -design /work/designs/blackparrot_cce_alu_slice -tag blackparrot_cce_alu_slice_real8'",
+    "status": "flow_completed_with_setup_violations",
+    "wall_seconds": 40.47,
+    "run_directory": "/home/zhangrui/meridian_linux_runs/openlane_docker/designs/blackparrot_cce_alu_slice/runs/blackparrot_cce_alu_slice_real8",
+    "gds_bytes": 1042758,
+    "def_bytes": 267723,
+    "spef_bytes": 220677,
+    "gds_sha256": "db370bd1023daba0718a75743386c8dc085e743607dcaa5d75177aefc3dda06b",
+    "def_sha256": "2a6f29fcc663fb03de99aab1ed096c7d40a0e1f72b61ef043133441ad850727b",
+    "spef_sha256": "575a45e3ad2bdcf35d8774454381d054d34ca30582178e85082862cfe1042156"
+  },
+  "physical_results": {
+    "gate_valid": true,
+    "timing_valid": true,
+    "timing_contract_pass": false,
+    "ppa_valid": true,
+    "physical_ppa_claim": true,
+    "synthesis_cell_count": 194,
+    "total_cells": 694,
+    "die_area_mm2": 0.00688353,
+    "core_area_um2": 4354.176,
+    "final_util_percent": 38.477,
+    "wire_length": 5207,
+    "vias": 1694,
+    "routing_violations": 0,
+    "klayout_drc_violations": 0,
+    "magic_drc_violations": 0,
+    "antenna_pin_violations": 0,
+    "antenna_net_violations": 0,
+    "lvs_total_errors": -1,
+    "lvs_run": false,
+    "sta": {
+      "wns_ns": -2.24,
+      "tns_ns": -16.91,
+      "critical_path_ns": 1.51,
+      "suggested_clock_period_ns": 6.7,
+      "suggested_clock_frequency_mhz": 149.2537313432836,
+      "setup_pass": false,
+      "hold_pass": true,
+      "signoff_corners": ["min", "max", "nom"]
+    },
+    "power_uW": {
+      "typical_internal": 0.000124,
+      "typical_switching": 0.000163,
+      "typical_leakage": 1.2e-09,
+      "slow_internal": 0.000101,
+      "slow_switching": 0.000127,
+      "slow_leakage": 9.12e-07,
+      "fast_internal": 0.000137,
+      "fast_switching": 0.000193,
+      "fast_leakage": 1.98e-09
+    }
+  },
+  "status_taxonomy": {
+    "raw_valid": true,
+    "compiler_repaired": true,
+    "rtl_valid": true,
+    "gate_valid": true,
+    "ppa_win": false
+  },
+  "artifacts": {
+    "fixture": "experiments/joint_search/evidence/project_slices/blackparrot_cce_alu_slice",
+    "metrics_csv": "experiments/joint_search/evidence/project_slices/blackparrot_cce_alu_slice/artifacts/reports/metrics.csv",
+    "manufacturability_report": "experiments/joint_search/evidence/project_slices/blackparrot_cce_alu_slice/artifacts/reports/manufacturability.rpt",
+    "gds": "experiments/joint_search/evidence/project_slices/blackparrot_cce_alu_slice/artifacts/final/gds/blackparrot_cce_alu_slice.gds",
+    "def": "experiments/joint_search/evidence/project_slices/blackparrot_cce_alu_slice/artifacts/final/def/blackparrot_cce_alu_slice.def",
+    "spef": "experiments/joint_search/evidence/project_slices/blackparrot_cce_alu_slice/artifacts/final/spef/blackparrot_cce_alu_slice.spef",
+    "sta_reports": "experiments/joint_search/evidence/project_slices/blackparrot_cce_alu_slice/artifacts/reports/signoff"
+  },
+  "notes": [
+    "The physical measurements are real OpenLane Sky130 artifacts from synthesis, placement, routing, SPEF extraction, multi-corner STA and DRC.",
+    "The flow produced GDS, DEF and SPEF but returned failure because the 2 ns setup contract was violated. This is recorded as physical feedback, not as a PPA win.",
+    "LVS was disabled in the shared calibration configuration, so lvs_total_errors=-1 is not an LVS pass or failure."
+  ]
+}
