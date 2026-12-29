@@ -198,6 +198,27 @@ def summarize(runs: list[dict[str, Any]]) -> dict[str, Any]:
     return summary
 
 
+def summarize_generations(runs: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    result: dict[str, dict[str, Any]] = {}
+    for mode in ("single-agent", "multi-agent"):
+        for generation in sorted({run["generation"] for run in runs if run["mode"] == mode}):
+            selected = [run for run in runs if run["mode"] == mode and run["generation"] == generation]
+            records = [record for run in selected for record in run["records"]]
+            key = f"{mode}:generation_{generation}"
+            valid = [record for record in records if record["raw_valid"]]
+            result[key] = {
+                "runs": len(selected),
+                "raw_valid": sum(record["raw_valid"] for record in records),
+                "candidates": len(records),
+                "unique_rtl": len({record["rtl_sha256"] for record in valid if record["rtl_sha256"]}),
+                "mean_proxy": round(sum(record["proxy"] for record in valid) / max(1, len(valid)), 6),
+                "wall_seconds": round(sum(run["wall_seconds"] for run in selected), 6),
+                "context_bytes": sum(run["context_bytes"] for run in selected),
+                "known_invalid_audits": sum(run["audit"]["rejects_known_invalid"] for run in selected),
+            }
+    return result
+
+
 def run(root: Path, generations: int = 2) -> dict[str, Any]:
     single_runs: list[dict[str, Any]] = []
     multi_runs: list[dict[str, Any]] = []
@@ -217,6 +238,7 @@ def run(root: Path, generations: int = 2) -> dict[str, Any]:
         "openroad_runs": 0,
         "physical_ppa_claim": False,
         "summary": summarize(runs),
+        "generation_summary": summarize_generations(runs),
         "rsi": {
             "single_policy": "one context, serial proposals, independent critic call",
             "multi_policy": "role-isolated contexts, parallel proposals, independent critic call",
