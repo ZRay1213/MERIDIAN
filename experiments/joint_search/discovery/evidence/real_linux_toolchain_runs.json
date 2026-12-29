@@ -15,7 +15,7 @@
     "same_seed_contract": true,
     "cross_policy_results_visible": false,
     "frozen_backend_configuration": true,
-    "note": "These runs validate fixed upstream adapters and backend execution. They do not claim a live PPA search winner because no common PDK/STA/placement/routing flow was available."
+    "note": "The three project adapters use frozen upstream configurations and the same context-to-constraint contract. The physical Sky130 run is a separately labeled MERIDIAN calibration slice. Project-level gate/STA/PPA fields remain null until each full top-level flow reaches the same signoff stages."
   },
   "projects": [
     {
@@ -154,7 +154,25 @@
     "area": null,
     "power": null,
     "ppa_winner": null,
-    "reason": "No common technology library, synthesis-to-gates flow, placement/routing database, or STA signoff was available on the Ubuntu host. Verilator wall time and RSS are recorded as backend execution metrics and are not physical PPA."
+    "reason": "The shared Sky130/OpenLane contract is now available and has been exercised on the MERIDIAN calibration slice. The three upstream top-level projects have not all reached a common synthesis-to-gates, placement/routing and STA signoff because their recorded RTL/toolchain blockers remain unresolved. Verilator wall time and RSS are backend execution metrics and are not physical PPA.",
+    "unified_contract": {
+      "source": "experiments/joint_search/discovery/context_constraints.py",
+      "pdk": "sky130A",
+      "standard_cell_library": "sky130_fd_sc_hd",
+      "clock_period_ps": 2000,
+      "max_delay_ps": 1800,
+      "physical_flow": {
+        "synthesis": "Yosys",
+        "sta": "OpenSTA/OpenROAD post-route multi-corner STA",
+        "placement_routing": "OpenROAD Classic flow",
+        "floorplan_core_util_percent": 40,
+        "placement_target_density": 0.5,
+        "clock_tree_synthesis": true,
+        "sdc": "experiments/joint_search/evidence/openlane_fixture_sdc/constraints.sdc"
+      },
+      "status": "applied_to_calibration_slice; pending full top-level project runs",
+      "project_manifest": "experiments/joint_search/discovery/evidence/unified_backend_constraints.json"
+    }
   },
   "physical_calibration": {
     "evidence": "experiments/joint_search/discovery/evidence/sky130_openlane_fixture.json",

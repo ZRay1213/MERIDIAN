@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "scope": "One context-to-synthesis/P&R contract for the three real Ubuntu adapters",
+  "contract_source": "experiments/joint_search/discovery/context_constraints.py",
+  "lean_checker": "artifacts/Meridian-Context-Constraints.lean",
+  "common": {
+    "pdk": "sky130A",
+    "standard_cell_library": "sky130_fd_sc_hd",
+    "clock_period_ps": 2000,
+    "max_delay_ps": 1800,
+    "area_budget_um2": 100000,
+    "power_budget_uw": 50000,
+    "floorplan_core_util_percent": 40,
+    "placement_target_density": 0.5,
+    "clock_tree_synthesis": true,
+    "units": {
+      "time": "ps",
+      "area": "um2",
+      "power": "uW"
+    },
+    "sdc_template": "create_clock + input/output delay + reset path policy from context_constraints.py",
+    "physical_flow": ["Yosys", "OpenROAD placement/routing", "OpenSTA post-route multi-corner STA", "Magic/KLayout DRC", "antenna"]
+  },
+  "projects": [
+    {
+      "name": "OpenTitan alert_handler",
+      "task_id": "opentitan_alert_handler",
+      "top": "alert_handler",
+      "clock_port": "clk_i",
+      "reset_port": "rst_ni",
+      "rtl_adapter_status": "rtl_valid",
+      "physical_status": "blocked_before_gate_statistics",
+      "blocker": "Yosys 0.33 rejects upstream SystemVerilog package/type syntax after filtered retry"
+    },
+    {
+      "name": "Chipyard SmallBoomV3Config",
+      "task_id": "chipyard_smallboom_mm16",
+      "top": "ChipTop",
+      "clock_port": "clock_uncore",
+      "reset_port": "reset",
+      "rtl_adapter_status": "rtl_valid",
+      "physical_status": "blocked_at_yosys_json_header",
+      "blocker": "Generated Atomics.sv contains a packed-array OP_CAST initialization that the selected Yosys parser rejects"
+    },
+    {
+      "name": "BlackParrot e_bp_multicore_2_cfg",
+      "task_id": "blackparrot_2core_linux",
+      "top": "bp_top",
+      "clock_port": "clk_i",
+      "reset_port": "reset_i",
+      "rtl_adapter_status": "rtl_valid",
+      "physical_status": "pending_full_top_level_flow",
+      "blocker": "Linux workload stalls on core 1 before boot completion, so the adapter run is not promoted to project-level PPA"
+    }
+  ],
+  "calibration_run": {
+    "evidence": "experiments/joint_search/discovery/evidence/sky130_openlane_fixture.json",
+    "status": "complete_real_gate_sta_pnr_power",
+    "same_common_contract": true,
+    "timing_contract_pass": false,
+    "ppa_win": false
+  }
+}
