@@ -5,8 +5,8 @@ current_design ChipTop
 ###############################################################################
 # Timing Constraints
 ###############################################################################
-create_clock -name clock -period 10.0000 
-create_clock -name vclk_clock -period 10.0000 
+create_clock -name clock -period 10.0000
+create_clock -name vclk_clock -period 10.0000
 set_clock_latency 1.0950 [get_clocks {clock}]
 set_clock_latency 1.0950 [get_clocks {vclk_clock}]
 set_input_delay 2.0000 -clock [get_clocks {vclk_clock}] -add_delay [get_ports {axi4_mem_0_bits_ar_ready}]

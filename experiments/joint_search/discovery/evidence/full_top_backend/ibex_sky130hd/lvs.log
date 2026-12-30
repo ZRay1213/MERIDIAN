@@ -10,7 +10,7 @@ Elapsed time: 4:17.20[h:]min:sec. CPU time: user 338.97 sys 1.95 (132%). Peak me
 # Hacky way of getting DRV count (don't error on no matches)
 grep -c "<value>" reports/sky130hd/ibex/base/6_drc.lyrdb > ./reports/sky130hd/ibex/base/6_drc_count.rpt || [[ $? == 1 ]]
 /usr/bin/python3 /home/vela/OpenROAD-flow-scripts/flow/scripts/run_command.py --log /home/vela/OpenROAD-flow-scripts/flow/logs/sky130hd/ibex/base/6_cdl.log --tee -- /home/vela/OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad -exit -no_init -threads 4  /home/vela/OpenROAD-flow-scripts/flow/scripts/cdl.tcl
-OpenROAD 26Q4-4490-g51b519df38 
+OpenROAD 26Q4-4490-g51b519df38
 Features included (+) or not (-): -GPU -GUI
 This program is licensed under the BSD-3 license. See the LICENSE file for details.
 Components of this program may be licensed under more restrictive licenses which must be honored.
