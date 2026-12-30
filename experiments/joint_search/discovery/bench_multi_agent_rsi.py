@@ -17,8 +17,9 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
 
-from auto_iterate import admit, raw_invalid_spec, random_spec, theory_spec
+from auto_iterate import raw_invalid_spec
 from context_store import ContextStore
+from manager import DesignSpecialist, FormalSpecialist
 from search_policy import SearchScheduler
 
 
@@ -31,6 +32,8 @@ TASKS = (
     "tasks/holdout/c2.json",
 )
 ROLES = ("algorithm", "schedule", "backend")
+DESIGN = DesignSpecialist()
+FORMAL = FormalSpecialist()
 
 
 def load(path: Path) -> dict[str, Any]:
@@ -68,15 +71,15 @@ def candidate_specs(task: dict[str, Any], generation: int, focus: str | None = N
     focus_offset = {"schedule": 11, "backend": 17}.get(focus, 0)
     seeds = (generation * 2 + focus_offset, generation * 2 + 1 + focus_offset)
     return {
-        "algorithm": theory_spec(task),
-        "schedule": random_spec(task, random.Random(seeds[0])),
-        "backend": random_spec(task, random.Random(seeds[1])),
+        "algorithm": DESIGN.proposal(task, "theory", generation),
+        "schedule": DESIGN.proposal(task, "random", seeds[0]),
+        "backend": DESIGN.proposal(task, "random", seeds[1]),
     }
 
 
 def admit_one(task: dict[str, Any], role: str, spec: Any) -> dict[str, Any]:
     started = time.perf_counter()
-    result = admit(task, spec)
+    result = FORMAL.check(task, spec)
     elapsed = time.perf_counter() - started
     rtl = result.get("rtl_text", "")
     return {
@@ -92,7 +95,7 @@ def admit_one(task: dict[str, Any], role: str, spec: Any) -> dict[str, Any]:
 
 def critic(task: dict[str, Any]) -> dict[str, Any]:
     started = time.perf_counter()
-    invalid = admit(task, raw_invalid_spec(task))
+    invalid = FORMAL.check(task, raw_invalid_spec(task))
     return {
         "rejects_known_invalid": not bool(invalid.get("raw-valid")),
         "seconds": round(time.perf_counter() - started, 6),

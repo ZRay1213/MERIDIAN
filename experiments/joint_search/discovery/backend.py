@@ -1,66 +1,354 @@
+"""Staged backend for arithmetic candidates.
+
+``run_one`` keeps the historical call shape while exposing three explicit
+execution modes.  The fast mode stops before EDA, physical mode performs the
+existing synthesis and P&R flow, and signoff mode replays the complete local
+artifact audit.  Stage records are content-addressed and can be resumed.
+"""
+
+from __future__ import annotations
+
 from pathlib import Path
+import shutil
 import sys
-HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(HERE.parent))
+import time
+import traceback
+from typing import Any, Literal
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
 from joint import *
 from fingerprint import fingerprint
-import bilinear,linear
+import bilinear
+import linear
 from typed_ir import TypedIR
 from bitvector import prove_bitvector
-CFG=read(HERE/'protocol.json')
-PDK=Path(os.environ.get('PDK',HERE.parent/'.runtime/platform')).resolve()
-def inputs(stage):return sorted((HERE/'tasks'/stage).glob('*.json'))
-def generate(q,spec):
-    if q['op']=='matmul':
-        if isinstance(spec,str):return matmul.generate(q,spec),dict(template=spec)
-        return bilinear.generate(q,spec)
-    return linear.generate(q,spec)
-def prove_rtl(q,rtl):
-    pr=(bilinear if q['op']=='matmul' else linear).prove(q,rtl)
-    if 'sha256' not in pr:pr['sha256']=pr['rtl_sha256']
+from candidate_manifest import CandidateManifest, file_ref
+from runtime import ResourceScheduler, StageCache, stable_hash
+
+
+CFG = read(HERE / "protocol.json")
+PDK = Path(os.environ.get("PDK", HERE.parent / ".runtime/platform")).resolve()
+RunMode = Literal["fast", "physical", "signoff"]
+
+
+def inputs(stage):
+    return sorted((HERE / "tasks" / stage).glob("*.json"))
+
+
+def generate(q, spec):
+    if q["op"] == "matmul":
+        if isinstance(spec, str):
+            return matmul.generate(q, spec), dict(template=spec)
+        return bilinear.generate(q, spec)
+    return linear.generate(q, spec)
+
+
+def prove_rtl(q, rtl):
+    pr = (bilinear if q["op"] == "matmul" else linear).prove(q, rtl)
+    if "sha256" not in pr:
+        pr["sha256"] = pr["rtl_sha256"]
     return pr
+
+
 def result(d):
-    return read(d/'result.json') if (d/'result.json').exists() else None
-def run_one(base,key,spec):
-    if not __debug__:raise RuntimeError('assertions required')
-    q=read(base/'task.json');d=base/key
-    if result(d):return result(d)
-    d.mkdir(parents=True,exist_ok=True)
-    start=time.monotonic()
-    save(d/'spec.json',spec)
+    return read(d / "result.json") if (d / "result.json").exists() else None
+
+
+def _identity(q: dict[str, Any], spec: Any) -> dict[str, Any]:
+    """Return inputs that must invalidate a candidate's stage cache."""
+    return {
+        "schema": 1,
+        "task": q,
+        "spec": spec,
+        "protocol": CFG,
+        "platform": file_ref(PDK / "cells.lib") if (PDK / "cells.lib").is_file() else {"path": str(PDK)},
+    }
+
+
+def _stage_success(record: dict[str, Any] | None) -> bool:
+    return bool(record and record.get("stage_success"))
+
+
+def _write_manifest(
+    d: Path,
+    q: dict[str, Any],
+    spec: Any,
+    *,
+    mode: RunMode,
+    fast: dict[str, Any],
+    metrics: dict[str, Any] | None = None,
+    layout: dict[str, Any] | None = None,
+    ppa_win: bool | None = None,
+) -> None:
+    """Write the common evidence record without inventing missing gates."""
+    metrics = dict(metrics or {})
+    checks = metrics.get("checks", {}) if isinstance(metrics.get("checks"), dict) else {}
+    status: dict[str, Any] = {
+        "raw_valid": True,
+        "compiler_repaired": False,
+        "typed_ir_valid": (d / "typed_ir.json").is_file(),
+        "bitvector_proof_valid": None,
+        "sequential_equivalence_valid": None,
+        "rtl_valid": bool(fast.get("rtl_valid")),
+        "gate_valid": metrics.get("gate_valid"),
+        "clock_constraint_valid": checks.get("setup_constraints"),
+        "sta_valid": checks.get("sta_complete"),
+        "timing_met": (bool(checks.get("setup")) and bool(checks.get("hold"))) if checks else None,
+        "route_valid": checks.get("drt"),
+        "pnr_valid": (bool(checks.get("drt")) and bool(checks.get("parasitics"))) if checks else None,
+        "drc_valid": None if layout is None else layout.get("drc") == 0,
+        "antenna_valid": checks.get("antenna"),
+        "lvs_valid": None,
+        "psm_valid": None,
+        "ir_em_valid": None,
+        "pvt_sta_valid": None,
+        "workload_valid": None,
+        "dft_valid": None,
+        "package_io_valid": None,
+        "ppa_win": ppa_win,
+    }
+    bitvector = d / "bitvector_proof.json"
+    if bitvector.is_file():
+        try:
+            status["bitvector_proof_valid"] = read(bitvector).get("status") == "proved"
+        except (OSError, ValueError, TypeError):
+            status["bitvector_proof_valid"] = False
+    profile = "research_rtl" if mode == "fast" else "unit_ppa"
+    artifact_names = ("spec.json", "typed_ir.json", "proof.json", "bitvector_proof.json")
+    artifacts = {
+        name: file_ref(d / name, root=d)
+        for name in artifact_names
+        if (d / name).is_file()
+    }
+    for name in ("metrics.json", "validated.json", "signoff.json", "result.json"):
+        if (d / name).is_file():
+            artifacts[name] = file_ref(d / name, root=d)
+    manifest = CandidateManifest(
+        candidate_id=f"{q.get('op', 'task')}-{d.name}",
+        project="MERIDIAN-joint-search",
+        workload={"task_id": d.parent.name, "op": q.get("op"), "shape": q.get("shape")},
+        source={"kind": "staged-backend", "mode": mode},
+        constraints={"protocol": "experiments/joint_search/discovery/protocol.json", "pdk": str(PDK)},
+        status=status,
+        metrics=metrics,
+        artifacts=artifacts,
+        profile=profile,
+        provenance={"stage_cache_key": stable_hash(_identity(q, spec))},
+        notes=["Generated by staged backend.run_one"],
+    )
+    manifest.write(d / "candidate_manifest.json")
+
+
+def _fast(base: Path, key: str, spec: Any, q: dict[str, Any], cache: StageCache) -> dict[str, Any]:
+    cached = cache.load("fast", required=("typed_ir.json", "dut.sv", "proof.json"))
+    if cached is not None:
+        return dict(cached, cache_hit=True)
+    d = base / key
+    d.mkdir(parents=True, exist_ok=True)
+    started = time.monotonic()
+    save(d / "spec.json", spec)
     try:
-        rtl,manifest=generate(q,spec);save(d/'certificate.json',manifest)
-        TypedIR.from_task(q, spec).write(d/'typed_ir.json')
+        rtl, certificate = generate(q, spec)
+        save(d / "certificate.json", certificate)
+        TypedIR.from_task(q, spec).write(d / "typed_ir.json")
         if isinstance(spec, dict):
-            save(d/'bitvector_proof.json', prove_bitvector(q, spec, manifest))
-        (d/'dut.sv').write_text(rtl)
-        pr=prove_rtl(q,rtl);save(d/'proof.json',pr)
-        area=design(q,key,d,PDK,CFG['seed'],rtl)
-        if key=='baseline':save(base/'geometry.json',geometry(area))
-        route(d,PDK,read(base/'geometry.json'))
-        m=measure(q,d,PDK)
-        accept(q,d,PDK,m,pr)
-        rec=dict(name=key,metrics=m,mapped_graph=fingerprint(d/'mapped.v'))
-    except Exception as e:
-        (d/'error.log').write_text(traceback.format_exc())
-        print('ERROR',base.name,key,str(e)[-160:],flush=True)
-        rec=dict(name=key,metrics=dict(feasible=False,checks=dict(execution=False)),error=type(e).__name__)
-    rec['seconds']=round(time.monotonic()-start,2)
-    save(d/'result.json',rec)
-    print(base.name,key,rec['metrics']['feasible'],rec['seconds'],flush=True)
-    return rec
-def legacy(work,jobs):
+            save(d / "bitvector_proof.json", prove_bitvector(q, spec, certificate))
+        (d / "dut.sv").write_text(rtl)
+        proof = prove_rtl(q, rtl)
+        save(d / "proof.json", proof)
+        record = {
+            "name": key,
+            "mode": "fast",
+            "stage_success": True,
+            "rtl_valid": True,
+            "formal": proof,
+            "metrics": {"feasible": False, "checks": {"formal": True}},
+        }
+        _write_manifest(d, q, spec, mode="fast", fast=record)
+    except Exception as exc:
+        (d / "error.log").write_text(traceback.format_exc())
+        record = {
+            "name": key,
+            "mode": "fast",
+            "stage_success": False,
+            "rtl_valid": False,
+            "metrics": {"feasible": False, "checks": {"formal": False}},
+            "error": type(exc).__name__,
+            "message": str(exc),
+        }
+    record["seconds"] = round(time.monotonic() - started, 2)
+    cache.write("fast", record, artifacts=("typed_ir.json", "dut.sv", "proof.json"), elapsed_seconds=record["seconds"])
+    return record
+
+
+def _physical(
+    base: Path,
+    key: str,
+    spec: Any,
+    q: dict[str, Any],
+    cache: StageCache,
+    scheduler: ResourceScheduler,
+) -> dict[str, Any]:
+    cached = cache.load(
+        "physical",
+        required=("result.json", "metrics.json", "final.v", "final.spef", "final.def", "validated.json"),
+    )
+    if cached is not None:
+        return dict(cached, cache_hit=True)
+    fast = _fast(base, key, spec, q, cache)
+    if not _stage_success(fast):
+        return fast
+    d = base / key
+    started = time.monotonic()
+    missing = [tool for tool in ("iverilog", "yosys", "openroad") if shutil.which(tool) is None]
+    if missing:
+        record = dict(
+            name=key,
+            mode="physical",
+            stage_success=False,
+            metrics=dict(feasible=False, checks=dict(execution=False)),
+            error="missing_tools",
+            message=f"required tools unavailable: {', '.join(missing)}",
+            formal=fast.get("formal"),
+        )
+        record["seconds"] = round(time.monotonic() - started, 2)
+        save(d / "result.json", record)
+        _write_manifest(d, q, spec, mode="physical", fast=fast, metrics=record["metrics"])
+        cache.write("physical", record, artifacts=("result.json",), elapsed_seconds=record["seconds"])
+        return record
+    try:
+        with scheduler.lease("physical"):
+            area = design(q, key, d, PDK, CFG["seed"], (d / "dut.sv").read_text())
+            if key == "baseline":
+                save(base / "geometry.json", geometry(area))
+            route(d, PDK, read(base / "geometry.json"))
+            metrics = measure(q, d, PDK)
+            accept(q, d, PDK, metrics, fast["formal"])
+        record = dict(
+            name=key,
+            mode="physical",
+            stage_success=True,
+            metrics=metrics,
+            mapped_graph=fingerprint(d / "mapped.v"),
+            formal=fast["formal"],
+        )
+        save(d / "result.json", record)
+        _write_manifest(d, q, spec, mode="physical", fast=fast, metrics=metrics)
+    except Exception as exc:
+        (d / "error.log").write_text(traceback.format_exc())
+        record = dict(
+            name=key,
+            mode="physical",
+            stage_success=False,
+            metrics=dict(feasible=False, checks=dict(execution=False)),
+            error=type(exc).__name__,
+            message=str(exc),
+            formal=fast.get("formal"),
+        )
+        _write_manifest(d, q, spec, mode="physical", fast=fast, metrics=record["metrics"])
+    record["seconds"] = round(time.monotonic() - started, 2)
+    save(d / "result.json", record)
+    cache.write(
+        "physical",
+        record,
+        artifacts=("result.json", "metrics.json", "final.v", "final.spef", "final.def", "validated.json"),
+        elapsed_seconds=record["seconds"],
+    )
+    print(base.name, key, record["metrics"].get("feasible"), record["seconds"], flush=True)
+    return record
+
+
+def _signoff(
+    base: Path,
+    key: str,
+    spec: Any,
+    q: dict[str, Any],
+    cache: StageCache,
+    scheduler: ResourceScheduler,
+) -> dict[str, Any]:
+    cached = cache.load("signoff", required=("signoff.json", "candidate_manifest.json"))
+    if cached is not None:
+        return dict(cached, cache_hit=True)
+    record = _physical(base, key, spec, q, cache, scheduler)
+    d = base / key
+    if not _stage_success(record):
+        return dict(record, mode="signoff")
+    started = time.monotonic()
+    try:
+        with scheduler.lease("signoff"):
+            from collect import extract
+
+            verified = extract(d)
+            signoff = {"passed": True, "verified": verified}
+        save(d / "signoff.json", signoff)
+        result_record = dict(record, mode="signoff", signoff=signoff, stage_success=True)
+        _write_manifest(
+            d,
+            q,
+            spec,
+            mode="signoff",
+            fast=_fast(base, key, spec, q, cache),
+            metrics=record.get("metrics"),
+            layout=verified.get("layout"),
+        )
+    except Exception as exc:
+        (d / "signoff.error.log").write_text(traceback.format_exc())
+        signoff = {"passed": False, "error": type(exc).__name__, "message": str(exc)}
+        save(d / "signoff.json", signoff)
+        result_record = dict(record, mode="signoff", signoff=signoff, stage_success=False)
+    result_record["signoff_seconds"] = round(time.monotonic() - started, 2)
+    save(d / "result.json", result_record)
+    cache.write("signoff", result_record, artifacts=("signoff.json", "candidate_manifest.json"))
+    return result_record
+
+
+def run_one(
+    base,
+    key,
+    spec,
+    mode: RunMode = "physical",
+    *,
+    scheduler: ResourceScheduler | None = None,
+):
+    """Run one candidate in ``fast``, ``physical`` or ``signoff`` mode."""
+    if mode not in ("fast", "physical", "signoff"):
+        raise ValueError(f"unknown backend mode {mode!r}")
+    if not __debug__:
+        raise RuntimeError("assertions required")
+    base = Path(base)
+    q = read(base / "task.json")
+    d = base / key
+    d.mkdir(parents=True, exist_ok=True)
+    cache = StageCache(d, _identity(q, spec))
+    scheduler = scheduler or ResourceScheduler(base)
+    if mode == "fast":
+        return _fast(base, key, spec, q, cache)
+    if mode == "physical":
+        return _physical(base, key, spec, q, cache, scheduler)
+    return _signoff(base, key, spec, q, cache, scheduler)
+
+
+def legacy(work, jobs):
     verify_platform(PDK)
-    tasks=[]
-    for stage in ['train','holdout']:
+    tasks = []
+    for stage in ["train", "holdout"]:
         for f in inputs(stage):
-            q=parse(read(f));base=work/f.stem
-            if base.exists() and read(base/'task.json')!=q:raise RuntimeError('task changed')
-            init(q,base,CFG['seed'])
-            for i,k in enumerate(CFG['legacy'][q['op']]):tasks.append((i,base,k))
+            q = parse(read(f))
+            base = work / f.stem
+            if base.exists() and read(base / "task.json") != q:
+                raise RuntimeError("task changed")
+            init(q, base, CFG["seed"])
+            for i, k in enumerate(CFG["legacy"][q["op"]]):
+                tasks.append((i, base, k))
+
     def one(item):
-        i,base,k=item
-        run_one(base,k,k)
-    parallel(tasks[::4],one,jobs)
-    parallel([x for x in tasks if x[0]],one,jobs)
-if __name__=='__main__':legacy(Path(sys.argv[1]).resolve(),int(sys.argv[2]))
+        _, base, k = item
+        run_one(base, k, k, mode="physical")
+
+    parallel(tasks[::4], one, jobs)
+    parallel([x for x in tasks if x[0]], one, jobs)
+
+
+if __name__ == "__main__":
+    legacy(Path(sys.argv[1]).resolve(), int(sys.argv[2]))

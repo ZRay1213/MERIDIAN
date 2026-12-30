@@ -4,6 +4,8 @@
 
 [CandidateManifest schema](../../../docs/CANDIDATE_MANIFEST.md) · [统一 evidence collection](evidence/candidate_manifests.json)
 
+[Staged backend and manager](STAGED_BACKEND.md)
+
 本地 Qwen2.5-Coder 7B 实际参与了数学分解、寄存与数据移动调度的提案。每个通过检查的程序会生成 RTL，进入综合、布局布线、门级验证和寄生提取。下一次请求带回反例及物理指标。发现阶段结束后冻结原语库，再以相同的后端尝试次数比较留出任务。**在这一组测试上，完整反馈没有显示稳定优势。**
 
 ## 输入一个任务

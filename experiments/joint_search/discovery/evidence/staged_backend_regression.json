@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "runner": "manager.py",
+  "backend_modes": ["fast", "physical", "signoff"],
+  "matmul": {
+    "task": "tasks/holdout/m1.json",
+    "fast_valid": true,
+    "fast_cache_hit_on_second_run": true,
+    "manifest_profile": "research_rtl",
+    "manifest_eligible": true,
+    "physical_attempt": "blocked_by_missing_tool",
+    "physical_failure": "required tools unavailable: openroad",
+    "signoff_attempt": "not_started_after_physical_gate"
+  },
+  "ibex": {
+    "candidate_id": "fulltop-ibex_core",
+    "manifest_profile": "full_top_physical",
+    "gate_valid": true,
+    "sta_valid": true,
+    "timing_met": false,
+    "pnr_valid": true,
+    "drc_valid": true,
+    "lvs_valid": true,
+    "workload_valid": false,
+    "eligible": false,
+    "ppa_promotable": false,
+    "reason": "setup timing is negative and Linux workload evidence is absent"
+  },
+  "tests": {
+    "discovery_unittest_count": 62,
+    "discovery_unittest_passed": true,
+    "candidate_manifest_count": 18,
+    "candidate_manifest_qualified_count": 14
+  },
+  "notes": [
+    "The local macOS environment has Yosys and Icarus but no OpenROAD executable.",
+    "The physical and signoff modes remain runnable on the Linux toolchain once OpenROAD is available.",
+    "Ibex values are replayed from committed full-top evidence and are not reclassified by this regression."
+  ]
+}

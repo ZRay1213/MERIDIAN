@@ -138,16 +138,29 @@ def random_spec(q: dict[str, Any], rng: random.Random) -> dict[str, Any]:
 def feedback_spec(
     q: dict[str, Any], spec: dict[str, Any], metrics: dict[str, Any], baseline: dict[str, Any]
 ) -> dict[str, Any]:
-    """Change one scheduling knob based on the measured dominant PPA term."""
+    """Change one scheduling knob based on the measured dominant pressure.
+
+    Wirelength is treated as a first-class pressure.  For a fixed arithmetic
+    identity, changing the pair order, cut and reduction tree changes the
+    graph embedding and therefore the amount of horizontal and vertical
+    movement seen by the router.  The feedback remains mathematical because
+    it only changes an equivalent schedule, never the coefficient identity.
+    """
     out = copy.deepcopy(spec)
     ratios = {
         "area": float(metrics.get("area", 0)) / float(baseline["area"]),
         "energy": float(metrics.get("test_energy", 0)) / float(baseline["test_energy"]),
         "period": float(metrics.get("period", 0)) / float(baseline["period"]),
     }
+    if metrics.get("wire") is not None and baseline.get("wire") is not None:
+        ratios["wire"] = float(metrics["wire"]) / float(baseline["wire"])
     pressure = max(ratios, key=ratios.get)
     if q["op"] == "matmul":
-        if pressure == "period":
+        if pressure == "wire":
+            out["motion"] = (int(out["motion"]) + 1) % 4
+            out["cut"] = (int(out["cut"]) + 1) % 4
+            out["order"] = (int(out["order"]) + 53) % 256
+        elif pressure == "period":
             out["cut"] = (int(out["cut"]) + 1) % 4
             out["tree"] = (int(out["tree"]) + 1) % 4
         elif pressure == "energy":
@@ -156,7 +169,10 @@ def feedback_spec(
             out["h"] = H_VALUES[(H_VALUES.index(int(out["h"])) + 1) % len(H_VALUES)]
             out["order"] = (int(out["order"]) + 17) % 256
     else:
-        if pressure == "period":
+        if pressure == "wire":
+            out["tree"] = (int(out.get("tree", 0)) + 1) % 3
+            out["late"] = not bool(out.get("late", False))
+        elif pressure == "period":
             out["tree"] = 1 if int(out.get("tree", 0)) != 1 else 2
             out["late"] = False
         elif pressure == "energy":
