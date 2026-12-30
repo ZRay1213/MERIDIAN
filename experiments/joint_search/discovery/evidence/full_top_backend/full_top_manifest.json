@@ -186,6 +186,53 @@
         "memory_model": "chipyard_smallboom_sky130hd_memory_mock/meridian_seq_mem_models.sv",
         "io_adapter": "chipyard_smallboom_sky130hd_memory_mock/GenericDigitalOutIOCell.v"
       }
+    },
+    {
+      "name": "chipyard_smallboom_real_sram_bounded",
+      "top": "ChipTop",
+      "source_kind": "Chipyard MeridianSmallBoomV3Sky130Config generated with CIRCT firtool",
+      "technology": "sky130hd",
+      "constraint": "10 ns clock_uncore, 20% input/output delay",
+      "rtl_valid": true,
+      "gate_valid": true,
+      "sta_valid": false,
+      "timing_met": false,
+      "pnr_valid": false,
+      "ppa_valid": false,
+      "drc_valid": false,
+      "lvs_valid": false,
+      "psm_valid": false,
+      "linux_boot_sim_valid": false,
+      "real_sram_macro_views": ["LEF", "Liberty", "GDS", "CDL"],
+      "large_memory_mode": "one-row ORFS mock for memories outside the 64x256x8 adapter",
+      "metrics": {
+        "mapped_gate_area_um2": 38011010,
+        "mapped_gate_instances": 490095,
+        "placed_total_instances": 2709191,
+        "placed_movable_instances": 491163,
+        "placed_fixed_tapcells": 2096924,
+        "real_sram_macro_instances": 80,
+        "global_place_hpwl_um": 86192442.43,
+        "clock_period_ns": 10.0
+      },
+      "failure": {
+        "stage": "global_place",
+        "reason": "UTM guest stopped responding under the 2.7M-instance placement workload",
+        "pdn": "previous run hit the 7.7 GiB memory limit and exited with code 247"
+      },
+      "artifact_paths": {
+        "status": "chipyard_smallboom_real_sram_bounded/status.json",
+        "makefile": "../../../chipyard/chipyard_smallboom_real_sram_bounded.mk",
+        "sram_wrapper": "../../../chipyard/sky130_sram_macros.sv",
+        "constraint": "../../../chipyard/constraint.sdc",
+        "global_connect": "../../../chipyard/global_connect_real_sram.tcl",
+        "pdn": "../../../chipyard/pdn_real_sram.tcl"
+      },
+      "caveats": [
+        "The full-capacity SRAM design was not completed. Only the declared 64x256x8 macro adapter was real.",
+        "The guest had no Linux disk image, VMLINUX, BBL or root filesystem, so Linux boot was not tested.",
+        "The placement process stopped before route, STA, DRC, LVS and PSM signoff. No PPA leaderboard score is assigned."
+      ]
     }
   ],
   "method": [

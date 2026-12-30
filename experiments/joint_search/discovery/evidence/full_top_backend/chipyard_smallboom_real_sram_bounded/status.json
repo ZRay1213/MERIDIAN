@@ -1,0 +1,57 @@
+{
+  "name": "chipyard_smallboom_real_sram_bounded",
+  "top": "ChipTop",
+  "technology": "sky130hd",
+  "host": "UTM Vela-Ubuntu-ARM64, Ubuntu 24.04.4 arm64",
+  "source": {
+    "chipyard_config": "MeridianSmallBoomV3Sky130Config",
+    "firrtl_generated": true,
+    "generated_sv_files": 575,
+    "real_sram_macro": "sky130_sram_1rw1r_64x256_8",
+    "real_macro_views": ["LEF", "Liberty", "GDS", "CDL"],
+    "uncovered_memories": "ORFS one-row mock"
+  },
+  "status": {
+    "raw-valid": false,
+    "compiler-repaired": true,
+    "rtl-valid": true,
+    "typed-ir-valid": true,
+    "bitvector-proof-valid": false,
+    "sequential-equivalence-valid": false,
+    "gate-valid": true,
+    "clock-constraint-valid": true,
+    "floorplan-valid": true,
+    "macro-place-valid": true,
+    "pdn-valid": false,
+    "route-valid": false,
+    "sta-valid": false,
+    "drc-valid": false,
+    "lvs-valid": false,
+    "psm-valid": false,
+    "linux-boot-valid": false,
+    "workload-valid": false,
+    "ppa-win": false
+  },
+  "metrics": {
+    "mapped_gate_area_um2": 38011010,
+    "mapped_gate_instances": 490095,
+    "placed_total_instances": 2709191,
+    "placed_movable_instances": 491163,
+    "placed_fixed_tapcells": 2096924,
+    "real_sram_macro_instances": 80,
+    "global_place_hpwl_um": 86192442.43,
+    "clock_period_ns": 10.0
+  },
+  "failure": {
+    "stage": "global_place",
+    "reason": "UTM guest stopped answering SSH and ICMP under the 2.7M-instance placement workload",
+    "pdn_observation": "The previous PDN attempt peaked near the 7.7 GiB guest limit and exited with code 247. The replay skipped PDN to reach placement.",
+    "route_sta_signoff": "not run to completion"
+  },
+  "linux": {
+    "payload_present": false,
+    "bootrom_present": true,
+    "status": "not integrated"
+  },
+  "interpretation": "Gate and real-macro connectivity are reproducible. Full-capacity SRAM, PDN, route, STA, DRC, LVS, PSM and Linux boot are not signoff-valid in this bounded run."
+}

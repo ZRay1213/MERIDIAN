@@ -19,3 +19,20 @@ The only same-node physical signoff in this bundle is Ibex on Sky130HD. BlackPar
 - **Chipyard `SmallBoomV3Config` on Sky130HD** now has a complete generated `ChipTop`, a synthesized gate database, placement and global routing, a bounded detailed-route ODB, final DEF/GDS/SPEF and final STA/vectorless power metrics. The backend used explicit inferred memory models and ORFS large-memory mocking because the generated BOOM cache and predictor arrays are too large for the Sky130HD no-macro flow. The final route has 135,560 detailed-route errors and the KLayout DRC process was terminated with error 247 at about 7.8 GB peak memory. The final PSM check also found VDD-to-signal shorts. This is useful full-top backend evidence and a congestion feedback sample. It is not a physical signoff point.
 
 The Chipyard subdirectory includes the final metrics, route report, DRC log, compressed gate netlist, SDC and the two explicit generated adapters used for this experiment.
+
+## Real SRAM bounded replay
+
+`chipyard_smallboom_real_sram_bounded/status.json` records a follow-up replay
+of the generated `MeridianSmallBoomV3Sky130Config`. It uses the OpenRAM
+`sky130_sram_1rw1r_64x256_8` LEF, Liberty, GDS and CDL views and places 80
+macro instances. Yosys mapping passed with a 38,011,010 um² gate-area report,
+and the clock constraint was loaded on the generated `clock_uncore` port.
+
+The large behavioral memories outside the adapter were intentionally reduced
+to one row with ORFS mocking. PDN previously reached the 7.7 GiB guest limit,
+so this replay skipped PDN to reach placement. The guest then stopped
+responding during global placement at about 2.7 million placed instances.
+Route, post-route STA, DRC, LVS and PSM therefore remain incomplete. This is a
+real-macro connectivity and resource-feedback experiment, not a signoff PPA
+point. No Linux payload was available in the guest, so boot validity remains
+false.
