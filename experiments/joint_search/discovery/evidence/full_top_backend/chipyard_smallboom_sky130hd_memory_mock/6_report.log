@@ -1,0 +1,62 @@
+OpenROAD 26Q4-4490-g51b519df38 
+Features included (+) or not (-): -GPU -GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty ./objects/binary_libs/sky130hd/sky130_fd_sc_hd__tt_025C_1v80@12800135-1798435690-c9248ab7.blib
+read_db -hier ./results/sky130hd/chipyard_smallboom_full/base/6_1_fill.odb
+[WARNING ORD-0012] Hierarchical flow (-hier) is currently in development and may cause multiple issues. Do not use in production environments.
+read_sdc ./results/sky130hd/chipyard_smallboom_full/base/6_1_fill.sdc
+source /home/vela/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+[WARNING STA-0450] virtual clock clock can not be propagated.
+[WARNING STA-0450] virtual clock vclk_clock can not be propagated.
+write_sdc -no_timestamp ./results/sky130hd/chipyard_smallboom_full/base/6_final.sdc
+write_db ./results/sky130hd/chipyard_smallboom_full/base/6_final.odb
+Deleted 0 routing obstructions
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /home/vela/OpenROAD-flow-scripts/flow/platforms/sky130hd/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation ChipTop (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 1730120 rc segments
+[INFO RCX-0439] Coupling Cap extraction ChipTop ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 11% of 3663258 wires extracted
+[INFO RCX-0442] 21% of 3663258 wires extracted
+[INFO RCX-0442] 30% of 3663258 wires extracted
+[INFO RCX-0442] 39% of 3663258 wires extracted
+[INFO RCX-0442] 47% of 3663258 wires extracted
+[INFO RCX-0442] 55% of 3663258 wires extracted
+[INFO RCX-0442] 60% of 3663258 wires extracted
+[INFO RCX-0442] 66% of 3663258 wires extracted
+[INFO RCX-0442] 72% of 3663258 wires extracted
+[INFO RCX-0442] 79% of 3663258 wires extracted
+[INFO RCX-0442] 86% of 3663258 wires extracted
+[INFO RCX-0442] 92% of 3663258 wires extracted
+[INFO RCX-0442] 100% of 3663258 wires extracted
+[INFO RCX-0045] Extract 355932 nets, 2084845 rsegs, 2084845 caps, 3858268 ccs
+[INFO RCX-0042] 100000 nets finished
+[INFO RCX-0042] 200000 nets finished
+[INFO RCX-0042] 300000 nets finished
+[INFO RCX-0443] 355932 nets finished
+IR drop analysis for power nets is skipped because PWR_NETS_VOLTAGES is undefined
+IR drop analysis for ground nets is skipped because GND_NETS_VOLTAGES is undefined
+Cell type report:                         Count          Area
+  Fill cell                             1188833    7864357.54
+  Tap cell                               166528     208359.83
+  Antenna cell                             8882      22226.32
+  Timing Repair Buffer                    13183      98226.71
+  Inverter                                 4857      18387.64
+  Sequential cell                         85420    2363989.75
+  Multi-Input combinational cell         236189    1913325.03
+  Total                                 1703892   12488872.82
+Report metrics stage 6, finish...
+
+==========================================================================
+finish report_design_area
+--------------------------------------------------------------------------
+Design area 4624515 um^2 37% utilization.
+Elapsed time: 3:06.23[h:]min:sec. CPU time: user 249.66 sys 1.88 (135%). Peak memory: 5367168KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+6_report                           186      252     1.35     5241 N/A

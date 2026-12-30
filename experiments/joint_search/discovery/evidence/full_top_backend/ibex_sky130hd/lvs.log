@@ -1,0 +1,285 @@
+/usr/bin/python3 /home/vela/OpenROAD-flow-scripts/flow/scripts/run_command.py --log /home/vela/OpenROAD-flow-scripts/flow/logs/sky130hd/ibex/base/6_drc.log --tee -- \
+         /usr/bin/python3 /home/vela/OpenROAD-flow-scripts/flow/util/klayout_drc.py --deck=/home/vela/OpenROAD-flow-scripts/flow/platforms/sky130hd/drc/sky130hd_drc.py --in-gds=results/sky130hd/ibex/base/6_final.gds --report-file=/home/vela/OpenROAD-flow-scripts/flow/reports/sky130hd/ibex/base/6_drc.lyrdb
+Reading results/sky130hd/ibex/base/6_final.gds ..
+    1.1s DRC section
+    1.1s BEOL section
+  250.1s OFFGRID-ANGLES section
+  256.9s Writing report database: /home/vela/OpenROAD-flow-scripts/flow/reports/sky130hd/ibex/base/6_drc.lyrdb ..
+  256.9s Total violations: 0
+Elapsed time: 4:17.20[h:]min:sec. CPU time: user 338.97 sys 1.95 (132%). Peak memory: 1703716KB.
+# Hacky way of getting DRV count (don't error on no matches)
+grep -c "<value>" reports/sky130hd/ibex/base/6_drc.lyrdb > ./reports/sky130hd/ibex/base/6_drc_count.rpt || [[ $? == 1 ]]
+/usr/bin/python3 /home/vela/OpenROAD-flow-scripts/flow/scripts/run_command.py --log /home/vela/OpenROAD-flow-scripts/flow/logs/sky130hd/ibex/base/6_cdl.log --tee -- /home/vela/OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad -exit -no_init -threads 4  /home/vela/OpenROAD-flow-scripts/flow/scripts/cdl.tcl
+OpenROAD 26Q4-4490-g51b519df38 
+Features included (+) or not (-): -GPU -GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 4 thread(s).
+read_liberty ./objects/binary_libs/sky130hd/sky130_fd_sc_hd__tt_025C_1v80@12800135-1798435690-c9248ab7.blib
+read_db -hier ./results/sky130hd/ibex/base/6_final.odb
+[WARNING ORD-0012] Hierarchical flow (-hier) is currently in development and may cause multiple issues. Do not use in production environments.
+read_sdc ./results/sky130hd/ibex/base/6_final.sdc
+source /home/vela/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+write_cdl -include_fillers -masters /home/vela/OpenROAD-flow-scripts/flow/platforms/sky130hd/cdl/sky130hd.cdl ./results/sky130hd/ibex/base/6_final.cdl
+Elapsed time: 0:00.64[h:]min:sec. CPU time: user 0.50 sys 0.12 (95%). Peak memory: 158976KB.
+cat results/sky130hd/ibex/base/6_final.cdl /home/vela/OpenROAD-flow-scripts/flow/platforms/sky130hd/cdl/sky130hd.cdl > objects/sky130hd/ibex/base/6_final_concat.cdl
+/usr/bin/python3 /home/vela/OpenROAD-flow-scripts/flow/scripts/run_command.py --log /home/vela/OpenROAD-flow-scripts/flow/logs/sky130hd/ibex/base/6_lvs.log --tee -- \
+         /usr/bin/python3 /home/vela/OpenROAD-flow-scripts/flow/util/klayout_lvs.py --deck=/home/vela/OpenROAD-flow-scripts/flow/platforms/sky130hd/lvs/sky130hd_lvs.py --in-gds=results/sky130hd/ibex/base/6_final.gds --cdl-file=/home/vela/OpenROAD-flow-scripts/flow/objects/sky130hd/ibex/base/6_final_concat.cdl --top-cell=ibex_core --report-file=/home/vela/OpenROAD-flow-scripts/flow/results/sky130hd/ibex/base/6_lvs.lvsdb
+Reading results/sky130hd/ibex/base/6_final.gds ..
+    0.4s Reading netlist: /home/vela/OpenROAD-flow-scripts/flow/objects/sky130hd/ibex/base/6_final_concat.cdl ..
+   30.0s Flatten layout cell (no schematic): VIA_L1M1_PR_MR
+   30.0s Flatten layout cell (no schematic): VIA_M1M2_PR
+   30.0s Flatten layout cell (no schematic): VIA_M2M3_PR
+   30.0s Flatten layout cell (no schematic): VIA_M3M4_PR
+   30.0s Flatten layout cell (no schematic): VIA_M4M5_PR
+   30.0s Flatten layout cell (no schematic): VIA_via5_6_1600_1600_1_1_1600_1600
+   30.0s Flatten layout cell (no schematic): VIA_via3_4_1600_480_1_4_400_400
+   30.0s Flatten layout cell (no schematic): VIA_via2_3_1600_480_1_5_320_320
+   30.0s Flatten layout cell (no schematic): VIA_via4_5_1600_480_1_4_400_400
+   30.0s Flatten layout cell (no schematic): VIA_M1M2_PR_MR
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A2111OI_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A2111OI_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A2111OI_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A2111O_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A2111O_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A211O_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A21BO_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A21BO_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A221O_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A221O_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A22OI_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A22O_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A2BB2OI_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A2BB2O_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A2BB2O_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A2BB2O_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A311OI_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A311O_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A311O_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A32OI_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A32O_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A32O_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A41OI_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A41OI_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A41O_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__A41O_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__AND2B_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__AND2B_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__AND2B_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__AND3B_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__AND3B_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__AND3_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__AND4BB_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__AND4BB_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__AND4BB_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__AND4B_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__AND4_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__AND4_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__BUFBUF_16
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__BUFBUF_8
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__BUFINV_8
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__CLKBUF_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__CLKBUF_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__CLKDLYBUF4S15_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__CLKDLYBUF4S15_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__CLKDLYBUF4S18_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__CLKDLYBUF4S18_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__CLKDLYBUF4S25_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__CLKDLYBUF4S25_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__CLKDLYBUF4S50_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__CLKDLYBUF4S50_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__CLKINVLP_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DECAP_12
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DECAP_3
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DECAP_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DECAP_6
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DECAP_8
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DFBBN_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DFBBN_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DFBBP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DFRBP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DFRBP_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DFRTN_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DFRTP_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DFSBP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DFSBP_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DFSTP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DFSTP_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DFXBP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DFXBP_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DFXTP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DFXTP_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DFXTP_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DLCLKP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DLCLKP_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DLCLKP_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DLRBN_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DLRBN_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DLRBP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DLRBP_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DLRTN_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DLRTN_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DLRTN_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DLRTP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DLRTP_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DLRTP_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DLXBN_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DLXBN_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DLXBP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DLXTN_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DLXTN_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DLXTP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DLYGATE4SD1_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DLYGATE4SD2_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DLYGATE4SD3_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DLYMETAL6S2S_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DLYMETAL6S4S_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__DLYMETAL6S6S_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__EBUFN_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__EBUFN_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__EBUFN_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__EBUFN_8
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__EDFXBP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__EINVN_0
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__EINVN_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__EINVN_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__EINVN_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__EINVN_8
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__EINVP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__EINVP_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__EINVP_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__EINVP_8
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__FAHCIN_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__FAHCON_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__FAH_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__FA_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__FA_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__FA_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__HA_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__HA_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__HA_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_BLEEDER_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_CLKBUFKAPWR_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_CLKBUFKAPWR_16
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_CLKBUFKAPWR_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_CLKBUFKAPWR_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_CLKBUFKAPWR_8
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_CLKINVKAPWR_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_CLKINVKAPWR_16
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_CLKINVKAPWR_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_CLKINVKAPWR_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_CLKINVKAPWR_8
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_DECAPKAPWR_12
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_DECAPKAPWR_3
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_DECAPKAPWR_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_DECAPKAPWR_6
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_DECAPKAPWR_8
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_INPUTISO0N_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_INPUTISO0P_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_INPUTISO1N_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_INPUTISO1P_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_INPUTISOLATCH_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_ISOBUFSRCKAPWR_16
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_ISOBUFSRC_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_ISOBUFSRC_16
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_ISOBUFSRC_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_ISOBUFSRC_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_ISOBUFSRC_8
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_LSBUF_LH_HL_ISOWELL_TAP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_LSBUF_LH_HL_ISOWELL_TAP_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_LSBUF_LH_HL_ISOWELL_TAP_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_LSBUF_LH_ISOWELL_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_LSBUF_LH_ISOWELL_TAP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_LSBUF_LH_ISOWELL_TAP_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__LPFLOW_LSBUF_LH_ISOWELL_TAP_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__MACRO_SPARECELL
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__MAJ3_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__MUX2_8
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__MUX4_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__NAND3B_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__NAND3B_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__NAND4BB_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__NAND4BB_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__NAND4B_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__NAND4B_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__NAND4_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__NOR3B_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__NOR3_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__NOR4BB_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__NOR4B_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__NOR4_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__O2111AI_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__O2111A_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__O2111A_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__O211A_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__O21BA_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__O221A_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__O22AI_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__O2BB2AI_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__O2BB2AI_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__O2BB2A_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__O2BB2A_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__O2BB2A_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__O311AI_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__O311A_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__O31A_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__O31A_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__O32AI_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__O32AI_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__O32A_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__O32A_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__O41AI_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__O41AI_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__O41A_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__O41A_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__OR2B_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__OR2B_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__OR2B_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__OR3B_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__OR3B_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__OR3_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__OR4BB_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__OR4BB_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__OR4BB_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__OR4B_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__OR4B_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__OR4_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__OR4_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__PROBEC_P_8
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__PROBE_P_8
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SDFBBN_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SDFBBN_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SDFBBP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SDFRBP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SDFRBP_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SDFRTN_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SDFRTP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SDFRTP_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SDFRTP_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SDFSBP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SDFSBP_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SDFSTP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SDFSTP_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SDFSTP_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SDFXBP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SDFXBP_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SDFXTP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SDFXTP_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SDFXTP_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SDLCLKP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SDLCLKP_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SDLCLKP_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SEDFXBP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SEDFXBP_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SEDFXTP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SEDFXTP_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__SEDFXTP_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__TAPVGND2_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__TAPVGND_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__TAP_1
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__TAP_2
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__XNOR3_4
+   30.3s Flatten schematic circuit (no layout): SKY130_FD_SC_HD__XOR3_4
+ 1034.7s Writing LVS database: /home/vela/OpenROAD-flow-scripts/flow/results/sky130hd/ibex/base/6_lvs.lvsdb ..
+INFO : Congratulations! Netlists match.
+Elapsed time: 17:17.75[h:]min:sec. CPU time: user 1032.78 sys 0.72 (99%). Peak memory: 459920KB.

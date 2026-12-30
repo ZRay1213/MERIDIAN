@@ -1,0 +1,13 @@
+export DESIGN_NICKNAME = chipyard_smallboom_full
+export DESIGN_NAME = ChipTop
+export PLATFORM = sky130hd
+export VERILOG_FILES = $(sort $(wildcard $(DESIGN_HOME)/src/chipyard_smallboom_full/*.sv $(DESIGN_HOME)/src/chipyard_smallboom_full/*.v))
+export SYNTH_HDL_FRONTEND = slang
+export SDC_FILE = $(DESIGN_HOME)/$(PLATFORM)/$(DESIGN_NICKNAME)/constraint.sdc
+export CORE_UTILIZATION = 35
+export PLACE_DENSITY_LB_ADDON = 0.20
+export TNS_END_PERCENT = 100
+export SETUP_REPAIR_PHASES = PARALLEL_EVAL
+export REBUFFER_SIZE_DRIVER = 1
+export SWAP_ARITH_OPERATORS = 1
+export OPENROAD_HIERARCHICAL = 1

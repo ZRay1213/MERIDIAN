@@ -1,0 +1,46 @@
+/usr/bin/python3 /home/vela/OpenROAD-flow-scripts/flow/scripts/run_command.py --log /home/vela/OpenROAD-flow-scripts/flow/logs/nangate45/bp_multi/base/6_drc.log --tee -- \
+         /usr/bin/python3 /home/vela/OpenROAD-flow-scripts/flow/util/klayout_drc.py --deck=/home/vela/OpenROAD-flow-scripts/flow/platforms/nangate45/drc/FreePDK45_drc.py --in-gds=results/nangate45/bp_multi/base/6_final.gds --report-file=/home/vela/OpenROAD-flow-scripts/flow/reports/nangate45/bp_multi/base/6_drc.lyrdb
+Reading results/nangate45/bp_multi/base/6_final.gds ..
+   19.5s FEOL checks
+  965.4s BEOL checks
+ 1547.9s Off-grid checks
+ 1547.9s ANTENNA checks
+ 1671.9s Writing report database: /home/vela/OpenROAD-flow-scripts/flow/reports/nangate45/bp_multi/base/6_drc.lyrdb ..
+ 1672.0s Total violations: 2197
+Elapsed time: 27:53.36[h:]min:sec. CPU time: user 1813.93 sys 8.89 (108%). Peak memory: 4097376KB.
+# Hacky way of getting DRV count (don't error on no matches)
+grep -c "<value>" reports/nangate45/bp_multi/base/6_drc.lyrdb > ./reports/nangate45/bp_multi/base/6_drc_count.rpt || [[ $? == 1 ]]
+/usr/bin/python3 /home/vela/OpenROAD-flow-scripts/flow/scripts/run_command.py --log /home/vela/OpenROAD-flow-scripts/flow/logs/nangate45/bp_multi/base/6_cdl.log --tee -- /home/vela/OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad -exit -no_init -threads 4  /home/vela/OpenROAD-flow-scripts/flow/scripts/cdl.tcl
+OpenROAD 26Q4-4490-g51b519df38 
+Features included (+) or not (-): -GPU -GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 4 thread(s).
+read_liberty ./objects/binary_libs/nangate45/NangateOpenCellLibrary_typical@6692032-1798435690-d44d4bde.blib
+read_liberty ./objects/binary_libs/nangate45/fakeram45_512x64@8320-1798435690-d44d4bde.blib
+read_liberty ./objects/binary_libs/nangate45/fakeram45_256x96@8320-1798435690-d44d4bde.blib
+read_liberty ./objects/binary_libs/nangate45/fakeram45_32x64@8307-1798435690-d44d4bde.blib
+read_liberty ./objects/binary_libs/nangate45/fakeram45_64x7@8276-1798435690-d44d4bde.blib
+read_liberty ./objects/binary_libs/nangate45/fakeram45_64x15@8290-1798435690-d44d4bde.blib
+read_liberty ./objects/binary_libs/nangate45/fakeram45_64x96@8308-1798435690-d44d4bde.blib
+read_db -hier ./results/nangate45/bp_multi/base/6_final.odb
+[WARNING ORD-0012] Hierarchical flow (-hier) is currently in development and may cause multiple issues. Do not use in production environments.
+read_sdc ./results/nangate45/bp_multi/base/6_final.sdc
+source /home/vela/OpenROAD-flow-scripts/flow/platforms/nangate45/setRC.tcl
+write_cdl -include_fillers -masters /home/vela/OpenROAD-flow-scripts/flow/platforms/nangate45/cdl/NangateOpenCellLibrary.cdl ./results/nangate45/bp_multi/base/6_final.cdl
+[ERROR ODB-0287] Master fakeram45_64x96 was not in the masters CDL files.
+ODB-0287
+    while executing
+"ord::write_cdl_cmd $out_filename $masters_filenames $fillers"
+    (procedure "write_cdl" line 13)
+    invoked from within
+"write_cdl -include_fillers -masters /home/vela/OpenROAD-flow-scripts/flow/platforms/nangate45/cdl/NangateOpenCellLibrary.cdl ./results/nangate45/bp_mu..."
+    ("uplevel" body line 1)
+    invoked from within
+"uplevel 1 [list $cmd {*}$args]"
+    (procedure "log_cmd" line 13)
+    invoked from within
+"log_cmd write_cdl -include_fillers -masters $cdl_masters $::env(RESULTS_DIR)/6_final.cdl"
+    (file "/home/vela/OpenROAD-flow-scripts/flow/scripts/cdl.tcl" line 6)
+Elapsed time: 0:01.12[h:]min:sec. CPU time: user 0.80 sys 0.29 (98%). Peak memory: 400640KB.
+make: *** [Makefile:829: results/nangate45/bp_multi/base/6_final.cdl] Error 1
