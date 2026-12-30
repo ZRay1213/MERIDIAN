@@ -10,6 +10,8 @@ This bundle records a headless Ubuntu guest replay of complete RTL tops using Op
 
 All metrics and status flags are in `full_top_manifest.json`. The copied report files are small, text-based artifacts. Large GDS, DEF, ODB and SPEF files remain in the guest with their original flow paths and are not copied into this repository bundle.
 
+`sta_valid` means that a gate-level STA report was produced. `timing_met` records whether the configured setup constraint was met. This distinction matters for Ibex, whose 8 ns run produced a negative setup WNS while still completing the physical flow.
+
 ## Interpretation
 
 The only same-node physical signoff in this bundle is Ibex on Sky130HD. BlackParrot has real full-top physical artifacts, yet its technology and physical checks differ. Chipyard is a generated full top until the gate flow succeeds. No entry claims Linux boot or workload-driven power because no Linux disk image and no VCD/SAIF activity trace were attached to these runs.
