@@ -1,0 +1,3252 @@
+{
+  "schema_version": 1,
+  "manifest_count": 18,
+  "qualified_count": 14,
+  "candidates": [
+    {
+      "candidate_id": "joint-c1-llm_1",
+      "project": "MERIDIAN-joint-search",
+      "workload": {
+        "task_id": "c1",
+        "op": "conv2d",
+        "split": "holdout",
+        "candidate": "llm_1"
+      },
+      "source": {
+        "kind": "archived arithmetic search",
+        "policy": "llm",
+        "physical_candidate": "llm_1"
+      },
+      "constraints": {
+        "technology": "Nangate45",
+        "clock_period_ns": 5,
+        "density": 0.6,
+        "routing_adjustment": 0.3,
+        "route_seed": 42,
+        "source_protocol": "experiments/joint_search/discovery/protocol.json"
+      },
+      "status": {
+        "raw_valid": true,
+        "compiler_repaired": false,
+        "typed_ir_valid": null,
+        "bitvector_proof_valid": null,
+        "sequential_equivalence_valid": null,
+        "rtl_valid": true,
+        "gate_valid": true,
+        "clock_constraint_valid": true,
+        "sta_valid": true,
+        "timing_met": true,
+        "route_valid": true,
+        "pnr_valid": true,
+        "drc_valid": null,
+        "antenna_valid": true,
+        "lvs_valid": null,
+        "psm_valid": null,
+        "ir_em_valid": null,
+        "pvt_sta_valid": null,
+        "workload_valid": true,
+        "dft_valid": null,
+        "package_io_valid": null,
+        "ppa_win": true
+      },
+      "metrics": {
+        "cycles": 35,
+        "outputs": 24,
+        "stdcell_area_um2": 842.156,
+        "energy_per_output_pj": 2.9480978,
+        "clock_period_ns": 1.780423,
+        "setup_wns_ns": 3.219577,
+        "hold_wns_ns": 0.10931,
+        "fmax_mhz": 561,
+        "wirelength_um": 3112,
+        "route_vias": 2505,
+        "power_total_mw": 0.408926106,
+        "source": "joint_search_case",
+        "extra": {
+          "source": "joint_search_case",
+          "extra": {
+            "power": 0.408926106,
+            "test_power": 0.404310558,
+            "fail_mhz": 562,
+            "dff": 87,
+            "start": "pixel[1]",
+            "end": "_665_",
+            "max_fanout": 6,
+            "logic_depth": 15,
+            "mux_cells": 0,
+            "switching_frac": 0.3197,
+            "clk_frac": 0.1515,
+            "train_power_parts": [
+              0.260778907,
+              0.130741319,
+              0.01740589
+            ],
+            "side": 68,
+            "pin_sha": "9141ca2ac7152bba1026cf1073e7ae52a75bc6d66ad8a664a0b568cb95027009",
+            "route_sha": "468e481b32b61fb78b5bed1d63d94bfaa368c181df6d468c7cf342609f576c2a",
+            "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+            "rtl_sha": "9a361d894d6ca46fedd564aaa4c2850da1f56b4e58ca8c9bb46d2b8d8dba9f43",
+            "net_sha": "9789c13a3325f14d4c445953c4e505ba79347b8d445f890633ccf489fd531123",
+            "spef_sha": "d497d8b334602ecf7806368d635c7a530e896bcb292145f52e1d765c37d8e113",
+            "test_power_mw": 0.404310558
+          },
+          "ppa_cost_vs_baseline": 0.7025311,
+          "ppa_cost_vs_legacy": -5.93505
+        }
+      },
+      "artifacts": {
+        "case": {
+          "path": "cases/c1.json",
+          "exists": true,
+          "bytes": 71178,
+          "sha256": "8768099041140ba4ae59dede192a21fd530d4a7f275ad4fcc5720a8928ed34c6"
+        },
+        "selected_spec": {
+          "path": "selected/c1.json",
+          "exists": true,
+          "bytes": 1042,
+          "sha256": "78265a833e2df7e655e2ddb13fee898935941f477d5566e1b04f309bbdf93426"
+        },
+        "summary": {
+          "path": "summary.csv",
+          "exists": true,
+          "bytes": 3282,
+          "sha256": "39813269d3827dc051e54e5ebf56605dcea22bb6d30e14811f55ed02767aa937"
+        }
+      },
+      "profile": "unit_ppa",
+      "provenance": {
+        "trial": "llm_1",
+        "physical": "llm_1",
+        "case_sha256": "8768099041140ba4ae59dede192a21fd530d4a7f275ad4fcc5720a8928ed34c6"
+      },
+      "notes": [
+        "The archived case has integer and word-level RTL evidence. Bit-vector and sequential-equivalence certificates were not present in this older bundle."
+      ],
+      "schema_version": 1,
+      "gate_report": {
+        "profile": "unit_ppa",
+        "required_gates": [
+          "rtl_valid",
+          "gate_valid",
+          "clock_constraint_valid",
+          "sta_valid",
+          "timing_met",
+          "route_valid",
+          "pnr_valid"
+        ],
+        "passed": true,
+        "first_failed": null,
+        "results": {
+          "rtl_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "gate_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "clock_constraint_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "sta_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "timing_met": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "route_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "pnr_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          }
+        }
+      },
+      "eligible": true,
+      "effective_stage": "qualified",
+      "manifest_sha256": "5185460e3ba44c0b86f5d102fbad3c690ef9273b48318d170069f8a9a384565e"
+    },
+    {
+      "candidate_id": "joint-c2-llm_1",
+      "project": "MERIDIAN-joint-search",
+      "workload": {
+        "task_id": "c2",
+        "op": "conv2d",
+        "split": "holdout",
+        "candidate": "llm_1"
+      },
+      "source": {
+        "kind": "archived arithmetic search",
+        "policy": "llm",
+        "physical_candidate": "frozen_1"
+      },
+      "constraints": {
+        "technology": "Nangate45",
+        "clock_period_ns": 5,
+        "density": 0.6,
+        "routing_adjustment": 0.3,
+        "route_seed": 42,
+        "source_protocol": "experiments/joint_search/discovery/protocol.json"
+      },
+      "status": {
+        "raw_valid": true,
+        "compiler_repaired": false,
+        "typed_ir_valid": null,
+        "bitvector_proof_valid": null,
+        "sequential_equivalence_valid": null,
+        "rtl_valid": true,
+        "gate_valid": true,
+        "clock_constraint_valid": true,
+        "sta_valid": true,
+        "timing_met": true,
+        "route_valid": true,
+        "pnr_valid": true,
+        "drc_valid": null,
+        "antenna_valid": true,
+        "lvs_valid": null,
+        "psm_valid": null,
+        "ir_em_valid": null,
+        "pvt_sta_valid": null,
+        "workload_valid": true,
+        "dft_valid": null,
+        "package_io_valid": null,
+        "ppa_win": true
+      },
+      "metrics": {
+        "cycles": 48,
+        "outputs": 24,
+        "stdcell_area_um2": 1480.822,
+        "energy_per_output_pj": 7.4613275,
+        "clock_period_ns": 2.35721,
+        "setup_wns_ns": 2.64279,
+        "hold_wns_ns": 0.102559,
+        "fmax_mhz": 424,
+        "wirelength_um": 5411,
+        "route_vias": 4344,
+        "power_total_mw": 0.746860635,
+        "source": "joint_search_case",
+        "extra": {
+          "source": "joint_search_case",
+          "extra": {
+            "power": 0.746860635,
+            "test_power": 0.746132748,
+            "fail_mhz": 425,
+            "dff": 160,
+            "start": "pixel[5]",
+            "end": "_1182_",
+            "max_fanout": 4,
+            "logic_depth": 23,
+            "mux_cells": 0,
+            "switching_frac": 0.3179,
+            "clk_frac": 0.153,
+            "train_power_parts": [
+              0.479839393,
+              0.23740335,
+              0.02961792
+            ],
+            "side": 91,
+            "pin_sha": "a32f17229c8df14b56584fd9a9350f332c2bf52eb9d7727a4c8d95f9f19bd906",
+            "route_sha": "d1fc7019be3567d5c6584a37065e3ee2232040df96f54886ac0280511937ecb0",
+            "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+            "rtl_sha": "6928cf8137146b87047ab43be267be020f5e1cb0efade62f10d55867203e5418",
+            "net_sha": "be3a629631c99c2a824efae1fb55b7e4f746e11a4640bdcb515578a443562426",
+            "spef_sha": "da70d4b222f25832802d89dfeec5b908212c369d8515bab3e314c92d76cc2eda",
+            "test_power_mw": 0.746132748
+          },
+          "ppa_cost_vs_baseline": 0.7392279,
+          "ppa_cost_vs_legacy": 0.85014
+        }
+      },
+      "artifacts": {
+        "case": {
+          "path": "cases/c2.json",
+          "exists": true,
+          "bytes": 72750,
+          "sha256": "1bff5daed0cf0aed0bd6255ecadfe76a5371a36b1c741913854c266adbce30ee"
+        },
+        "selected_spec": {
+          "path": "selected/c2.json",
+          "exists": true,
+          "bytes": 1075,
+          "sha256": "cfff7e8aba79fb5f79ba4bf7f848bfaf340c0b331e16860e632c569c03a59c8b"
+        },
+        "summary": {
+          "path": "summary.csv",
+          "exists": true,
+          "bytes": 3282,
+          "sha256": "39813269d3827dc051e54e5ebf56605dcea22bb6d30e14811f55ed02767aa937"
+        }
+      },
+      "profile": "unit_ppa",
+      "provenance": {
+        "trial": "llm_1",
+        "physical": "frozen_1",
+        "case_sha256": "1bff5daed0cf0aed0bd6255ecadfe76a5371a36b1c741913854c266adbce30ee"
+      },
+      "notes": [
+        "The archived case has integer and word-level RTL evidence. Bit-vector and sequential-equivalence certificates were not present in this older bundle."
+      ],
+      "schema_version": 1,
+      "gate_report": {
+        "profile": "unit_ppa",
+        "required_gates": [
+          "rtl_valid",
+          "gate_valid",
+          "clock_constraint_valid",
+          "sta_valid",
+          "timing_met",
+          "route_valid",
+          "pnr_valid"
+        ],
+        "passed": true,
+        "first_failed": null,
+        "results": {
+          "rtl_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "gate_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "clock_constraint_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "sta_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "timing_met": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "route_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "pnr_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          }
+        }
+      },
+      "eligible": true,
+      "effective_stage": "qualified",
+      "manifest_sha256": "a59fb02080211af0bf7c9c11c632da52616ca69e8e827b453cbce2c2e710adbf"
+    },
+    {
+      "candidate_id": "joint-c3-llm_1",
+      "project": "MERIDIAN-joint-search",
+      "workload": {
+        "task_id": "c3",
+        "op": "conv2d",
+        "split": "holdout",
+        "candidate": "llm_1"
+      },
+      "source": {
+        "kind": "archived arithmetic search",
+        "policy": "llm",
+        "physical_candidate": "llm_1"
+      },
+      "constraints": {
+        "technology": "Nangate45",
+        "clock_period_ns": 5,
+        "density": 0.6,
+        "routing_adjustment": 0.3,
+        "route_seed": 42,
+        "source_protocol": "experiments/joint_search/discovery/protocol.json"
+      },
+      "status": {
+        "raw_valid": true,
+        "compiler_repaired": false,
+        "typed_ir_valid": null,
+        "bitvector_proof_valid": null,
+        "sequential_equivalence_valid": null,
+        "rtl_valid": true,
+        "gate_valid": true,
+        "clock_constraint_valid": true,
+        "sta_valid": true,
+        "timing_met": true,
+        "route_valid": true,
+        "pnr_valid": true,
+        "drc_valid": null,
+        "antenna_valid": true,
+        "lvs_valid": null,
+        "psm_valid": null,
+        "ir_em_valid": null,
+        "pvt_sta_valid": null,
+        "workload_valid": true,
+        "dft_valid": null,
+        "package_io_valid": null,
+        "ppa_win": true
+      },
+      "metrics": {
+        "cycles": 72,
+        "outputs": 36,
+        "stdcell_area_um2": 2056.446,
+        "energy_per_output_pj": 10.1211551,
+        "clock_period_ns": 2.36105,
+        "setup_wns_ns": 2.63895,
+        "hold_wns_ns": 0.090535,
+        "fmax_mhz": 423,
+        "wirelength_um": 7810,
+        "route_vias": 6585,
+        "power_total_mw": 1.01193285,
+        "source": "joint_search_case",
+        "extra": {
+          "source": "joint_search_case",
+          "extra": {
+            "power": 1.01193285,
+            "test_power": 1.01211551,
+            "fail_mhz": 424,
+            "dff": 194,
+            "start": "pixel[2]",
+            "end": "_1886_",
+            "max_fanout": 8,
+            "logic_depth": 26,
+            "mux_cells": 1,
+            "switching_frac": 0.3458,
+            "clk_frac": 0.1375,
+            "train_power_parts": [
+              0.619416358,
+              0.349952519,
+              0.042564035
+            ],
+            "side": 98,
+            "pin_sha": "b23a48630253df7486c6e6b5d69f6e98b1bd589ca1cea25b122cf7db19e587f0",
+            "route_sha": "1ed0ee15fc2e5fe8aa960fc1b31a544818cfc4697d25301409fdd71ef9ddfb70",
+            "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+            "rtl_sha": "f74125a3fa8093fbd766fa032cf37cb7de344cc5b520960809413903aa0aff7d",
+            "net_sha": "268fbbcfb154508a4c720e07abf5b5b8de8221ff0ea964f96edf89351ca1dc35",
+            "spef_sha": "3ff527b63484a1e2e3a07eb5e642b52105e9ba49a7b5dc61c835001ad9252d1f",
+            "test_power_mw": 1.01211551
+          },
+          "ppa_cost_vs_baseline": 0.8301701,
+          "ppa_cost_vs_legacy": 1.75399
+        }
+      },
+      "artifacts": {
+        "case": {
+          "path": "cases/c3.json",
+          "exists": true,
+          "bytes": 103810,
+          "sha256": "52fc1060461d6288a85688f7a3e5c8336ca4cfd9937561e4e8e03e5ec41facd9"
+        },
+        "selected_spec": {
+          "path": "selected/c3.json",
+          "exists": true,
+          "bytes": 2860,
+          "sha256": "742dd65c2a09cce947dfadbefc7808cb678bc5596a5af907eccddd5760241c42"
+        },
+        "summary": {
+          "path": "summary.csv",
+          "exists": true,
+          "bytes": 3282,
+          "sha256": "39813269d3827dc051e54e5ebf56605dcea22bb6d30e14811f55ed02767aa937"
+        }
+      },
+      "profile": "unit_ppa",
+      "provenance": {
+        "trial": "llm_1",
+        "physical": "llm_1",
+        "case_sha256": "52fc1060461d6288a85688f7a3e5c8336ca4cfd9937561e4e8e03e5ec41facd9"
+      },
+      "notes": [
+        "The archived case has integer and word-level RTL evidence. Bit-vector and sequential-equivalence certificates were not present in this older bundle."
+      ],
+      "schema_version": 1,
+      "gate_report": {
+        "profile": "unit_ppa",
+        "required_gates": [
+          "rtl_valid",
+          "gate_valid",
+          "clock_constraint_valid",
+          "sta_valid",
+          "timing_met",
+          "route_valid",
+          "pnr_valid"
+        ],
+        "passed": true,
+        "first_failed": null,
+        "results": {
+          "rtl_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "gate_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "clock_constraint_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "sta_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "timing_met": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "route_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "pnr_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          }
+        }
+      },
+      "eligible": true,
+      "effective_stage": "qualified",
+      "manifest_sha256": "160b3c69d99a96738f942d8de465f4526d6e173316734b95c64d85ccff3a7126"
+    },
+    {
+      "candidate_id": "joint-c4-llm_1",
+      "project": "MERIDIAN-joint-search",
+      "workload": {
+        "task_id": "c4",
+        "op": "conv2d",
+        "split": "holdout",
+        "candidate": "llm_1"
+      },
+      "source": {
+        "kind": "archived arithmetic search",
+        "policy": "llm",
+        "physical_candidate": "llm_1"
+      },
+      "constraints": {
+        "technology": "Nangate45",
+        "clock_period_ns": 5,
+        "density": 0.6,
+        "routing_adjustment": 0.3,
+        "route_seed": 42,
+        "source_protocol": "experiments/joint_search/discovery/protocol.json"
+      },
+      "status": {
+        "raw_valid": true,
+        "compiler_repaired": false,
+        "typed_ir_valid": null,
+        "bitvector_proof_valid": null,
+        "sequential_equivalence_valid": null,
+        "rtl_valid": true,
+        "gate_valid": true,
+        "clock_constraint_valid": true,
+        "sta_valid": true,
+        "timing_met": true,
+        "route_valid": true,
+        "pnr_valid": true,
+        "drc_valid": null,
+        "antenna_valid": true,
+        "lvs_valid": null,
+        "psm_valid": null,
+        "ir_em_valid": null,
+        "pvt_sta_valid": null,
+        "workload_valid": true,
+        "dft_valid": null,
+        "package_io_valid": null,
+        "ppa_win": true
+      },
+      "metrics": {
+        "cycles": 80,
+        "outputs": 35,
+        "stdcell_area_um2": 2760.282,
+        "energy_per_output_pj": 15.2527102,
+        "clock_period_ns": 2.62706,
+        "setup_wns_ns": 2.37294,
+        "hold_wns_ns": 0.089732,
+        "fmax_mhz": 380,
+        "wirelength_um": 10582,
+        "route_vias": 9136,
+        "power_total_mw": 1.34002068,
+        "source": "joint_search_case",
+        "extra": {
+          "source": "joint_search_case",
+          "extra": {
+            "power": 1.34002068,
+            "test_power": 1.33461214,
+            "fail_mhz": 381,
+            "dff": 242,
+            "start": "pixel[2]",
+            "end": "_2621_",
+            "max_fanout": 10,
+            "logic_depth": 31,
+            "mux_cells": 1,
+            "switching_frac": 0.3436,
+            "clk_frac": 0.1542,
+            "train_power_parts": [
+              0.822932401,
+              0.460483134,
+              0.056605069
+            ],
+            "side": 111,
+            "pin_sha": "b598a039606a38454f0f70d95f7deaef634a263f68c5dc0fe32ad2621d0630cc",
+            "route_sha": "eabb488a2f5d9c7b72c9feb2200ef9711be93e236558ee7ef86047b572b70d8d",
+            "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+            "rtl_sha": "35221dbae6157977017f295211883dd11810ee22c3e17494341bb8a3b3101fd6",
+            "net_sha": "7fe7055e5f80472af82cc0c4efd2f57975d5dff17edb3da5f3d28efb98d0fcc9",
+            "spef_sha": "471dadaa64d7cd49fc3782bdbb0ddf650350e88b57523d9d8d103e574f4b1b2b",
+            "test_power_mw": 1.33461214
+          },
+          "ppa_cost_vs_baseline": 0.8482115,
+          "ppa_cost_vs_legacy": 9.08308
+        }
+      },
+      "artifacts": {
+        "case": {
+          "path": "cases/c4.json",
+          "exists": true,
+          "bytes": 103183,
+          "sha256": "4f1cbf0f810726157eaa00670ab965de5deb273fb86251f9e20e2f58016d6fe0"
+        },
+        "selected_spec": {
+          "path": "selected/c4.json",
+          "exists": true,
+          "bytes": 3310,
+          "sha256": "28a66d4397a6f0cb9d71a3624086e6896d15afa3f6fb9d6b50169a958a7c9d47"
+        },
+        "summary": {
+          "path": "summary.csv",
+          "exists": true,
+          "bytes": 3282,
+          "sha256": "39813269d3827dc051e54e5ebf56605dcea22bb6d30e14811f55ed02767aa937"
+        }
+      },
+      "profile": "unit_ppa",
+      "provenance": {
+        "trial": "llm_1",
+        "physical": "llm_1",
+        "case_sha256": "4f1cbf0f810726157eaa00670ab965de5deb273fb86251f9e20e2f58016d6fe0"
+      },
+      "notes": [
+        "The archived case has integer and word-level RTL evidence. Bit-vector and sequential-equivalence certificates were not present in this older bundle."
+      ],
+      "schema_version": 1,
+      "gate_report": {
+        "profile": "unit_ppa",
+        "required_gates": [
+          "rtl_valid",
+          "gate_valid",
+          "clock_constraint_valid",
+          "sta_valid",
+          "timing_met",
+          "route_valid",
+          "pnr_valid"
+        ],
+        "passed": true,
+        "first_failed": null,
+        "results": {
+          "rtl_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "gate_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "clock_constraint_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "sta_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "timing_met": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "route_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "pnr_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          }
+        }
+      },
+      "eligible": true,
+      "effective_stage": "qualified",
+      "manifest_sha256": "1dddf5b6192cc74f57115a71b0d62db50c09e2323b97103e88d5e92ce53218d5"
+    },
+    {
+      "candidate_id": "joint-c5-baseline",
+      "project": "MERIDIAN-joint-search",
+      "workload": {
+        "task_id": "c5",
+        "op": "conv2d",
+        "split": "holdout",
+        "candidate": "baseline"
+      },
+      "source": {
+        "kind": "archived arithmetic search",
+        "policy": "baseline",
+        "physical_candidate": "baseline"
+      },
+      "constraints": {
+        "technology": "Nangate45",
+        "clock_period_ns": 5,
+        "density": 0.6,
+        "routing_adjustment": 0.3,
+        "route_seed": 42,
+        "source_protocol": "experiments/joint_search/discovery/protocol.json"
+      },
+      "status": {
+        "raw_valid": null,
+        "compiler_repaired": false,
+        "typed_ir_valid": null,
+        "bitvector_proof_valid": null,
+        "sequential_equivalence_valid": null,
+        "rtl_valid": true,
+        "gate_valid": true,
+        "clock_constraint_valid": true,
+        "sta_valid": true,
+        "timing_met": true,
+        "route_valid": true,
+        "pnr_valid": true,
+        "drc_valid": null,
+        "antenna_valid": true,
+        "lvs_valid": null,
+        "psm_valid": null,
+        "ir_em_valid": null,
+        "pvt_sta_valid": null,
+        "workload_valid": true,
+        "dft_valid": null,
+        "package_io_valid": null,
+        "ppa_win": false
+      },
+      "metrics": {
+        "cycles": 90,
+        "outputs": 64,
+        "stdcell_area_um2": 2419.004,
+        "energy_per_output_pj": 8.5555354,
+        "clock_period_ns": 2.728893,
+        "setup_wns_ns": 2.271107,
+        "hold_wns_ns": 0.091169,
+        "fmax_mhz": 366,
+        "wirelength_um": 11465,
+        "route_vias": 9773,
+        "power_total_mw": 1.22155156,
+        "source": "joint_search_case",
+        "extra": {
+          "source": "joint_search_case",
+          "extra": {
+            "power": 1.22155156,
+            "test_power": 1.21678726,
+            "fail_mhz": 367,
+            "dff": 125,
+            "start": "pixel[4]",
+            "end": "_3066_",
+            "max_fanout": 10,
+            "logic_depth": 32,
+            "mux_cells": 0,
+            "switching_frac": 0.4231,
+            "clk_frac": 0.0978,
+            "train_power_parts": [
+              0.651421433,
+              0.516819826,
+              0.05331025
+            ],
+            "side": 94,
+            "pin_sha": "4a86f621b0222d035ee0ad5f8ad1c64528db2caece6af56bd3a314bb33f35a68",
+            "route_sha": "187855c1d29d534800b4137b47fa3ea1ca57b3383482e9827440ed98574b6e56",
+            "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+            "rtl_sha": "8671fbbff060c48a57f121c409612728916c670c8511b7ada37a5652372b53b9",
+            "net_sha": "94d4f16e8c0c676fa422eb1cbf25485aed726dada3472e21ae8e5a8ff929b316",
+            "spef_sha": "0494a2fb32ad4c1849d85edc02ec3f2eac61f5102fb43375d346dcf4fad0b48a",
+            "test_power_mw": 1.21678726
+          },
+          "ppa_cost_vs_baseline": 1.0,
+          "ppa_cost_vs_legacy": 19.9488
+        }
+      },
+      "artifacts": {
+        "case": {
+          "path": "cases/c5.json",
+          "exists": true,
+          "bytes": 112811,
+          "sha256": "c3f5368d1ef05ee14e1c6d9655034910edcd162258af9c838ccbce86422b9a63"
+        },
+        "selected_spec": {
+          "path": "selected/c5.json",
+          "exists": true,
+          "bytes": 348,
+          "sha256": "57106dcc37519d4ed034e4950787986084b1f05430f1006cf03bdd88d97d640c"
+        },
+        "summary": {
+          "path": "summary.csv",
+          "exists": true,
+          "bytes": 3282,
+          "sha256": "39813269d3827dc051e54e5ebf56605dcea22bb6d30e14811f55ed02767aa937"
+        }
+      },
+      "profile": "unit_ppa",
+      "provenance": {
+        "trial": "baseline",
+        "physical": "baseline",
+        "case_sha256": "c3f5368d1ef05ee14e1c6d9655034910edcd162258af9c838ccbce86422b9a63"
+      },
+      "notes": [
+        "The archived case has integer and word-level RTL evidence. Bit-vector and sequential-equivalence certificates were not present in this older bundle."
+      ],
+      "schema_version": 1,
+      "gate_report": {
+        "profile": "unit_ppa",
+        "required_gates": [
+          "rtl_valid",
+          "gate_valid",
+          "clock_constraint_valid",
+          "sta_valid",
+          "timing_met",
+          "route_valid",
+          "pnr_valid"
+        ],
+        "passed": true,
+        "first_failed": null,
+        "results": {
+          "rtl_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "gate_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "clock_constraint_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "sta_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "timing_met": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "route_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "pnr_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          }
+        }
+      },
+      "eligible": true,
+      "effective_stage": "qualified",
+      "manifest_sha256": "61a2fcebd72259174326b080b676635f69e0a40988bb8a9e296cc882815b480f"
+    },
+    {
+      "candidate_id": "joint-f1-llm_1",
+      "project": "MERIDIAN-joint-search",
+      "workload": {
+        "task_id": "f1",
+        "op": "fir",
+        "split": "holdout",
+        "candidate": "llm_1"
+      },
+      "source": {
+        "kind": "archived arithmetic search",
+        "policy": "llm",
+        "physical_candidate": "frozen_1"
+      },
+      "constraints": {
+        "technology": "Nangate45",
+        "clock_period_ns": 5,
+        "density": 0.6,
+        "routing_adjustment": 0.3,
+        "route_seed": 42,
+        "source_protocol": "experiments/joint_search/discovery/protocol.json"
+      },
+      "status": {
+        "raw_valid": true,
+        "compiler_repaired": false,
+        "typed_ir_valid": null,
+        "bitvector_proof_valid": null,
+        "sequential_equivalence_valid": null,
+        "rtl_valid": true,
+        "gate_valid": true,
+        "clock_constraint_valid": true,
+        "sta_valid": true,
+        "timing_met": true,
+        "route_valid": true,
+        "pnr_valid": true,
+        "drc_valid": null,
+        "antenna_valid": true,
+        "lvs_valid": null,
+        "psm_valid": null,
+        "ir_em_valid": null,
+        "pvt_sta_valid": null,
+        "workload_valid": true,
+        "dft_valid": null,
+        "package_io_valid": null,
+        "ppa_win": true
+      },
+      "metrics": {
+        "cycles": 23,
+        "outputs": 16,
+        "stdcell_area_um2": 986.328,
+        "energy_per_output_pj": 3.3587,
+        "clock_period_ns": 1.957723,
+        "setup_wns_ns": 3.042277,
+        "hold_wns_ns": 0.105338,
+        "fmax_mhz": 510,
+        "wirelength_um": 4117,
+        "route_vias": 3417,
+        "power_total_mw": 0.46795432,
+        "source": "joint_search_case",
+        "extra": {
+          "source": "joint_search_case",
+          "extra": {
+            "power": 0.46795432,
+            "test_power": 0.467297388,
+            "fail_mhz": 511,
+            "dff": 76,
+            "start": "pixel[1]",
+            "end": "_0994_",
+            "max_fanout": 8,
+            "logic_depth": 16,
+            "mux_cells": 1,
+            "switching_frac": 0.3685,
+            "clk_frac": 0.1331,
+            "train_power_parts": [
+              0.274350808,
+              0.172456916,
+              0.021146618
+            ],
+            "side": 79,
+            "pin_sha": "25f12c8415ba5e312377d81e5f8894261868251fafb7a83cff6152b243ba27af",
+            "route_sha": "835298b1cde71ab9e40928db117614894a941947f76094808bcd8fbfc8d450a0",
+            "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+            "rtl_sha": "694ebd76fb7119f0f4caa0a9a7bcc6c74ae71517001ffaabe47753fec045b870",
+            "net_sha": "e0a0d9472309a92973444050d5d9a97693f201cd18f3f78bc1e886d463a9d4e1",
+            "spef_sha": "caa4cbdb340421a5b842503f2a2088537b2aec2cddf44b20121beb8a8102c006",
+            "test_power_mw": 0.467297388
+          },
+          "ppa_cost_vs_baseline": 0.6246537,
+          "ppa_cost_vs_legacy": -8.50644
+        }
+      },
+      "artifacts": {
+        "case": {
+          "path": "cases/f1.json",
+          "exists": true,
+          "bytes": 74060,
+          "sha256": "015ba1cf1c9497a1d7267e01eafa2a8eece8d9d0ca09c2727f0638bd2591f41c"
+        },
+        "selected_spec": {
+          "path": "selected/f1.json",
+          "exists": true,
+          "bytes": 1008,
+          "sha256": "6825ec674282e292a63346b0e9863bdb5d14dc2915e1a5a2c8afddcf052612c6"
+        },
+        "summary": {
+          "path": "summary.csv",
+          "exists": true,
+          "bytes": 3282,
+          "sha256": "39813269d3827dc051e54e5ebf56605dcea22bb6d30e14811f55ed02767aa937"
+        }
+      },
+      "profile": "unit_ppa",
+      "provenance": {
+        "trial": "llm_1",
+        "physical": "frozen_1",
+        "case_sha256": "015ba1cf1c9497a1d7267e01eafa2a8eece8d9d0ca09c2727f0638bd2591f41c"
+      },
+      "notes": [
+        "The archived case has integer and word-level RTL evidence. Bit-vector and sequential-equivalence certificates were not present in this older bundle."
+      ],
+      "schema_version": 1,
+      "gate_report": {
+        "profile": "unit_ppa",
+        "required_gates": [
+          "rtl_valid",
+          "gate_valid",
+          "clock_constraint_valid",
+          "sta_valid",
+          "timing_met",
+          "route_valid",
+          "pnr_valid"
+        ],
+        "passed": true,
+        "first_failed": null,
+        "results": {
+          "rtl_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "gate_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "clock_constraint_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "sta_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "timing_met": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "route_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "pnr_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          }
+        }
+      },
+      "eligible": true,
+      "effective_stage": "qualified",
+      "manifest_sha256": "eea78dcda7296d71c5a200228326a5b5a3f9ad1326977298f28be73f5602443a"
+    },
+    {
+      "candidate_id": "joint-f2-llm_1",
+      "project": "MERIDIAN-joint-search",
+      "workload": {
+        "task_id": "f2",
+        "op": "fir",
+        "split": "holdout",
+        "candidate": "llm_1"
+      },
+      "source": {
+        "kind": "archived arithmetic search",
+        "policy": "llm",
+        "physical_candidate": "no_library_1"
+      },
+      "constraints": {
+        "technology": "Nangate45",
+        "clock_period_ns": 5,
+        "density": 0.6,
+        "routing_adjustment": 0.3,
+        "route_seed": 42,
+        "source_protocol": "experiments/joint_search/discovery/protocol.json"
+      },
+      "status": {
+        "raw_valid": true,
+        "compiler_repaired": false,
+        "typed_ir_valid": null,
+        "bitvector_proof_valid": null,
+        "sequential_equivalence_valid": null,
+        "rtl_valid": true,
+        "gate_valid": true,
+        "clock_constraint_valid": true,
+        "sta_valid": true,
+        "timing_met": true,
+        "route_valid": true,
+        "pnr_valid": true,
+        "drc_valid": null,
+        "antenna_valid": true,
+        "lvs_valid": null,
+        "psm_valid": null,
+        "ir_em_valid": null,
+        "pvt_sta_valid": null,
+        "workload_valid": true,
+        "dft_valid": null,
+        "package_io_valid": null,
+        "ppa_win": true
+      },
+      "metrics": {
+        "cycles": 35,
+        "outputs": 25,
+        "stdcell_area_um2": 1190.616,
+        "energy_per_output_pj": 4.3902904,
+        "clock_period_ns": 2.494723,
+        "setup_wns_ns": 2.505277,
+        "hold_wns_ns": 0.104855,
+        "fmax_mhz": 400,
+        "wirelength_um": 4732,
+        "route_vias": 3911,
+        "power_total_mw": 0.633469957,
+        "source": "joint_search_case",
+        "extra": {
+          "source": "joint_search_case",
+          "extra": {
+            "power": 0.633469957,
+            "test_power": 0.627184345,
+            "fail_mhz": 401,
+            "dff": 102,
+            "start": "pixel[3]",
+            "end": "_1152_",
+            "max_fanout": 6,
+            "logic_depth": 26,
+            "mux_cells": 1,
+            "switching_frac": 0.3687,
+            "clk_frac": 0.1111,
+            "train_power_parts": [
+              0.374883064,
+              0.233545506,
+              0.025041414
+            ],
+            "side": 91,
+            "pin_sha": "a32f17229c8df14b56584fd9a9350f332c2bf52eb9d7727a4c8d95f9f19bd906",
+            "route_sha": "d1fc7019be3567d5c6584a37065e3ee2232040df96f54886ac0280511937ecb0",
+            "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+            "rtl_sha": "23dff0fad0e2acf195d8e2d9b7e1e958605714a94d0e4722d6210a5d55739cf9",
+            "net_sha": "1c33e44924837d045bb95cc75c9b4156d2856a0456ffca6cba6a3e906e8321e1",
+            "spef_sha": "9e0c608a8944fe53d1cca7b213c5f1d34b63abc11a642ef02e7dc4f1445c0f69",
+            "test_power_mw": 0.627184345
+          },
+          "ppa_cost_vs_baseline": 0.6620565,
+          "ppa_cost_vs_legacy": -0.35967
+        }
+      },
+      "artifacts": {
+        "case": {
+          "path": "cases/f2.json",
+          "exists": true,
+          "bytes": 74660,
+          "sha256": "d596a399067b6108aef4de4ba0f1b944d4844dd430c8516980567457caa712a3"
+        },
+        "selected_spec": {
+          "path": "selected/f2.json",
+          "exists": true,
+          "bytes": 894,
+          "sha256": "181459e70dc662f4772ff2454fb3074f9704973085f8e1792fcef13622b31b70"
+        },
+        "summary": {
+          "path": "summary.csv",
+          "exists": true,
+          "bytes": 3282,
+          "sha256": "39813269d3827dc051e54e5ebf56605dcea22bb6d30e14811f55ed02767aa937"
+        }
+      },
+      "profile": "unit_ppa",
+      "provenance": {
+        "trial": "llm_1",
+        "physical": "no_library_1",
+        "case_sha256": "d596a399067b6108aef4de4ba0f1b944d4844dd430c8516980567457caa712a3"
+      },
+      "notes": [
+        "The archived case has integer and word-level RTL evidence. Bit-vector and sequential-equivalence certificates were not present in this older bundle."
+      ],
+      "schema_version": 1,
+      "gate_report": {
+        "profile": "unit_ppa",
+        "required_gates": [
+          "rtl_valid",
+          "gate_valid",
+          "clock_constraint_valid",
+          "sta_valid",
+          "timing_met",
+          "route_valid",
+          "pnr_valid"
+        ],
+        "passed": true,
+        "first_failed": null,
+        "results": {
+          "rtl_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "gate_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "clock_constraint_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "sta_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "timing_met": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "route_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "pnr_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          }
+        }
+      },
+      "eligible": true,
+      "effective_stage": "qualified",
+      "manifest_sha256": "dd053abd77c212619b186ff96c9b8c842e8adb4786b247ad6e90346a292d9aff"
+    },
+    {
+      "candidate_id": "joint-f3-llm_1",
+      "project": "MERIDIAN-joint-search",
+      "workload": {
+        "task_id": "f3",
+        "op": "fir",
+        "split": "holdout",
+        "candidate": "llm_1"
+      },
+      "source": {
+        "kind": "archived arithmetic search",
+        "policy": "llm",
+        "physical_candidate": "frozen_1"
+      },
+      "constraints": {
+        "technology": "Nangate45",
+        "clock_period_ns": 5,
+        "density": 0.6,
+        "routing_adjustment": 0.3,
+        "route_seed": 42,
+        "source_protocol": "experiments/joint_search/discovery/protocol.json"
+      },
+      "status": {
+        "raw_valid": true,
+        "compiler_repaired": false,
+        "typed_ir_valid": null,
+        "bitvector_proof_valid": null,
+        "sequential_equivalence_valid": null,
+        "rtl_valid": true,
+        "gate_valid": true,
+        "clock_constraint_valid": true,
+        "sta_valid": true,
+        "timing_met": true,
+        "route_valid": true,
+        "pnr_valid": true,
+        "drc_valid": null,
+        "antenna_valid": true,
+        "lvs_valid": null,
+        "psm_valid": null,
+        "ir_em_valid": null,
+        "pvt_sta_valid": null,
+        "workload_valid": true,
+        "dft_valid": null,
+        "package_io_valid": null,
+        "ppa_win": true
+      },
+      "metrics": {
+        "cycles": 48,
+        "outputs": 35,
+        "stdcell_area_um2": 1841.784,
+        "energy_per_output_pj": 6.8623064,
+        "clock_period_ns": 2.566909,
+        "setup_wns_ns": 2.433091,
+        "hold_wns_ns": 0.103753,
+        "fmax_mhz": 389,
+        "wirelength_um": 7846,
+        "route_vias": 6672,
+        "power_total_mw": 1.00112928,
+        "source": "joint_search_case",
+        "extra": {
+          "source": "joint_search_case",
+          "extra": {
+            "power": 1.00112928,
+            "test_power": 1.00075302,
+            "fail_mhz": 390,
+            "dff": 126,
+            "start": "pixel[2]",
+            "end": "_2081_",
+            "max_fanout": 9,
+            "logic_depth": 28,
+            "mux_cells": 0,
+            "switching_frac": 0.3994,
+            "clk_frac": 0.1131,
+            "train_power_parts": [
+              0.561365392,
+              0.399816723,
+              0.039947179
+            ],
+            "side": 98,
+            "pin_sha": "b23a48630253df7486c6e6b5d69f6e98b1bd589ca1cea25b122cf7db19e587f0",
+            "route_sha": "1ed0ee15fc2e5fe8aa960fc1b31a544818cfc4697d25301409fdd71ef9ddfb70",
+            "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+            "rtl_sha": "11890823901b4814e4c9a42dbe78a3f7beb2792de24d9a46b99ed6bfb1eb4e47",
+            "net_sha": "bcdbc5953dfa308bbcbf78612cac602c7457a863b353b9b594542bfd44f778ad",
+            "spef_sha": "6def00a37368a2fa20ef175bbc19b762d59b244a89b19de4c1e93bf03c634f59",
+            "test_power_mw": 1.00075302
+          },
+          "ppa_cost_vs_baseline": 0.7991037,
+          "ppa_cost_vs_legacy": 6.5683
+        }
+      },
+      "artifacts": {
+        "case": {
+          "path": "cases/f3.json",
+          "exists": true,
+          "bytes": 113031,
+          "sha256": "5e432642d1181da64b37c44c8838b012d5e493fa63d12818fdf1a87f0fef851d"
+        },
+        "selected_spec": {
+          "path": "selected/f3.json",
+          "exists": true,
+          "bytes": 2307,
+          "sha256": "e5e36fb6ca0149e61782fbafd66b9bb21dbd44863033b07676cf3632babdc0b0"
+        },
+        "summary": {
+          "path": "summary.csv",
+          "exists": true,
+          "bytes": 3282,
+          "sha256": "39813269d3827dc051e54e5ebf56605dcea22bb6d30e14811f55ed02767aa937"
+        }
+      },
+      "profile": "unit_ppa",
+      "provenance": {
+        "trial": "llm_1",
+        "physical": "frozen_1",
+        "case_sha256": "5e432642d1181da64b37c44c8838b012d5e493fa63d12818fdf1a87f0fef851d"
+      },
+      "notes": [
+        "The archived case has integer and word-level RTL evidence. Bit-vector and sequential-equivalence certificates were not present in this older bundle."
+      ],
+      "schema_version": 1,
+      "gate_report": {
+        "profile": "unit_ppa",
+        "required_gates": [
+          "rtl_valid",
+          "gate_valid",
+          "clock_constraint_valid",
+          "sta_valid",
+          "timing_met",
+          "route_valid",
+          "pnr_valid"
+        ],
+        "passed": true,
+        "first_failed": null,
+        "results": {
+          "rtl_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "gate_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "clock_constraint_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "sta_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "timing_met": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "route_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "pnr_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          }
+        }
+      },
+      "eligible": true,
+      "effective_stage": "qualified",
+      "manifest_sha256": "1c1b12cd6f91a83e3d13ce1468e4121796102442491f624787672e58d7b51b09"
+    },
+    {
+      "candidate_id": "joint-f4-llm_1",
+      "project": "MERIDIAN-joint-search",
+      "workload": {
+        "task_id": "f4",
+        "op": "fir",
+        "split": "holdout",
+        "candidate": "llm_1"
+      },
+      "source": {
+        "kind": "archived arithmetic search",
+        "policy": "llm",
+        "physical_candidate": "frozen_1"
+      },
+      "constraints": {
+        "technology": "Nangate45",
+        "clock_period_ns": 5,
+        "density": 0.6,
+        "routing_adjustment": 0.3,
+        "route_seed": 42,
+        "source_protocol": "experiments/joint_search/discovery/protocol.json"
+      },
+      "status": {
+        "raw_valid": true,
+        "compiler_repaired": false,
+        "typed_ir_valid": null,
+        "bitvector_proof_valid": null,
+        "sequential_equivalence_valid": null,
+        "rtl_valid": true,
+        "gate_valid": true,
+        "clock_constraint_valid": true,
+        "sta_valid": true,
+        "timing_met": true,
+        "route_valid": true,
+        "pnr_valid": true,
+        "drc_valid": null,
+        "antenna_valid": true,
+        "lvs_valid": null,
+        "psm_valid": null,
+        "ir_em_valid": null,
+        "pvt_sta_valid": null,
+        "workload_valid": true,
+        "dft_valid": null,
+        "package_io_valid": null,
+        "ppa_win": true
+      },
+      "metrics": {
+        "cycles": 64,
+        "outputs": 52,
+        "stdcell_area_um2": 2345.854,
+        "energy_per_output_pj": 7.1588374,
+        "clock_period_ns": 2.623316,
+        "setup_wns_ns": 2.376684,
+        "hold_wns_ns": 0.102324,
+        "fmax_mhz": 381,
+        "wirelength_um": 12008,
+        "route_vias": 9359,
+        "power_total_mw": 1.17108237,
+        "source": "joint_search_case",
+        "extra": {
+          "source": "joint_search_case",
+          "extra": {
+            "power": 1.17108237,
+            "test_power": 1.16331107,
+            "fail_mhz": 382,
+            "dff": 119,
+            "start": "pixel[2]",
+            "end": "_2968_",
+            "max_fanout": 3,
+            "logic_depth": 30,
+            "mux_cells": 1,
+            "switching_frac": 0.4255,
+            "clk_frac": 0.095,
+            "train_power_parts": [
+              0.620534818,
+              0.498306239,
+              0.052241208
+            ],
+            "side": 106,
+            "pin_sha": "ec0724a4aae43a2c081542ab62ea245f9df6bf3c11d82d7b2835b312e5250291",
+            "route_sha": "4537af2c60248d6f403f710d100eb7caa57c100d63c780894144ca24cd1012d6",
+            "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+            "rtl_sha": "8f07047f05452e06db470caf9e4dd404f74052f012eabf1b6fa6ec18ade31dd1",
+            "net_sha": "9d9a33705a95e3a96a81a9b19efd99d6bd31d665626cb3cb304a1120ed6aa08b",
+            "spef_sha": "717e5f786dbc345ecdb5d4f26fd4572fce146a5bef5d5a3e15d62ad55b45d262",
+            "test_power_mw": 1.16331107
+          },
+          "ppa_cost_vs_baseline": 0.8218776,
+          "ppa_cost_vs_legacy": 2.3909
+        }
+      },
+      "artifacts": {
+        "case": {
+          "path": "cases/f4.json",
+          "exists": true,
+          "bytes": 128468,
+          "sha256": "a1de5164c1a9b486171d951e01d600083cc4936fce85f1bb8cd3c0b7e071a587"
+        },
+        "selected_spec": {
+          "path": "selected/f4.json",
+          "exists": true,
+          "bytes": 3122,
+          "sha256": "41278a5568cabddf65f8a72036111b89caecb5c0c9bc817659a707e4c9000bca"
+        },
+        "summary": {
+          "path": "summary.csv",
+          "exists": true,
+          "bytes": 3282,
+          "sha256": "39813269d3827dc051e54e5ebf56605dcea22bb6d30e14811f55ed02767aa937"
+        }
+      },
+      "profile": "unit_ppa",
+      "provenance": {
+        "trial": "llm_1",
+        "physical": "frozen_1",
+        "case_sha256": "a1de5164c1a9b486171d951e01d600083cc4936fce85f1bb8cd3c0b7e071a587"
+      },
+      "notes": [
+        "The archived case has integer and word-level RTL evidence. Bit-vector and sequential-equivalence certificates were not present in this older bundle."
+      ],
+      "schema_version": 1,
+      "gate_report": {
+        "profile": "unit_ppa",
+        "required_gates": [
+          "rtl_valid",
+          "gate_valid",
+          "clock_constraint_valid",
+          "sta_valid",
+          "timing_met",
+          "route_valid",
+          "pnr_valid"
+        ],
+        "passed": true,
+        "first_failed": null,
+        "results": {
+          "rtl_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "gate_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "clock_constraint_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "sta_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "timing_met": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "route_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "pnr_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          }
+        }
+      },
+      "eligible": true,
+      "effective_stage": "qualified",
+      "manifest_sha256": "006c390873ec8a55f9ab14aa8c7afb155f29ff6d8e47bc7b5b411c4551137432"
+    },
+    {
+      "candidate_id": "joint-f5-llm_1",
+      "project": "MERIDIAN-joint-search",
+      "workload": {
+        "task_id": "f5",
+        "op": "fir",
+        "split": "holdout",
+        "candidate": "llm_1"
+      },
+      "source": {
+        "kind": "archived arithmetic search",
+        "policy": "llm",
+        "physical_candidate": "frozen_1"
+      },
+      "constraints": {
+        "technology": "Nangate45",
+        "clock_period_ns": 5,
+        "density": 0.6,
+        "routing_adjustment": 0.3,
+        "route_seed": 42,
+        "source_protocol": "experiments/joint_search/discovery/protocol.json"
+      },
+      "status": {
+        "raw_valid": true,
+        "compiler_repaired": false,
+        "typed_ir_valid": null,
+        "bitvector_proof_valid": null,
+        "sequential_equivalence_valid": null,
+        "rtl_valid": true,
+        "gate_valid": true,
+        "clock_constraint_valid": true,
+        "sta_valid": true,
+        "timing_met": true,
+        "route_valid": true,
+        "pnr_valid": true,
+        "drc_valid": null,
+        "antenna_valid": true,
+        "lvs_valid": null,
+        "psm_valid": null,
+        "ir_em_valid": null,
+        "pvt_sta_valid": null,
+        "workload_valid": true,
+        "dft_valid": null,
+        "package_io_valid": null,
+        "ppa_win": true
+      },
+      "metrics": {
+        "cycles": 80,
+        "outputs": 76,
+        "stdcell_area_um2": 1407.406,
+        "energy_per_output_pj": 4.2965826,
+        "clock_period_ns": 2.617678,
+        "setup_wns_ns": 2.382322,
+        "hold_wns_ns": 0.090219,
+        "fmax_mhz": 382,
+        "wirelength_um": 7076,
+        "route_vias": 5821,
+        "power_total_mw": 0.819465262,
+        "source": "joint_search_case",
+        "extra": {
+          "source": "joint_search_case",
+          "extra": {
+            "power": 0.819465262,
+            "test_power": 0.816350686,
+            "fail_mhz": 383,
+            "dff": 57,
+            "start": "pixel[2]",
+            "end": "_1878_",
+            "max_fanout": 9,
+            "logic_depth": 30,
+            "mux_cells": 1,
+            "switching_frac": 0.4464,
+            "clk_frac": 0.0707,
+            "train_power_parts": [
+              0.421732373,
+              0.365806831,
+              0.031926102
+            ],
+            "side": 78,
+            "pin_sha": "dc70ab99fcabc65c2e0579f3992b0d86c0395c8dc5811c8d4d6f764762b635e9",
+            "route_sha": "59dab6d3eeb0a67c0d347f2b1f45544de7933a1551d584bc3d918bb54190bf80",
+            "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+            "rtl_sha": "f4cd11b6f3f1143df9745383e32b73e852e12035435f61a4b5f15fe95797f5b3",
+            "net_sha": "e084eb96c4953832fa5469c89f0c7f4f2459ebd3e3d94234f7e11cf1ffcc3b96",
+            "spef_sha": "0db3e266b7a0eb91f62c8e571464ce0c18073b75268df3e3dcda1a8feb772a6f",
+            "test_power_mw": 0.816350686
+          },
+          "ppa_cost_vs_baseline": 0.9260912,
+          "ppa_cost_vs_legacy": 29.51644
+        }
+      },
+      "artifacts": {
+        "case": {
+          "path": "cases/f5.json",
+          "exists": true,
+          "bytes": 124025,
+          "sha256": "3d816e621001524d81e0d63a75af174cf9c05d663c2c8f73982d95311d8be66f"
+        },
+        "selected_spec": {
+          "path": "selected/f5.json",
+          "exists": true,
+          "bytes": 1231,
+          "sha256": "1f975f5051fcf67e4850176e8bb138531d94fe6bd33eab1fe6802b030c1e2e33"
+        },
+        "summary": {
+          "path": "summary.csv",
+          "exists": true,
+          "bytes": 3282,
+          "sha256": "39813269d3827dc051e54e5ebf56605dcea22bb6d30e14811f55ed02767aa937"
+        }
+      },
+      "profile": "unit_ppa",
+      "provenance": {
+        "trial": "llm_1",
+        "physical": "frozen_1",
+        "case_sha256": "3d816e621001524d81e0d63a75af174cf9c05d663c2c8f73982d95311d8be66f"
+      },
+      "notes": [
+        "The archived case has integer and word-level RTL evidence. Bit-vector and sequential-equivalence certificates were not present in this older bundle."
+      ],
+      "schema_version": 1,
+      "gate_report": {
+        "profile": "unit_ppa",
+        "required_gates": [
+          "rtl_valid",
+          "gate_valid",
+          "clock_constraint_valid",
+          "sta_valid",
+          "timing_met",
+          "route_valid",
+          "pnr_valid"
+        ],
+        "passed": true,
+        "first_failed": null,
+        "results": {
+          "rtl_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "gate_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "clock_constraint_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "sta_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "timing_met": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "route_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "pnr_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          }
+        }
+      },
+      "eligible": true,
+      "effective_stage": "qualified",
+      "manifest_sha256": "c41093df27ec25a71f2cfb666f88d2d769ec4627ddfe2bec151701fbc656db7a"
+    },
+    {
+      "candidate_id": "joint-m1-baseline",
+      "project": "MERIDIAN-joint-search",
+      "workload": {
+        "task_id": "m1",
+        "op": "matmul",
+        "split": "holdout",
+        "candidate": "baseline"
+      },
+      "source": {
+        "kind": "archived arithmetic search",
+        "policy": "baseline",
+        "physical_candidate": "baseline"
+      },
+      "constraints": {
+        "technology": "Nangate45",
+        "clock_period_ns": 5,
+        "density": 0.6,
+        "routing_adjustment": 0.3,
+        "route_seed": 42,
+        "source_protocol": "experiments/joint_search/discovery/protocol.json"
+      },
+      "status": {
+        "raw_valid": null,
+        "compiler_repaired": false,
+        "typed_ir_valid": null,
+        "bitvector_proof_valid": null,
+        "sequential_equivalence_valid": null,
+        "rtl_valid": true,
+        "gate_valid": true,
+        "clock_constraint_valid": true,
+        "sta_valid": true,
+        "timing_met": true,
+        "route_valid": true,
+        "pnr_valid": true,
+        "drc_valid": null,
+        "antenna_valid": true,
+        "lvs_valid": null,
+        "psm_valid": null,
+        "ir_em_valid": null,
+        "pvt_sta_valid": null,
+        "workload_valid": true,
+        "dft_valid": null,
+        "package_io_valid": null,
+        "ppa_win": false
+      },
+      "metrics": {
+        "cycles": 32,
+        "outputs": 10,
+        "stdcell_area_um2": 2744.854,
+        "energy_per_output_pj": 9.3391789,
+        "clock_period_ns": 1.826112,
+        "setup_wns_ns": 3.173888,
+        "hold_wns_ns": 0.106878,
+        "fmax_mhz": 547,
+        "wirelength_um": 13754,
+        "route_vias": 10652,
+        "power_total_mw": 0.592773082,
+        "source": "joint_search_case",
+        "extra": {
+          "source": "joint_search_case",
+          "extra": {
+            "power": 0.592773082,
+            "test_power": 0.583698682,
+            "fail_mhz": 548,
+            "dff": 203,
+            "start": "_2944_",
+            "end": "_2975_",
+            "max_fanout": 16,
+            "logic_depth": 31,
+            "mux_cells": 1,
+            "switching_frac": 0.3296,
+            "clk_frac": 0.2992,
+            "train_power_parts": [
+              0.339123129,
+              0.195392335,
+              0.058257625
+            ],
+            "side": 99,
+            "pin_sha": "0fd5f463560cc0d7380367f1a5815781840411dc4a7afdb6d7ef4bb7dd65012b",
+            "route_sha": "16bc7e47187345bafd7a781a833428b5416f228c53e3daf6b6d36640d9f8ac3d",
+            "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+            "rtl_sha": "12c0c30cb7afa77ffe376c92cc8f2deaa96c90cd10ae2c4e8e233b623c1aa87c",
+            "net_sha": "a8651419a8b85328dbc0de4952549bbbc7d493d6e30eae75b8f4396e10cc5ce0",
+            "spef_sha": "0a9fc5c9d58a149dd9816aec1bf04d26966d5b79d5991e70c462264bd2856f88",
+            "test_power_mw": 0.583698682
+          },
+          "ppa_cost_vs_baseline": 1.0,
+          "ppa_cost_vs_legacy": 0.0
+        }
+      },
+      "artifacts": {
+        "case": {
+          "path": "cases/m1.json",
+          "exists": true,
+          "bytes": 100933,
+          "sha256": "99c4ea77a7a0d424ce057d9f77bece3e2caddd6876e080f408bc037d981073bb"
+        },
+        "selected_spec": {
+          "path": "selected/m1.json",
+          "exists": true,
+          "bytes": 29,
+          "sha256": "90b1406ec0ea308bce7116b9b364a845fac448a5e10689fad173912e30b7ae98"
+        },
+        "summary": {
+          "path": "summary.csv",
+          "exists": true,
+          "bytes": 3282,
+          "sha256": "39813269d3827dc051e54e5ebf56605dcea22bb6d30e14811f55ed02767aa937"
+        }
+      },
+      "profile": "unit_ppa",
+      "provenance": {
+        "trial": "baseline",
+        "physical": "baseline",
+        "case_sha256": "99c4ea77a7a0d424ce057d9f77bece3e2caddd6876e080f408bc037d981073bb"
+      },
+      "notes": [
+        "The archived case has integer and word-level RTL evidence. Bit-vector and sequential-equivalence certificates were not present in this older bundle."
+      ],
+      "schema_version": 1,
+      "gate_report": {
+        "profile": "unit_ppa",
+        "required_gates": [
+          "rtl_valid",
+          "gate_valid",
+          "clock_constraint_valid",
+          "sta_valid",
+          "timing_met",
+          "route_valid",
+          "pnr_valid"
+        ],
+        "passed": true,
+        "first_failed": null,
+        "results": {
+          "rtl_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "gate_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "clock_constraint_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "sta_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "timing_met": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "route_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "pnr_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          }
+        }
+      },
+      "eligible": true,
+      "effective_stage": "qualified",
+      "manifest_sha256": "2dfec01aff881bf5b54f7f36ea26aba97feb61a31066961c2314bda1584ee726"
+    },
+    {
+      "candidate_id": "joint-m2-llm_1",
+      "project": "MERIDIAN-joint-search",
+      "workload": {
+        "task_id": "m2",
+        "op": "matmul",
+        "split": "holdout",
+        "candidate": "llm_1"
+      },
+      "source": {
+        "kind": "archived arithmetic search",
+        "policy": "llm",
+        "physical_candidate": "no_library_1"
+      },
+      "constraints": {
+        "technology": "Nangate45",
+        "clock_period_ns": 5,
+        "density": 0.6,
+        "routing_adjustment": 0.3,
+        "route_seed": 42,
+        "source_protocol": "experiments/joint_search/discovery/protocol.json"
+      },
+      "status": {
+        "raw_valid": true,
+        "compiler_repaired": false,
+        "typed_ir_valid": null,
+        "bitvector_proof_valid": null,
+        "sequential_equivalence_valid": null,
+        "rtl_valid": true,
+        "gate_valid": true,
+        "clock_constraint_valid": true,
+        "sta_valid": true,
+        "timing_met": true,
+        "route_valid": true,
+        "pnr_valid": true,
+        "drc_valid": null,
+        "antenna_valid": true,
+        "lvs_valid": null,
+        "psm_valid": null,
+        "ir_em_valid": null,
+        "pvt_sta_valid": null,
+        "workload_valid": true,
+        "dft_valid": null,
+        "package_io_valid": null,
+        "ppa_win": true
+      },
+      "metrics": {
+        "cycles": 35,
+        "outputs": 8,
+        "stdcell_area_um2": 3658.032,
+        "energy_per_output_pj": 15.0714219,
+        "clock_period_ns": 1.972219,
+        "setup_wns_ns": 3.027781,
+        "hold_wns_ns": 0.10748,
+        "fmax_mhz": 507,
+        "wirelength_um": 19212,
+        "route_vias": 14524,
+        "power_total_mw": 0.704586448,
+        "source": "joint_search_case",
+        "extra": {
+          "source": "joint_search_case",
+          "extra": {
+            "power": 0.704586448,
+            "test_power": 0.688979286,
+            "fail_mhz": 508,
+            "dff": 243,
+            "start": "_4358_",
+            "end": "_4342_",
+            "max_fanout": 28,
+            "logic_depth": 33,
+            "mux_cells": 1,
+            "switching_frac": 0.3287,
+            "clk_frac": 0.2947,
+            "train_power_parts": [
+              0.394341972,
+              0.231603452,
+              0.07864106
+            ],
+            "side": 114,
+            "pin_sha": "af8ce788996159b8fe9cd3f0e2cc5a94ee5486d08e5cec54ba404ba4db2d5929",
+            "route_sha": "eb793dab11b04eb5a860b635abbc7218d2bf504494ed077b072b7697a74c09be",
+            "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+            "rtl_sha": "efba5f9282d0a76372af6cefd8a7dd84f37d8ef9c204cb9f3bf9b62000269265",
+            "net_sha": "6a0fd37824ff3eaa572c31598141832bad311189e7e5f2b96deb363ee7592cde",
+            "spef_sha": "279a31d03365fe3878a0a2e022a699fd64a521eacafb4b8099d6214a09cdb429",
+            "test_power_mw": 0.688979286
+          },
+          "ppa_cost_vs_baseline": 0.9868033,
+          "ppa_cost_vs_legacy": 0.15859
+        }
+      },
+      "artifacts": {
+        "case": {
+          "path": "cases/m2.json",
+          "exists": true,
+          "bytes": 97903,
+          "sha256": "22fa9dac66ab5d228135f8faf29e9dd1bdb1390a2be094ba9e2f12ff3d0323ad"
+        },
+        "selected_spec": {
+          "path": "selected/m2.json",
+          "exists": true,
+          "bytes": 1125,
+          "sha256": "15822c2f757e364d988e7ff52c77c9d88d2c7d68e1ee0450caad9353ed3efef7"
+        },
+        "summary": {
+          "path": "summary.csv",
+          "exists": true,
+          "bytes": 3282,
+          "sha256": "39813269d3827dc051e54e5ebf56605dcea22bb6d30e14811f55ed02767aa937"
+        }
+      },
+      "profile": "unit_ppa",
+      "provenance": {
+        "trial": "llm_1",
+        "physical": "no_library_1",
+        "case_sha256": "22fa9dac66ab5d228135f8faf29e9dd1bdb1390a2be094ba9e2f12ff3d0323ad"
+      },
+      "notes": [
+        "The archived case has integer and word-level RTL evidence. Bit-vector and sequential-equivalence certificates were not present in this older bundle."
+      ],
+      "schema_version": 1,
+      "gate_report": {
+        "profile": "unit_ppa",
+        "required_gates": [
+          "rtl_valid",
+          "gate_valid",
+          "clock_constraint_valid",
+          "sta_valid",
+          "timing_met",
+          "route_valid",
+          "pnr_valid"
+        ],
+        "passed": true,
+        "first_failed": null,
+        "results": {
+          "rtl_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "gate_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "clock_constraint_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "sta_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "timing_met": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "route_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "pnr_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          }
+        }
+      },
+      "eligible": true,
+      "effective_stage": "qualified",
+      "manifest_sha256": "6a16aee9852dec461d0d6963bfc9ca80b08098e9eb705572fcf1ac17278a142f"
+    },
+    {
+      "candidate_id": "joint-m3-llm_3",
+      "project": "MERIDIAN-joint-search",
+      "workload": {
+        "task_id": "m3",
+        "op": "matmul",
+        "split": "holdout",
+        "candidate": "llm_3"
+      },
+      "source": {
+        "kind": "archived arithmetic search",
+        "policy": "llm",
+        "physical_candidate": "llm_3"
+      },
+      "constraints": {
+        "technology": "Nangate45",
+        "clock_period_ns": 5,
+        "density": 0.6,
+        "routing_adjustment": 0.3,
+        "route_seed": 42,
+        "source_protocol": "experiments/joint_search/discovery/protocol.json"
+      },
+      "status": {
+        "raw_valid": true,
+        "compiler_repaired": false,
+        "typed_ir_valid": null,
+        "bitvector_proof_valid": null,
+        "sequential_equivalence_valid": null,
+        "rtl_valid": true,
+        "gate_valid": true,
+        "clock_constraint_valid": true,
+        "sta_valid": true,
+        "timing_met": true,
+        "route_valid": true,
+        "pnr_valid": true,
+        "drc_valid": null,
+        "antenna_valid": true,
+        "lvs_valid": null,
+        "psm_valid": null,
+        "ir_em_valid": null,
+        "pvt_sta_valid": null,
+        "workload_valid": true,
+        "dft_valid": null,
+        "package_io_valid": null,
+        "ppa_win": true
+      },
+      "metrics": {
+        "cycles": 34,
+        "outputs": 6,
+        "stdcell_area_um2": 4484.494,
+        "energy_per_output_pj": 23.1005405,
+        "clock_period_ns": 1.946632,
+        "setup_wns_ns": 3.053368,
+        "hold_wns_ns": 0.107613,
+        "fmax_mhz": 513,
+        "wirelength_um": 24606,
+        "route_vias": 18309,
+        "power_total_mw": 0.832532009,
+        "source": "joint_search_case",
+        "extra": {
+          "source": "joint_search_case",
+          "extra": {
+            "power": 0.832532009,
+            "test_power": 0.815313193,
+            "fail_mhz": 514,
+            "dff": 286,
+            "start": "_5426_",
+            "end": "_5351_",
+            "max_fanout": 24,
+            "logic_depth": 29,
+            "mux_cells": 3,
+            "switching_frac": 0.3248,
+            "clk_frac": 0.3119,
+            "train_power_parts": [
+              0.465954188,
+              0.270421762,
+              0.096156065
+            ],
+            "side": 125,
+            "pin_sha": "9bcaf25010b576ad40b33b2300fbb4b9c345dba614b4c6a8c1e350d601ee5b5a",
+            "route_sha": "83c9c3b76f2a5057021707590a69a3f02619c2ff3437032fefd5512a8488a1eb",
+            "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+            "rtl_sha": "5506b49298bda7d7991db6a959fc1fe6e1899e6ecd33db0c3d2aab144ac460c8",
+            "net_sha": "ec8dd9ef6603414d02c0e27d4fa3def4f8cf336b17bc469455583d3b1285d0f1",
+            "spef_sha": "b57d22cd9adaa6c3569bdb0a7f2ce12d1cb640a77e7ebba5e654a13136f9b93b",
+            "test_power_mw": 0.815313193
+          },
+          "ppa_cost_vs_baseline": 0.9932015,
+          "ppa_cost_vs_legacy": 2.74418
+        }
+      },
+      "artifacts": {
+        "case": {
+          "path": "cases/m3.json",
+          "exists": true,
+          "bytes": 103849,
+          "sha256": "746bb5f9b7733b2cde18efc82172f8517c241ce4387fee9c7bfb99bed9ddbfbf"
+        },
+        "selected_spec": {
+          "path": "selected/m3.json",
+          "exists": true,
+          "bytes": 1390,
+          "sha256": "7dad8a24116b8466ac29022e4721db8fbab7c14312a67ce1bce87ab3f3edf888"
+        },
+        "summary": {
+          "path": "summary.csv",
+          "exists": true,
+          "bytes": 3282,
+          "sha256": "39813269d3827dc051e54e5ebf56605dcea22bb6d30e14811f55ed02767aa937"
+        }
+      },
+      "profile": "unit_ppa",
+      "provenance": {
+        "trial": "llm_3",
+        "physical": "llm_3",
+        "case_sha256": "746bb5f9b7733b2cde18efc82172f8517c241ce4387fee9c7bfb99bed9ddbfbf"
+      },
+      "notes": [
+        "The archived case has integer and word-level RTL evidence. Bit-vector and sequential-equivalence certificates were not present in this older bundle."
+      ],
+      "schema_version": 1,
+      "gate_report": {
+        "profile": "unit_ppa",
+        "required_gates": [
+          "rtl_valid",
+          "gate_valid",
+          "clock_constraint_valid",
+          "sta_valid",
+          "timing_met",
+          "route_valid",
+          "pnr_valid"
+        ],
+        "passed": true,
+        "first_failed": null,
+        "results": {
+          "rtl_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "gate_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "clock_constraint_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "sta_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "timing_met": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "route_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "pnr_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          }
+        }
+      },
+      "eligible": true,
+      "effective_stage": "qualified",
+      "manifest_sha256": "f1b72b0db3e0b2f9ea0c1adcebca3fc94de868e2e34c4b7806569df74146c76a"
+    },
+    {
+      "candidate_id": "joint-m4-baseline",
+      "project": "MERIDIAN-joint-search",
+      "workload": {
+        "task_id": "m4",
+        "op": "matmul",
+        "split": "holdout",
+        "candidate": "baseline"
+      },
+      "source": {
+        "kind": "archived arithmetic search",
+        "policy": "baseline",
+        "physical_candidate": "baseline"
+      },
+      "constraints": {
+        "technology": "Nangate45",
+        "clock_period_ns": 5,
+        "density": 0.6,
+        "routing_adjustment": 0.3,
+        "route_seed": 42,
+        "source_protocol": "experiments/joint_search/discovery/protocol.json"
+      },
+      "status": {
+        "raw_valid": null,
+        "compiler_repaired": false,
+        "typed_ir_valid": null,
+        "bitvector_proof_valid": null,
+        "sequential_equivalence_valid": null,
+        "rtl_valid": true,
+        "gate_valid": true,
+        "clock_constraint_valid": true,
+        "sta_valid": true,
+        "timing_met": true,
+        "route_valid": true,
+        "pnr_valid": true,
+        "drc_valid": null,
+        "antenna_valid": true,
+        "lvs_valid": null,
+        "psm_valid": null,
+        "ir_em_valid": null,
+        "pvt_sta_valid": null,
+        "workload_valid": true,
+        "dft_valid": null,
+        "package_io_valid": null,
+        "ppa_win": false
+      },
+      "metrics": {
+        "cycles": 45,
+        "outputs": 18,
+        "stdcell_area_um2": 3784.914,
+        "energy_per_output_pj": 9.8007382,
+        "clock_period_ns": 1.978634,
+        "setup_wns_ns": 3.021366,
+        "hold_wns_ns": 0.100915,
+        "fmax_mhz": 505,
+        "wirelength_um": 20764,
+        "route_vias": 15044,
+        "power_total_mw": 0.804679294,
+        "source": "joint_search_case",
+        "extra": {
+          "source": "joint_search_case",
+          "extra": {
+            "power": 0.804679294,
+            "test_power": 0.784059055,
+            "fail_mhz": 506,
+            "dff": 246,
+            "start": "_4315_",
+            "end": "_4548_",
+            "max_fanout": 22,
+            "logic_depth": 30,
+            "mux_cells": 1,
+            "switching_frac": 0.3504,
+            "clk_frac": 0.2466,
+            "train_power_parts": [
+              0.441605807,
+              0.281977118,
+              0.081096354
+            ],
+            "side": 115,
+            "pin_sha": "02492475b121fe9bab9a06c685d8b8f53b23da015db492a1f2fdeb72ee4666d1",
+            "route_sha": "cf6b2bf4ff69a0a5d136f7ad27a4f32e8223888ace2bb02c11551f01ab0a68b9",
+            "sdc_sha": "fdb9156aed3b80a7e43c0a8d8e6835d06741b4d0dc0520a87223693dd4afbdb3",
+            "rtl_sha": "54e28678ab628035233cd4460a2ac9f26a6ea5cbe7022de988b7b34715455f98",
+            "net_sha": "24a6f09abb318a9911f1e0a8f7d62043be2159028a117b809aa9f3961aaf3d1a",
+            "spef_sha": "e7b39c6223ed6017e5f34f65cc08a9f15c2a690386db3397d2776b879eedbcb2",
+            "test_power_mw": 0.784059055
+          },
+          "ppa_cost_vs_baseline": 1.0,
+          "ppa_cost_vs_legacy": 2.01767
+        }
+      },
+      "artifacts": {
+        "case": {
+          "path": "cases/m4.json",
+          "exists": true,
+          "bytes": 104780,
+          "sha256": "210fdebc679000a22d9aa2622264ab9c394287873e0fb89153eaf9b0acc0b2ff"
+        },
+        "selected_spec": {
+          "path": "selected/m4.json",
+          "exists": true,
+          "bytes": 29,
+          "sha256": "90b1406ec0ea308bce7116b9b364a845fac448a5e10689fad173912e30b7ae98"
+        },
+        "summary": {
+          "path": "summary.csv",
+          "exists": true,
+          "bytes": 3282,
+          "sha256": "39813269d3827dc051e54e5ebf56605dcea22bb6d30e14811f55ed02767aa937"
+        }
+      },
+      "profile": "unit_ppa",
+      "provenance": {
+        "trial": "baseline",
+        "physical": "baseline",
+        "case_sha256": "210fdebc679000a22d9aa2622264ab9c394287873e0fb89153eaf9b0acc0b2ff"
+      },
+      "notes": [
+        "The archived case has integer and word-level RTL evidence. Bit-vector and sequential-equivalence certificates were not present in this older bundle."
+      ],
+      "schema_version": 1,
+      "gate_report": {
+        "profile": "unit_ppa",
+        "required_gates": [
+          "rtl_valid",
+          "gate_valid",
+          "clock_constraint_valid",
+          "sta_valid",
+          "timing_met",
+          "route_valid",
+          "pnr_valid"
+        ],
+        "passed": true,
+        "first_failed": null,
+        "results": {
+          "rtl_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "gate_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "clock_constraint_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "sta_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "timing_met": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "route_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "pnr_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          }
+        }
+      },
+      "eligible": true,
+      "effective_stage": "qualified",
+      "manifest_sha256": "1fccb79474eb43f4390896f59043c9f25554df6fca877c65d6b1034269b2642e"
+    },
+    {
+      "candidate_id": "fulltop-ibex_core",
+      "project": "ibex_core",
+      "workload": {
+        "task_id": "ibex_core",
+        "kind": "complete RTL top",
+        "linux_boot": false
+      },
+      "source": {
+        "kind": "complete Ibex RTL top from ORFS designs/src/ibex_sv",
+        "top": "ibex_core"
+      },
+      "constraints": {
+        "technology": "sky130hd",
+        "constraint": "8 ns core_clock, 20% input/output delay, ORFS sky130hd/ibex constraint.sdc",
+        "flow": "full_top_backend"
+      },
+      "status": {
+        "raw_valid": true,
+        "compiler_repaired": null,
+        "typed_ir_valid": null,
+        "bitvector_proof_valid": null,
+        "sequential_equivalence_valid": null,
+        "rtl_valid": true,
+        "gate_valid": true,
+        "clock_constraint_valid": true,
+        "sta_valid": true,
+        "timing_met": false,
+        "route_valid": true,
+        "pnr_valid": true,
+        "drc_valid": true,
+        "antenna_valid": null,
+        "lvs_valid": true,
+        "psm_valid": null,
+        "ir_em_valid": null,
+        "pvt_sta_valid": null,
+        "workload_valid": false,
+        "dft_valid": null,
+        "package_io_valid": null,
+        "ppa_win": true
+      },
+      "metrics": {
+        "synth_area_um2": 129314,
+        "die_area_um2": 260666,
+        "core_area_um2": 256926,
+        "setup_wns_ns": -0.232227,
+        "setup_tns_ns": -44.1805,
+        "hold_wns_ns": 0.412664,
+        "fmax_hz": 121474000.0,
+        "power_total_w": 0.0291569,
+        "power_internal_w": 0.0182518,
+        "power_switching_w": 0.010905,
+        "route_drc_errors": 0,
+        "wirelength_um": 642933,
+        "route_vias": 135093,
+        "source": "full_top_backend",
+        "extra": {
+          "source": "full_top_backend",
+          "extra": {
+            "synth_instance_count": 14043,
+            "final_instance_count": 41409,
+            "final_stdcell_area_um2": 160737,
+            "utilization": 0.625614,
+            "power_grid_worst_drop_v": 0.000279036,
+            "klayout_drc_value_count": 0,
+            "lvs": "match"
+          }
+        }
+      },
+      "artifacts": {
+        "full_top_manifest": {
+          "path": "full_top_backend/full_top_manifest.json",
+          "exists": true,
+          "bytes": 10937,
+          "sha256": "6b27d756dbaff367fa37fee542f219082539546634160308477a95bbadb5cda3"
+        },
+        "final_netlist": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/ibex_sky130hd/6_final.v",
+          "exists": false
+        },
+        "report": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/ibex_sky130hd/6_report.json",
+          "exists": false
+        },
+        "route_report": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/ibex_sky130hd/5_2_route.json",
+          "exists": false
+        },
+        "drc_report": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/ibex_sky130hd/6_drc.lyrdb",
+          "exists": false
+        },
+        "lvs_log": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/ibex_sky130hd/lvs.log",
+          "exists": false
+        },
+        "config": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/ibex_sky130hd/config.mk",
+          "exists": false
+        },
+        "sdc": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/ibex_sky130hd/constraint.sdc",
+          "exists": false
+        }
+      },
+      "profile": "full_top_physical",
+      "provenance": {
+        "manifest_source": {
+          "path": "full_top_backend/full_top_manifest.json",
+          "exists": true,
+          "bytes": 10937,
+          "sha256": "6b27d756dbaff367fa37fee542f219082539546634160308477a95bbadb5cda3"
+        }
+      },
+      "notes": [
+        "Power is OpenROAD vectorless activity from the flow report. No Linux VCD or SAIF was attached.",
+        "The Linux boot image was not integrated into this backend run."
+      ],
+      "schema_version": 1,
+      "gate_report": {
+        "profile": "full_top_physical",
+        "required_gates": [
+          "rtl_valid",
+          "gate_valid",
+          "clock_constraint_valid",
+          "sta_valid",
+          "timing_met",
+          "route_valid",
+          "pnr_valid",
+          "drc_valid",
+          "antenna_valid",
+          "lvs_valid"
+        ],
+        "passed": false,
+        "first_failed": "timing_met",
+        "results": {
+          "rtl_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "gate_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "clock_constraint_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "sta_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "timing_met": {
+            "declared": false,
+            "effective": false,
+            "blocked_by": null
+          },
+          "route_valid": {
+            "declared": true,
+            "effective": false,
+            "blocked_by": "timing_met"
+          },
+          "pnr_valid": {
+            "declared": true,
+            "effective": false,
+            "blocked_by": "timing_met"
+          },
+          "drc_valid": {
+            "declared": true,
+            "effective": false,
+            "blocked_by": "timing_met"
+          },
+          "antenna_valid": {
+            "declared": null,
+            "effective": false,
+            "blocked_by": "timing_met"
+          },
+          "lvs_valid": {
+            "declared": true,
+            "effective": false,
+            "blocked_by": "timing_met"
+          }
+        }
+      },
+      "eligible": false,
+      "effective_stage": "timing_met",
+      "manifest_sha256": "ba549c7cdc30005b60bcd9ba9f7151813eaf494d5b361fbbed70f5601526da5a"
+    },
+    {
+      "candidate_id": "fulltop-blackparrot_bp_multi_top",
+      "project": "bp_multi_top",
+      "workload": {
+        "task_id": "blackparrot_bp_multi_top",
+        "kind": "complete RTL top",
+        "linux_boot": false
+      },
+      "source": {
+        "kind": "complete BlackParrot multi-core RTL snapshot from ORFS pickled.v with fakeram macros",
+        "top": "bp_multi_top"
+      },
+      "constraints": {
+        "technology": "nangate45",
+        "constraint": "10 ns CLK, native ORFS nangate45/bp_multi_top constraint.sdc",
+        "flow": "full_top_backend"
+      },
+      "status": {
+        "raw_valid": true,
+        "compiler_repaired": null,
+        "typed_ir_valid": null,
+        "bitvector_proof_valid": null,
+        "sequential_equivalence_valid": null,
+        "rtl_valid": true,
+        "gate_valid": true,
+        "clock_constraint_valid": true,
+        "sta_valid": true,
+        "timing_met": true,
+        "route_valid": true,
+        "pnr_valid": true,
+        "drc_valid": false,
+        "antenna_valid": null,
+        "lvs_valid": false,
+        "psm_valid": null,
+        "ir_em_valid": null,
+        "pvt_sta_valid": null,
+        "workload_valid": false,
+        "dft_valid": null,
+        "package_io_valid": null,
+        "ppa_win": true
+      },
+      "metrics": {
+        "synth_area_um2": 490812,
+        "die_area_um2": 1210000.0,
+        "core_area_um2": 1165500.0,
+        "setup_wns_ns": 0.0187188,
+        "setup_tns_ns": 0.0,
+        "hold_wns_ns": 0.0408082,
+        "fmax_hz": 295746000.0,
+        "power_total_w": 0.144984,
+        "power_internal_w": 0.110155,
+        "power_switching_w": 0.016086,
+        "power_leakage_w": 0.018743,
+        "route_drc_errors": 0,
+        "wirelength_um": 3056377,
+        "route_vias": 646199,
+        "source": "full_top_backend",
+        "extra": {
+          "source": "full_top_backend",
+          "extra": {
+            "synth_instance_count": 75784,
+            "final_instance_count": 276007,
+            "final_area_um2": 502937,
+            "utilization": 0.431519,
+            "power_grid_worst_drop_v": 0.00451493,
+            "klayout_drc_violations": 2197,
+            "lvs": "blocked_missing_fakeram45_cdl"
+          }
+        }
+      },
+      "artifacts": {
+        "full_top_manifest": {
+          "path": "full_top_backend/full_top_manifest.json",
+          "exists": true,
+          "bytes": 10937,
+          "sha256": "6b27d756dbaff367fa37fee542f219082539546634160308477a95bbadb5cda3"
+        },
+        "final_netlist": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/blackparrot_nangate45/6_final.v",
+          "exists": false
+        },
+        "report": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/blackparrot_nangate45/6_report.json",
+          "exists": false
+        },
+        "route_report": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/blackparrot_nangate45/5_2_route.json",
+          "exists": false
+        },
+        "drc_report": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/blackparrot_nangate45/6_drc.lyrdb",
+          "exists": false
+        },
+        "lvs_log": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/blackparrot_nangate45/lvs.log",
+          "exists": false
+        },
+        "config": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/blackparrot_nangate45/config.mk",
+          "exists": false
+        },
+        "sdc": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/blackparrot_nangate45/constraint.sdc",
+          "exists": false
+        }
+      },
+      "profile": "full_top_physical",
+      "provenance": {
+        "manifest_source": {
+          "path": "full_top_backend/full_top_manifest.json",
+          "exists": true,
+          "bytes": 10937,
+          "sha256": "6b27d756dbaff367fa37fee542f219082539546634160308477a95bbadb5cda3"
+        }
+      },
+      "notes": [
+        "This is a native Nangate45 run. It is not a Sky130HD result and must not be compared as a same-node PPA point with Ibex.",
+        "The native fake RAM macros have LEF/LIB data but no CDL masters, so LVS stops before netlist comparison.",
+        "KLayout DRC reports 2197 violations on the native Nangate45 GDS.",
+        "Power is vectorless and no Linux VCD or SAIF was attached.",
+        "Native Nangate45 result. It is excluded from same-node Sky130HD PPA comparisons."
+      ],
+      "schema_version": 1,
+      "gate_report": {
+        "profile": "full_top_physical",
+        "required_gates": [
+          "rtl_valid",
+          "gate_valid",
+          "clock_constraint_valid",
+          "sta_valid",
+          "timing_met",
+          "route_valid",
+          "pnr_valid",
+          "drc_valid",
+          "antenna_valid",
+          "lvs_valid"
+        ],
+        "passed": false,
+        "first_failed": "drc_valid",
+        "results": {
+          "rtl_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "gate_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "clock_constraint_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "sta_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "timing_met": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "route_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "pnr_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "drc_valid": {
+            "declared": false,
+            "effective": false,
+            "blocked_by": null
+          },
+          "antenna_valid": {
+            "declared": null,
+            "effective": false,
+            "blocked_by": "drc_valid"
+          },
+          "lvs_valid": {
+            "declared": false,
+            "effective": false,
+            "blocked_by": "drc_valid"
+          }
+        }
+      },
+      "eligible": false,
+      "effective_stage": "drc_valid",
+      "manifest_sha256": "982fd4e06f5ee3b980c3817f52902196624f26f09fcf12a071b77d2bab3a6f14"
+    },
+    {
+      "candidate_id": "fulltop-chipyard_smallboom_v3",
+      "project": "ChipTop",
+      "workload": {
+        "task_id": "chipyard_smallboom_v3",
+        "kind": "complete RTL top",
+        "linux_boot": false
+      },
+      "source": {
+        "kind": "Chipyard SmallBoomV3Config Chisel/FIRRTL full ChipTop generated with CIRCT firtool",
+        "top": "ChipTop"
+      },
+      "constraints": {
+        "technology": "sky130hd",
+        "constraint": null,
+        "flow": "full_top_backend"
+      },
+      "status": {
+        "raw_valid": true,
+        "compiler_repaired": null,
+        "typed_ir_valid": null,
+        "bitvector_proof_valid": null,
+        "sequential_equivalence_valid": null,
+        "rtl_valid": true,
+        "gate_valid": true,
+        "clock_constraint_valid": false,
+        "sta_valid": true,
+        "timing_met": true,
+        "route_valid": true,
+        "pnr_valid": true,
+        "drc_valid": false,
+        "antenna_valid": null,
+        "lvs_valid": false,
+        "psm_valid": null,
+        "ir_em_valid": null,
+        "pvt_sta_valid": null,
+        "workload_valid": false,
+        "dft_valid": null,
+        "package_io_valid": null,
+        "ppa_win": true
+      },
+      "metrics": {
+        "die_area_um2": 12511200.0,
+        "core_area_um2": 12488900.0,
+        "setup_wns_ns": 1.50851,
+        "setup_tns_ns": 0.0,
+        "hold_wns_ns": 4.84004,
+        "fmax_hz": 117765000.0,
+        "power_total_w": 0.0253098,
+        "power_internal_w": 0.0196551,
+        "power_switching_w": 0.0056531,
+        "power_leakage_w": 1.53011e-06,
+        "route_drc_errors": 135560,
+        "wirelength_um": 19341261,
+        "route_vias": 2920650,
+        "antenna_violating_nets": 425,
+        "antenna_violating_pins": 530,
+        "source": "full_top_backend",
+        "extra": {
+          "source": "full_top_backend",
+          "extra": {
+            "final_instance_count": 1703892,
+            "final_stdcell_instance_count": 515059,
+            "final_stdcell_area_um2": 4624520,
+            "utilization": 0.370291,
+            "klayout_drc": "failed_error_247_guest_memory_peak_7.8GB",
+            "lvs": "running_or_unresolved_at_bundle_time",
+            "psm": "failed_vdd_connectivity_short"
+          }
+        }
+      },
+      "artifacts": {
+        "full_top_manifest": {
+          "path": "full_top_backend/full_top_manifest.json",
+          "exists": true,
+          "bytes": 10937,
+          "sha256": "6b27d756dbaff367fa37fee542f219082539546634160308477a95bbadb5cda3"
+        },
+        "final_netlist_gzip": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/chipyard_smallboom_sky130hd_memory_mock/chipyard_smallboom_final.v.gz",
+          "exists": false
+        },
+        "final_report": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/chipyard_smallboom_sky130hd_memory_mock/6_report.json",
+          "exists": false
+        },
+        "route_report": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/chipyard_smallboom_sky130hd_memory_mock/5_2_route.json",
+          "exists": false
+        },
+        "route_drc_report": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/chipyard_smallboom_sky130hd_memory_mock/5_route_drc.rpt",
+          "exists": false
+        },
+        "final_log": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/chipyard_smallboom_sky130hd_memory_mock/6_report.log",
+          "exists": false
+        },
+        "drc_log": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/chipyard_smallboom_sky130hd_memory_mock/6_drc.log",
+          "exists": false
+        },
+        "config": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/chipyard_smallboom_sky130hd_memory_mock/config.mk",
+          "exists": false
+        },
+        "sdc": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/chipyard_smallboom_sky130hd_memory_mock/constraint.sdc",
+          "exists": false
+        },
+        "memory_model": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/chipyard_smallboom_sky130hd_memory_mock/meridian_seq_mem_models.sv",
+          "exists": false
+        },
+        "io_adapter": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/chipyard_smallboom_sky130hd_memory_mock/GenericDigitalOutIOCell.v",
+          "exists": false
+        }
+      },
+      "profile": "full_top_physical",
+      "provenance": {
+        "manifest_source": {
+          "path": "full_top_backend/full_top_manifest.json",
+          "exists": true,
+          "bytes": 10937,
+          "sha256": "6b27d756dbaff367fa37fee542f219082539546634160308477a95bbadb5cda3"
+        }
+      },
+      "notes": [
+        "Large sequential memories were reduced to one row by SYNTH_MOCK_LARGE_MEMORIES=1. PPA excludes the real SRAM bitcells and is a connectivity/timing experiment.",
+        "GenericDigitalOutIOCell was adapted from tri-state Z to oe ? o : 0 because Sky130HD had no mapped internal TBUF in this flow.",
+        "Detailed route was bounded to two optimization iterations. The final routed ODB, GDS and SPEF are persisted, but route DRC has 135560 errors and antenna violations remain.",
+        "Final vectorless power is reported after skipping the PSM IR analysis. The original PSM run failed on VDD-to-signal shorts.",
+        "KLayout DRC was attempted and terminated with error 247 at roughly 7.8 GB peak memory. No DRC signoff is claimed.",
+        "No Linux disk image, VCD or SAIF workload was attached. The result is a full RTL top and backend experiment without Linux workload power."
+      ],
+      "schema_version": 1,
+      "gate_report": {
+        "profile": "full_top_physical",
+        "required_gates": [
+          "rtl_valid",
+          "gate_valid",
+          "clock_constraint_valid",
+          "sta_valid",
+          "timing_met",
+          "route_valid",
+          "pnr_valid",
+          "drc_valid",
+          "antenna_valid",
+          "lvs_valid"
+        ],
+        "passed": false,
+        "first_failed": "clock_constraint_valid",
+        "results": {
+          "rtl_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "gate_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "clock_constraint_valid": {
+            "declared": false,
+            "effective": false,
+            "blocked_by": null
+          },
+          "sta_valid": {
+            "declared": true,
+            "effective": false,
+            "blocked_by": "clock_constraint_valid"
+          },
+          "timing_met": {
+            "declared": true,
+            "effective": false,
+            "blocked_by": "clock_constraint_valid"
+          },
+          "route_valid": {
+            "declared": true,
+            "effective": false,
+            "blocked_by": "clock_constraint_valid"
+          },
+          "pnr_valid": {
+            "declared": true,
+            "effective": false,
+            "blocked_by": "clock_constraint_valid"
+          },
+          "drc_valid": {
+            "declared": false,
+            "effective": false,
+            "blocked_by": "clock_constraint_valid"
+          },
+          "antenna_valid": {
+            "declared": null,
+            "effective": false,
+            "blocked_by": "clock_constraint_valid"
+          },
+          "lvs_valid": {
+            "declared": false,
+            "effective": false,
+            "blocked_by": "clock_constraint_valid"
+          }
+        }
+      },
+      "eligible": false,
+      "effective_stage": "clock_constraint_valid",
+      "manifest_sha256": "1c791deac9b256ee97ace86a836a31bae4e97230c1e6a515467cfe9060412a2e"
+    },
+    {
+      "candidate_id": "fulltop-chipyard_smallboom_real_sram_bounded",
+      "project": "ChipTop",
+      "workload": {
+        "task_id": "chipyard_smallboom_real_sram_bounded",
+        "kind": "complete RTL top",
+        "linux_boot": false
+      },
+      "source": {
+        "kind": "Chipyard MeridianSmallBoomV3Sky130Config generated with CIRCT firtool",
+        "top": "ChipTop"
+      },
+      "constraints": {
+        "technology": "sky130hd",
+        "constraint": "10 ns clock_uncore, 20% input/output delay",
+        "flow": "full_top_backend"
+      },
+      "status": {
+        "raw_valid": false,
+        "compiler_repaired": true,
+        "typed_ir_valid": true,
+        "bitvector_proof_valid": false,
+        "sequential_equivalence_valid": false,
+        "rtl_valid": true,
+        "gate_valid": true,
+        "clock_constraint_valid": true,
+        "sta_valid": false,
+        "timing_met": false,
+        "route_valid": false,
+        "pnr_valid": false,
+        "drc_valid": false,
+        "antenna_valid": null,
+        "lvs_valid": false,
+        "psm_valid": false,
+        "ir_em_valid": null,
+        "pvt_sta_valid": null,
+        "workload_valid": false,
+        "dft_valid": null,
+        "package_io_valid": null,
+        "ppa_win": false
+      },
+      "metrics": {
+        "real_sram_macro_instances": 80,
+        "clock_period_ns": 10.0,
+        "source": "full_top_backend",
+        "extra": {
+          "source": "full_top_backend",
+          "extra": {
+            "mapped_gate_area_um2": 38011010,
+            "mapped_gate_instances": 490095,
+            "placed_total_instances": 2709191,
+            "placed_movable_instances": 491163,
+            "placed_fixed_tapcells": 2096924,
+            "global_place_hpwl_um": 86192442.43
+          }
+        }
+      },
+      "artifacts": {
+        "full_top_manifest": {
+          "path": "full_top_backend/full_top_manifest.json",
+          "exists": true,
+          "bytes": 10937,
+          "sha256": "6b27d756dbaff367fa37fee542f219082539546634160308477a95bbadb5cda3"
+        },
+        "status": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/chipyard_smallboom_real_sram_bounded/status.json",
+          "exists": false
+        },
+        "makefile": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/../../../chipyard/chipyard_smallboom_real_sram_bounded.mk",
+          "exists": false
+        },
+        "sram_wrapper": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/../../../chipyard/sky130_sram_macros.sv",
+          "exists": false
+        },
+        "constraint": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/../../../chipyard/constraint.sdc",
+          "exists": false
+        },
+        "global_connect": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/../../../chipyard/global_connect_real_sram.tcl",
+          "exists": false
+        },
+        "pdn": {
+          "path": "/Users/zhangrui/PycharmProjects/MERIDIAN-joint/experiments/joint_search/discovery/evidence/../../../chipyard/pdn_real_sram.tcl",
+          "exists": false
+        },
+        "detailed_status": {
+          "path": "full_top_backend/chipyard_smallboom_real_sram_bounded/status.json",
+          "exists": true,
+          "bytes": 1968,
+          "sha256": "242752e1ba1c607dd3db8eb6e624b23369f0a32093eb55b895cc259777f9576c"
+        }
+      },
+      "profile": "full_top_physical",
+      "provenance": {
+        "manifest_source": {
+          "path": "full_top_backend/full_top_manifest.json",
+          "exists": true,
+          "bytes": 10937,
+          "sha256": "6b27d756dbaff367fa37fee542f219082539546634160308477a95bbadb5cda3"
+        }
+      },
+      "notes": [
+        "The full-capacity SRAM design was not completed. Only the declared 64x256x8 macro adapter was real.",
+        "The guest had no Linux disk image, VMLINUX, BBL or root filesystem, so Linux boot was not tested.",
+        "The placement process stopped before route, STA, DRC, LVS and PSM signoff. No PPA leaderboard score is assigned."
+      ],
+      "schema_version": 1,
+      "gate_report": {
+        "profile": "full_top_physical",
+        "required_gates": [
+          "rtl_valid",
+          "gate_valid",
+          "clock_constraint_valid",
+          "sta_valid",
+          "timing_met",
+          "route_valid",
+          "pnr_valid",
+          "drc_valid",
+          "antenna_valid",
+          "lvs_valid"
+        ],
+        "passed": false,
+        "first_failed": "sta_valid",
+        "results": {
+          "rtl_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "gate_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "clock_constraint_valid": {
+            "declared": true,
+            "effective": true,
+            "blocked_by": null
+          },
+          "sta_valid": {
+            "declared": false,
+            "effective": false,
+            "blocked_by": null
+          },
+          "timing_met": {
+            "declared": false,
+            "effective": false,
+            "blocked_by": "sta_valid"
+          },
+          "route_valid": {
+            "declared": false,
+            "effective": false,
+            "blocked_by": "sta_valid"
+          },
+          "pnr_valid": {
+            "declared": false,
+            "effective": false,
+            "blocked_by": "sta_valid"
+          },
+          "drc_valid": {
+            "declared": false,
+            "effective": false,
+            "blocked_by": "sta_valid"
+          },
+          "antenna_valid": {
+            "declared": null,
+            "effective": false,
+            "blocked_by": "sta_valid"
+          },
+          "lvs_valid": {
+            "declared": false,
+            "effective": false,
+            "blocked_by": "sta_valid"
+          }
+        }
+      },
+      "eligible": false,
+      "effective_stage": "sta_valid",
+      "manifest_sha256": "1a1c3571bd5d53660f452553fd83146b4473ab70dcd675e4c55c70f9ae8c5ed3"
+    }
+  ]
+}

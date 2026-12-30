@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ZRay1213/MERIDIAN/blob/research/context-search-rsi/experiments/joint_search/discovery/candidate_manifest.schema.json",
+  "title": "MERIDIAN CandidateManifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "candidate_id",
+    "project",
+    "workload",
+    "source",
+    "constraints",
+    "status",
+    "metrics",
+    "artifacts",
+    "profile"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "candidate_id": {"type": "string", "minLength": 1},
+    "project": {"type": "string", "minLength": 1},
+    "workload": {"type": "object"},
+    "source": {"type": "object"},
+    "constraints": {"type": "object"},
+    "status": {
+      "type": "object",
+      "properties": {
+        "raw_valid": {"type": ["boolean", "null"]},
+        "compiler_repaired": {"type": ["boolean", "null"]},
+        "typed_ir_valid": {"type": ["boolean", "null"]},
+        "bitvector_proof_valid": {"type": ["boolean", "null"]},
+        "sequential_equivalence_valid": {"type": ["boolean", "null"]},
+        "rtl_valid": {"type": ["boolean", "null"]},
+        "gate_valid": {"type": ["boolean", "null"]},
+        "clock_constraint_valid": {"type": ["boolean", "null"]},
+        "sta_valid": {"type": ["boolean", "null"]},
+        "timing_met": {"type": ["boolean", "null"]},
+        "route_valid": {"type": ["boolean", "null"]},
+        "pnr_valid": {"type": ["boolean", "null"]},
+        "drc_valid": {"type": ["boolean", "null"]},
+        "antenna_valid": {"type": ["boolean", "null"]},
+        "lvs_valid": {"type": ["boolean", "null"]},
+        "psm_valid": {"type": ["boolean", "null"]},
+        "ir_em_valid": {"type": ["boolean", "null"]},
+        "pvt_sta_valid": {"type": ["boolean", "null"]},
+        "workload_valid": {"type": ["boolean", "null"]},
+        "dft_valid": {"type": ["boolean", "null"]},
+        "package_io_valid": {"type": ["boolean", "null"]},
+        "ppa_win": {"type": ["boolean", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "metrics": {
+      "type": "object",
+      "description": "Numeric metrics use unit-bearing names such as area_um2, power_total_w and energy_per_output_pj.",
+      "additionalProperties": true
+    },
+    "artifacts": {"type": "object"},
+    "profile": {
+      "enum": ["research_rtl", "unit_ppa", "full_top_physical", "full_top_signoff", "system_workload"]
+    },
+    "provenance": {"type": "object"},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

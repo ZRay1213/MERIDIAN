@@ -10,6 +10,8 @@ Meridian studies whether a workload, an executable memory model and a partial ha
 
 [单任务优化与复现](experiments/joint_search/discovery/README.md) · [高难案例盲测](docs/hard-blind-suite.md) · [Typed IR 和形式化入口](experiments/joint_search/discovery/TYPED_IR.md) · [自动迭代闭环](experiments/joint_search/discovery/AUTO_ITERATION.md) · [Context/Search/RSI 设计](docs/context-search-rsi.md) · [14 题同预算对照](experiments/joint_search/discovery/RESULTS.md) · [独立矩阵分解探索](experiments/joint_search/discovery/explore/README.md) · [3584 维投影门级验证](experiments/joint_search/discovery/DEPLOYMENT.md)
 
+[统一 CandidateManifest 和状态门控](docs/CANDIDATE_MANIFEST.md) · [统一证据索引](experiments/joint_search/discovery/evidence/candidate_manifests.json)
+
 本地 Qwen2.5-Coder 在 MatMul 和 FIR 上提案，再把冻结的规则迁移到新形状及首次加入的 Conv2D。全组没有显示稳定优势。事后从 FIR 和卷积中提取的等幅系数归约原语，在两个额外算例上较各自完整模板库降低 9.95% 和 9.48% 的综合代价。
 
 ## MatMul 与 FIR 联合搜索
