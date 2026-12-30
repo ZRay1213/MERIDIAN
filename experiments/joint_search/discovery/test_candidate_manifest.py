@@ -42,6 +42,51 @@ class CandidateManifestTests(unittest.TestCase):
         self.assertEqual(metrics["energy_per_output_pj"], 0.7)
         self.assertEqual(metrics["wirelength_um"], 123)
 
+    def test_missing_metric_blocks_profile(self):
+        manifest = CandidateManifest(
+            candidate_id="missing-metric",
+            project="MERIDIAN",
+            workload={},
+            source={},
+            constraints={},
+            status=self._status(),
+            metrics={"area": 10, "period": 2},
+            profile="unit_ppa",
+        )
+        self.assertFalse(manifest.eligible)
+        self.assertEqual(manifest.effective_stage, "metrics_valid")
+        self.assertIn(["energy_per_output_pj", "energy_per_output_j"], manifest.gate_report["metrics"]["missing"])
+
+    def test_status_implication_blocks_contradiction(self):
+        status = self._status(sta_valid=True, clock_constraint_valid=False)
+        manifest = CandidateManifest(
+            candidate_id="contradiction",
+            project="MERIDIAN",
+            workload={},
+            source={},
+            constraints={},
+            status=status,
+            metrics={"area": 10, "period": 2, "test_energy": 1},
+            profile="unit_ppa",
+        )
+        self.assertFalse(manifest.eligible)
+        self.assertEqual(manifest.effective_stage, "clock_constraint_valid")
+        self.assertTrue(manifest.gate_report["consistency_errors"])
+
+    def test_ppa_measurement_is_not_promotion(self):
+        manifest = CandidateManifest(
+            candidate_id="blocked-ppa",
+            project="MERIDIAN",
+            workload={},
+            source={},
+            constraints={},
+            status=self._status(ppa_win=True, timing_met=False),
+            metrics={"area": 10, "period": 2, "test_energy": 1},
+            profile="unit_ppa",
+        )
+        self.assertTrue(manifest.status["ppa_win"])
+        self.assertFalse(manifest.ppa_promotable)
+
     def test_manifest_roundtrip_and_hash(self):
         manifest = CandidateManifest(
             candidate_id="test-1",

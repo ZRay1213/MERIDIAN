@@ -96,6 +96,53 @@ PROFILES: dict[str, tuple[str, ...]] = {
     ),
 }
 
+# A profile may use one of several equivalent timing or power metrics.  Every
+# tuple is an OR group, while the outer tuple is an AND list.
+PROFILE_METRICS: dict[str, tuple[tuple[str, ...], ...]] = {
+    "research_rtl": (),
+    "unit_ppa": (
+        ("stdcell_area_um2", "synth_area_um2"),
+        ("energy_per_output_pj", "energy_per_output_j"),
+        ("clock_period_ns", "fmax_hz", "fmax_mhz"),
+    ),
+    "full_top_physical": (
+        ("stdcell_area_um2", "synth_area_um2", "macro_area_um2"),
+        ("power_total_w", "power_total_mw"),
+        ("clock_period_ns", "fmax_hz", "fmax_mhz"),
+    ),
+    "full_top_signoff": (
+        ("stdcell_area_um2", "synth_area_um2", "macro_area_um2"),
+        ("power_total_w", "power_total_mw"),
+        ("clock_period_ns", "fmax_hz", "fmax_mhz"),
+        ("ir_drop_worst_v",),
+    ),
+    "system_workload": (
+        ("stdcell_area_um2", "synth_area_um2", "macro_area_um2"),
+        ("cycles",),
+        ("outputs",),
+        ("throughput_ops_s",),
+    ),
+}
+
+# These implications catch contradictory declarations while retaining the
+# original evidence.  An unknown antecedent or consequent is left unknown.
+STATUS_IMPLICATIONS = (
+    ("rtl_valid", "typed_ir_valid"),
+    ("gate_valid", "rtl_valid"),
+    ("clock_constraint_valid", "rtl_valid"),
+    ("sta_valid", "clock_constraint_valid"),
+    ("timing_met", "sta_valid"),
+    ("route_valid", "gate_valid"),
+    ("pnr_valid", "route_valid"),
+    ("drc_valid", "pnr_valid"),
+    ("antenna_valid", "pnr_valid"),
+    ("lvs_valid", "pnr_valid"),
+    ("psm_valid", "pnr_valid"),
+    ("ir_em_valid", "psm_valid"),
+    ("pvt_sta_valid", "sta_valid"),
+    ("workload_valid", "rtl_valid"),
+)
+
 # Canonical metric names.  Values retain their declared units in the name so
 # arithmetic-unit mW/pJ reports cannot be silently mixed with full-top W/J.
 METRIC_UNITS: dict[str, str] = {
@@ -133,6 +180,9 @@ METRIC_UNITS: dict[str, str] = {
 
 _ALIASES = {
     "area": "stdcell_area_um2",
+    "final_stdcell_area_um2": "stdcell_area_um2",
+    "mapped_gate_area_um2": "stdcell_area_um2",
+    "final_area_um2": "stdcell_area_um2",
     "wire": "wirelength_um",
     "vias": "route_vias",
     "period": "clock_period_ns",
@@ -245,6 +295,39 @@ def evaluate_gates(
     }
 
 
+def validate_metrics(metrics: Mapping[str, Any], *, profile: str) -> dict[str, Any]:
+    """Check the minimum metric set required by a qualification profile."""
+    if profile not in PROFILE_METRICS:
+        raise ValueError(f"unknown qualification profile {profile!r}")
+    missing: list[list[str]] = []
+    invalid: list[str] = []
+    for group in PROFILE_METRICS[profile]:
+        present = [key for key in group if metrics.get(key) is not None]
+        if not present:
+            missing.append(list(group))
+    for key, value in metrics.items():
+        if key in METRIC_UNITS and value is not None:
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                invalid.append(key)
+                continue
+            # Slack and signed deltas can be negative. Counts, dimensions,
+            # frequencies, power and energy cannot.
+            if key not in {"setup_wns_ns", "setup_tns_ns", "hold_wns_ns", "hold_tns_ns"} and value < 0:
+                invalid.append(key)
+    return {"passed": not missing and not invalid, "missing": missing, "invalid": invalid}
+
+
+def validate_status_implications(status: Mapping[str, Any]) -> list[str]:
+    """Return contradictory true/false declarations without mutating them."""
+    errors: list[str] = []
+    for antecedent, consequent in STATUS_IMPLICATIONS:
+        left = _bool_or_none(status.get(antecedent))
+        right = _bool_or_none(status.get(consequent))
+        if left is True and right is False:
+            errors.append(f"{antecedent}=true requires {consequent}=true")
+    return errors
+
+
 @dataclass
 class CandidateManifest:
     candidate_id: str
@@ -283,11 +366,27 @@ class CandidateManifest:
 
     @property
     def gate_report(self) -> dict[str, Any]:
-        return evaluate_gates(self.status, profile=self.profile)
+        report = evaluate_gates(self.status, profile=self.profile)
+        report["metrics"] = validate_metrics(self.metrics, profile=self.profile)
+        report["consistency_errors"] = validate_status_implications(self.status)
+        report["passed"] = bool(
+            report["passed"] and report["metrics"]["passed"] and not report["consistency_errors"]
+        )
+        if not report["passed"] and report["first_failed"] is None:
+            if not report["metrics"]["passed"]:
+                report["first_failed"] = "metrics_valid"
+            elif report["consistency_errors"]:
+                report["first_failed"] = "status_consistency"
+        return report
 
     @property
     def eligible(self) -> bool:
         return bool(self.gate_report["passed"])
+
+    @property
+    def ppa_promotable(self) -> bool:
+        """A recorded PPA win is promotable only after profile gates pass."""
+        return bool(self.status.get("ppa_win") is True and self.eligible)
 
     @property
     def effective_stage(self) -> str:
@@ -301,6 +400,7 @@ class CandidateManifest:
         value = asdict(self)
         value["gate_report"] = self.gate_report
         value["eligible"] = self.eligible
+        value["ppa_promotable"] = self.ppa_promotable
         value["effective_stage"] = self.effective_stage
         value["manifest_sha256"] = _json_hash(value)
         return value

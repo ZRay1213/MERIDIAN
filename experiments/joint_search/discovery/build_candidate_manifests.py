@@ -53,7 +53,10 @@ def _case_manifest(summary_row: dict[str, str]) -> CandidateManifest:
         "psm_valid": None,
         "ir_em_valid": None,
         "pvt_sta_valid": None,
-        "workload_valid": bool(raw_metrics.get("gate_valid")),
+        # The archived unit evidence has deterministic gate regression, yet it
+        # is not an OS or Linux workload trace.  Keep the system-workload gate
+        # unknown instead of aliasing gate simulation to workload completion.
+        "workload_valid": None,
         "dft_valid": None,
         "package_io_valid": None,
         "ppa_win": float(summary_row.get("llm", "inf")) < 1.0,
