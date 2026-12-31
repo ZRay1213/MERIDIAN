@@ -40,7 +40,7 @@ def antenna_inputs(src,units):
                 hits.add(net.split()[1])
     return hits
 
-def change(db,src,out,measured,guard,feedback=None,antenna=False,failed=None):
+def change(db,src,out,measured,guard,feedback=None,antenna=False,failed=None,move_buffers=0):
     from liberty import read_models
     models=read_models(db)
     cfg=db.cfg
@@ -90,7 +90,7 @@ def change(db,src,out,measured,guard,feedback=None,antenna=False,failed=None):
         try:match_access(db,db.cells[m])
         except ValueError:continue
         variants[m.split('_X')[0],p].append((width(m),limit,m))
-    loads={r['net']:(float(r['cap_ff']),float(r['slew'])) for r in measured}
+    loads={r['net']:(float(r['cap_ff']),float(r['slew'])) for r in measured or ()}
     actual={}
     if feedback:
         from activity45 import electrical
@@ -102,12 +102,12 @@ def change(db,src,out,measured,guard,feedback=None,antenna=False,failed=None):
     for net,t in nets.items():
         for i,p in zip(t[4::2],t[5::2]):fanin[i,p]=net
         i,p=t[2:4]
-        if i=='PIN' or net not in loads:continue
+        if i=='PIN' or (measured is not None and net not in loads):continue
         m=cells[i][0]
         if (m,p) not in limits:continue
         c,s=limits[m,p]
         if c<=0:continue
-        load,slew=loads[net]
+        load,slew=loads.get(net,(0,0))
         floor[net]=0
         for category in ('max capacitance','max slew'):
             key=(category,i+'/'+p)
@@ -116,6 +116,8 @@ def change(db,src,out,measured,guard,feedback=None,antenna=False,failed=None):
             v=actual[key]
             floor[net]=max(floor[net],1.06*c*v['actual']/v['limit'])
         checks.append((max(load,slew*c/s if s>0 else 0),net,i,p))
+    if measured is None:
+        require(guard==0 and feedback and used==set(actual),'incomplete direct feedback')
     upgraded={};splits={}
     for it in range(12):
         extra=Counter()
@@ -191,6 +193,10 @@ def change(db,src,out,measured,guard,feedback=None,antenna=False,failed=None):
         t[4:]=[buf,'A']
         changes.append((buf,None,new,0))
         isolated.append(net)
+    if move_buffers:
+        from lean_route45.placement import proposals
+        plan=proposals(src,cells,nets,rows,width,sx,move_buffers,changes,place)
+        save(out/'moves.json',plan)
     body.extend(f'C {i} {m} {x0+x*sx} {y0+y*sy} {o}' for i,(m,x,y,o) in cells.items())
     body.extend('N '+' '.join(t) for t in nets.values())
     (out/'layout').write_text('\n'.join(body+tail)+'\n')
@@ -207,13 +213,22 @@ def change(db,src,out,measured,guard,feedback=None,antenna=False,failed=None):
     save(out/'edits.json',meta|dict(changes=changes))
     print(meta,flush=True)
 
-def repair(root,solver,base,tag,guard,feedback,antenna,failed):
+def repair(root,solver,base,tag,guard,feedback,antenna,failed,lean=None,move_buffers=0):
+    if lean:
+        from lean_route45.engine import bind,select,finish
+        bind(lean[0],root)
+        require(not (root/tag).exists(),'use a fresh Lean candidate directory')
     from design import Design
     from emit import emit
     from flow import route
+    # Pin the v5 module before activity45 can prepend MERIDIAN/native,
+    # which also supplies a module named post.
+    from post import extract as _v5_extract
     db=Design(root/'data')
     src=root/base
-    measured=screen(db,src)
+    # With zero guard the approximate load and fan-in correction both vanish.
+    # Use measured OpenSTA violations directly, checking coverage below.
+    measured=None if lean and feedback and guard==0 else screen(db,src)
     if not tag:return
     start=time.monotonic()
     out=root/tag
@@ -229,14 +244,20 @@ def repair(root,solver,base,tag,guard,feedback,antenna,failed):
         if f.exists():shutil.copy(f,out/f.name)
     if os.name=='nt':(out/'extractor').touch()
     change(db,src,out,measured,guard,src/'audit/result/pinpoint.rpt' if feedback else None,antenna,
-           root/failed if failed else None)
+           root/failed if failed else None,move_buffers)
     emit(db,out)
+    if move_buffers:
+        from lean_route45.placement import validate
+        validate(src,out,js(out/'moves.json'))
     flags=js(src/'route_flags.json')
     require(not flags,'unexpected routing settings')
     with (out/'flow.log').open('w') as log:
         from contextlib import redirect_stderr
         with redirect_stderr(log):
-            if retry:
+            if lean:
+                selection=select(out,*lean,route)
+                conflicts=0
+            elif retry:
                 require(all(sha(out/n)==v for n,v in original.items()),'retry inputs changed')
                 conflicts=1
             else:conflicts=route('eco',{},1100)
@@ -248,6 +269,7 @@ def repair(root,solver,base,tag,guard,feedback,antenna,failed):
     shutil.copyfile('netlist.v','final.v')
     shutil.copyfile('layout','best.layout')
     sp.run([sys.executable,solver/'tools/names.py','final.v'],check=True)
+    if lean:finish(out,lean[0],selection)
     save(out/'completed.json',dict(seconds=time.monotonic()-start,def_sha=sha(out/'final.def'),
                                    netlist=sha(out/'final.v'),inputs=sha(root/'provenance.json')))
     screen(db,out)
@@ -264,10 +286,31 @@ if __name__=='__main__':
     p.add_argument('--feedback',action='store_true',help='Include actual post-route OpenSTA violations from the specified base.')
     p.add_argument('--antenna',action='store_true',help='Use raw KLayout markers to selectively isolate affected input buses.')
     p.add_argument('--drc-from',help='Sibling run with library-cell markers in its filled GDS report.')
+    p.add_argument('--lean-front',type=Path,help='Ibex direct-A evidence from lean_route45/front.py')
+    p.add_argument('--pair-router',type=Path,help='v5 snapshot build from lean_route45/build.py')
+    p.add_argument('--reuse-pair',type=Path,help='Previous immutable candidate directory, not a final DEF')
+    p.add_argument('--pair-sha',help='Expected SHA-256 of its candidates.json from a trusted run')
+    p.add_argument('--seed',type=Path,help='Parent v5 checkpoint for a changed ECO')
+    p.add_argument('--seed-sha',help='Trusted seed.json SHA-256')
+    p.add_argument('--move-buffers',type=int,default=0)
+    p.add_argument('--local-repair',action='store_true')
     a=p.parse_args()
+    if a.local_repair and not a.seed:p.error('local repair needs a seed')
+    if a.move_buffers and not (1<=a.move_buffers<=15 and a.core=='ibex' and a.banks==1 and
+            a.base=='leaneco' and a.guard==0 and a.feedback and not a.antenna and not a.drc_from):
+        p.error('buffer moves require Ibex bank1 leaneco, guard 0 and feedback')
+    if bool(a.seed)!=bool(a.seed_sha) or (a.seed and a.reuse_pair):
+        p.error('provide both --seed and --seed-sha, without --reuse-pair')
+    lean=None
+    if any((a.lean_front,a.pair_router,a.reuse_pair,a.pair_sha,a.seed)):
+        if not (a.lean_front and a.pair_router and a.core=='ibex' and a.banks==1 and a.tag):
+            p.error('Lean mode needs --lean-front and --pair-router on bank1 Ibex')
+        if bool(a.reuse_pair)!=bool(a.pair_sha):p.error('provide both --reuse-pair and --pair-sha')
+        lean=(a.lean_front.resolve(),a.pair_router.resolve(),a.reuse_pair.resolve() if a.reuse_pair else None,a.pair_sha,
+              a.seed.resolve() if a.seed else None,a.seed_sha,a.local_repair)
     if a.guard<0 or (a.guard==0 and not a.feedback):
         p.error('zero guard requires measured feedback, negative guards are invalid')
     solver=a.solver.resolve()
     sys.path[:0]=[str(solver/'src'),str(solver/'tools')]
     if os.name=='nt':sys.modules['resource']=types.SimpleNamespace()
-    repair(a.work.resolve()/a.core/('bank'+str(a.banks)),solver,a.base,a.tag,a.guard,a.feedback,a.antenna,a.drc_from)
+    repair(a.work.resolve()/a.core/('bank'+str(a.banks)),solver,a.base,a.tag,a.guard,a.feedback,a.antenna,a.drc_from,lean,a.move_buffers)
